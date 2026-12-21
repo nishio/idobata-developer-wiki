@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:32] analysis | いどばた政策の Issue の close は急がないことにし、後からラベルが付いた 2 件も読んだ
+
+- nishio「close はいそがない」。[[policy-editor-issues-lessons]] と [[maintenance-status-2026-12-21]] に書いた
+- 開いている Issue をプロダクトごとに仕分けた際に [Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語の確定の Enter で送信される）に policy-editor ラベルが付き、57 件になった。2 件を読んでページの要点・7 節・一覧に足した
+- Issue 431 は PR を作る形に依らない。今の main のいどばたビジョンのチャット入力も `isComposing` だけで判定しているので、ビジョンでも起きる可能性がある（未確認）。Open Questions に入れた
+
 ## [2026-12-21 16:31] analysis | いどばたビジョンと idobata-bot を手元で起動して試し、見つけた不具合を Issue 517・518 にした
 
 - nishio「work/ の中に idobata を clone して起動し、vision 部分が使えるか試してみて」「idobata-bot も同様に clone して起動してみて」「go」

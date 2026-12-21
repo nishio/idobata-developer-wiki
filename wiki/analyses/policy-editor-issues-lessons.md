@@ -1,14 +1,14 @@
 ---
-title: "いどばた政策の Issue（policy-editor ラベル 55 件）から分かったこと"
+title: "いどばた政策の Issue（policy-editor ラベル 57 件）から分かったこと"
 type: analysis
-summary: "本家で policy-editor ラベルが付いた Issue 55 件（2025-04〜06、全件 open）を、まとめて close する前に全部読み、「AI との対話で政策文書に PR を作る」実験から得た知見として整理した。利用者に Git を見せない、LLM の応答と差分の質、1 会話 = 1 PR の構造、受け手の負荷、意見を言いたいだけの人、の 5 つにまとめ、全件の一覧を残す"
+summary: "本家で policy-editor ラベルが付いた Issue 57 件（2025-04〜07、全件 open）を、まとめて close する前に全部読み、「AI との対話で政策文書に PR を作る」実験から得た知見として整理した。利用者に Git を見せない、LLM の応答と差分の質、1 会話 = 1 PR の構造、受け手の負荷、意見を言いたいだけの人、の 5 つにまとめ、全件の一覧を残す"
 sources:
   - slack-idobata-2025-03-to-2026-10.md
   - idobata-dev-meeting-minutes.md
   - maintenance-status-2026-12-21.md
 ---
 
-# いどばた政策の Issue（policy-editor ラベル 55 件）から分かったこと
+# いどばた政策の Issue（policy-editor ラベル 57 件）から分かったこと
 
 ## 要点
 
@@ -22,19 +22,19 @@ sources:
 6. 却下の文面は AI に作らせず、意思決定者の言葉として記録し、提案から辿れるようにすべき、という反論があった（[Issue 18](https://github.com/digitaldemocracy2030/idobata/issues/18)、[Issue 347](https://github.com/digitaldemocracy2030/idobata/issues/347)）→ 5 節
 7. AI にどれだけ反論させるか（確信度レバー）には、設定の恣意性と、AI も完全には中立になれないという論点がある（[Issue 57](https://github.com/digitaldemocracy2030/idobata/issues/57)）→ 5 節
 8. 文面を直したいのではなく、意見を言いたいだけの人がいる（[Issue 7](https://github.com/digitaldemocracy2030/idobata/issues/7)、[Issue 396](https://github.com/digitaldemocracy2030/idobata/issues/396)）→ 6 節
-9. 提案の前に文書を読む体験（最初の案内、ページの移動、検索、見出しへのリンク）への要望も多い（[Issue 3](https://github.com/digitaldemocracy2030/idobata/issues/3)、[Issue 348](https://github.com/digitaldemocracy2030/idobata/issues/348)、[Issue 316](https://github.com/digitaldemocracy2030/idobata/issues/316)、[Issue 327](https://github.com/digitaldemocracy2030/idobata/issues/327)、[Issue 398](https://github.com/digitaldemocracy2030/idobata/issues/398)、[Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)）→ 7 節
+9. 提案の前に文書を読む体験（最初の案内、ページの移動、検索、見出しへのリンク）や、チャットの入力・表示への要望も多い。この中には PR を作る形に依らない不具合も混ざっている（[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)、[Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)、[Issue 3](https://github.com/digitaldemocracy2030/idobata/issues/3)、[Issue 348](https://github.com/digitaldemocracy2030/idobata/issues/348)、[Issue 316](https://github.com/digitaldemocracy2030/idobata/issues/316)、[Issue 327](https://github.com/digitaldemocracy2030/idobata/issues/327)、[Issue 398](https://github.com/digitaldemocracy2030/idobata/issues/398)、[Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)）→ 7 節
 10. tool の呼び出しに MCP サーバーを挟む必要は無かった（[Issue 470](https://github.com/digitaldemocracy2030/idobata/issues/470)）→ 8 節
 
 ## このページについて
 
-本家 [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) の Issue のうち、[policy-editor ラベル](https://github.com/digitaldemocracy2030/idobata/issues?q=label%3Apolicy-editor)が付いた 55 件を、2026-12-21 に本文とコメントまで全部読んだ。nishio は、これらが前提にしているいどばた政策のコード（GitHub に PR を作る形）をこの先メンテしないので、まとめて close するつもりでいる。その前に、書いた人たちの観察を「いどばた政策の実験で分かったこと」として残すためのページ。
+本家 [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) の Issue のうち、[policy-editor ラベル](https://github.com/digitaldemocracy2030/idobata/issues?q=label%3Apolicy-editor)が付いた 57 件を、2026-12-21 に本文とコメントまで全部読んだ（55 件を読んだ後、開いている Issue をプロダクトごとに仕分けた際に 2 件にラベルが付いた。[[maintenance-status-2026-12-21]]）。nishio は、これらが前提にしているいどばた政策のコード（GitHub に PR を作る形）をこの先メンテしないので、まとめて close するつもりでいる。ただし close は急がない（nishio、2026-12-21）。その前に、書いた人たちの観察を「いどばた政策の実験で分かったこと」として残すためのページ。
 
 想定読者は、いどばた政策の後継（[[idobata-bot]] や「いどばた政策 v2」）を作る人と、AI との対話で文書への提案を集める仕組みを作る人。
 
 ### 数字
 
-- 55 件、すべて open（2026-12-21 時点）。起票は 2025-04-22〜2025-06-17（4 月 12 件、5 月 40 件、6 月 3 件）。最後のコメントは 2025-06-23
-- 起票者: Devin（`devin-ai-integration`）21 件、masatosasano2 19 件、jujunjun110 4 件、Ina299・shingo-ohki 各 2 件、その他 7 人が各 1 件（1 件は起票者の表示が空）。Devin の 21 件は、Slack での人の発言や試用のフィードバックを Devin に起票させたもの
+- 57 件、すべて open（2026-12-21 時点）。起票は 2025-04-22〜2025-07-21（4 月 12 件、5 月 41 件、6 月 3 件、7 月 1 件）。最後のコメントは 2025-06-23
+- 起票者: Devin（`devin-ai-integration`）21 件、masatosasano2 19 件、jujunjun110 4 件、Ina299・shingo-ohki 各 2 件、その他 9 人が各 1 件（1 件は起票者の表示が空）。Devin の 21 件は、Slack での人の発言や試用のフィードバックを Devin に起票させたもの
 - assignee が付いたのは 3 件だけ（[Issue 342](https://github.com/digitaldemocracy2030/idobata/issues/342)・[Issue 343](https://github.com/digitaldemocracy2030/idobata/issues/343) に jujunjun110、[Issue 375](https://github.com/digitaldemocracy2030/idobata/issues/375) に miyakosis）
 - 関連する Issue でラベルが付いていないものが 4 件ある（[Issue 56](https://github.com/digitaldemocracy2030/idobata/issues/56)・[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)・[Issue 396](https://github.com/digitaldemocracy2030/idobata/issues/396)・[Issue 470](https://github.com/digitaldemocracy2030/idobata/issues/470)、どれも close 済み）。このページでは必要なところで触れる
 
@@ -147,6 +147,8 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 - 見出しへのリンクで飛べず、ページの先頭に戻される（[Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)。`rehype-slug` を入れる案）
 - 文章を読むのが大変なので図にしてほしい（[Issue 317](https://github.com/digitaldemocracy2030/idobata/issues/317)）、提案を SNS で共有したい（[Issue 326](https://github.com/digitaldemocracy2030/idobata/issues/326)）、パネルの幅とタブ（[Issue 8](https://github.com/digitaldemocracy2030/idobata/issues/8)）、いどばたビジョンに合わせたデザイン（[Issue 353](https://github.com/digitaldemocracy2030/idobata/issues/353)。YoshihisaSaitou が Figma を作った。その後 shadcn/ui とデザインの土台が入った: [PR 378](https://github.com/digitaldemocracy2030/idobata/pull/378)、[PR 379](https://github.com/digitaldemocracy2030/idobata/pull/379)）
 - チャットに入力した全角の中点の箇条書きの改行が潰れる（[Issue 301](https://github.com/digitaldemocracy2030/idobata/issues/301)）
+- スマホでチャット欄の高さを変えたい。低すぎるとチャットが、高すぎると文書が読みにくい（[Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)。shadcn/ui の Resizable を使う案）
+- Mac の Safari で、日本語の変換を確定する Enter でメッセージが送信されてしまう。Chrome では起きない（[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)。2025-07-21）。今の main では、いどばた政策のチャット入力（`policy/frontend/src/components/chat/ChatPanel.tsx`）も、いどばたビジョンのチャット入力（`vision/frontend/src/components/ChatInput.tsx`、`ChatSheet.tsx`）も、`isComposing` だけで判定している。Safari では確定の Enter の keydown が変換の終了の後に来て `isComposing` が false になるので、ビジョンでも同じことが起きる可能性がある（推測。手元では試していない）
 
 ### 8. 技術の小さな発見
 
@@ -191,6 +193,7 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 | [57](https://github.com/digitaldemocracy2030/idobata/issues/57) | Devin 04-27 | 確信度レバー | 5 | 議論のみ |
 | [283](https://github.com/digitaldemocracy2030/idobata/issues/283) | Ina299 05-14 | ブランチに commit が入ったら右の下書きも更新 | 3 | 手つかず |
 | [284](https://github.com/digitaldemocracy2030/idobata/issues/284) | Ina299 05-14 | PR を作るときにファイルが重複する | 3 | 手つかず |
+| [300](https://github.com/digitaldemocracy2030/idobata/issues/300) | ttizze 05-16 | スマホでチャット欄の高さを変えたい | 7 | 手つかず（後からラベル） |
 | [301](https://github.com/digitaldemocracy2030/idobata/issues/301) | masatosasano2 05-16 | 入力したテキストの改行が潰れる | 7 | 手つかず |
 | [302](https://github.com/digitaldemocracy2030/idobata/issues/302) | masatosasano2 05-16 | commit と PR の 2 段の説明が分かりにくい | 1 | 手つかず |
 | [303](https://github.com/digitaldemocracy2030/idobata/issues/303) | masatosasano2 05-16 | PR までの手順と文章が長い | 2 | 手つかず |
@@ -232,16 +235,18 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 | [395](https://github.com/digitaldemocracy2030/idobata/issues/395) | （表示なし） 06-05 | ログインして出した PR を直す | 4 | 手つかず |
 | [398](https://github.com/digitaldemocracy2030/idobata/issues/398) | jujunjun110 06-10 | 文書の検索 | 7 | 327 と同じ |
 | [405](https://github.com/digitaldemocracy2030/idobata/issues/405) | erichfi 06-17 | 多元的な二次投票で PR に優先順位 | 5 | 議論のみ |
+| [431](https://github.com/digitaldemocracy2030/idobata/issues/431) | kurokawamomo 07-21 | Safari で日本語の確定の Enter で送信される | 7 | 手つかず（後からラベル）。ビジョンにも同じ判定 |
 
 ## Open Questions
 
-- close するときのコメントに何を書くか。このページへのリンクと「前提のコード（GitHub に PR を作る形）をメンテしないため」を書く想定
+- いつ close するか（急がない、と nishio が 2026-12-21 に決めた）と、そのときのコメントに何を書くか。このページへのリンクと「前提のコード（GitHub に PR を作る形）をメンテしないため」を書く想定
 - 後継（[[idobata-bot]] など）に Issue として引き継ぐものがあるか。上の「後継を作る人へ」の 7 項目は、後継の repo で確かめる方がよい
 - [Issue 350](https://github.com/digitaldemocracy2030/idobata/issues/350) を解決したとされるチームみらい側の repo の PR は確かめていない
-- [Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)（見出しへのリンク）と [Issue 301](https://github.com/digitaldemocracy2030/idobata/issues/301)（改行）は、PR を作る形に依らない表示の不具合。今の main でまだ起きるかは確かめていない
+- [Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)（見出しへのリンク）、[Issue 301](https://github.com/digitaldemocracy2030/idobata/issues/301)（改行）、[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Safari の日本語入力）は、PR を作る形に依らない不具合。今の main でまだ起きるかは確かめていない。431 はいどばたビジョンにも同じ判定があるので、ビジョンの Issue として立て直す価値があるかもしれない
 
 ## Updates
 
+- 2026-12-21: 後からラベルが付いた Issue 300・431 を読んで足し、57 件にした。close は急がないことを書いた
 - 2026-12-21: このページを書いた後で、[Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語入力の確定の Enter で送信される）にも policy-editor ラベルを付けた。この 2 件はここでは読んでいない（[[maintenance-status-2026-12-21]]）
 - 2026-12-21: 冒頭に「要点」を足し、要点・各節の知見・「後継を作る人へ」から出元の Issue へリンクした
 - 2026-12-21: 初回作成。55 件の本文とコメントを全部読み、関連 PR は GitHub の cross-reference と 2025-04〜08 の policy に触れる PR の一覧から拾った

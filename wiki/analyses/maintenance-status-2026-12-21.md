@@ -31,7 +31,7 @@ sources:
 - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
 
-このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、まとめて close する予定。その前に 55 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（残りの 2 件は、読んだ後でラベルを付けた。下の節）。
+このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、いずれまとめて close するが、急がない（nishio、2026-12-21）。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
 
@@ -106,3 +106,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: policy-editor ラベルの Issue 55 件を読み、[[policy-editor-issues-lessons]] にまとめた
 - 2026-12-21: 手元で起動して見つけた Issue 517・518 を足した（[[local-trial-2026-12-21]]）
 - 2026-12-21: 開いている Issue をプロダクトのラベルで仕分けた（policy-editor 57・vision 64・repo-wide 9）。Issue 80 を close
+- 2026-12-21: policy-editor の Issue の close は急がないことにした。後からラベルが付いた 2 件も読み、[[policy-editor-issues-lessons]] に足した

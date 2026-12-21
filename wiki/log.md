@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 18:12] source | Cartographer と倍速会議のコードの記録に改名の時期を足した
+
+- nishio「file back」。別のセッションが Slack から見つけた改名の時期（[[slack-plural-reality-baisoku-2025-12-to-2026-03]]）を、[[cartographer-baisoku-kaigi-code-2026-12-21]] の Open Questions にも反映した
+
 ## [2026-12-21 17:56] analysis | `.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した
 
 - nishio「go」（`.clinerules` を消すことと、Issue 83 の前提の Issue 515 を直すこと）

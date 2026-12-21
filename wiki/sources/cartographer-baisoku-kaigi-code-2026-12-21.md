@@ -121,9 +121,10 @@ Slack で出た「生成のタイムアウト」（11-15）は、この 30 秒�
 
 ## Open Questions
 
-- 「Cartographer」と「倍速会議」の名前の関係。baisoku-kaigi-oss は「倍速会議 (Baisoku Kaigi / Cartographer)」と並べて書き、flake のパッケージ名も `cartographer-*` のまま。いつ改名したかは公開の記録で見ていない
+- ~~「Cartographer」と「倍速会議」の名前の関係~~ → 公開 Slack で「倍速会議」が初めて出るのは 2025-12-13 で、改名は 2025-11-24〜12-13 の間と見られる（[[slack-plural-reality-baisoku-2025-12-to-2026-03]]）。baisoku-kaigi-oss は今も「倍速会議 (Baisoku Kaigi / Cartographer)」と並べて書き、flake のパッケージ名も `cartographer-*` のまま
 - ホスト版と OSS 版の差がどれくらい開いているか。同期は 2026-11-09 の 1 回だけ
 
 ## Updates
 
 - 2026-12-21: 初回作成
+- 2026-12-21: 改名の時期を Open Questions に足した（[[slack-plural-reality-baisoku-2025-12-to-2026-03]]）

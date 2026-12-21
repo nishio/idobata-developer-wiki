@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 18:12	source	Cartographer と倍速会議のコードの記録に改名の時期を足した
 2026-12-21 17:56	analysis	`.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した
 2026-12-21 17:49	source	Slack を「多元現実」「倍速」で検索し、Cartographer のその後を書いた
 2026-12-21 17:47	source	Cartographer と倍速会議 OSS の repo を clone して読み、製品のページを作った

@@ -68,7 +68,7 @@ sources:
 
 ### repo-wide の 9 件の見直し（2026-12-21）
 
-repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。うち 399・507 は PR 520・521 の merge で close し、開いているのは 83 だけになった。83 の前提の Issue 515 は [PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge）。83 は [PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526) で、いどばたビジョンを本番で動かす手順（`docs/production-setup.md`）と本番用の compose・nginx の設定（`deploy/vision/`）を足した（2026-12-22 merge、Issue 83 は close）。フロントと管理画面を静的にビルドして nginx で配信する形を、まっさらな clone で動かして確かめてから書いた。同時に merge された node 24 化（PR 525）と行き違って `web.Dockerfile` だけ node 20 だったので、[PR 528](https://github.com/digitaldemocracy2030/idobata/pull/528) で 24 に揃えた（未 merge）。その確認で、本物の OpenRouter のキーを使い、チャット → 意見の抽出 → 重要論点の生成 → 市民意見レポート例・論点まとめ・イラストまとめの生成と表示まで、本番の形で最後まで通した（LLM の費用は約 0.25 ドル）
+repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。うち 399・507 は PR 520・521 の merge で close し、開いているのは 83 だけになった。83 の前提の Issue 515 は [PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge）。83 は [PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526) で、いどばたビジョンを本番で動かす手順（`docs/production-setup.md`）と本番用の compose・nginx の設定（`deploy/vision/`）を足した（2026-12-22 merge、Issue 83 は close）。フロントと管理画面を静的にビルドして nginx で配信する形を、まっさらな clone で動かして確かめてから書いた。同時に merge された node 24 化（PR 525）と行き違って `web.Dockerfile` だけ node 20 だったので、[PR 528](https://github.com/digitaldemocracy2030/idobata/pull/528) で 24 に揃えた（2026-12-22 merge）。その確認で、本物の OpenRouter のキーを使い、チャット → 意見の抽出 → 重要論点の生成 → 市民意見レポート例・論点まとめ・イラストまとめの生成と表示まで、本番の形で最後まで通した（LLM の費用は約 0.25 ドル）
 
 | Issue | 今の main で分かったこと | 扱い |
 |---|---|---|
@@ -159,3 +159,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: Issue 83 に PR 526（本番で動かす手順と設定）を出した
 - 2026-12-22: PR 526 が merge され Issue 83 が close。web.Dockerfile の node 24 化を PR 528 に出し、本物のキーで本番の形を最後まで通した
 - 2026-12-22: 管理用の書き込み API に認証が無かったのを [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で直し、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) を公表した
+- 2026-12-22: PR 528（web.Dockerfile の node 24 化）が merge された

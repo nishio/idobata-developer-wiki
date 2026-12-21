@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 00:53] analysis | PR 528（web.Dockerfile の node 24 化）が merge された
+
+- nishio が merge した。これで本家の Dockerfile と CI はすべて node 24 になった。作業ブランチは消した
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 00:43] fix | Node の版の記述を最新の情報に直した
 
 - nishio「Node は 20 ではないよね、最新の情報を見て」。Node の公式のリリーススケジュール（nodejs/Release の schedule.json）を確かめた。20 は 2026-04-30 に EOL、24 は 2026-10-20 から Maintenance LTS、26 が 2026-10-28 から Active LTS。本家は別のエージェントの [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で Node 24 に揃っていた。[[test-ci-plan-2026-12-22]] の「Node を 20 に固定する」と [[fork-backport-options-2026-12-21]] の Node の版を直した

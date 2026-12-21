@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:13] analysis | 細かいものは、しばらく間を置いてから進めることにした
+
+- nishio「今日は大きなものを色々追加して、コミュニティがそれを受け止める心の状態が必要だから、細かいものはしばらくたってからでいいよ。緊急ではないってことだよね」。外から悪用できる既知の穴は直して知らせ済みで、残り（チャットの失敗時の振る舞い、helmet、socket の購読の本人確認、Issue 517・518・524、Project の自動化の workflow）は緊急ではない。PR 534 の merge も nishio の都合でよい
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 02:07] fix | 同じ title のテーマで 500 になる不具合を PR 536 で直した
 
 - nishio「簡単に直るなら直しといて」。作成と更新で、MongoDB の重複エラー（code 11000）を 400 として返すようにし、テストの期待値を 500 から 400 に変えた。更新の API でも同じ不具合があった。修正だけを戻すとテスト 2 件が落ちることを確かめ、[PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536) に足した。[[test-ci-plan-2026-12-22]]・[[gotchas]] を直した

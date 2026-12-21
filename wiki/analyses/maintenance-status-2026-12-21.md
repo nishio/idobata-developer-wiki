@@ -101,7 +101,7 @@ PR 465 の目的（アバターを選ぶ）は [Issue 516](https://github.com/di
 
 kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision/` / `policy/` の再編を取り込んでいない。差分は 716 ファイルあるので、機能ごとに切り出して持ってくる必要がある。
 
-どう戻すかは [[fork-backport-options-2026-12-21]] で比べた。kasseika は backend を TypeScript に移していて commit を持ってこられない一方、本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに書き直すより、作者の同意を得て kasseika のビジョンを本家に PR で入れてもらう方がよい、という見立て。まだ作者には聞いていない。
+どう戻すかは [[fork-backport-options-2026-12-21]] で比べた。kasseika は backend を TypeScript に移していて commit を持ってこられない一方、本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに書き直すより、作者の同意を得て kasseika のビジョンを本家に PR で入れてもらう方がよい、という見立て。まだ作者には聞いていない。本家の backend は将来 TypeScript にしたい（nishio、2026-12-22。idobata-bot・kasseika と揃える）。B が通ればそれも一度に済むので、本家で独自に TypeScript 化を始めるのは B の行方が見えてからにする。
 
 ## 次にやること（nishio が 2026-12-20 に挙げたもの）
 
@@ -141,3 +141,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: `.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した
 - 2026-12-21: いどばた政策の Issue 431 を、いどばたビジョンの Issue 524 として立て直した
 - 2026-12-21: PR 522（`.clinerules` の削除）と PR 523（Issue 515 の修正）が merge された
+- 2026-12-22: 本家の backend を将来 TypeScript にしたいという方向を書いた

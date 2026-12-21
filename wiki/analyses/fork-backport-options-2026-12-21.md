@@ -89,6 +89,12 @@ kasseika の他に、本家より先に進んだブランチを持つ fork を G
 
 **B を目指し、その前に作者と話す**のがよい。
 
+**本家の backend を将来は TypeScript にしたい**（nishio、2026-12-22）。[[idobata-bot]] も kasseika も TypeScript なので、揃えば 3 つの間でコードや知見を行き来させやすい。これも B を後押しする。
+
+- B が通れば、本家のビジョンは一度で TypeScript になる。kasseika は 2026-03-21 に backend を 5 つの PR に分けて移した（モデルと型 → constants・utils・services → middleware・workers → controllers・routes・server・テスト → strict 化。kasseika の Issue 46）
+- 本家が独自に TypeScript に移すと、kasseika とは別の TypeScript のコードがもう 1 つでき、B がかえって難しくなる。B の返事を待つ間に本家で一人で進めるなら、TypeScript 化そのものより、どちらの道でも無駄にならないもの（テストを増やす、本家に固有の修正）を先にする
+- B が成り立たなかったときは、kasseika の 5 段階の分け方を手本に、本家で自前に移す
+
 - 本家のビジョンは分かれた後ほとんど動いていないので、B で失うものが少ない。A は、本家にとって kasseika に追いつく作業を延々と続けることになる
 - B は作者の同意と協力が前提になる。PR を出すのは作者で、できれば本家のビジョンの共同保守者になってもらう。これは「fork が本家に戻らないのは、本家が塩漬けだから」（大木、2026-12-20。[[slack-idobata-2026-10-to-12]]）への直接の答えにもなる
 - B が決まるまでの間も、認可の修正だけは先に本家に入れる価値がある。元にするのは、本家と同じ JavaScript で書かれた samboofficeota-hue の監査対応がよい。この作者にも意向を聞く
@@ -121,3 +127,4 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 
 - 2026-12-21: 初回作成
 - 2026-12-21: 「kasseika 以外の fork」の節を足した（nishio「kasseika 以外の fork は検討した？」）
+- 2026-12-22: 本家の backend を将来は TypeScript にしたいという方向（nishio）と、それが B とどう関わるかを「見立て」に書いた

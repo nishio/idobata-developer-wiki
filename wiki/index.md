@@ -65,6 +65,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [local-trial-2026-12-21](analyses/local-trial-2026-12-21.md) — いどばたビジョンと idobata-bot を手元で起動して試した記録（Issue 517・518 を立てた）
 - [policy-editor-issues-lessons](analyses/policy-editor-issues-lessons.md) — いどばた政策の Issue 55 件（policy-editor ラベル）から分かったこと。後継を作る人向けの一覧つき
 - [idobata-dependabot-fix-2026-12-20](analyses/idobata-dependabot-fix-2026-12-20.md) — Dependabot の alert 246 件をまとめて解消した記録
+- [test-ci-plan-2026-12-22](analyses/test-ci-plan-2026-12-22.md) — 大きな変更の前にテストと CI を固める計画
 - [fork-backport-options-2026-12-21](analyses/fork-backport-options-2026-12-21.md) — fork（kasseika）の改良を本家に戻す方法の比較と見立て
 - [gotchas](analyses/gotchas.md) — つまずきやすい点の一覧
 

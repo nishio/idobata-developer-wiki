@@ -67,7 +67,7 @@ repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f67
 | [Issue 83](https://github.com/digitaldemocracy2030/idobata/issues/83) クラウドで動かす仕組み | docs にあるのは手元の docker compose だけ。本番用の `production` ステージは起動しない（Issue 515） | 「本番で動かす手順を docs に書く」に絞って改題 |
 | [Issue 313](https://github.com/digitaldemocracy2030/idobata/issues/313) Issue のタイトルを Actions で整形 | Devin に Issue を渡していた 2025-05 の運用のための案 | close（not planned） |
 | [Issue 356](https://github.com/digitaldemocracy2030/idobata/issues/356) JSDoc とユニットテスト | テストの対象だった `policy-edit/mcp` は PR 502 で無くなった | close し、DB に触れるテストを [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) に立て直した |
-| [Issue 399](https://github.com/digitaldemocracy2030/idobata/issues/399) CLAUDE.md | AI 向けの指示は `.clinerules`（2025-06、Cline 向け、6 行）だけ [PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) で `AGENTS.md` と `CLAUDE.md`（`@AGENTS.md` の 1 行）を足した（2026-12-21 merge、Issue は close） |
+| [Issue 399](https://github.com/digitaldemocracy2030/idobata/issues/399) CLAUDE.md | AI 向けの指示は `.clinerules`（2025-06、Cline 向け、6 行）だけ | [PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) で `AGENTS.md` と `CLAUDE.md`（`@AGENTS.md` の 1 行）を足した（2026-12-21 merge、Issue は close） |
 | [Issue 507](https://github.com/digitaldemocracy2030/idobata/issues/507) SECURITY.md | SECURITY.md も、GitHub の非公開の脆弱性報告も無かった | 非公開の脆弱性報告を有効にし、[PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521) で SECURITY.md を足した（2026-12-21 merge、Issue は close） |
 
 見直しの後の件数は policy-editor 58・vision 70・repo-wide 3（2026-12-21、GitHub の API で数えた）。vision が増えたのは、移した 3 件と、新しく立った Issue 517（policy-editor と両方）・518・519 の分。

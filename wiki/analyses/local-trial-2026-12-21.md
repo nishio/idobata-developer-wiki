@@ -97,6 +97,16 @@ services:
 
 本家は外部の LLM の API に依存するので、モデルの提供終了でそのまま止まる（今回がそれ）。idobata-bot は Cloudflare に依存するので手元で通しては試せないが、モデルは Workers AI 側で選ぶ。
 
+## 再開するとき
+
+試した環境は消さずに止めてある（`docker compose stop`）。Issue 517・518 を直して確かめるときは、ここから再開できる。
+
+- いどばたビジョン: `work/idobata` で `docker compose -f docker-compose.yml -f ../idobata-compose.port.yml start`。上書き用の compose ファイル（ポート 3100）は `work/idobata-compose.port.yml` に置いた。`.env` には差し替えたモデルが入っている。MongoDB の volume（`idobata_mongo_data`）に、試したテーマ・重要論点 6 件・3 種のまとめが残っている。管理者は手順書の例のまま（`admin@example.com`）
+- idobata-bot: `work/idobata-bot` で `deno task dev`。試した文書は `data/app.db` に残っている
+- まっさらにするなら、`work/idobata` で `docker compose down -v`（volume ごと消える）、`work/idobata-bot` で `data/app.db` を消す
+
+`work/` は gitignored なので、別の機械や clone し直した環境には無い。
+
 ## Open Questions
 
 - 抽出が 3 件中 1 件しか取れなかったのは、モデルを替えたからか、元からか。元のモデルはもう使えないので、同じ条件では比べられない
@@ -104,3 +114,5 @@ services:
 - idobata-bot の対話を手元で試す方法（Workers AI を手元から呼ぶ、`wrangler dev` 相当で動かす、など）があるか
 
 ## Updates
+
+- 2026-12-21: 「再開するとき」の節を足した（環境を止めて残したこと、再開と片付けのしかた）

@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:55] analysis | 手元で試した環境を止めて残し、再開のしかたを書いた
+
+- nishio「止めて」「file back」
+- いどばたビジョンの 4 コンテナは `docker compose stop` で止め、データは残した。idobata-bot の開発サーバーも止めた
+- ポートを 3100 に逃がす上書き用の compose ファイルを `work/idobata-compose.port.yml` に置いた
+- 更新: [[local-trial-2026-12-21]] に「再開するとき」の節
+
 ## [2026-12-21 16:54] fix | 「急がない」の意味を直した
 
 - nishio「『急がない』の意味は『他人のアクションが必要なものより一人で完結することを優先して片付ける』ということ」。直前の entry では「後でよい」として書いていた。[[maintenance-status-2026-12-21]] の fork の取り込みの行を、「作者に意向を聞くのは後ろに回し、本家の中だけで完結することを先に片付ける」に直した

@@ -93,7 +93,7 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - **2（核に届く土台）**: [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533)（2026-12-22、merge 待ち）。`vision/idea-discussion/backend/tests/integration/` に結合テスト 20 件。本物の Express（`server.js` から切り出した `app.js`）と MongoDB（mongodb-memory-server-core の mongod 7.0.50）を通し、LLM と Socket.IO だけを差し替える。通しの流れ（テーマ → チャット → 抽出 → 重要論点 → 結び付け）、拒否の側（他の参加者のスレッド、トークンが無い・不正・editor、最初の管理者の作成）、Issue 519 のモデルの項目。[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) は、今の誤った振る舞いをそのまま期待値に書いた。あわせて、古い `models/*.ts`・`types/index.ts` と使われていないテストの部品 3 つを消した（案の 1 の縮めた形）
 - **3（変異を当てる）の先取り**: 手で 3 つの変異を入れ、どれも結合テストが落ちることを確かめた（スレッドの持ち主の確認を常に真にする → 3 件、テーマ作成から `admin` を外す → 1 件、抽出した課題を保存しない → 通しの流れ）
 - **3（変異を当てる）**: [PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536)（2026-12-22、PR 533 の上に積んだ。merge 待ち）。Stryker を、壊れたら困るものに関わるファイル（`chatController`・`authController`・`themeController`・`authMiddleware`・`rejectMongoOperators`・`routes/*.js`・`extractionWorker`）に当てた。PR 533 の時点では、次を壊してもどのテストも落ちなかった: NoSQL インジェクション対策のミドルウェアをまるごと外す、テーマ一覧の `isActive` の絞り込みを外す、スレッドがそのテーマのものかの確認を外す、持ち主の確認を常に拒否にする（本人の 2 通目のテストが無い）、抽出結果をスレッドに付ける条件を空にする（スレッドが 1 本のテストでは気づけない）、テーマの入力の検証、管理者だけのルートの多く。これらにテストを足し、狙った 9 か所のうち 8 か所の生き残りが無くなった（残りの変異は等価）。テストが届く所でのスコアは 53.9% → 58.4%。`npm run test:mutation`（約 20 分、CI には入れない）を置いた
-- **見つけた不具合**: 同じ title のテーマを作ると 500 になる（`title` に一意のインデックスがあるのに、作成の API は slug の重複しか確かめていない）。PR 536 では直さず、今の振る舞いをテストの期待値に書いた
+- **見つけて直した不具合**: 同じ title のテーマを作る・別のテーマと同じ title に変えると 500 になっていた（`title` に一意のインデックスがあるのに、作成の API は slug の重複しか確かめず、更新の API は title を確かめていない）。PR 536 で、作成と更新の MongoDB の重複エラー（code 11000）を 400 として返すように直した（nishio「簡単に直るなら直しといて」）
 - 認可の修正そのものは、別のセッションの [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)〜[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) で先に入っていた。PR 533 の拒否の側のテストは、その修正が守られていることを外から確かめる
 
 作業の中で踏んだこと:
@@ -119,3 +119,4 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - 2026-12-22: 「Node を 20 に固定する」を直した。Node 20 は 2026-04-30 に EOL で、本家は PR 525 で 24 に揃った。Active LTS は 26（nishio の指摘で Node の公式のスケジュールを確かめた）
 - 2026-12-22: 「進み具合」の節を足した（案の 2 を PR 533 で出した）
 - 2026-12-22: 「進み具合」に案の 3（Stryker、PR 536）と、見つけた不具合を書いた
+- 2026-12-22: title の重複で 500 になる不具合を PR 536 で直したことを書いた

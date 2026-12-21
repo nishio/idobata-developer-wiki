@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 02:07	fix	同じ title のテーマで 500 になる不具合を PR 536 で直した
 2026-12-22 02:05	analysis	回数制限は費用の上限にならないことを PR 534 の手順書に書いた
 2026-12-22 02:01	analysis	LLM と埋め込みの送り先を設定できるようにする PR 535 を出した
 2026-12-22 02:00	work	Stryker を当て、守れていなかった所にテストを足す PR 536 を出した

@@ -199,7 +199,7 @@ API サーバーの側は `backend/controllers/embeddingController.js` で、テ
 - 最初の管理者は `POST /api/auth/initialize` で作る。`AdminUser` が 1 件でもあれば 403 になる
 - パスワードは `PASSWORD_PEPPER` を後ろに足してから bcrypt にかける（`backend/models/AdminUser.js`）
 - 認証プロバイダは差し替えられる形（`backend/services/auth/authProviderInterface.js`）だが、実装は `local` だけ。`AdminUser` に `googleId` の欄はあるが、Google でのログインの実装は無い
-- サーバー側の検査は `backend/middleware/authMiddleware.js` の `protect`（Bearer の JWT を確かめ、`AdminUser` を引く）と `admin`（`role` が `admin` か）。各ルートにどちらが付いているかは `backend/routes/` の各ファイルで確かめる
+- サーバー側の検査は `backend/middleware/authMiddleware.js` の `protect`（Bearer の JWT を確かめ、`AdminUser` を引く）と `admin`（`role` が `admin` か）。b53e05b の時点では、管理画面から使う書き込み系のルートの多くにどちらも付いていなかった。[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527)（2026-12-21 merge、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)）で付け、全ルートの検査の有無を確かめるテスト `backend/routes/routeAuth.test.js` を足した。新しく書き込みのルートを足すときは、参加者用なら同じテストの `publicWrites` に足し、それ以外は `protect, admin` を付ける（[[maintenance-status-2026-12-21]]）
 - 管理画面はログインで受け取った token を `localStorage` の `auth_token` に置き、API を呼ぶたびに `Authorization: Bearer` で送る（`vision/admin/src/contexts/AuthContext.tsx`、`vision/admin/src/services/api/apiClient.ts`）。ログイン前のページの出し分けは `vision/admin/src/components/ProtectedRoute.tsx`
 
 ### 利用者
@@ -300,3 +300,4 @@ root の `package.json` の `check` は `npm run lint && npm run typecheck && np
 
 - 2026-12-21: 初回作成
 - 2026-12-21: 初期の設計メモ `project/` の場所（`backend/` ではなく `vision/idea-discussion/project/`）と、`env_file` を渡す範囲（`python-service` は除く）を直した（検証）
+- 2026-12-22: 管理用のルートの認証について、[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で直したことを書いた（公表前は公開境界により書いていなかった）

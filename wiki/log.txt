@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 00:42	analysis	管理用の書き込み API に認証を付ける PR 527 を merge し、Advisory を公表した
 2026-12-22 00:39	analysis	本番の形（deploy/vision）で、本物の OpenRouter のキーを使って最後まで通した
 2026-12-22 00:35	analysis	テストと CI の計画を、etude-verification の枠組みで直した
 2026-12-22 00:17	analysis	いどばたビジョンを本番の形で動かして確かめ、Issue 83 に PR 526 を出した

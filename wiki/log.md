@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 00:42] analysis | 管理用の書き込み API に認証を付ける PR 527 を merge し、Advisory を公表した
+
+- 前の turn で、いどばたビジョンの管理用の書き込み API に認証が無いことを手元で見つけた（公表前なので wiki には書かず、会話の中でだけ報告した）。nishio「Security Advisory」で非公開の下書きと一時的な fork を作り、そこで直した
+- nishio「fork先で修正されている長期的に既知の問題と思う、正しい？ならばさっさと治した方がいい」。確かめると samboofficeota-hue（2026-09-10）と kasseika（Issue 143、2026-11-09）が公開の repo で直していた。非公開の fork をやめ、CI の走る公開の [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で出した。nishio が CLA にチェックして merge（`342976d`）、「Advisory go」で [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) を公表した。公表には非公開の fork の PR を閉じる必要があった
+- 更新: [[maintenance-status-2026-12-21]]（経緯と残り 2 件）、[[idobata-vision-code-2026-12-21]]、[[fork-backport-options-2026-12-21]]、[[gotchas]]
+
 ## [2026-12-22 00:39] analysis | 本番の形（deploy/vision）で、本物の OpenRouter のキーを使って最後まで通した
 
 - nishio「merged. OpenRouterのkeyを使って最後までテストしていいよ、費用が高くなりすぎないように気をつけてね。Nodeは24になりました。」

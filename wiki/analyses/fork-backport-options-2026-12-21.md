@@ -47,7 +47,7 @@ kasseika はこのどれも取り込んでいない。とはいえ、ビジョ�
 | [Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511) 他の人の意見を起点に意見を伝えたい | 他の人の意見・重要論点・自分の意見を起点に対話を始められる（kasseika の 182・189・190） |
 | [Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) 「気になる」ボタン | 重要論点の「気になる」を戻し、集計を管理画面に出す（kasseika の 180） |
 
-ほかに、認可の修正（kasseika の 135・143）、入力の型検証、レート制限、Node 22 への移行がある。認可の修正は本家にとって優先度が高い（本家のコードを読んだうえでの判断。中身はここには書かない）。
+ほかに、認可の修正（kasseika の 135・143）、入力の型検証、レート制限、Node 22 への移行がある。認可の修正は本家にとって優先度が高い、と判断していた。→ 2026-12-22: 管理用の書き込み API の認証は、本家で [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) として自前で直し、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) を公表した（[[maintenance-status-2026-12-21]]）。kasseika の 143 とほぼ同じルートの一覧になった
 
 **ライセンスと CLA**
 
@@ -128,3 +128,4 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 - 2026-12-21: 初回作成
 - 2026-12-21: 「kasseika 以外の fork」の節を足した（nishio「kasseika 以外の fork は検討した？」）
 - 2026-12-22: 本家の backend を将来は TypeScript にしたいという方向（nishio）と、それが B とどう関わるかを「見立て」に書いた
+- 2026-12-22: 認可の修正のうち管理用の書き込み API の分は、本家で [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) として直した

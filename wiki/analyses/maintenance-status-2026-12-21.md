@@ -34,6 +34,16 @@ sources:
 - [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) いどばたビジョンのチャット入力で、Mac の Safari だと日本語の変換を確定する Enter で送信される（とコードから判断した）。いどばた政策の [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) と同じ判定がビジョンの入力欄 2 か所にあったので、vision ラベルで立て直した（[[policy-editor-issues-lessons]]）。431 は政策の Issue として残し、524 へのリンクをコメントした
 - [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) Node.js を 20 から 24 に上げる（node 20 は 2026-04-30 に EOL）。Dockerfile・compose・CI・lockfile・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた（2026-12-22 に出した。open）
 
+### 管理用の書き込み API に認証が無かった（2026-12-22 に直して公表）
+
+いどばたビジョンの backend で、テーマの作成・変更・削除、LLM を呼ぶ生成（重要論点、政策案、ダイジェスト、レポート、イラストまとめ、論点分析）、データの取り込み、埋め込みの生成・検索・クラスタリングに、ログインの検査が付いていなかった。URL に届けば誰でも、テーマを書き換え（`customPrompt` で参加者と話す AI の振る舞いも変えられる）、運営者の OpenRouter・OpenAI の費用を使わせられた。テーマの API が入った 2025-04-27（`086b3a6`）からの状態で、検査があったのは管理者の追加とサイト設定の変更などだけだった。
+
+- 公開の fork が先に直していた: samboofficeota-hue の `c1cae32`（2026-09-10）と、kasseika の [Issue 143](https://github.com/kasseika/idobata/issues/143)（2026-11-09）。どちらも本家には戻っていなかった（[[fork-backport-options-2026-12-21]]）
+- nishio の判断で、Advisory の非公開の fork ではなく、CI の走る公開の PR で直した（公開の場で知られているので、早く直すほうを取った）。[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で 16 のルートに `protect, admin` を付け、全ルートを走査して参加者用として明示したもの以外の書き込みに検査が付いていることを確かめるテスト（`routes/routeAuth.test.js`）を足した。2026-12-21 15:40 UTC に merge（`342976d`）
+- Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)（High、CWE-306）を 2026-12-21 15:41 UTC に公表した。本文に、更新できない環境向けの回避策（リバースプロキシで参加者用以外の書き込みを絞る）を書いた
+- 修正の後、旧 UI（`/legacy`）の生成ボタン 3 つは 401 になる。今の画面からは呼んでいない
+- 残り: 最初の管理者を作る `/api/auth/initialize` は、管理者がまだいない間は誰でも呼べる（samboofficeota-hue は `ADMIN_BOOTSTRAP_TOKEN` で直した）。参加者の表示名とプロフィール画像は、userId が分かれば他人の分も変えられる（参加者にログインが無い設計による。[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)）
+
 このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、いずれまとめて close するが、急がない（nishio、2026-12-21）。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
@@ -148,3 +158,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: node 24 に上げる [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出した
 - 2026-12-22: Issue 83 に PR 526（本番で動かす手順と設定）を出した
 - 2026-12-22: PR 526 が merge され Issue 83 が close。web.Dockerfile の node 24 化を PR 528 に出し、本物のキーで本番の形を最後まで通した
+- 2026-12-22: 管理用の書き込み API に認証が無かったのを [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で直し、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) を公表した

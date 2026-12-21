@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:23] source | Slack の Cartographer とパブコメミラーのチャンネルを読んだ
+
+- nishio「SlackっていどばたボットとかCartographerのものも読んでる？」「go」
+- slack-logs のいどばた関連 6 チャンネルのうち、#2_開発_cartographer と #2_いどばたp1_opt2_パブコメミラー を読んでいなかった。Cartographer は発言 30 件（2025-10-23〜11-24）、パブコメミラーは参加の通知だけ。#8_開発_いどばた_github は GitHub の通知なので読まなかった
+- Cartographer を定例で 3 回試したこと（10-16 いどばた、10-22 広聴AI、11-15）、深掘り質問を足したことが参加者に伝わらない問題、生成のタイムアウト、yes / no で答えられないときの選択肢と自由記述（11-24）を書いた。nishio の公開 Scrapbox の初見の感想も出典にした
+- 作成: [[slack-cartographer-2025-10-to-11]]。更新: [[idobata]]、[[idobata-lineage-2026-12-20]]、[[slack-idobata-2025-03-to-2026-10]]、index
+
 ## [2026-12-21 17:11] analysis | PR 520（AGENTS.md）と PR 521（SECURITY.md）が merge された
 
 - nishio が CLA のチェックを付けて merge した（PR 521 は 17:05、PR 520 は 17:06）。Issue 399・507 は自動で close し、開いている repo-wide は Issue 83 だけになった

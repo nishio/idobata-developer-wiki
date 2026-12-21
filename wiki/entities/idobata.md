@@ -48,7 +48,7 @@ sources:
 ## 関連
 
 - **[[idobata-bot]]** — kuboon が個人 repo で作っている後継の試作。いどばた政策と同じく文書に意見を付けるが、GitHub を使わない
-- **Cartographer** — いどばたの創始者 blu3mo が新規に作った派生。追加質問の生成や調査設計の理解補助に寄る。倍速会議 OSS に続く（[[idobata-lineage-2026-12-20]]）
+- **Cartographer** — いどばたの創始者 blu3mo が新規に作った派生。追加質問の生成や調査設計の理解補助に寄る。まず広く聞いてから深め、yes / no で答えられないときは人ごとに生成した選択肢か自由記述で答える。2025-10〜11 に定例で 3 回試した（[[slack-cartographer-2025-10-to-11]]）。倍速会議 OSS に続く（[[idobata-lineage-2026-12-20]]）
 - **wakayama 版いどばた（Wakayama Talk）** — 和歌山県向け。2026-05-23 に地元新聞社向けの記者会見があった（Slack の報告）。公開 repo は見つかっていない
 - **広聴AI** — 同じ団体の OSS で、集まった自由記述を分析・可視化する。いどばたは「対話で集める・深く聴く」側、広聴AIは「集めた後に地図にする」側として役割を分ける（[広聴AI 開発者Wiki のいどばたのページ](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)）
 - 公開されている利用例は [[idobata-public-practices-2026-06-30]]
@@ -58,4 +58,5 @@ sources:
 - 2026-12-21: このページを idobata-developer-wiki に作った。広聴AI 開発者Wiki の [idobata](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)（2026-05-17 作成）から、いどばた自体の記述を移した
 - 2026-12-21: 「経緯」の節を足した（[[slack-idobata-2025-03-to-2026-10]]）
 - 2026-12-21: 議事録の数字（約 9,000 件、254 件が採用）と、議事録・Docs のページへのリンクを足した
+- 2026-12-21: Cartographer の項に、Slack の専用チャンネルで分かった仕組みと試用を足した（[[slack-cartographer-2025-10-to-11]]）
 - 2026-12-21: 手元でいどばたビジョンを起動し、チャットからイラストまとめまで通した記録を [[local-trial-2026-12-21]] に書いた。既定の LLM モデルは差し替えが要る

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 17:23	source	Slack の Cartographer とパブコメミラーのチャンネルを読んだ
 2026-12-21 17:11	analysis	PR 520（AGENTS.md）と PR 521（SECURITY.md）が merge された
 2026-12-21 17:10	analysis	idobata-bot の開発サーバーが止まりきっていなかったので止め、止め方を書いた
 2026-12-21 17:09	analysis	本家の repo のセキュリティの設定を有効にした

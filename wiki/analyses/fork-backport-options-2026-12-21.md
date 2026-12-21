@@ -1,7 +1,7 @@
 ---
 title: "fork の改良を本家に戻す方法の検討 2026-12-21"
 type: analysis
-summary: "kasseika の fork の改良を本家のいどばたビジョンに戻す方法を比べた。kasseika は backend を TypeScript に移していて commit を cherry-pick できない。一方で、分かれた後に本家のビジョンに入った変更は実質 4 件しかなく、kasseika は本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを PR で本家に入れてもらう方がよい、という見立て"
+summary: "fork の改良を本家のいどばたビジョンに戻す方法を比べた。kasseika は backend を TypeScript に移していて commit を cherry-pick できない。一方で、分かれた後に本家のビジョンに入った変更は実質 4 件しかなく、kasseika は本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを PR で本家に入れてもらう方がよい、という見立て。kasseika 以外の 8 つの fork も調べ、本家と同じ JavaScript で書かれた samboofficeota-hue の監査対応、トップをテーマ単位で出す変更（3 つの fork が別々に実装）などを候補に挙げた"
 sources:
   - idobata-forks-observation-2026-12-20.md
   - maintenance-status-2026-12-21.md
@@ -13,7 +13,7 @@ sources:
 
 想定読者: 本家のいどばたビジョンの保守をする人と、fork の作者。
 
-[[maintenance-status-2026-12-21]] の「fork から本家に戻す候補」を、どう戻すかまで詰めた。対象はいどばたビジョンの fork のうち、最も進んでいる kasseika（[kasseika/idobata](https://github.com/kasseika/idobata)、74e0440）。他の fork の様子は [[idobata-forks-observation-2026-12-20]]。
+[[maintenance-status-2026-12-21]] の「fork から本家に戻す候補」を、どう戻すかまで詰めた。主な対象はいどばたビジョンの fork のうち、最も進んでいる kasseika（[kasseika/idobata](https://github.com/kasseika/idobata)、74e0440）。他の fork は後の節で比べた。
 
 ## 調べて分かったこと
 
@@ -53,6 +53,30 @@ kasseika はこのどれも取り込んでいない。とはいえ、ビジョ�
 
 kasseika は GPL-3.0 のままで、本家と同じ CLA の文書も持っている。ただし CLA は、本家に貢献するときに同意するもの。kasseika の commit を本家の保守者が勝手に持ち込むのではなく、作者自身に本家へ PR を出してもらうのが筋になる。作者の種延は dd2030 の Slack にいて、2026-03 に「いどばたはうちの会社で fork して色々追加してます」と書いている。大木は同じ月に、fork の修正のうちいどばたビジョンに関するものは「取り込んじゃって良さそう」と書いた（[[slack-idobata-2025-03-to-2026-10]]）。
 
+## kasseika 以外の fork
+
+kasseika の他に、本家より先に進んだブランチを持つ fork を GitHub の compare で調べ、commit の一覧と、主なものは変更されたファイルを見た（2026-12-21。中身のコードまでは読んでいない）。fork の全体像は [[idobata-forks-observation-2026-12-20]]。
+
+**2026-07-03 の後に分かれた fork は、本家と同じ構成で JavaScript のまま**なので、kasseika と違って commit を持ってきやすい。
+
+| fork（ブランチ） | 分かれた点 | 本家に戻す候補 | 戻さないもの |
+|---|---|---|---|
+| samboofficeota-hue（main、231 commit） | 2025-09-06 | 外部の監査で見つかった 9 件への対応（認可、レート制限、入力の検証、利用者のトークンなど）。**JavaScript なので、本家の認可の修正の元としては kasseika より向いている** | 会議室、ひとりいどばた、広聴AI連携など、新しい製品の探索 |
+| KKA-KBS（feature/admin、13 commit） | 2026-07-03 | 画面・API・Python を別々のコンテナで配信する構成（[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) と同じ問題）、トップの一覧をテーマ単位にする、重要論点を非表示にする、レポート 3 種の一括生成、チャットにテーマ設定を渡し個人情報・誹謗中傷に対応する、`lang` を日本語にしピンチでの拡大を許す | マルチテナント、ALB の OIDC、S3（AWS の運用に固有）。LiteLLM への切り替えは設定で選べる形なら候補 |
+| tahashika0712（feature/vrc-world-transcendent、11 commit） | 2026-07-03 | 残高の少ないキーで OpenRouter が 402 を返さないよう `max_tokens` に上限を付ける、提供終了した既定のモデルの置き換え（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)）、チャットの音声入力のボタン（本家の [Issue 222](https://github.com/digitaldemocracy2030/idobata/issues/222)・[Issue 406](https://github.com/digitaldemocracy2030/idobata/issues/406) の要望） | VRChat との連携 |
+| yama36（develop、3 commit） | 2026-02-18 | compose の公開ポートを 127.0.0.1 に限る（DB や開発用のポートを LAN に出さない）。小さく、そのまま当てられる | 中学校の授業向けの既定値 |
+| kosuke-miyagi（main、9 commit） | 2026-02-18 | いどばた政策の GitHub の鍵をビルド時の COPY から実行時のマウントに変える（[Issue 500](https://github.com/digitaldemocracy2030/idobata/issues/500) の「鍵が無いとビルドが失敗する」を解く）、政策のモデルを環境変数で選べるようにする | 生徒会選挙の背景知識。いどばた政策は保守しない方針なので、鍵のマウント以外は優先度が低い |
+| 101ta28（contrib/platform-independent-improvements、1 commit） | 2026-02-18 | ブランチ名のとおり本家に戻すつもりで作られた 1 commit（2026-06-16）。トップのテーマと論点の表示、HTTP のキャッシュ、課題・解決策のスキーマ。再編前のパスなので書き換えが要る | Railway / Vercel へのデプロイの調整（別のブランチ） |
+| MORI-cloud-ux（main、23 commit） | 2026-07-03 | トップをテーマ単位にする、Railway 用の Dockerfile | commit の説明がほぼ「Update ファイル名」で、中身を読まないと判断できない |
+| yukihoz（main、28 commit） | 2025-10-29 | 無し（版の番号の更新と Vercel 向けの調整） | |
+
+**複数の fork が同じことをしている**:
+
+- **トップをテーマ単位で出す**: KKA-KBS、MORI-cloud-ux、101ta28 が別々に直した。本家では、テーマを作っても重要論点を生成するまでトップに何も出ない（[[local-trial-2026-12-21]]）。2025-10 にも「テーマの機能が欲しい」という声があった（[[idobata-dev-meeting-minutes]]）。本家で直す価値が高い
+- **提供終了したモデルの置き換え**: kasseika、tahashika0712、kosuke-miyagi（政策）。[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)
+- **本番の配信の構成**: kasseika、KKA-KBS、MORI-cloud-ux、101ta28 がそれぞれ作った。[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)
+- **認可とレート制限**: kasseika（TypeScript）と samboofficeota-hue（JavaScript）
+
 ## 選択肢
 
 | 案 | やること | よいところ | 難しいところ |
@@ -67,7 +91,8 @@ kasseika は GPL-3.0 のままで、本家と同じ CLA の文書も持ってい
 
 - 本家のビジョンは分かれた後ほとんど動いていないので、B で失うものが少ない。A は、本家にとって kasseika に追いつく作業を延々と続けることになる
 - B は作者の同意と協力が前提になる。PR を出すのは作者で、できれば本家のビジョンの共同保守者になってもらう。これは「fork が本家に戻らないのは、本家が塩漬けだから」（大木、2026-12-20。[[slack-idobata-2026-10-to-12]]）への直接の答えにもなる
-- B が決まるまでの間も、認可の修正だけは A のやり方で先に本家に入れる価値がある
+- B が決まるまでの間も、認可の修正だけは先に本家に入れる価値がある。元にするのは、本家と同じ JavaScript で書かれた samboofficeota-hue の監査対応がよい。この作者にも意向を聞く
+- 2026-07-03 の後に分かれた fork の小さな改良（yama36 のポートの制限、tahashika0712 の `max_tokens` の上限、KKA-KBS の `lang` の修正など）は、B とは関係なく、作者に PR を出してもらうか、作者の了承を得て持ってこられる
 
 ### B で決めることになる、kasseika に固有の決めごと
 
@@ -95,3 +120,4 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 ## Updates
 
 - 2026-12-21: 初回作成
+- 2026-12-21: 「kasseika 以外の fork」の節を足した（nishio「kasseika 以外の fork は検討した？」）

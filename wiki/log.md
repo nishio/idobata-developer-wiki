@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:47] analysis | kasseika 以外の fork の改良も、本家に戻す候補として調べた
+
+- nishio「kasseika 以外の fork は検討した？」。前回は kasseika しか詳しく見ていなかった
+- 本家より先に進んだブランチを持つ 8 つの fork を GitHub の compare で調べ、[[fork-backport-options-2026-12-21]] に「kasseika 以外の fork」の節を足した。2026-07-03 の後に分かれた fork（KKA-KBS、tahashika0712、MORI-cloud-ux）は本家と同じ構成で JavaScript のまま。samboofficeota-hue の監査対応は JavaScript なので、認可の修正の元として kasseika より向いている。トップをテーマ単位で出す変更は 3 つの fork が別々に実装している
+
 ## [2026-12-21 16:35] analysis | fork の改良を本家に戻す方法を検討した。MCP の廃止を反映した
 
 - nishio「file back、1（Issue 517）は一旦保留。3（fork の改良を本家に戻す）を検討」

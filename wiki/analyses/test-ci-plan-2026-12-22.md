@@ -88,6 +88,19 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 
 1〜3 が先。4〜6 は 1〜3 の後ならどの順でもよい。PBT は、fork から取り込むコードなど新しいコードに当てる。
 
+## 進み具合
+
+- **2（核に届く土台）**: [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533)（2026-12-22、merge 待ち）。`vision/idea-discussion/backend/tests/integration/` に結合テスト 20 件。本物の Express（`server.js` から切り出した `app.js`）と MongoDB（mongodb-memory-server-core の mongod 7.0.50）を通し、LLM と Socket.IO だけを差し替える。通しの流れ（テーマ → チャット → 抽出 → 重要論点 → 結び付け）、拒否の側（他の参加者のスレッド、トークンが無い・不正・editor、最初の管理者の作成）、Issue 519 のモデルの項目。[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) は、今の誤った振る舞いをそのまま期待値に書いた。あわせて、古い `models/*.ts`・`types/index.ts` と使われていないテストの部品 3 つを消した（案の 1 の縮めた形）
+- **3（変異を当てる）の先取り**: 手で 3 つの変異を入れ、どれも結合テストが落ちることを確かめた（スレッドの持ち主の確認を常に真にする → 3 件、テーマ作成から `admin` を外す → 1 件、抽出した課題を保存しない → 通しの流れ）。Stryker はまだ当てていない
+- 認可の修正そのものは、別のセッションの [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)〜[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) で先に入っていた。PR 533 の拒否の側のテストは、その修正が守られていることを外から確かめる
+
+作業の中で踏んだこと:
+
+- **`it.fails` は「通った」が空になる**。Issue 514 のテストを `it.fails`（落ちることを期待する）で書いたら、準備の段階（Problem の作成）で別の理由で落ちていたのに「期待どおり落ちた」と通っていた。どこで落ちたかを区別できないので、今の誤った振る舞いを期待値に書く形にした
+- **MongoDB 7.0 には Ubuntu 24.04 向けの配布物が無い**（GitHub Actions の ubuntu-latest）。Debian 12 の aarch64 向けも無い。Ubuntu 22.04 向けの版（`MONGOMS_DISTRO=ubuntu-22.04`）は x86_64・aarch64 の両方にあり、Ubuntu 24.04 や node の Docker イメージでも動く
+- **テストファイルごとに mongod を起動すると、初回のダウンロードの lock がぶつかる**。手元では mongod がもう手元にあったので出ず、PR の CI で初めて出た。vitest の `globalSetup` で 1 つだけ起動し、ファイルごとに別のデータベース名を使う形にした
+- `mongodb-memory-server`（無印）は install のときに mongod をダウンロードする。backend の Dockerfile は dev の依存も入れるので、イメージのビルドでダウンロードが走らないよう `-core` を使った
+
 ## Open Questions
 
 - API のテストで MongoDB をどう立てるか（CI の service container か、mongodb-memory-server か）
@@ -100,3 +113,4 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - 2026-12-22: 「テストの中身」の節を足した（テストのファイルを読み、node 20 のコンテナで走らせた）
 - 2026-12-22: etude-verification の「自分のプロジェクトで何から始めるか」を読み、「今の状態をどう言うか」「枠組み」「何が壊れたら困るか」の節を足し、順番の案に「通った」が空の解消、拒否の側のテスト、変異を当てる段を入れた（nishio「go」）
 - 2026-12-22: 「Node を 20 に固定する」を直した。Node 20 は 2026-04-30 に EOL で、本家は PR 525 で 24 に揃った。Active LTS は 26（nishio の指摘で Node の公式のスケジュールを確かめた）
+- 2026-12-22: 「進み具合」の節を足した（案の 2 を PR 533 で出した）

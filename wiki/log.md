@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:15] work | 本家に結合テストを足す PR 533 を出した
+
+- nishio「go」（案の 2）。本家に [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533) を出した（merge は nishio の判断）。server.js から app.js を切り出し、本物の Express と MongoDB を通す結合テスト 20 件を足した。Issue 519 を閉じる。手で入れた 3 つの変異はどれも結合テストが落ちた。CI は通っている
+- 同じ時間に別のセッションが認可の修正（PR 529〜532）を出していたので、Issue 519 を持つことを伝えて重ならないようにした
+- [[test-ci-plan-2026-12-22]] に「進み具合」、[[gotchas]] に「結合テストを書くとき」（`it.fails` の空振り、MongoDB 7.0 の配布物、mongod の起動の競合、mongodb-memory-server の無印と -core）を書いた
+
 ## [2026-12-22 01:14] analysis | セキュリティの修正の PR と、公開された Security Advisory の対応を書いた
 
 - nishio「前者OK、後者はSecurity Advisoryを出したよ」

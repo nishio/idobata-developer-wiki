@@ -120,6 +120,15 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 
 「問い」を「重要論点」に置き換えたとき、プロンプトの「問い合わせる」まで変わった（[PR 428](https://github.com/digitaldemocracy2030/idobata/pull/428)）。用語を変えるときは、プロンプトの文面も差分で読む。
 
+## 結合テスト（tests/integration/）を書くとき
+
+[[test-ci-plan-2026-12-22]] の PR 533 で踏んだもの。
+
+- **`it.fails` で「今は落ちる」を書かない**。準備の段階で別の理由で落ちても「期待どおり落ちた」と通ってしまう。今の誤った振る舞いを期待値に書き、直したら期待を反転する
+- **MongoDB 7.0 には Ubuntu 24.04 向けと Debian 12 の aarch64 向けの配布物が無い**。mongodb-memory-server には `MONGOMS_DISTRO=ubuntu-22.04` を渡す
+- **mongod はテストの実行全体で 1 つだけ起動する**。ファイルごとに起動すると、並行して走るファイルの初回のダウンロードの lock がぶつかる（手元では、mongod がもう手元にあると出ない）
+- **`mongodb-memory-server`（無印）ではなく `-core` を使う**。無印は install のときに mongod をダウンロードし、dev の依存も入れる backend の Dockerfile のビルドで毎回走る
+
 ## Updates
 
 - 2026-12-21: 初回作成
@@ -131,3 +140,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-21: CI が実際は node 24 だったこと、node 20 が EOL なこと、[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で node 24 に揃えることを、lockfile と最終確認の項に書いた
 - 2026-12-22: 静的ビルドと nginx の形で動いたこと（PR 526）と、`VITE_API_BASE_URL`・`API_BASE_URL` の注意を足した
 - 2026-12-22: 「書き込みのルートを足すときは認証を付ける」を足した
+- 2026-12-22: 「結合テストを書くとき」の節を足した（PR 533）

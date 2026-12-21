@@ -31,6 +31,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [idobata-dev-meeting-minutes](sources/idobata-dev-meeting-minutes.md) — いどばた開発会議の議事録（2025-03〜11、設計メモ・運用の振り返り・ヒアリングのタブを含む）
 - [idobata-related-gdocs-2025-2026](sources/idobata-related-gdocs-2025-2026.md) — Slack から辿れるその他の Google Docs（ツール整理、パブコメ・ミラーの提案、合同ミーティングの事前まとめ など）
 - [slack-idobata-2026-10-to-12](sources/slack-idobata-2026-10-to-12.md) — Slack のいどばたのチャンネル（2026-10〜12）
+- [idobata-strategy-meeting-2026-10-28](sources/idobata-strategy-meeting-2026-10-28.md) — いどばた戦略会議の議事メモ（デモを作って試す、新規はスクラッチ、既存も保守、Coreloop で dogfooding）
 - [slack-cartographer-2025-10-to-11](sources/slack-cartographer-2025-10-to-11.md) — Slack の Cartographer のチャンネル（定例で 3 回試した感想と改善点）
 - [idobata-public-practices-2026-06-30](sources/idobata-public-practices-2026-06-30.md) — 公開されている利用例
 

@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:45] source | いどばた戦略会議（2026-10-28）の議事メモを読んだ
+
+- nishio「議事メモは読むべきだ」。Slack に貼られた 2 本（大木の議事録 PDF、Gemini のメモの Google Doc）は認証が要って取れなかったので、nishio が落として `raw/gdocs/` に置いた。以前 `raw/gdocs/` にあった同じ Doc の書き出しは、中身ではなくログイン画面だった
+- 貼られていたのは #2_開発_いどばた ではなく #2_いどばたボット の告知スレッド
+- 分かったこと: 「コアループ」は Coreloop というプロジェクト。その要望を PRD にする作業をいどばたで行い、次に Coreloop の提言書で意見を募る 2 段。新しいものは kuboon がスクラッチで作り、既存のいどばたも当面 kuboon が保守する、という暫定の方針だった
+- 作成: [[idobata-strategy-meeting-2026-10-28]]。更新: [[slack-idobata-2026-10-to-12]]（Open Questions の 1 つを消した）、[[dd2030]]、[[kuboon]]、index
+
 ## [2026-12-21 17:23] source | Slack の Cartographer とパブコメミラーのチャンネルを読んだ
 
 - nishio「SlackっていどばたボットとかCartographerのものも読んでる？」「go」

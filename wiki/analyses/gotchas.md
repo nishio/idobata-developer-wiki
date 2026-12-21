@@ -98,7 +98,11 @@ git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1
 
 ### compose はフロントを vite の開発サーバで動かす
 
-`docker-compose.yml` のフロントと管理画面は `npm run dev`（vite の開発サーバ）で起動する。2025 年に dd2030 のデモをこの形で本番に出していたところ、定期的に落ちた（WebSocket の `RangeError: Invalid WebSocket frame: RSV1 must be clear` でプロセスが終わり、502 になる）。議事録では「フロントを静的にホストすれば直る見込み」とされた一方で、2025-10-16 には「静的ビルドしてホストすると動かない」という報告もあり、どちらも原因は確かめられていない（[[idobata-dev-meeting-minutes]]）。本番に出すなら、静的ビルドで動くことを先に確かめる。
+`docker-compose.yml` のフロントと管理画面は `npm run dev`（vite の開発サーバ）で起動する。2025 年に dd2030 のデモをこの形で本番に出していたところ、定期的に落ちた（WebSocket の `RangeError: Invalid WebSocket frame: RSV1 must be clear` でプロセスが終わり、502 になる）。議事録では「フロントを静的にホストすれば直る見込み」とされた一方で、2025-10-16 には「静的ビルドしてホストすると動かない」という報告もあり、どちらも原因は確かめられていない（[[idobata-dev-meeting-minutes]]）。
+
+2026-12-22 に、利用者画面と管理画面を静的にビルドして nginx で配信し、`/api`・`/uploads`・`/socket.io` を backend に渡す形を、まっさらな clone で試した。表示、管理画面のログイン、WebSocket の接続、チャットの送信が backend から OpenRouter に届くところまで動いた。ブラウザから見て API が同じオリジンになるので、`VITE_API_BASE_URL` は空でよい（空でなく未定義だと `undefined/api` を呼ぶ）。この形の手順と設定を [PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526) に出した。root の `nginx.conf` は開発サーバを前提にしていて、`/api/idea/` を剥がして渡す書き方が backend の `/api/...` と合っていない。
+
+本番の形で起動するときは、`.env.template` に無い `API_BASE_URL` も設定する。プロフィール画像の URL は `API_BASE_URL` を基に作られ、空だと `http://localhost:3000` を指す。
 
 ### いどばた政策は GitHub の応答をそのまま待つ
 
@@ -121,3 +125,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-21: 2026-06-30 より前の PR のパスと、古い PR が当たるかの確かめ方を足した（PR の棚卸しで分かったこと）
 - 2026-12-21: backend の `NODE_ENV=production` の経路が動いたことがなかったこと（Issue 515、PR 523）を足した
 - 2026-12-21: CI が実際は node 24 だったこと、node 20 が EOL なこと、[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で node 24 に揃えることを、lockfile と最終確認の項に書いた
+- 2026-12-22: 静的ビルドと nginx の形で動いたこと（PR 526）と、`VITE_API_BASE_URL`・`API_BASE_URL` の注意を足した

@@ -58,7 +58,7 @@ sources:
 
 ### repo-wide の 9 件の見直し（2026-12-21）
 
-repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。うち 399・507 は PR 520・521 の merge で close し、開いているのは 83 だけになった。83 の前提の Issue 515 は [PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge）
+repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。うち 399・507 は PR 520・521 の merge で close し、開いているのは 83 だけになった。83 の前提の Issue 515 は [PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge）。83 は [PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526) で、いどばたビジョンを本番で動かす手順（`docs/production-setup.md`）と本番用の compose・nginx の設定（`deploy/vision/`）を出した（2026-12-22、未 merge）。フロントと管理画面を静的にビルドして nginx で配信する形を、まっさらな clone で動かして確かめてから書いた
 
 | Issue | 今の main で分かったこと | 扱い |
 |---|---|---|
@@ -146,3 +146,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: 本家の backend を将来 TypeScript にしたいという方向を書いた
 - 2026-12-22: テストと CI を固める計画（[[test-ci-plan-2026-12-22]]）へのリンクを書いた
 - 2026-12-22: node 24 に上げる [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出した
+- 2026-12-22: Issue 83 に PR 526（本番で動かす手順と設定）を出した

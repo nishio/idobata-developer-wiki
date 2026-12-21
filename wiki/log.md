@@ -3,6 +3,15 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 00:17] analysis | いどばたビジョンを本番の形で動かして確かめ、Issue 83 に PR 526 を出した
+
+- nishio「go」（静的ビルドが nginx の後ろで動くかを確かめてから docs を書く）
+- まっさらな clone で、利用者画面と管理画面を静的にビルドして nginx で配信し、`/api`・`/uploads`・`/socket.io` を backend の `production` ステージに渡す形を試した。Playwright の Chromium で、管理画面のログイン、利用者画面の表示、socket.io の WebSocket 接続、チャットの送信が OpenRouter に届くところまで確かめた（キーはダミー）。python-service も起動を確かめた
+- PR 526: `docs/production-setup.md`（.env の変数、起動、公開前の最初の管理者、2 人目の管理者は API で、更新、バックアップ、トラブル時）と `deploy/vision/`（compose・web.Dockerfile・nginx.conf）。手順どおりに一から動かし直して確かめた。CI 通過、未 merge
+- 分かったこと: 2 人目の管理者を作る画面は無い。`API_BASE_URL` は `.env.template` に無いが、プロフィール画像の URL に要る。root の `nginx.conf` は開発サーバ前提で `/api/idea/` の書き換えが backend と合っていない
+- `web.Dockerfile` は今の main に合わせて node 20。node 24 にする PR 525 と、後から merge する方で揃える必要がある
+- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]
+
 ## [2026-12-22 00:16] analysis | 本家の今のテストを読んで走らせた
 
 - nishio「現状のテストの状態を解説して」。本家 0a2758f のテストのファイルを読み、node 20 のコンテナで走らせた（47 件すべて通る）。ビジョンの本体（controllers・workers・画面）には 1 件も無く、backend の型検査は JavaScript を見ていない、使われていないテストの部品が 3 つある、と分かった。[[test-ci-plan-2026-12-22]] に「テストの中身」の節として書いた

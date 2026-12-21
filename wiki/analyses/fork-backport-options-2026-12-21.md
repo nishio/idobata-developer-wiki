@@ -1,0 +1,97 @@
+---
+title: "fork の改良を本家に戻す方法の検討 2026-12-21"
+type: analysis
+summary: "kasseika の fork の改良を本家のいどばたビジョンに戻す方法を比べた。kasseika は backend を TypeScript に移していて commit を cherry-pick できない。一方で、分かれた後に本家のビジョンに入った変更は実質 4 件しかなく、kasseika は本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを PR で本家に入れてもらう方がよい、という見立て"
+sources:
+  - idobata-forks-observation-2026-12-20.md
+  - maintenance-status-2026-12-21.md
+  - local-trial-2026-12-21.md
+  - slack-idobata-2025-03-to-2026-10.md
+---
+
+# fork の改良を本家に戻す方法の検討 2026-12-21
+
+想定読者: 本家のいどばたビジョンの保守をする人と、fork の作者。
+
+[[maintenance-status-2026-12-21]] の「fork から本家に戻す候補」を、どう戻すかまで詰めた。対象はいどばたビジョンの fork のうち、最も進んでいる kasseika（[kasseika/idobata](https://github.com/kasseika/idobata)、74e0440）。他の fork の様子は [[idobata-forks-observation-2026-12-20]]。
+
+## 調べて分かったこと
+
+2026-12-21 に kasseika と本家（f6713e9 以降）を `work/` に clone して比べた。
+
+**commit をそのまま持ってくることはできない**
+
+- kasseika は 2026-03-21 に backend を TypeScript に移した（kasseika の Issue 46）。backend のソースは kasseika が `.ts` 245 本と `.js` 2 本、本家は `.js` 74 本と `.ts` 6 本
+- ディレクトリも違う。kasseika は分かれた時点の `idea-discussion/`・`frontend/`・`admin/` のままで、本家は 2026-06-30 に `vision/` の下へ移した（[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501)）
+- だから kasseika の backend の修正は、本家では JavaScript に書き直すしかない。kasseika の 167 本のテスト（本家は 5 本）も TypeScript で、そのままでは使えない
+
+**本家のビジョンは、分かれた後ほとんど動いていない**
+
+分かれた点（本家の 46412f1、2026-02-18）から後に、本家のビジョンに入った変更は次の 5 件だけ。
+
+- ディレクトリの再編（[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501)）
+- 使っていない crypto の削除（[PR 503](https://github.com/digitaldemocracy2030/idobata/pull/503)）
+- モデル名の環境変数化と、テーマ一覧の表示の修正（[PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504)）
+- docs の整備（同じ PR）
+- 依存の更新（[PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513)）
+
+kasseika はこのどれも取り込んでいない。とはいえ、ビジョンの機能としては kasseika がほぼ本家を含んでいる。
+
+**本家で開いている Issue のいくつかを、kasseika はすでに解いている**
+
+| 本家の Issue | kasseika |
+|---|---|
+| [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない | TypeScript をビルドして `node build/server.js` で起動する production ステージがあり、本番用の compose で使っている |
+| [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルが提供終了 | 処理の段階ごとに既定のモデルを持ち、性能を比べたうえで今あるモデルに更新済み（kasseika の 270） |
+| [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) イラストまとめのボタンが前の論点に対して動く | 論点の ID を引数で渡していて、起きない |
+| [Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511) 他の人の意見を起点に意見を伝えたい | 他の人の意見・重要論点・自分の意見を起点に対話を始められる（kasseika の 182・189・190） |
+| [Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) 「気になる」ボタン | 重要論点の「気になる」を戻し、集計を管理画面に出す（kasseika の 180） |
+
+ほかに、認可の修正（kasseika の 135・143）、入力の型検証、レート制限、Node 22 への移行がある。認可の修正は本家にとって優先度が高い（本家のコードを読んだうえでの判断。中身はここには書かない）。
+
+**ライセンスと CLA**
+
+kasseika は GPL-3.0 のままで、本家と同じ CLA の文書も持っている。ただし CLA は、本家に貢献するときに同意するもの。kasseika の commit を本家の保守者が勝手に持ち込むのではなく、作者自身に本家へ PR を出してもらうのが筋になる。作者の種延は dd2030 の Slack にいて、2026-03 に「いどばたはうちの会社で fork して色々追加してます」と書いている。大木は同じ月に、fork の修正のうちいどばたビジョンに関するものは「取り込んじゃって良さそう」と書いた（[[slack-idobata-2025-03-to-2026-10]]）。
+
+## 選択肢
+
+| 案 | やること | よいところ | 難しいところ |
+|---|---|---|---|
+| A. 機能ごとに書き直す | 認可・レート制限・入力の検証などを選び、本家の JavaScript で書き直す | 本家の形を保てる。小さく始められる | 手間が大きい（kasseika では認可の修正 2 件で約 1,200 行、レート制限で約 1,000 行。テストを含む）。テストも書き直し。kasseika とは離れたままで、次の改良も同じ手間がかかる |
+| B. kasseika のビジョンをまるごと入れる | 作者に、kasseika の中身を本家の `vision/` に置く PR を出してもらう。いどばた政策（`policy/`）は触らない | 515・517・518・511・275 と、認可などの修正が一度に入る。TypeScript とテストも付いてくる。以後の改良も本家に入りやすい | 差分が大きく、レビューが重い。kasseika に固有の決めごとを本家の既定にしてよいかを、1 つずつ決める必要がある（下の節） |
+| C. 本家は最小限の保守にとどめ、kasseika を案内する | 本家の README で「活発な fork」として kasseika を紹介する | 手間が最も少ない | fork が分かれたままになる。本家を使う人と、他の fork には改良が届かない |
+
+## 見立て
+
+**B を目指し、その前に作者と話す**のがよい。
+
+- 本家のビジョンは分かれた後ほとんど動いていないので、B で失うものが少ない。A は、本家にとって kasseika に追いつく作業を延々と続けることになる
+- B は作者の同意と協力が前提になる。PR を出すのは作者で、できれば本家のビジョンの共同保守者になってもらう。これは「fork が本家に戻らないのは、本家が塩漬けだから」（大木、2026-12-20。[[slack-idobata-2026-10-to-12]]）への直接の答えにもなる
+- B が決まるまでの間も、認可の修正だけは A のやり方で先に本家に入れる価値がある
+
+### B で決めることになる、kasseika に固有の決めごと
+
+kasseika は 6〜20 人の企業研修のために作られている。そのため、次の点は本家の既定にするか、設定で選べるようにするかを決める必要がある。
+
+- **OpenRouter のキーの置き場所**: kasseika は環境変数をやめ、管理画面で設定して暗号化して DB に置く。本家とその手順書は `.env` の `OPENROUTER_API_KEY` を前提にしている
+- **最小寄与人数 k と、ログイン必須のモード**: テーマごとの設定で、既定では効かない。本家に入れても、使わない人は困らないはず
+- **本番の構成**: Caddy と Cloudflare の DNS による証明書、VPS への CD、承認制の本番反映。これは kasseika の運用の作りなので、本家では「構成の例」として置くか、外すか
+- **python-service**: 埋め込みの扱いが変わっている（モデルごとにコレクションを分ける）
+- **Node の版**: kasseika は Node 22。本家の CI と Docker は Node 20
+
+### 進め方の案
+
+1. nishio が、作者（種延）に B の意向を聞く。本家の `vision/` に入れる気があるか、共同保守者になる気があるか
+2. 受けてもらえたら、上の「固有の決めごと」を、作者と本家の保守者で決める
+3. 作者が、kasseika の main を本家の `vision/` の形に合わせたブランチを作り、本家に PR を出す。本家の [PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504) の環境変数まわりのような、kasseika に無い変更を落とさないよう、本家の分かれた後の 5 件を確かめる
+4. 本家の保守者は、本家の手順書どおりに起動して最後まで通るかを確かめる（[[local-trial-2026-12-21]] と同じ流れ）
+
+## Open Questions
+
+- 作者に、本家に戻す意向があるか（まだ聞いていない）
+- 他の fork（samboofficeota-hue、KKA-KBS など）の改良も、B の後の本家に載せられるか。samboofficeota-hue は本家の 2025-09 から分かれていて、kasseika とも離れている
+- B の後、いどばた政策（`policy/`）とビジョンの Node の版や lint の設定を揃えるか
+
+## Updates
+
+- 2026-12-21: 初回作成

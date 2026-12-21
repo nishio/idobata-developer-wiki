@@ -127,7 +127,7 @@ sources:
 
 ## Open Questions
 
-- いどばた政策から PR を作る機能を続けるかは、結論が出ないまま本家の機能の変更が止まった。[PR 429](https://github.com/digitaldemocracy2030/idobata/pull/429)（MCP 経由をやめる）は 2026-06-30 に閉じられた
+- いどばた政策から PR を作る機能を続けるかは、結論が出ないまま本家の機能の変更が止まった。MCP を経由する構成は、2026-06-30 に kuboon が Devin に頼んだ [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502) で廃止され、backend が GitHub を直接呼ぶ形になった（同じ目的の [PR 429](https://github.com/digitaldemocracy2030/idobata/pull/429) は同じ日に閉じられた）。GitHub に PR を作る形そのものは残っている
 - 確信度レバー（AI の反論の強さを運営が調整する）は決着していない
 - 「議論は広がるが集約できない」（2026-09 の相談）と、2025-08 の「自分の意見が採用されたか分からない」「論点が自動で更新されない」は、いどばたビジョンの出口の設計に関わるが、まだ手が入っていない
 
@@ -136,3 +136,4 @@ sources:
 - 2026-12-21: 初回作成
 - 2026-12-21: Slack に貼られた Google Docs を読んで訂正した。PR 465 は未 merge、PR 428 の merge は 2025-10-02、PR 429 の開き直しと close、種延の発言は 3-20 の定例、4-19 の設計メモのバックエンド統合の方針、GitHub に PR を作る形にした動機。議事録のページへのリンクを足した
 - 2026-12-21: PR 465 を PR の棚卸しで close し、Issue 516 に戻したことを書いた
+- 2026-12-21: MCP は 2026-06-30 の PR 502 で廃止済みだったことを Open Questions に書いた

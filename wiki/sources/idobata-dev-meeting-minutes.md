@@ -27,7 +27,7 @@ sources:
 - **メンテナの分担**（4/16）。問題定義（いどばたビジョンの側）を Pin、解決策の発見（いどばた政策の側）を稲原、両方の検証を ぶるーも。メンテナの役割は PdM 的な判断と PR のレビュー・マージ
 - **4-19 の設計メモではバックエンドを統合する方針だった**。結論は「1 つの express で全部をまかなう（express + vite + mongo）」。repo は policy-editor の repo を idobata に改名して使い、MCP は backend の express の中で立ち上げる。4-23 の実装では統合しない形になった。変えた理由は文書に無い。本家 repo の最初の commit が 2025-04-13 の「MCP start」（policy-editor の履歴）なのは、このメモの「policy-editor の repo を土台にする」のとおり
 - フェーズ 1（ビジョン）とフェーズ 2（政策）はきっぱり分かれる想定だった。フェーズ 2 に入ると全テーマが締め切りになり、テーマと政策ドラフトはデータ構造として切り離されていた。ビジョンと政策の間にデータの連携が無いのは、ここから来ている
-- **コードの由来**。idea-discussion のコードは `project/system.md`（AI に渡す全体像の文書）から生成された。このファイルは今も `vision/idea-discussion/project/system.md` にある。policy-edit は、`/mcp` をビルドした `dist/main.js` を backend が呼ぶ構成で、本人も「トリッキーな構成」と書いている
+- **コードの由来**。idea-discussion のコードは `project/system.md`（AI に渡す全体像の文書）から生成された。このファイルは今も `vision/idea-discussion/project/system.md` にある。policy-edit は、`/mcp` をビルドした `dist/main.js` を backend が呼ぶ構成で、本人も「トリッキーな構成」と書いている。この MCP は 2026-06-30 の [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502) で廃止され、今は backend が GitHub を直接呼ぶ
 - **セルフマージの文化は 4/2 から**。「顔の見えるメンバーなら相互に LGTM でマージしてよい、クリティカルでないものはセルフマージしてよい」と口頭で決めていた。5-03 の CONTRIBUTING.md への追記はその文書化
 - 4-29、プロジェクトの「マスタードキュメント」を、開発に使う AI に読み込ませやすいように Google Docs から GitHub に移した
 - サイトのタイトル・favicon・アイコン・配色を環境変数で差し替えられるようにした（6/3）。発端は 4/16 の「各政党が自分の色を使えるように」
@@ -74,3 +74,4 @@ sources:
 ## Updates
 
 - 2026-12-21: 初回作成
+- 2026-12-21: policy-edit の MCP が PR 502 で廃止されたことを足した

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:35] analysis | fork の改良を本家に戻す方法を検討した。MCP の廃止を反映した
+
+- nishio「file back、1（Issue 517）は一旦保留。3（fork の改良を本家に戻す）を検討」
+- 新しく書いたページ: [[fork-backport-options-2026-12-21]]。kasseika と本家を work/ に clone して比べた。kasseika は backend を TypeScript に移していて cherry-pick できない。分かれた後に本家のビジョンに入った変更は実質 5 件だけで、kasseika は本家の Issue 515・517・518・511・275 にあたるものをすでに解いている。見立ては「作者の同意を得て、kasseika のビジョンを本家に PR で入れてもらう」。認可の修正だけは先に入れる価値がある（中身は書かない）
+- 更新: [[maintenance-status-2026-12-21]] に検討へのリンクと Issue 517 の保留。[[slack-idobata-2025-03-to-2026-10]]・[[idobata-dev-meeting-minutes]]・[[kuboon]] に、いどばた政策の MCP が 2026-06-30 の PR 502 で廃止済みだったことを書いた
+
 ## [2026-12-21 16:33] analysis | 古い PR が今の main に当たるかの確かめ方を gotchas に足した
 
 - nishio「file back」。PR の棚卸しで分かったことのうち、まだ wiki に無かったものを [[gotchas]] に足した

@@ -40,6 +40,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [important-points](concepts/important-points.md) — 重要論点: 意見を課題と解決策に分け、問いで束ねる。経緯と今のコードとのずれ
 - [prevent-duplicates-before-posting](concepts/prevent-duplicates-before-posting.md) — idobata-bot の「重複は投稿前に防ぎ、投稿後にまとめない」
 - [deepening-dialogue](concepts/deepening-dialogue.md) — AI と対話して意見を深める: ビジョン・政策・Cartographer と倍速会議・idobata-bot の聞き方の比べ
+- [participant-identification](concepts/participant-identification.md) — 参加者の識別: 匿名の端末 ID、署名付きトークン、入口だけのログイン、組織の SSO。fork・派生の実装と、ハードルを下げたい場面と社員であることを保証したい場面、参加者からの見え方
 - [early-design-decisions](concepts/early-design-decisions.md) — 2025-03〜05 の 4 つの設計判断と、今のコードへの影響
 
 ## 調べた記録

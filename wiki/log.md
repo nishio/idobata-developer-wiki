@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:37] concept | 参加者の識別の方式を、fork・派生のコードを読んで比べた
+
+- nishio「参加者の識別の方法について、いろいろなfork/derivedではどのようにしているのか」「ユーザのハードルを下げたいケースと、ユーザが社員などであることを保証したい(SSOなど)のケースとがある、ユーザからの見え方も考慮して」
+- 本家・kasseika・samboofficeota-hue・KKA-KBS・倍速会議 OSS のコードを読んだ。3 系統（端末の ID をそのまま信じる、サーバーが署名した匿名トークン、外部の IdP）と、kasseika の「入口だけログイン」に分かれる。samboofficeota-hue と倍速会議は、監査の指摘から独立にほぼ同じ HMAC の署名付きトークンに行き着いていた
+- 新規: [[participant-identification]]。2 つの場面、各実装、参加者からの見え方、向き不向き、本家への示唆（既定は署名付きトークン、任意で入口のログインと SSO）
+
 ## [2026-12-22 01:27] analysis | 更新の案内を Slack でアナウンスした
 
 - nishio「Slackでアナウンスした」。運用している人向けの [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) のリンクを `#2_開発_いどばた` に貼った

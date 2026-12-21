@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 01:45	analysis	研修を止めないよう、PR 534 の IP ごとの回数制限を緩めた
 2026-12-22 01:38	analysis	AI のチャットと管理者のログインに回数制限を付ける PR 534 を出した
 2026-12-22 01:37	concept	参加者の識別の方式を、fork・派生のコードを読んで比べた
 2026-12-22 01:27	analysis	更新の案内を Slack でアナウンスした

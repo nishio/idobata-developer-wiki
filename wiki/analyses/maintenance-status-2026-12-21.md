@@ -51,7 +51,7 @@ sources:
 | プロフィール画像に HTML を上げられる（fork の 4） | 形式は送り手の申告、拡張子は元のファイル名から取り、`/uploads` がそのまま配信する。nginx で 1 つのオリジンにまとめると、管理画面の token を盗める XSS になる | [PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531): 先頭のバイトで JPEG・PNG・GIF を判定し拡張子もそこから決める、`/uploads` に nosniff と CSP の sandbox、画像の拡張子だけ配信 |
 | python-service が誰でも呼べる（fork の 1） | root の `nginx.conf` が `/api/python/` で外に出し、CORS は全許可、認証なし | [PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532): `PYTHON_SERVICE_API_KEY` の共有の鍵を `x-service-key` で求める、nginx から外す、ポートは 127.0.0.1 だけに出す |
 | 管理画面の XSS（fork の 3） | 本家の管理画面にはイラストまとめの表示が無く、利用者画面の iframe は `allow-scripts` の無い sandbox。当てはまらない | なし |
-| 回数制限（fork の 2） | 本家に無い。参加者はログインせずに AI と話せるので、運営者の LLM の費用を際限なく使われる。管理者のログインも総当たりできる。backend は `trust proxy` を設定しておらず、nginx の後ろでは全員が同じ IP に見える | [PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)（open）: チャットは「IP と userId の組」で 1 分 10 回、IP で 1 分 120 回・1 日 3000 回、ログインは失敗を 15 分 10 回。研修・授業で同じ IP から大勢来る前提で、1 人は細かく IP は大きく数える。`TRUST_PROXY` を足し、既定は `X-Forwarded-For` を信じず、`deploy/vision/compose.yml` は 1。nginx を通して、偽の `X-Forwarded-For` で逃げられないことを確かめた |
+| 回数制限（fork の 2） | 本家に無い。参加者はログインせずに AI と話せるので、運営者の LLM の費用を際限なく使われる。管理者のログインも総当たりできる。backend は `trust proxy` を設定しておらず、nginx の後ろでは全員が同じ IP に見える | [PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)（open）: チャットは「IP と userId の組」で 1 分 10 回、IP で 1 分 600 回（1 日の上限は既定で無し）、ログインは失敗を 15 分 10 回。研修・授業で同じ IP から大勢来る前提で、1 人は細かく IP は大きく数える。IP ごとの上限は大教室と攻撃を区別できないので、nishio の「研修実行時本番にエラーになるのはまずい」を受けて、最初の 1 分 120 回・1 日 3000 回から緩めた。上限に当たると backend のログにどの上限かを出し、利用者画面は「多すぎます。しばらく待ってから」と出す。`TRUST_PROXY` を足し、既定は `X-Forwarded-For` を信じず、`deploy/vision/compose.yml` は 1。nginx を通して、偽の `X-Forwarded-For` で逃げられないことを確かめた |
 | セキュリティヘッダー（fork の 7）、socket の認証（fork の 9） | 本家にも無い。socket はスレッド ID を知らないと購読できず、[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529) の後はスレッド ID が漏れない | まだ |
 
 - 自分で動かしている人への案内: 動かしている版（2026-06-29 以前・2026-06-30 以降・修正済み）ごとに、更新の手順、`.env` に足す変数、被害の確かめ方、更新できないときの回避策を [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) にまとめ、nishio が Slack の `#2_開発_いどばた` でアナウンスした（2026-12-22）。2026-06-30 の再編より前の版から更新するとプロフィール画像が表示されなくなることを、実際に試して見つけた（[[gotchas]]）
@@ -194,3 +194,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: 運用している人向けの更新の案内を Gist にまとめた
 - 2026-12-22: 更新の案内の Gist を、nishio が Slack でアナウンスした
 - 2026-12-22: 回数制限の PR 534 を出した
+- 2026-12-22: PR 534 の IP ごとの上限を、研修を止めないよう緩めた

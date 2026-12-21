@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:14] analysis | セキュリティの修正の PR と、公開された Security Advisory の対応を書いた
+
+- nishio「前者OK、後者はSecurity Advisoryを出したよ」
+- 本家で公開された 5 件の Security Advisory と、修正の PR 527・529〜532 の対応を [[maintenance-status-2026-12-21]] に表で書いた。中身は advisory へのリンクに任せ、題名と重大度だけを書いた
+- Issue 431（政策のチャットで、Mac の Safari の日本語の確定の Enter で送信される）に、同じ判定のしかたがビジョンにもあることと Issue 524 へのリンクをコメントした（524 から 431 へのリンクは本文にある）
+- 更新: [[maintenance-status-2026-12-21]]、[[idobata]]
+
 ## [2026-12-22 01:01] analysis | 最初の管理者の Advisory の重大度を Medium に直した
 
 - nishio「攻撃機会が狭いからHighではないのでは？」。影響を C:H/I:H/A:H にしていたのを、管理者にできることに合わせて C:L/I:H/A:L に直すと CVSS の基本値は 7.0（High の下限）。機会の狭さ（管理者を作るまでの間だけ）と、乗っ取りに気づけることは基本値に入らないので、ベクトルは削らず、重大度だけを Medium と明示し、理由を本文に書いた（GitHub では重大度を付けると CVSS のベクトルは外れる）

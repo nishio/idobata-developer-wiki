@@ -97,6 +97,20 @@ repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f67
 
 PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマンド、作業の約束（CLA への同意のチェックはコントリビュータ本人が付け、エージェントは付けない、など）と、[[gotchas]] から選んだつまずきやすい点を書いた。`.clinerules`（`xxxx/project/` に指示書を書いてから実装する、という当時の運用）は触らず、残すか消すかは PR で相談することにした（merge の時点では決めていない）。その後 nishio の判断で消すことにし、[PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) で消した（2026-12-21 merge）。
 
+## セキュリティの修正と Security Advisory（2026-12-21）
+
+いどばたビジョンのセキュリティの問題を nishio が直し、5 件の Security Advisory を公開した。中身はそれぞれの advisory を見る。
+
+| 修正の PR | Security Advisory |
+|---|---|
+| [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) 管理用の書き込み API に認証を付ける | [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) 管理用の書き込み API に認証が無く、テーマの改変や LLM の費用の消費を誰でもできる（high） |
+| [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529) 参加者のチャットを他人が読み書きできないようにする | [GHSA-xgf9-96px-v96p](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-xgf9-96px-v96p) 参加者のチャットの会話を誰でも読め、なりすまして書き込める（high） |
+| [PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530) 最初の管理者の作成に `ADMIN_BOOTSTRAP_TOKEN` を必須にする | [GHSA-m9mj-r35h-64cm](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-m9mj-r35h-64cm) 立ち上げ直後、誰でも最初の管理者を作れる（medium） |
+| [PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531) プロフィール画像の形式を中身で判定し、`/uploads` を安全に配信する | [GHSA-p8gm-fmm7-r62w](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-p8gm-fmm7-r62w) プロフィール画像として HTML を上げられ、同じオリジンで配信される（high） |
+| [PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) python-service を共有の鍵で守り、nginx から外す | [GHSA-vpr4-pg8r-h2gw](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-vpr4-pg8r-h2gw) 同梱の nginx.conf が python-service（埋め込み）を認証なしで外に出している（medium） |
+
+自分の組織でいどばたビジョンを動かしている人は、これらの修正を含む main に更新する。PR 530 から、最初の管理者を作るには `.env` の `ADMIN_BOOTSTRAP_TOKEN` が要る（本家の `docs/production-setup.md` も同じ PR で直っている）。
+
 ## 本家の PR の棚卸し（2026-12-21）
 
 棚卸しの前は、本家で PR が 4 本開いていた。nishio の判断で 1 本を merge し、3 本を close して、open は 0 件になった。
@@ -174,3 +188,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: fork の監査の 9 件を本家に当てはめ、[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)・[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)・[PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531)・[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) を出した
 - 2026-12-22: PR 529〜532 が merge され、Advisory を 4 件公表した
 - 2026-12-22: 最初の管理者の Advisory の重大度を High から Medium に直した（nishio「攻撃機会が狭いからHighではないのでは？」）
+- 2026-12-22: セキュリティの修正の PR（527・529〜532）と、公開した 5 件の Security Advisory の対応を足した

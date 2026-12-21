@@ -1,12 +1,13 @@
 ---
 title: "いどばたの開発でつまずきやすい点"
 type: analysis
-summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、vision/frontend の自前の lockfile。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
+summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、vision/frontend の自前の lockfile、古い PR が今の main に当たるかの確かめ方。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
 sources:
   - idobata-dependabot-fix-2026-12-20.md
   - slack-idobata-2025-03-to-2026-10.md
   - idobata-dev-meeting-minutes.md
   - local-trial-2026-12-21.md
+  - maintenance-status-2026-12-21.md
 ---
 
 # いどばたの開発でつまずきやすい点
@@ -41,6 +42,19 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 ## 確かめ方: main とブランチで同じことを流して比べる
 
 「動いた」だけでなく、更新前と同じ振る舞いかを見る。比べることで、見つけた不具合が今回の変更によるものか、前からあるものかも切り分けられる（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) はどちらも main で同じ結果だった）。
+
+## 2026-06-30 より前の PR は、パスが今の main と違う
+
+[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501)（2026-06-30）で、`frontend/`・`idea-discussion/`・`policy-edit/` などをトップレベルの `vision/` と `policy/` の下に移した。続く [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502) で `policy-edit/mcp/` は無くなった。これより前に出た PR や fork の差分は、古いパスのまま書かれている。
+
+古い PR が今の main にまだ当たるかは、GitHub の表示ではなく手元で確かめる。GitHub の mergeable は、長く放置された PR では UNKNOWN のままだったり、リネームを追わずに CONFLICTING と出たりする。2026-12-21 の PR の棚卸しでは、GitHub が CONFLICTING と出した [PR 465](https://github.com/digitaldemocracy2030/idobata/pull/465) が、手元ではリネームを追って衝突なしに当たった（[[maintenance-status-2026-12-21]]）。
+
+```
+git fetch origin pull/465/head:refs/remotes/pr/465
+git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1 なら衝突。衝突したファイルと理由が出る
+```
+
+ただし、当たっても CI は古い main で走ったままなので、build とテストは別に流す。
 
 ## 既定の LLM モデルが提供終了していると、AI チャットが 500 になる
 
@@ -98,3 +112,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-21: Slack で報告されてきた落とし穴を足した（[[slack-idobata-2025-03-to-2026-10]]）
 - 2026-12-21: 議事録から、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、minify、非アクティブなテーマが管理画面から消える件を足した（[[idobata-dev-meeting-minutes]]）
 - 2026-12-21: 手元で起動して見つけた 3 つ（既定のモデルの提供終了、トップに出るのは重要論点、イラストまとめのボタン）を足した（[[local-trial-2026-12-21]]）
+- 2026-12-21: 2026-06-30 より前の PR のパスと、古い PR が当たるかの確かめ方を足した（PR の棚卸しで分かったこと）

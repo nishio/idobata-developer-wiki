@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 16:33	analysis	古い PR が今の main に当たるかの確かめ方を gotchas に足した
 2026-12-21 16:32	analysis	いどばた政策の Issue の close は急がないことにし、後からラベルが付いた 2 件も読んだ
 2026-12-21 16:31	analysis	いどばたビジョンと idobata-bot を手元で起動して試し、見つけた不具合を Issue 517・518 にした
 2026-12-21 16:30	analysis	本家の開いている Issue をプロダクトのラベルで仕分けた

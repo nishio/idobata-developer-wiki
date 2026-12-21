@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:33] analysis | 古い PR が今の main に当たるかの確かめ方を gotchas に足した
+
+- nishio「file back」。PR の棚卸しで分かったことのうち、まだ wiki に無かったものを [[gotchas]] に足した
+- 2026-06-30 の PR 501 より前の PR は、パスが今の main と違う（`frontend/`・`idea-discussion/`・`policy-edit/` が `vision/`・`policy/` の下へ移った。`policy-edit/mcp/` は PR 502 で無くなった）
+- 古い PR が当たるかは、GitHub の mergeable ではなく `git merge-tree --write-tree` で確かめる。GitHub は PR 465 を CONFLICTING と出したが、手元ではリネームを追って当たった
+
 ## [2026-12-21 16:32] analysis | いどばた政策の Issue の close は急がないことにし、後からラベルが付いた 2 件も読んだ
 
 - nishio「close はいそがない」。[[policy-editor-issues-lessons]] と [[maintenance-status-2026-12-21]] に書いた

@@ -111,6 +111,8 @@ PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマン
 | [PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531) プロフィール画像の形式を中身で判定し、`/uploads` を安全に配信する | [GHSA-p8gm-fmm7-r62w](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-p8gm-fmm7-r62w) プロフィール画像として HTML を上げられ、同じオリジンで配信される（high） |
 | [PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) python-service を共有の鍵で守り、nginx から外す | [GHSA-vpr4-pg8r-h2gw](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-vpr4-pg8r-h2gw) 同梱の nginx.conf が python-service（埋め込み）を認証なしで外に出している（medium） |
 
+穴を見つけてから公表するまでの経緯と、穴ごとの本家での状態は、上の「管理用の書き込み API に認証が無かった」の節にある。動かしている版ごとの更新の手順は [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) にまとめ、Slack でアナウンスした。
+
 自分の組織でいどばたビジョンを動かしている人は、これらの修正を含む main に更新する。PR 530 から、最初の管理者を作るには `.env` の `ADMIN_BOOTSTRAP_TOKEN` が要る（本家の `docs/production-setup.md` も同じ PR で直っている）。
 
 ## 本家の PR の棚卸し（2026-12-21）
@@ -205,3 +207,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: 「次にやること」に、チャットの送信に失敗したときの振る舞いの検討を足した
 - 2026-12-22: PR 534 の手順書に、費用の上限は OpenRouter のキーに付けることを足した
 - 2026-12-22: 細かいものはしばらく間を置く、という判断を書いた
+- 2026-12-22: 「セキュリティの修正と Security Advisory」の節から、経緯の節と更新の案内の Gist へリンクした

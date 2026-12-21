@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:17] analysis | 入口と保守の現状から、セキュリティの更新の案内へ辿れるようにした
+
+- nishio「file back」。別のセッションが足した「セキュリティの修正と Security Advisory」の節（一覧）と、経緯を書いた「管理用の書き込み API に認証が無かった」の節をつないだ。index に「すでに動かしている環境を更新する」を足し、一覧と更新の案内の Gist へリンクした
+- 更新: [[maintenance-status-2026-12-21]]、index
+
 ## [2026-12-22 02:16] analysis | PR 535（LLM と埋め込みの送り先の設定）が merge された
 
 - main とぶつかった（PR 534 の回数制限と、`docs/production-setup.md` の変数の表の同じ所）ので、main を PR のブランチに merge して両方の行を残した。費用の上限の説明に、OpenRouter 以外に送るときの一文を足した。nishio が merge した

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:16] fix | PR 536 の merge が main に入っていなかったので、PR 537 で出し直した
+
+- nishio「まちがえたかも」。PR 533 は 16:18 に main に merge されていたのに、その後に PR 536 の base を PR 533 のブランチ（test/db-integration）にして出したので、PR 536 の merge は main ではなくそのブランチに入っていた。私の確認漏れ
+- 同じ中身を main 向けの [PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537) で出し直した。main に入っていた回数制限（PR 534）に結合テストのログインの失敗が当たって 429 になったので、結合テストでは回数制限を外す変更を足した。CI は通っている。PR 536 には PR 537 へ移ったことをコメントした
+- [[gotchas]] に「PR を積むとき」の節と、結合テストで回数制限を外すことを書いた。[[test-ci-plan-2026-12-22]] の PR 番号を直した
+
 ## [2026-12-22 02:13] analysis | 細かいものは、しばらく間を置いてから進めることにした
 
 - nishio「今日は大きなものを色々追加して、コミュニティがそれを受け止める心の状態が必要だから、細かいものはしばらくたってからでいいよ。緊急ではないってことだよね」。外から悪用できる既知の穴は直して知らせ済みで、残り（チャットの失敗時の振る舞い、helmet、socket の購読の本人確認、Issue 517・518・524、Project の自動化の workflow）は緊急ではない。PR 534 の merge も nishio の都合でよい

@@ -43,6 +43,10 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [participant-identification](concepts/participant-identification.md) — 参加者の識別: 匿名の端末 ID、署名付きトークン、入口だけのログイン、組織の SSO。fork・派生の実装と、ハードルを下げたい場面と社員であることを保証したい場面、参加者からの見え方
 - [early-design-decisions](concepts/early-design-decisions.md) — 2025-03〜05 の 4 つの設計判断と、今のコードへの影響
 
+## 設計の検討
+
+- [organization-internal-use-design](analyses/organization-internal-use-design.md) — 組織の中で使うための設計の要件: 参加者の区分と情報区分、LLM と埋め込みの送り先、監査のためのログと識別。今の本家で足りないところと入れる順番
+
 ## 調べた記録
 
 - [idobata-vision-code-2026-12-21](sources/idobata-vision-code-2026-12-21.md) — いどばたビジョンのコード構造（サービス、MongoDB のモデル、チャットから重要論点・まとめまでの処理、環境変数、テスト）

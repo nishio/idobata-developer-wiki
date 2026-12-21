@@ -86,6 +86,7 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 1. 脆弱性の検査をかける
 2. テストを増やす（DB に触れるテストが無いため、mongoose 9 の破壊的変更も単体テストでは見つからなかった）
 3. fork のコードを見て、取り入れる機能を選ぶ
+   - 2026-12-21: 候補と戻し方を [[fork-backport-options-2026-12-21]] にまとめた。次の一手は、kasseika の作者（ビジョン全体を本家に入れる案）と samboofficeota-hue の作者（認可などの監査対応）に意向を聞くこと。nishio の判断で急がない（2026-12-21）
 
 あわせて、Dependabot の security updates を有効にするか（今は無効で、`.github/dependabot.yml` も無い）を決める。
 
@@ -110,3 +111,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: 開いている Issue をプロダクトのラベルで仕分けた（policy-editor 57・vision 64・repo-wide 9）。Issue 80 を close
 - 2026-12-21: policy-editor の Issue の close は急がないことにした。後からラベルが付いた 2 件も読み、[[policy-editor-issues-lessons]] に足した
 - 2026-12-21: fork の改良を戻す方法の検討（[[fork-backport-options-2026-12-21]]）へのリンクと、Issue 517 の修正を保留にしたことを書いた
+- 2026-12-21: fork の取り込みの次の一手（作者に意向を聞く）と、急がないという判断を書いた

@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:52] decision | fork の取り込みは急がない
+
+- nishio「いそがない、wiki に file back しといて」。fork の作者（kasseika、samboofficeota-hue）に意向を聞くのが次の一手だが、急がないと決めた。[[maintenance-status-2026-12-21]] の「次にやること」に書いた。Issue 517 の修正も保留のまま
+
 ## [2026-12-21 16:47] analysis | kasseika 以外の fork の改良も、本家に戻す候補として調べた
 
 - nishio「kasseika 以外の fork は検討した？」。前回は kasseika しか詳しく見ていなかった

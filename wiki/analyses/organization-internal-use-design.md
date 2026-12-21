@@ -46,7 +46,7 @@ sources:
 | 人と属性を確かめる | 参加者の識別は localStorage の UUID だけ（[[participant-identification]] の A）。プロキシのヘッダを読む仕組みは無い |
 | テーマごとに参加できる区分を決める | テーマ（`models/Theme.js`）の設定は、タイトル・説明・有効かどうか・独自のプロンプト・新しい意見の受付の停止など。参加できる人を絞る設定は無い |
 | 情報区分を参加者に示す | 無い |
-| LLM の送り先を替える | `services/llmService.js` が送り先を OpenRouter（`baseURL: "https://openrouter.ai/api/v1"`）に固定している。モデル名は環境変数で替えられるが、送り先は替えられない |
+| LLM の送り先を替える | `services/llmService.js` が送り先を OpenRouter に固定していた。→ PR 535（2026-12-22）で `LLM_BASE_URL`・`LLM_API_KEY` により替えられるようになった |
 | 埋め込みの送り先を替える | python-service（`app/main.py`）は OpenAI の Python SDK の既定のクライアント（`OpenAI()`）。SDK は環境変数 `OPENAI_BASE_URL` を読むので、OpenAI 互換の送り先には替えられるはず（試していない） |
 | 管理者の役割 | `AdminUser` の `role` は `admin`・`editor` の 2 つ。区分ごとの閲覧の制限は無い。管理者はメールとパスワードで、SSO ではない |
 | LLM への入出力のログ | 標準出力に、呼び出しのたびのオプションなどを `console.log` で出しているだけ。誰の操作か、どのテーマかを結び付けた記録は無い |
@@ -99,7 +99,7 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 ## 入れる順番
 
 1. LLM の送り先を設定できるようにする（小さい。どの場面にも害が無い）。あわせて、外部への送り先の一覧を文書にする
-   - 2026-12-22: [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) に出した（未 merge）。`LLM_BASE_URL`・`LLM_API_KEY` で backend の LLM の送り先を、`EMBEDDING_MODEL`（と OpenAI の SDK が読む `OPENAI_BASE_URL`）で埋め込みを替えられる。本番の手順 `docs/production-setup.md` に「外部への送り先」の節を足した。手作りの OpenAI 互換の受け口と、本物の OpenRouter で確かめた。Azure OpenAI では試していない
+   - 2026-12-22: [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) で入れた（2026-12-22 merge）。`LLM_BASE_URL`・`LLM_API_KEY` で backend の LLM の送り先を、`EMBEDDING_MODEL`（と OpenAI の SDK が読む `OPENAI_BASE_URL`）で埋め込みを替えられる。本番の手順 `docs/production-setup.md` に「外部への送り先」の節を足した。手作りの OpenAI 互換の受け口と、本物の OpenRouter で確かめた。Azure OpenAI では試していない
 2. 署名付きの匿名トークンを既定にする（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)。参加者からの見え方は変わらない）
 3. 信頼できるプロキシのモード。まず ID（`sub`）だけ、次に署名を検証した属性
 4. テーマごとの参加できる区分と情報区分の表示
@@ -120,3 +120,4 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 
 - 2026-12-22: 初回作成
 - 2026-12-22: 入れる順番の 1（LLM の送り先の設定と、外部への送り先の文書）を PR 535 に出した
+- 2026-12-22: PR 535 が merge された

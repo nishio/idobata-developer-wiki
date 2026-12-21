@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:16] analysis | PR 535（LLM と埋め込みの送り先の設定）が merge された
+
+- main とぶつかった（PR 534 の回数制限と、`docs/production-setup.md` の変数の表の同じ所）ので、main を PR のブランチに merge して両方の行を残した。費用の上限の説明に、OpenRouter 以外に送るときの一文を足した。nishio が merge した
+- これで [[organization-internal-use-design]] の入れる順番の 1 が済んだ
+
 ## [2026-12-22 02:16] fix | PR 536 の merge が main に入っていなかったので、PR 537 で出し直した
 
 - nishio「まちがえたかも」。PR 533 は 16:18 に main に merge されていたのに、その後に PR 536 の base を PR 533 のブランチ（test/db-integration）にして出したので、PR 536 の merge は main ではなくそのブランチに入っていた。私の確認漏れ

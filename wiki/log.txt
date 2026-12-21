@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 16:54	fix	「急がない」の意味を直した
 2026-12-21 16:52	decision	fork の取り込みは急がない
 2026-12-21 16:47	analysis	kasseika 以外の fork の改良も、本家に戻す候補として調べた
 2026-12-21 16:35	analysis	fork の改良を本家に戻す方法を検討した。MCP の廃止を反映した

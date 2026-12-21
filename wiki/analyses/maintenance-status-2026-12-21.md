@@ -41,14 +41,14 @@ sources:
 
 | ラベル | 件数 | 中身 |
 |---|---|---|
-| [policy-editor](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Apolicy-editor)（既存） | 57 | いどばた政策（`policy/`）。PR の作成・レビュー、マニフェスト、policy.team-mir.ai の話 |
+| [policy-editor](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Apolicy-editor)（既存） | 57 | いどばた政策（`policy/`）。PR の作成・レビュー、チームみらいのマニフェストの話 |
 | [vision](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision)（新設） | 64 | いどばたビジョン（`vision/`）。チャット・レポート・論点まとめ・キークエスチョン・マイページ・管理画面。2025-05 の体験会のフィードバックの Issue 群を含む |
 | [repo-wide](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Arepo-wide)（新設） | 9 | repo 全体: ホスティング、CI、CLAUDE.md、SECURITY.md、JSDoc とテスト、アクセシビリティ、OGP、ログイン |
 
 分けた基準と、迷ったもの:
 
 - タイトルの `[いどばた政策立案]` `[いどばたビジョン]` を最初の手がかりにし、無いものは本文・添付・関連 PR で決めた
-- [Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）は添付のスクショが policy.team-mir.ai、[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語入力の確定の Enter で送信される）は本文に「マニフェスト提案機能」とあったので、policy-editor にした
+- [Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）は添付のスクショがいどばた政策の画面（マニフェストの文書とチャット）、[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語入力の確定の Enter で送信される）は本文に「マニフェスト提案機能」とあったので、policy-editor にした
 - OGP（[Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19)）は、関連する PR が政策とビジョンの両方を触っていたので repo-wide。ログイン（[Issue 16](https://github.com/digitaldemocracy2030/idobata/issues/16)・[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)）は本文が空でどちらの話か決められず repo-wide
 - 音声入力（[Issue 406](https://github.com/digitaldemocracy2030/idobata/issues/406)）は本文からは決められなかったが、言葉づかいがビジョン寄りで、ビジョンに同じ要望の [Issue 222](https://github.com/digitaldemocracy2030/idobata/issues/222) があるので vision にし、222 との関係をコメントした
 - 中身の無いテスト用の [Issue 80](https://github.com/digitaldemocracy2030/idobata/issues/80) は close した

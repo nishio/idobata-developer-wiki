@@ -145,6 +145,34 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 
 ## 次にやること（nishio が 2026-12-20 に挙げたもの）
 
+### 2026-12-22 時点の整理
+
+2026-12-21〜22 に入れた変更（Issue の仕分け、AGENTS.md・SECURITY.md、repo のセキュリティの設定、本番の手順、node 24、セキュリティの修正、結合テスト、回数制限、LLM の送り先の設定）を踏まえて、次にやるとよいことを並べ直した。下の 1〜4 は、この整理の元になった項目。
+
+- **急ぐもの**: なし。外から悪用できる既知の穴は残っていない。一日で大きく変えたので、コミュニティが受け止める時間を置く（nishio）
+- **設計の順番に沿って進めるもの**（[[organization-internal-use-design]] の入れる順番。1 の LLM の送り先は [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) で済んだ）
+  1. 署名付きの匿名トークンを既定にする（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)、[[participant-identification]] の B）。参加者からの見え方は変わらない。samboofficeota-hue の実装が本家と同じ JavaScript で持ってきやすい。今の UUID の参加者の引き継ぎ方を決める
+  2. 信頼できるプロキシのモード。まず ID（`sub`）だけ、次に署名を検証した属性
+  3. テーマごとの参加できる区分と、情報区分の表示
+  4. LLM の入出力の監査ログ（仮名の ID 付き）と、管理画面の SSO
+- **小さく直せるもの**（緊急ではないので、しばらくたってから。下の 4 も同じ扱い）
+  - [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の `pre("save")`。結合テストが今の誤った振る舞いを期待値にしているので、直すときはテストも直す
+  - [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（ビジョン）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（政策）: Mac の Safari で、日本語の確定の Enter で送信される。両方の入力欄をまとめて直せる
+  - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) イラストまとめの更新ボタン
+  - [Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19) ビジョンの OGP、[Issue 339](https://github.com/digitaldemocracy2030/idobata/issues/339) のうち `index.html` の `lang="en"` を `ja` にする
+  - root の `nginx.conf`: 開発サーバ（5173・5175）を前提にし、`/api/idea/` を剥がして渡す書き方が backend の `/api/...` と合っていない。本番の形は `deploy/vision/` に移ったので、消すか直すかを決める
+  - 生成された重要論点の文が崩れることがある（「〜状態になるの望ましいだろうか」）。プロンプトの見直し
+- **確かめること**
+  - Azure OpenAI の v1 API に `LLM_BASE_URL` で送れるか（PR 535 は OpenAI 互換の受け口と OpenRouter でしか試していない）。python-service の埋め込みを `OPENAI_BASE_URL`・`EMBEDDING_MODEL` で別の送り先に向けられるか（構文しか確かめていない）
+  - ALB の OIDC と各 IdP の組み合わせで、`x-amzn-oidc-data` にグループや雇用区分が入るか（[[organization-internal-use-design]] の Open Questions）
+- **決めること**
+  - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルの差し替え（nishio の判断で保留中。kasseika のビジョンを入れる案が進めば、そちらで解ける）
+  - `.github/dependabot.yml` による定期の依存更新を入れるか（security updates だけは有効）
+  - いどばた政策の Issue（policy-editor ラベル 58 件）をいつ close するか（急がない）
+- **他人の返事を待つもの**（後ろに回す）: fork の作者に意向を聞く（[[fork-backport-options-2026-12-21]]）
+- 機能の要望で開いているもの: [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516)（アバターを選ぶ）、[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 512](https://github.com/digitaldemocracy2030/idobata/issues/512)（自治体の要望）
+
+
 1. 脆弱性の検査をかける
 2. テストを増やす（DB に触れるテストが無いため、mongoose 9 の破壊的変更も単体テストでは見つからなかった）。[Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) に立てた
    - 2026-12-22: 大きな変更（kasseika のビジョンを入れる、TypeScript に移す）の前に、テストと CI を固める（nishio）。順番の案は [[test-ci-plan-2026-12-22]]。中身を置き換えても使える、API と画面を外から叩くテストを先に書く
@@ -208,3 +236,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: PR 534 の手順書に、費用の上限は OpenRouter のキーに付けることを足した
 - 2026-12-22: 細かいものはしばらく間を置く、という判断を書いた
 - 2026-12-22: 「セキュリティの修正と Security Advisory」の節から、経緯の節と更新の案内の Gist へリンクした
+- 2026-12-22: 「次にやること」の頭に、2026-12-22 時点の整理（急ぐもの、設計の順番、小さく直せるもの、確かめること、決めること、返事待ち）を足した

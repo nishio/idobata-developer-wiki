@@ -27,6 +27,7 @@ sources:
 - [Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) 「気になる」ボタンの活用
 - [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の pre フックが実質働いていない（依存更新の途中で見つけた既存の不具合）
 - [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）
+- [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
 
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
 
@@ -43,7 +44,7 @@ sources:
 
 close の理由は 3 本で共通している。PR が出てから merge されないうちに、`vision/` と `policy/` をトップレベルのフォルダに分ける整理（[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501)）と、いどばた政策の MCP 機構の廃止（[PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502)）が入り、コードベースが大きく変わった。今の main に `git merge-tree` で当ててみると、PR 427 は消えた `policy-edit/mcp/` を触っていて衝突し、PR 407 は `ExtendedChatHistory.tsx` で衝突した。PR 465 は git のリネーム検出で当たったが、GitHub は衝突と表示していた。どれも CI は今の main で走っていない。
 
-各 PR が何を解決したかったかは、Issue に戻すかもしれない（PR 407 の元の [Issue 203](https://github.com/digitaldemocracy2030/idobata/issues/203) は開いたまま）。
+PR 465 の目的（アバターを選ぶ）は [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) に戻した。PR 407 は元の [Issue 203](https://github.com/digitaldemocracy2030/idobata/issues/203) が開いたまま。PR 427（マニフェスト全体の検索）は Issue に戻さない（nishio「なくていいかも」）。今のいどばた政策のチャットも、表示中のファイルの中身だけを渡していて、全体を検索するツールは無い。
 
 ## fork から本家に戻す候補
 
@@ -74,9 +75,9 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 
 - いどばた政策を GitHub なしで使える形にする（idobata-bot の方向）のと、本家のいどばた政策を保守するのを、どう並べるか
 - fork の作者に本家へ PR を出してもらうか、本家の側で取り込むか
-- close した PR 465（アバターを選ぶ）と PR 427（マニフェスト全体の検索）の目的を、Issue として立て直すか
 
 ## Updates
 
 - 2026-12-21: 初回作成
 - 2026-12-21: 「本家の PR の棚卸し」の節を足した（PR 506 を merge、PR 465・427・407 を close）
+- 2026-12-21: PR 465 の目的を Issue 516 に戻した。PR 427 は戻さない

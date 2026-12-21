@@ -1,0 +1,4 @@
+idobata-developer-wiki の raw/ は gitignored（この init.txt だけ例外）。
+手元で揃えるもの:
+- work/idobata/ に https://github.com/digitaldemocracy2030/idobata を clone（コードの一次参照）
+- Slack の公開ログは https://github.com/digitaldemocracy2030/slack-logs（mirror/ が直近 75 日、raw/ が月ごと）

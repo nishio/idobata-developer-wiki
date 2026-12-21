@@ -1,0 +1,65 @@
+---
+title: "いどばた本家の保守の現状 2026-12-21"
+type: analysis
+summary: "2026-12-21 時点で誰が何を持っているか（本家の保守は nishio、後継の試作 idobata-bot は kuboon）、本家で開いている Issue、fork から本家に戻す価値が高そうな改良、次にやること"
+sources:
+  - slack-idobata-2026-10-to-12.md
+  - idobata-dependabot-fix-2026-12-20.md
+  - idobata-forks-observation-2026-12-20.md
+  - idobata-lineage-2026-12-20.md
+---
+
+# いどばた本家の保守の現状 2026-12-21
+
+## 誰が何を持っているか
+
+| 対象 | 持っている人 | 状態 |
+|---|---|---|
+| 本家 [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) の保守 | nishio | 2026-12-20 に Dependabot の alert を解消（[[idobata-dependabot-fix-2026-12-20]]）。保守を進めることを kuboon と確認した |
+| 後継の試作 [[idobata-bot]] | [[kuboon]]（PO） | 2026-10-31 に公開。仕様書を載せて意見を募ったが、ほとんど集まっていない |
+
+本家の機能の変更は 2026-07-03 で止まっていた。2026 年の本家の commit は、nishio の前に 19 件（kuboon 10、Devin 6、大木 3）で、7-03 の後は 12-19 まで無かった（[[idobata-lineage-2026-12-20]]、[[kuboon]]）。
+
+## 本家で開いている Issue（2026-12-21 時点で把握しているもの）
+
+- [Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511) 他の人の意見を起点に、自分の意見を伝えられるようにしたい（自治体の要望）
+- [Issue 512](https://github.com/digitaldemocracy2030/idobata/issues/512) 抽出された意見を公開する前に管理者が確認できるようにしたい（自治体の要望）
+- [Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) 「気になる」ボタンの活用
+- [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の pre フックが実質働いていない（依存更新の途中で見つけた既存の不具合）
+- [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）
+
+一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
+
+## fork から本家に戻す候補
+
+[[idobata-forks-observation-2026-12-20]] で、複数の fork が同じ問題を別々に解いていると分かった。本家に戻す価値が高そうなもの:
+
+- kasseika の認可の修正（kasseika の Issue 135・143）、レート制限（研修では同じグローバル IP から来るので「IP × userId」で数える）
+- kasseika の最小寄与人数 k（k 人未満しか言っていない論点を出さない）と参考資料の機能
+- kasseika の「管理画面に非アクティブなテーマが出ない」の修正
+- LLM の接続先の差し替え（各 fork が別々に実装している）
+
+kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision/` / `policy/` の再編を取り込んでいない。差分は 716 ファイルあるので、機能ごとに切り出して持ってくる必要がある。
+
+## 次にやること（nishio が 2026-12-20 に挙げたもの）
+
+1. 脆弱性の検査をかける
+2. テストを増やす（DB に触れるテストが無いため、mongoose 9 の破壊的変更も単体テストでは見つからなかった）
+3. fork のコードを見て、取り入れる機能を選ぶ
+
+あわせて、Dependabot の security updates を有効にするか（今は無効で、`.github/dependabot.yml` も無い）を決める。
+
+## 使われかたについて分かっていること
+
+- 企業の研修・会議で使われているのはいどばたビジョンで、いどばた政策は使われていない。受ける理由は、試す敷居の低さと「みんなの声を集める」という共通の悩み（[[slack-idobata-2026-10-to-12]]）
+- 非同期に置いておくだけでは意見は集まらない。idobata-bot の試行でも、企業での経験でも同じだった。同期的に一斉に試す場（研修・ワークショップ）が最初の一歩になりやすい
+- 企業への導入では、機能より「国内の取引先が請求書で提供すること」と、導入の決裁の段階が先に要る
+
+## Open Questions
+
+- いどばた政策を GitHub なしで使える形にする（idobata-bot の方向）のと、本家のいどばた政策を保守するのを、どう並べるか
+- fork の作者に本家へ PR を出してもらうか、本家の側で取り込むか
+
+## Updates
+
+- 2026-12-21: 初回作成

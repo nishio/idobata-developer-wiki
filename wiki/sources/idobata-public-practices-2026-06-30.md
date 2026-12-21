@@ -1,0 +1,40 @@
+---
+title: "公開されているいどばたの利用例 2026-06-30"
+type: source
+summary: "公開 Web で確かめられる、いどばたの利用例の一覧（チームみらいのマニフェスト、東京都AI戦略いどばた会議、中央区みんなでアップデート会議、北見）と、利用の提案にとどまるもの（相模原市）。広聴AI 開発者Wiki の 2026-06-30 の公開 Web 調査から、いどばたに関わる行を抜き出した"
+last_checked: 2026-06-30
+sources:
+  - kouchou-ai-developer-wiki/sources/public-web-broadlistening-japan-use-cases-2026-06-30.md
+  - https://policy.team-mir.ai/policies/digital-democracy
+  - https://2025ai.takahiroanno.com/
+  - https://note.com/yukihoz/n/nce0d25fafd68
+  - https://idobata.yukihoz.tokyo/top
+  - https://kitami-kocho-ai-dd2030.pages.dev/portal
+  - https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/015/646/2026jikisagamiharashisougoukeikakusuishin.pdf
+---
+
+## Freshness
+
+広聴AI 開発者Wiki の [日本国内の公開事例の調査](https://nishio.github.io/kouchou-ai-developer-wiki/sources/public-web-broadlistening-japan-use-cases-2026-06-30)（2026-06-30 の公開 Web 検索）から、いどばたに関わるものだけを抜き出した。2026-12-21 時点で取り直してはいない。
+
+## 公開ページで確かめられる利用例
+
+| 利用例 | 確かめたもの | いどばたの使われかた |
+|---|---|---|
+| チームみらい マニフェスト策定 | 公式の [政策ページ](https://policy.team-mir.ai/policies/digital-democracy) | GitHub・いどばた・ブロードリスニングなどで政策を改善し、短期間に 1000 件を超える意見を集めた、と説明している。いどばた政策の最大の利用例 |
+| 東京都AI戦略いどばた会議 | [公開サイト](https://2025ai.takahiroanno.com/) | 東京都AI戦略会議向けの政策議論の場。いどばた熟議システム、X、YouTube などから意見を集め、AI も使って政策提言を作り直す |
+| 中央区みんなでアップデート会議 | 中央区議会議員の [note](https://note.com/yukihoz/n/nce0d25fafd68) と [公開サイト](https://idobata.yukihoz.tokyo/top) | 区民が中央区の課題を議論できる場として、議員個人が立てた。自治体の公式の事業ではない |
+| 北見デジタル民主主義2030 | [ポータル](https://kitami-kocho-ai-dd2030.pages.dev/portal) | 市民の声をアンケート・メール・SNS・広聴AI・いどばたAIで集めて可視化する、と説明している。地域のプロジェクトで、自治体の公式ではない |
+
+## 利用の提案にとどまるもの
+
+- 相模原市の意見募集の結果（[PDF](https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/015/646/2026jikisagamiharashisougoukeikakusuishin.pdf)）: 市民の意見の中で、広聴AI・いどばた・AI アバター・ブロードリスニングの試験導入が提案され、市の回答が付いている。実施した例ではない
+
+## 公開ページの無いもの
+
+- 企業の研修・社内会議での利用（いどばたビジョン）は Slack で報告されているが、公開ページは無い（[[slack-idobata-2026-10-to-12]]）
+- 学校の授業での利用は fork の repo から分かる（[[idobata-forks-observation-2026-12-20]]）
+
+## Updates
+
+- 2026-12-21: 初回作成

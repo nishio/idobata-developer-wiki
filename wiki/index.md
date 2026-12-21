@@ -1,0 +1,42 @@
+---
+title: いどばた開発者Wiki
+type: index
+summary: いどばた（digitaldemocracy2030/idobata）と、その周りの fork・派生を開発する人のための入口。
+---
+
+[いどばた](entities/idobata.md)は、AI と対話しながら意見を書いてもらい、集まった意見を整理する OSS です。この Wiki には、開発に参加する人が早く文脈をつかめるように、本家の現状、fork と派生、依存更新で踏んだ落とし穴をまとめています。
+
+## 目的から選ぶ
+
+- **いどばたが何かを知る**　[いどばた](entities/idobata.md)の 2 つのモジュール（ビジョンと政策）と、[公開されている利用例](sources/idobata-public-practices-2026-06-30.md)
+- **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（2026-12-21）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
+- **開発に参加する**　[つまずきやすい点](analyses/gotchas.md)を読んでから、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ
+- **fork や派生を知る**　[系譜の樹形図](sources/idobata-lineage-2026-12-20.md)と、[公開 fork の観測](sources/idobata-forks-observation-2026-12-20.md)
+
+## プロダクトと人
+
+- [idobata](entities/idobata.md) — 本家。いどばたビジョンといどばた政策
+- [idobata-bot](entities/idobata-bot.md) — kuboon の後継の試作。GitHub を使わずに文書へ意見を集める
+- [kuboon](entities/kuboon.md) — いどばたの PO
+- [dd2030](entities/dd2030.md) — いどばたを作るプロジェクト
+
+## 調べた記録
+
+- [idobata-and-idobata-bot-repos-2026-12-11](sources/idobata-and-idobata-bot-repos-2026-12-11.md) — 本家の 2 つのモジュールと idobata-bot の repo を読んだ記録
+- [idobata-forks-observation-2026-12-20](sources/idobata-forks-observation-2026-12-20.md) — 公開 fork 52 件の観測
+- [idobata-lineage-2026-12-20](sources/idobata-lineage-2026-12-20.md) — 初代から fork・派生までの樹形図
+- [slack-idobata-2026-10-to-12](sources/slack-idobata-2026-10-to-12.md) — Slack のいどばたのチャンネル（2026-10〜12）
+- [idobata-public-practices-2026-06-30](sources/idobata-public-practices-2026-06-30.md) — 公開されている利用例
+
+## 作業の記録と考察
+
+- [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状と次にやること
+- [idobata-dependabot-fix-2026-12-20](analyses/idobata-dependabot-fix-2026-12-20.md) — Dependabot の alert 246 件をまとめて解消した記録
+- [gotchas](analyses/gotchas.md) — つまずきやすい点の一覧
+
+## 関連する Wiki
+
+- [広聴AI 開発者Wiki](https://nishio.github.io/kouchou-ai-developer-wiki/) — 同じ団体の広聴AIの開発者向け。いどばたの記述は 2026-12-21 にこちらへ移した。広聴AIから見たいどばたの位置づけは[そちらのいどばたのページ](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)
+- [dd2030-wiki](https://github.com/digitaldemocracy2030/dd2030-wiki) — プロジェクト全体の記録
+
+作業の履歴は[直近 7 日](log.md)と[全件](log.txt)にあります。

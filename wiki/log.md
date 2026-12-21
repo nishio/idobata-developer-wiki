@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 00:59] analysis | PR 529〜532 が merge され、Advisory を 4 件公表した
+
+- nishio「mergeした」「Advosoryつくって」。4 件を作って公表した（GHSA-xgf9-96px-v96p・GHSA-m9mj-r35h-64cm・GHSA-p8gm-fmm7-r62w が High、GHSA-vpr4-pg8r-h2gw が Medium）。影響する範囲は各 PR の merge commit より前の main
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 00:59] analysis | いどばたの概要と入口に、2026-12-21〜22 の保守の結果を反映した
 
 - nishio「file back」

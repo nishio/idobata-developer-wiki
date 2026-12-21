@@ -42,7 +42,7 @@ sources:
 - nishio の判断で、Advisory の非公開の fork ではなく、CI の走る公開の PR で直した（公開の場で知られているので、早く直すほうを取った）。[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で 16 のルートに `protect, admin` を付け、全ルートを走査して参加者用として明示したもの以外の書き込みに検査が付いていることを確かめるテスト（`routes/routeAuth.test.js`）を足した。2026-12-21 15:40 UTC に merge（`342976d`）
 - Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)（High、CWE-306）を 2026-12-21 15:41 UTC に公表した。本文に、更新できない環境向けの回避策（リバースプロキシで参加者用以外の書き込みを絞る）を書いた
 - 修正の後、旧 UI（`/legacy`）の生成ボタン 3 つは 401 になる。今の画面からは呼んでいない
-- 残りの穴は、samboofficeota-hue の fork の `docs/セキュリティ対策_2026-10.md`（外部の監査で見つかった 9 件）と kasseika の Issue 135 を手がかりに、本家の main（`342976d`）に当てはまるかを確かめた。どれも公開の場で既知なので、公開の PR で直した（2026-12-22、どれも open。4 本を合わせても衝突せず、`npm run check` が通ることを確かめた）
+- 残りの穴は、samboofficeota-hue の fork の `docs/セキュリティ対策_2026-10.md`（外部の監査で見つかった 9 件）と kasseika の Issue 135 を手がかりに、本家の main（`342976d`）に当てはまるかを確かめた。どれも公開の場で既知なので、公開の PR で直した。4 本を合わせても衝突せず、`npm run check` が通ることを確かめた。2026-12-21 15:56〜15:57 UTC に nishio が 4 本とも merge し、Advisory を 4 件公表した: チャットの漏れ [GHSA-xgf9-96px-v96p](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-xgf9-96px-v96p)（High）、最初の管理者 [GHSA-m9mj-r35h-64cm](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-m9mj-r35h-64cm)（High）、プロフィール画像の XSS [GHSA-p8gm-fmm7-r62w](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-p8gm-fmm7-r62w)（High）、python-service [GHSA-vpr4-pg8r-h2gw](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-vpr4-pg8r-h2gw)（Medium）。どれも修正の commit、更新できない環境向けの回避策、先に直していた fork を書いた
 
 | 穴 | 本家での状態 | 直す PR |
 |---|---|---|
@@ -172,3 +172,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: 管理用の書き込み API に認証が無かったのを [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で直し、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) を公表した
 - 2026-12-22: PR 528（web.Dockerfile の node 24 化）が merge された
 - 2026-12-22: fork の監査の 9 件を本家に当てはめ、[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)・[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)・[PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531)・[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) を出した
+- 2026-12-22: PR 529〜532 が merge され、Advisory を 4 件公表した

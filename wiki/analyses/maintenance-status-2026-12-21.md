@@ -26,7 +26,7 @@ sources:
 - [Issue 512](https://github.com/digitaldemocracy2030/idobata/issues/512) 抽出された意見を公開する前に管理者が確認できるようにしたい（自治体の要望）
 - [Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) 「気になる」ボタンの活用
 - [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の pre フックが実質働いていない（依存更新の途中で見つけた既存の不具合）
-- [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）。[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（未 merge）。`npm start` が無い `build/server.js` を指していたのに加え、`NODE_ENV=production` のときだけ通る `app.get("*")` が Express 5 で起動時に落ちていた
+- [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）。[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge、Issue は close）。`npm start` が無い `build/server.js` を指していたのに加え、`NODE_ENV=production` のときだけ通る `app.get("*")` が Express 5 で起動時に落ちていた
 - [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
 - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）。直すのは nishio の判断で保留（2026-12-21）。kasseika のビジョンを入れる案（[[fork-backport-options-2026-12-21]]）が進めば、そちらで解ける
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
@@ -57,7 +57,7 @@ sources:
 
 ### repo-wide の 9 件の見直し（2026-12-21）
 
-repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。うち 399・507 は PR 520・521 の merge で close し、開いているのは 83 だけになった。83 の前提の Issue 515 は [PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（未 merge）
+repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。うち 399・507 は PR 520・521 の merge で close し、開いているのは 83 だけになった。83 の前提の Issue 515 は [PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge）
 
 | Issue | 今の main で分かったこと | 扱い |
 |---|---|---|
@@ -73,7 +73,7 @@ repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f67
 
 見直しの後の件数は policy-editor 58・vision 70・repo-wide 3（2026-12-21、GitHub の API で数えた）。vision が増えたのは、移した 3 件と、新しく立った Issue 517（policy-editor と両方）・518・519 の分。
 
-PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマンド、作業の約束（CLA への同意のチェックはコントリビュータ本人が付け、エージェントは付けない、など）と、[[gotchas]] から選んだつまずきやすい点を書いた。`.clinerules`（`xxxx/project/` に指示書を書いてから実装する、という当時の運用）は触らず、残すか消すかは PR で相談することにした（merge の時点では決めていない）。その後 nishio の判断で消すことにし、[PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) を出した（未 merge）。
+PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマンド、作業の約束（CLA への同意のチェックはコントリビュータ本人が付け、エージェントは付けない、など）と、[[gotchas]] から選んだつまずきやすい点を書いた。`.clinerules`（`xxxx/project/` に指示書を書いてから実装する、という当時の運用）は触らず、残すか消すかは PR で相談することにした（merge の時点では決めていない）。その後 nishio の判断で消すことにし、[PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) で消した（2026-12-21 merge）。
 
 ## 本家の PR の棚卸し（2026-12-21）
 
@@ -140,3 +140,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: PR 520（AGENTS.md・CLAUDE.md）と PR 521（SECURITY.md）が merge され、Issue 399・507 が close した
 - 2026-12-21: `.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した
 - 2026-12-21: いどばた政策の Issue 431 を、いどばたビジョンの Issue 524 として立て直した
+- 2026-12-21: PR 522（`.clinerules` の削除）と PR 523（Issue 515 の修正）が merge された

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 18:30] analysis | PR 522（`.clinerules` の削除）と PR 523（Issue 515 の修正）が merge された
+
+- nishio が merge した（どちらも 18:27）。Issue 515 は自動で close した。作業ブランチは消した
+- これで Issue 83（本番で動かす手順を docs に書く）の前提が整った
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-21 18:27] analysis | Issue 431 をいどばたビジョンの Issue 524 として立て直した
 
 - nishio「431建て直し」。いどばたビジョンの入力欄 2 か所（`ChatInput.tsx`・`ChatSheet.tsx`）が政策と同じく `isComposing` だけで判定しているので、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（bug・vision）を立て、431 にリンクをコメントした。431 は政策の Issue として残した（close は急がない方針のまま）

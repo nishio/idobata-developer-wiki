@@ -10,7 +10,7 @@ sources:
 
 ## Freshness
 
-2026-12-21 に [slack-logs](https://github.com/digitaldemocracy2030/slack-logs) の mirror を読んだ（直近 75 日分）。それより前の月は同じ repo の `raw/slack/<channel>/<YYYY-MM>.jsonl.gz` にある。
+2026-12-21 に [slack-logs](https://github.com/digitaldemocracy2030/slack-logs) の mirror を読んだ（直近 75 日分）。それより前の月は同じ repo の `raw/slack/<channel>/<YYYY-MM>.jsonl.gz` にあり、2025-03〜2026-10 は [[slack-idobata-2025-03-to-2026-10]] にまとめた。
 
 ## 1. いどばた戦略会議（2026-10-28）
 
@@ -61,3 +61,4 @@ sources:
 ## Updates
 
 - 2026-12-21: 初回作成
+- 2026-12-21: それより前の期間のページ [[slack-idobata-2025-03-to-2026-10]] へのリンクを足した

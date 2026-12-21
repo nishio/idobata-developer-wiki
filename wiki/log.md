@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 00:16] analysis | 本家の今のテストを読んで走らせた
+
+- nishio「現状のテストの状態を解説して」。本家 0a2758f のテストのファイルを読み、node 20 のコンテナで走らせた（47 件すべて通る）。ビジョンの本体（controllers・workers・画面）には 1 件も無く、backend の型検査は JavaScript を見ていない、使われていないテストの部品が 3 つある、と分かった。[[test-ci-plan-2026-12-22]] に「テストの中身」の節として書いた
+
 ## [2026-12-22 00:14] analysis | node 20 が EOL なので、本家を node 24 に上げる PR 525 を出した
 
 - nishio「両方」（node 24 の PR と、管理用 API の認可の確認）。認可の確認の結果は公開境界により wiki に書かない

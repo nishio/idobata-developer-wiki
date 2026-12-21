@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:27] analysis | 更新の案内を Slack でアナウンスした
+
+- nishio「Slackでアナウンスした」。運用している人向けの [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) のリンクを `#2_開発_いどばた` に貼った
+- あわせて、手順書の `docker compose exec` に `-T` を足す PR は出さなかった。Docker Compose v2 は出力をファイルに流すと端末を割り当てず、`-T` の有無で書き出しは同じだった（データが壊れるのは v1 の話）
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 01:22] analysis | 運用している人向けの更新の案内を Gist にまとめた
 
 - nishio「稼働した時期ごとに何が必要かをGistにまとめて、リンクをSlackに書くイメージ」。穴は 5 件とも 2025-04〜05 に入っていて、修正前の版すべてに当てはまるので、時期ごとに変わるのは更新のしかただった。境目は 2026-06-30 のディレクトリの再編

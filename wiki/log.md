@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:01] analysis | 最初の管理者の Advisory の重大度を Medium に直した
+
+- nishio「攻撃機会が狭いからHighではないのでは？」。影響を C:H/I:H/A:H にしていたのを、管理者にできることに合わせて C:L/I:H/A:L に直すと CVSS の基本値は 7.0（High の下限）。機会の狭さ（管理者を作るまでの間だけ）と、乗っ取りに気づけることは基本値に入らないので、ベクトルは削らず、重大度だけを Medium と明示し、理由を本文に書いた（GitHub では重大度を付けると CVSS のベクトルは外れる）
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 00:59] analysis | PR 529〜532 が merge され、Advisory を 4 件公表した
 
 - nishio「mergeした」「Advosoryつくって」。4 件を作って公表した（GHSA-xgf9-96px-v96p・GHSA-m9mj-r35h-64cm・GHSA-p8gm-fmm7-r62w が High、GHSA-vpr4-pg8r-h2gw が Medium）。影響する範囲は各 PR の merge commit より前の main

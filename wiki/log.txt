@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 01:01	analysis	最初の管理者の Advisory の重大度を Medium に直した
 2026-12-22 00:59	analysis	PR 529〜532 が merge され、Advisory を 4 件公表した
 2026-12-22 00:59	analysis	いどばたの概要と入口に、2026-12-21〜22 の保守の結果を反映した
 2026-12-22 00:57	analysis	fork の監査で見つかった穴を本家に当てはめ、PR 529〜532 を出した

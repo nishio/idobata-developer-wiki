@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 16:55	analysis	repo-wide の Issue 9 件を見直し、Issue 399・507 に PR を出した
 2026-12-21 16:55	analysis	手元で試した環境を止めて残し、再開のしかたを書いた
 2026-12-21 16:54	fix	「急がない」の意味を直した
 2026-12-21 16:52	decision	fork の取り込みは急がない

@@ -3,6 +3,14 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:55] analysis | repo-wide の Issue 9 件を見直し、Issue 399・507 に PR を出した
+
+- nishio「9件を詳細にみよう」「go」「file backと399, 507をやって」
+- repo-wide の 9 件を、本文・コメント・関連 PR と今の main のコードで確かめた。16・313・356 を close、20 を「参加者を識別し、意見や貢献を本人に紐づけられるようにする（ログインの方式を決める）」に書き直して 19・339 と一緒に vision へ、83 を「本番で動かす手順を docs に書く」に改題。DB に触れるテストを Issue 519 に立てた
+- 本家の repo で GitHub の非公開の脆弱性報告を有効にした。Issue 399 に PR 520（`AGENTS.md` と `CLAUDE.md`）、Issue 507 に PR 521（`SECURITY.md`）を出した。どちらも未 merge で、PR テンプレートの CLA のチェックは nishio が付ける
+- 件数は policy-editor 58・vision 70・repo-wide 3
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-21 16:55] analysis | 手元で試した環境を止めて残し、再開のしかたを書いた
 
 - nishio「止めて」「file back」

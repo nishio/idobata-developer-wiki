@@ -1,7 +1,7 @@
 ---
 title: "いどばた本家の保守の現状 2026-12-21"
 type: analysis
-summary: "2026-12-21 時点で誰が何を持っているか（本家の保守は nishio、後継の試作 idobata-bot は kuboon）、本家で開いている Issue、PR の棚卸し（open 0 件にした）、fork から本家に戻す価値が高そうな改良、次にやること"
+summary: "2026-12-21 時点で誰が何を持っているか（本家の保守は nishio、後継の試作 idobata-bot は kuboon）、本家で開いている Issue とラベルでの仕分け（policy-editor・vision・repo-wide）、repo-wide の見直し、PR の棚卸し（open 0 件にした）、fork から本家に戻す価値が高そうな改良、次にやること"
 sources:
   - slack-idobata-2026-10-to-12.md
   - idobata-dependabot-fix-2026-12-20.md
@@ -30,6 +30,7 @@ sources:
 - [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
 - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）。直すのは nishio の判断で保留（2026-12-21）。kasseika のビジョンを入れる案（[[fork-backport-options-2026-12-21]]）が進めば、そちらで解ける
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
+- [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) MongoDB に触れるテストを足し、mongoose などの破壊的変更を CI で見つけられるようにする（下の「repo-wide の 9 件の見直し」で、閉じた Issue 356 から立て直した）
 
 このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、いずれまとめて close するが、急がない（nishio、2026-12-21）。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
@@ -52,6 +53,26 @@ sources:
 - OGP（[Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19)）は、関連する PR が政策とビジョンの両方を触っていたので repo-wide。ログイン（[Issue 16](https://github.com/digitaldemocracy2030/idobata/issues/16)・[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)）は本文が空でどちらの話か決められず repo-wide
 - 音声入力（[Issue 406](https://github.com/digitaldemocracy2030/idobata/issues/406)）は本文からは決められなかったが、言葉づかいがビジョン寄りで、ビジョンに同じ要望の [Issue 222](https://github.com/digitaldemocracy2030/idobata/issues/222) があるので vision にし、222 との関係をコメントした
 - 中身の無いテスト用の [Issue 80](https://github.com/digitaldemocracy2030/idobata/issues/80) は close した
+
+### repo-wide の 9 件の見直し（2026-12-21）
+
+repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。
+
+| Issue | 今の main で分かったこと | 扱い |
+|---|---|---|
+| [Issue 16](https://github.com/digitaldemocracy2030/idobata/issues/16) メールでのログイン | 本文が空。Issue 20 と同じ目的 | 20 の重複として close |
+| [Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20) Google でのログイン | ビジョンの参加者は localStorage の UUID（`idobataUserId`）で識別しているだけ。ログインは管理者（メールとパスワード、JWT）だけ。fork は別々に解いている（kasseika はログイン必須のモード、KKA-KBS は OIDC、samboofficeota-hue は署名付きのトークン、[[idobata-forks-observation-2026-12-20]]） | 「参加者を識別し、意見や貢献を本人に紐づけられるようにする（ログインの方式を決める）」に書き直し、vision へ |
+| [Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19) OGP | 政策の `index.html` には OGP がある。ビジョンには無い | vision へ |
+| [Issue 339](https://github.com/digitaldemocracy2030/idobata/issues/339) アクセシビリティ | ビジョンの `index.html` が `lang="en"` のまま | vision へ。最初の一歩として `ja` にすることをコメント |
+| [Issue 83](https://github.com/digitaldemocracy2030/idobata/issues/83) クラウドで動かす仕組み | docs にあるのは手元の docker compose だけ。本番用の `production` ステージは起動しない（Issue 515） | 「本番で動かす手順を docs に書く」に絞って改題 |
+| [Issue 313](https://github.com/digitaldemocracy2030/idobata/issues/313) Issue のタイトルを Actions で整形 | Devin に Issue を渡していた 2025-05 の運用のための案 | close（not planned） |
+| [Issue 356](https://github.com/digitaldemocracy2030/idobata/issues/356) JSDoc とユニットテスト | テストの対象だった `policy-edit/mcp` は PR 502 で無くなった | close し、DB に触れるテストを [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) に立て直した |
+| [Issue 399](https://github.com/digitaldemocracy2030/idobata/issues/399) CLAUDE.md | AI 向けの指示は `.clinerules`（2025-06、Cline 向け、6 行）だけ | [PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) で `AGENTS.md` と `CLAUDE.md`（`@AGENTS.md` の 1 行）を出した |
+| [Issue 507](https://github.com/digitaldemocracy2030/idobata/issues/507) SECURITY.md | SECURITY.md も、GitHub の非公開の脆弱性報告も無かった | 非公開の脆弱性報告を有効にし、[PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521) で SECURITY.md を出した |
+
+見直しの後の件数は policy-editor 58・vision 70・repo-wide 3（2026-12-21、GitHub の API で数えた）。vision が増えたのは、移した 3 件と、新しく立った Issue 517（policy-editor と両方）・518・519 の分。
+
+PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマンド、作業の約束（CLA への同意のチェックはコントリビュータ本人が付け、エージェントは付けない、など）と、[[gotchas]] から選んだつまずきやすい点を書いた。`.clinerules`（`xxxx/project/` に指示書を書いてから実装する、という当時の運用）は触らず、残すか消すかは PR で相談することにした。
 
 ## 本家の PR の棚卸し（2026-12-21）
 
@@ -84,7 +105,7 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 ## 次にやること（nishio が 2026-12-20 に挙げたもの）
 
 1. 脆弱性の検査をかける
-2. テストを増やす（DB に触れるテストが無いため、mongoose 9 の破壊的変更も単体テストでは見つからなかった）
+2. テストを増やす（DB に触れるテストが無いため、mongoose 9 の破壊的変更も単体テストでは見つからなかった）。[Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) に立てた
 3. fork のコードを見て、取り入れる機能を選ぶ
    - 2026-12-21: 候補と戻し方を [[fork-backport-options-2026-12-21]] にまとめた。作者に意向を聞くこと（kasseika の作者にはビジョン全体を本家に入れる案、samboofficeota-hue の作者には認可などの監査対応）は、返事を待つことになるので後ろに回す。先に、本家の中だけで完結すること（本家での自前の修正、テスト、調査）を片付ける（nishio の「急がない」の意味。2026-12-21）
 
@@ -113,3 +134,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: fork の改良を戻す方法の検討（[[fork-backport-options-2026-12-21]]）へのリンクと、Issue 517 の修正を保留にしたことを書いた
 - 2026-12-21: fork の取り込みの次の一手（作者に意向を聞く）と、急がないという判断を書いた
 - 2026-12-21: 「急がない」を「後でよい」と書いていたのを、「他人のアクションが要るものより、一人で完結するものを先に片付ける」という意味に直した
+- 2026-12-21: repo-wide の 9 件を見直した（16・313・356 を close、20・19・339 を vision へ、83 を改題、Issue 519 を新設）。Issue 399・507 に PR 520・521 を出し、非公開の脆弱性報告を有効にした

@@ -80,7 +80,7 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 どれも本家の中だけで完結する（他の人の返事を待たない）。
 
 1. **CI の土台と「通った」が空の解消**: Node の版を固定する。これは [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)（2026-12-21 merge）で済んだ。Dockerfile・compose・CI がすべて Node 24（npm 11）に揃った。それまで CI は版を指定しておらず runner の Node 24 で、Docker は EOL の Node 20 だった。Node の公式のスケジュールでは、2026-12 の Active LTS は 26（2026-10-28 から、2029-04-30 まで）、24 は Maintenance LTS（2028-04-30 まで）。26 に上げるかは、kasseika のビジョンを入れる案（kasseika は Node 22）と合わせて決める。テストの無い workspace が黙って通らないよう `--passWithNoTests` を外す（外すとテストの無い workspace が落ちるので、2 と同時に入れるか、テストを置くまで対象から外すことを明示する）。backend の型検査を、JavaScript も見るようにするか、見ていないことを明示するかを決める。main への merge の前に check を必須にする（branch protection）
-2. **核に届く土台（API のテスト）**: CI で MongoDB を立て、LLM は `mockLlmService` で差し替えて、主要な API を本物の Express と MongoDB を通して外から叩く。テーマの作成、チャット、抽出、重要論点の生成。上の「壊れたら困るもの」は拒否の側も書く（他の参加者のスレッドは読めない・書けない、管理者でなければ拒否される）。[Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) もこれで満たす
+2. **核に届く土台（API のテスト）**: CI で MongoDB を立て、LLM は偽の実装（実際には `tests/integration/fakeLlm.js` を新しく書き、使われていなかった `mockLlmService` は消した）で差し替えて、主要な API を本物の Express と MongoDB を通して外から叩く。テーマの作成、チャット、抽出、重要論点の生成。上の「壊れたら困るもの」は拒否の側も書く（他の参加者のスレッドは読めない・書けない、管理者でなければ拒否される）。[Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) もこれで満たす
 3. **変異を当てる**: 2 の土台に mutation test を当てる（JavaScript なら Stryker）。汎用の変異に加えて、恐れる壊れ方の変異を手で数個足す（認可の判定を「常に許可」にする、持ち主の確認を消す、テーマの状態の絞り込みを外す）。生き残った変異の集まる所に、テストを足す
 4. **起動の確認**: CI で Docker のイメージをビルドし、ビジョンのサービス（`frontend idea-backend mongo admin`）を compose で起動して応答を見る
 5. **画面を通した確認**: [[local-trial-2026-12-21]] の流れを、LLM を差し替えて Playwright で自動化する
@@ -105,6 +105,18 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - **残った変異が等価なことがある**。`authMiddleware` の `if (!user)` を外しても次の行で例外になって同じ 401 が返る。生き残りの数だけを見ず、1 つずつ振る舞いが変わるかを確かめる
 - `mongodb-memory-server`（無印）は install のときに mongod をダウンロードする。backend の Dockerfile は dev の依存も入れるので、イメージのビルドでダウンロードが走らないよう `-core` を使った
 
+## 次にやること（2026-12-22 時点）
+
+1〜3 は main に入った。残りは次のとおり。どれも本家の中だけで完結する。
+
+- **案の 1 で後回しにしたもの**: テストが中身を持ったので、今なら意味がある
+  - branch protection（main への merge の前に `check` を必須にする）。nishio の判断が要る（全員に効き、main への直接の push もできなくなる）
+  - `--passWithNoTests` を、テストのある workspace から外す
+  - backend の `checkJs`。古い `.ts` を消したので、有効にすると型エラーは 24 件まで減る見込み（2026-12-22 の手元の計測。PR 533 の前）。ただし過去の不具合の形は型で捕まらないものが多く、TypeScript に移す案と重なるので優先度は低い
+- **Stryker で残ったもの**: 対象のファイルで、どのテストも届かない変異が 699 個（`getThreadByUserAndQuestion` など、まだ叩いていない API）。生き残った変異の多くは LLM へのプロンプトの組み立てで、偽の LLM はプロンプトを見ないので捕まらない。「仕様が決まっていない」領域なので、AI に落ちる例を出させて作者が裁く形が要る
+- **案の 4〜6**: 起動の確認（CI で compose を起動）、画面を通した確認（Playwright）、既定のモデルの提供終了の検知
+- **Issue 514 を直す**: 結合テストが今の誤った振る舞いを期待値にしているので、直すときは期待を反転する
+
 ## Open Questions
 
 - API のテストで MongoDB をどう立てるか（CI の service container か、mongodb-memory-server か）
@@ -120,3 +132,4 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - 2026-12-22: 「進み具合」の節を足した（案の 2 を PR 533 で出した）
 - 2026-12-22: 「進み具合」に案の 3（Stryker、PR 536）と、見つけた不具合を書いた
 - 2026-12-22: title の重複で 500 になる不具合を PR 536 で直したことを書いた
+- 2026-12-22: 「次にやること」の節を足した（1〜3 が main に入った後の残り）

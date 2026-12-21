@@ -30,7 +30,7 @@ sources:
 - [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
 - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）。直すのは nishio の判断で保留（2026-12-21）。kasseika のビジョンを入れる案（[[fork-backport-options-2026-12-21]]）が進めば、そちらで解ける
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
-- [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) MongoDB に触れるテストを足し、mongoose などの破壊的変更を CI で見つけられるようにする（下の「repo-wide の 9 件の見直し」で、閉じた Issue 356 から立て直した）
+- [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) MongoDB に触れるテストを足し、mongoose などの破壊的変更を CI で見つけられるようにする（下の「repo-wide の 9 件の見直し」で、閉じた Issue 356 から立て直した）。2026-12-22 に [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533) で閉じた（[[test-ci-plan-2026-12-22]]）
 - [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) いどばたビジョンのチャット入力で、Mac の Safari だと日本語の変換を確定する Enter で送信される（とコードから判断した）。いどばた政策の [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) と同じ判定がビジョンの入力欄 2 か所にあったので、vision ラベルで立て直した（[[policy-editor-issues-lessons]]）。431 は政策の Issue として残し、524 へのリンクをコメントした
 - [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) Node.js を 20 から 24 に上げる（node 20 は 2026-04-30 に EOL）。Dockerfile・compose・CI・lockfile・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた（2026-12-22 に出した。open）
 
@@ -176,6 +176,7 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 1. 脆弱性の検査をかける
 2. テストを増やす（DB に触れるテストが無いため、mongoose 9 の破壊的変更も単体テストでは見つからなかった）。[Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) に立てた
    - 2026-12-22: 大きな変更（kasseika のビジョンを入れる、TypeScript に移す）の前に、テストと CI を固める（nishio）。順番の案は [[test-ci-plan-2026-12-22]]。中身を置き換えても使える、API と画面を外から叩くテストを先に書く
+   - 2026-12-22: 結合テスト（[PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533)）と、Stryker で見つかった穴のテスト・`npm run test:mutation`・title の重複で 500 になる不具合の修正（[PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537)）が main に入った。ビジョンの backend のテストは 142 件
 3. fork のコードを見て、取り入れる機能を選ぶ
    - 2026-12-21: 候補と戻し方を [[fork-backport-options-2026-12-21]] にまとめた。作者に意向を聞くこと（kasseika の作者にはビジョン全体を本家に入れる案、samboofficeota-hue の作者には認可などの監査対応）は、返事を待つことになるので後ろに回す。先に、本家の中だけで完結すること（本家での自前の修正、テスト、調査）を片付ける（nishio の「急がない」の意味。2026-12-21）
 - 2026-12-22: 一日で大きな変更（PR 525〜534、Advisory 5 件）を入れたので、コミュニティが受け止める時間を置き、緊急でない細かいもの（下の 4、helmet、socket の購読の本人確認、Issue 518・524）はしばらくたってから進める（nishio）。外から悪用できる既知の穴は残っていない
@@ -237,3 +238,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: 細かいものはしばらく間を置く、という判断を書いた
 - 2026-12-22: 「セキュリティの修正と Security Advisory」の節から、経緯の節と更新の案内の Gist へリンクした
 - 2026-12-22: 「次にやること」の頭に、2026-12-22 時点の整理（急ぐもの、設計の順番、小さく直せるもの、確かめること、決めること、返事待ち）を足した
+- 2026-12-22: Issue 519 が PR 533 で閉じたことと、PR 537 で入ったものを書いた

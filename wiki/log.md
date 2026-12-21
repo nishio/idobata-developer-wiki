@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:20] update | テストと CI の計画の残りと、Issue 519 が閉じたことを書いた
+
+- nishio「file back」。[[test-ci-plan-2026-12-22]] に「次にやること」（後回しにした branch protection・`--passWithNoTests`・`checkJs`、Stryker の残り、案の 4〜6、Issue 514）を書き、案の 2 の `mockLlmService` の記述を直した。[[maintenance-status-2026-12-21]] に Issue 519 が PR 533 で閉じたことと、PR 537 で入ったものを書いた
+
 ## [2026-12-22 02:19] cleanup | PR 537 が merge されたので、作業ブランチを消した
 
 - nishio「削除して」。PR 537 は merge 済みだった。本家の test/db-integration・test/mutation・fix/land-536 の中身がすべて main に入っていることを確かめてから、GitHub と手元の両方で消した。[[test-ci-plan-2026-12-22]] と [[gotchas]] の「merge 待ち」を直した

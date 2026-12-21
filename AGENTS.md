@@ -50,7 +50,7 @@ idobata-developer-wiki/
 
 - Dependabot alert の具体的な脆弱性の中身（advisory・重大度の内訳）は書かない。対応した PR・Issue・優先度の判断だけを残す
 - デプロイの詳細（実環境の URL、resource 名、ログ、secret / access の周辺）は書かない
-- 非公開の場（社内のスレッド、非公開の repo、DM）で知ったことは書かない。Slack は dd2030 の公開ログ（[digitaldemocracy2030/slack-logs](https://github.com/digitaldemocracy2030/slack-logs)）にあるものだけを使い、私的な発言・雑談は持ち込まない
+- 非公開の場（社内のスレッド、非公開の repo、DM）で知ったことは書かない。Slack は dd2030 の公開ログ（[digitaldemocracy2030/slack-logs](https://github.com/digitaldemocracy2030/slack-logs)）にあるものだけを使い、私的な発言・雑談は持ち込まない。公開の Slack に貼られたリンクから辿れる Google Docs・Slides（定例の議事録など）は公開の出典として使ってよい。ただし中身にもこの節の他のルール（実環境や会議の URL、secret の周辺、私的な発言）を当てる
 - 公開前の記事・資料の中身は、公開されるまで書かない
 - 検査: `scripts/check_public_boundary.py`。push 前の hook で走らせる（`git config core.hooksPath scripts/hooks`）。語そのものが秘密のものは gitignored の `raw/boundary/denylist.tsv` に書く（形式はスクリプトの冒頭）
 

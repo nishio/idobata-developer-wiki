@@ -2,3 +2,8 @@ idobata-developer-wiki の raw/ は gitignored（この init.txt だけ例外）
 手元で揃えるもの:
 - work/idobata/ に https://github.com/digitaldemocracy2030/idobata を clone（コードの一次参照）
 - Slack の公開ログは https://github.com/digitaldemocracy2030/slack-logs（mirror/ が直近 75 日、raw/ が月ごと）
+- Slack に貼られた Google Docs（公開扱い。AGENTS.md の公開境界の節）は raw/gdocs/ に txt で置く:
+  curl -sL -o raw/gdocs/doc_<ID>.txt "https://docs.google.com/document/d/<ID>/export?format=txt"
+  書き出しには全タブが入る。ID の一覧は slack-logs の書き出しから docs.google.com/document/d/ を grep して作る
+  主なもの: いどばた開発会議の議事録 1cK5i3ATo1OXsy-oicllY6-YlI-q0AJVtqQW7a71V-AU（2025-04〜11 の各回と、ヒアリングなどのタブ）
+  2026-12-21 時点で 1fhCwGevmZf6nRyV95HTCMsS29BJ4qgJrGGhdr3cGZeA は 401（リンクの共有が無い）

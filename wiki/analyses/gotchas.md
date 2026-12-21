@@ -1,10 +1,11 @@
 ---
 title: "いどばたの開発でつまずきやすい点"
 type: analysis
-summary: "いどばた本家の開発・依存更新で踏んだ、非自明な落とし穴の一覧。mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、vision/frontend の自前の lockfile。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、出力への他言語の混入）"
+summary: "いどばた本家の開発・依存更新で踏んだ、非自明な落とし穴の一覧。mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、vision/frontend の自前の lockfile。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
 sources:
   - idobata-dependabot-fix-2026-12-20.md
   - slack-idobata-2025-03-to-2026-10.md
+  - idobata-dev-meeting-minutes.md
 ---
 
 # いどばたの開発でつまずきやすい点
@@ -42,7 +43,7 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 ## Slack で報告されてきた落とし穴
 
-ここから下は [[slack-idobata-2025-03-to-2026-10]] で利用者や開発者が報告したもの。今の main（7035ffa）でコードに同じ形が残っていることは確かめたが、再現はしていない。
+ここから下は [[slack-idobata-2025-03-to-2026-10]] と [[idobata-dev-meeting-minutes]] で利用者や開発者が報告したもの。今の main（7035ffa）でコードに同じ形が残っていることは確かめたが、再現はしていない。
 
 ### いどばたビジョンだけ使いたいのに、いどばた政策の準備までしてしまう
 
@@ -54,11 +55,19 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 ### チャットのメッセージの種類を `instanceof` で見分けている
 
-フロントは `UserMessage` などのクラスで発言の種類を表し、表示を `instanceof UserMessage` で分けている。API から取った値を `as Message[]` でキャストするだけの箇所（`vision/frontend/src/components/AppLayout.tsx`）では、クラスのインスタンスにならないので、利用者の発言が AI の側に表示される。立憲民主党向けのクラウドで起き、手元では起きなかった（2025-08）。nishio は「role の値で分けていれば起きなかった」とした。
+フロントは `UserMessage` などのクラスで発言の種類を表し、表示を `instanceof UserMessage` で分けている。API から取った値を `as Message[]` でキャストするだけの箇所（`vision/frontend/src/components/AppLayout.tsx`）では、クラスのインスタンスにならないので、利用者の発言が AI の側に表示される。立憲民主党向けのクラウドで起き、手元では起きなかった（2025-08）。nishio は「role の値で分けていれば起きなかった」とした。議事録では、本番ビルドで JS が minify されるとこの形で壊れうる、と見ている（[[idobata-dev-meeting-minutes]]、2025-08-20）。
 
 ### 管理画面で作ったテーマが一覧に出ない
 
-2025-10 と 2025-12 に、複数の人が同じところで詰まった。kasseika の fork が「非アクティブなテーマ」まわりを直している（[[idobata-forks-observation-2026-12-20]]）。
+2025-10 と 2025-12 に、複数の人が同じところで詰まった。議事録には、テーマのアクティブ／非アクティブの表示がおかしく、非アクティブにすると管理画面からも消える、という報告もある（2025-10-16、別の環境でも再現したらしい）。kasseika の fork が「非アクティブなテーマ」まわりを直している（[[idobata-forks-observation-2026-12-20]]）。
+
+### compose はフロントを vite の開発サーバで動かす
+
+`docker-compose.yml` のフロントと管理画面は `npm run dev`（vite の開発サーバ）で起動する。2025 年に dd2030 のデモをこの形で本番に出していたところ、定期的に落ちた（WebSocket の `RangeError: Invalid WebSocket frame: RSV1 must be clear` でプロセスが終わり、502 になる）。議事録では「フロントを静的にホストすれば直る見込み」とされた一方で、2025-10-16 には「静的ビルドしてホストすると動かない」という報告もあり、どちらも原因は確かめられていない（[[idobata-dev-meeting-minutes]]）。本番に出すなら、静的ビルドで動くことを先に確かめる。
+
+### いどばた政策は GitHub の応答をそのまま待つ
+
+提案を GitHub に直接書き込むので、差分が大きいと 502、GitHub 側が 504 を返すと提案が消える（チームみらいでの運用、2025-06〜07）。API の rate limit にも当たる。直すなら、提案をいったん自前の DB に保存してから GitHub に送る形にする（[[idobata-dev-meeting-minutes]] の 7/23 の振り返り）。
 
 ### LLM の出力に日本語以外が混ざる
 
@@ -72,3 +81,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 
 - 2026-12-21: 初回作成
 - 2026-12-21: Slack で報告されてきた落とし穴を足した（[[slack-idobata-2025-03-to-2026-10]]）
+- 2026-12-21: 議事録から、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、minify、非アクティブなテーマが管理画面から消える件を足した（[[idobata-dev-meeting-minutes]]）

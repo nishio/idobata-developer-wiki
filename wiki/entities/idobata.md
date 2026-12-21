@@ -10,6 +10,8 @@ sources:
   - idobata-dependabot-fix-2026-12-20.md
   - slack-idobata-2026-10-to-12.md
   - slack-idobata-2025-03-to-2026-10.md
+  - idobata-dev-meeting-minutes.md
+  - idobata-related-gdocs-2025-2026.md
   - kouchou-ai-developer-wiki/sources/meeting-cartographer-idobata-boundary-2026-06-30.md
 ---
 
@@ -28,12 +30,12 @@ sources:
 
 ## 経緯
 
-詳しくは [[slack-idobata-2025-03-to-2026-10]]（2025-03〜2026-10）と [[slack-idobata-2026-10-to-12]]（それ以降）。
+詳しくは [[slack-idobata-2025-03-to-2026-10]]（2025-03〜2026-10）と [[slack-idobata-2026-10-to-12]]（それ以降）。決定の細部は定例の議事録 [[idobata-dev-meeting-minutes]] と、その他の Docs [[idobata-related-gdocs-2025-2026]] にある。
 
 - **2025-03** 初代。Discourse の熟議を AI エージェントで支える 4 repo（idobata-analyst など）
 - **2025-04** 作り直し。意見を「課題」と「解決策」に分けて重要論点で束ねる試作（ぶるーも）と、AI と話して文書に PR を作る試作を、1 つの repo にまとめた。バックエンドは統合しない、認証を外部の SaaS に頼らない、と決めた
 - **2025-05** Devin を中心にした急速な開発（セルフマージを認めた）。5-17 にチームみらいで実運用が始まった
-- **2025-07〜08** 参院選 2025 でいどばた政策に約 8000 人が提案。GitHub に PR を作る形の限界（大量の PR をさばけない、データを機械で処理しにくい、提案した人に何も返らない）がはっきりした。8-16 に新 UI を main に入れた
+- **2025-07〜08** 参院選 2025 でいどばた政策に約 8000 人が提案（約 9,000 件。254 件が政策に取り込まれた。[[idobata-dev-meeting-minutes]]）。GitHub に PR を作る形の限界（大量の PR をさばけない、データを機械で処理しにくい、提案した人に何も返らない）がはっきりした。8-16 に新 UI を main に入れた
 - **2025-10〜11** 方向を「いどばた政策を汎用にして広げる」と「現場から新しいプロダクトを作る」に絞った。週 1 回の定例を廃止し、PM はぶるーもから [[kuboon]] に移った。dd2030 としてはいどばたビジョンの保守を続けない、という認識だった
 - **2026** 新しい試作（[[idobata-bot]]）は進まず、既存版を自分で立ち上げて使う人（企業、自治体、議員）が増えた。「既存版の保守が浮いている」状態が続き、2026-12 に nishio が保守を引き受けた
 
@@ -55,3 +57,4 @@ sources:
 
 - 2026-12-21: このページを idobata-developer-wiki に作った。広聴AI 開発者Wiki の [idobata](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)（2026-05-17 作成）から、いどばた自体の記述を移した
 - 2026-12-21: 「経緯」の節を足した（[[slack-idobata-2025-03-to-2026-10]]）
+- 2026-12-21: 議事録の数字（約 9,000 件、254 件が採用）と、議事録・Docs のページへのリンクを足した

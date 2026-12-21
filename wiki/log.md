@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:38] analysis | AI のチャットと管理者のログインに回数制限を付ける PR 534 を出した
+
+- nishio「go」（残りの穴のうち回数制限）。[PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534): express-rate-limit 8。チャットは「IP と userId の組」と「IP」の 2 段（研修・授業では同じ IP から大勢来るので、kasseika の「IP × userId」に倣った）。ログインは失敗だけを数える。どの値も環境変数で変えられる
+- 設計の要は利用者の IP の取り方だった。backend は `trust proxy` を設定しておらず、nginx の後ろでは全員が同じ IP になる。無条件に `X-Forwarded-For` を信じると、直接さらした構成で偽の IP を名乗れる。`TRUST_PROXY` を足して既定は信じず、本番用の compose では 1 にした。nginx を通して確かめた
+- 別のセッションの結合テスト（PR 533）も含めて通った。vitest の globalSetup が MongoDB を起動するので、node:24-slim（libcurl が無い）ではなく node:24 で走らせる必要があった
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 01:37] concept | 参加者の識別の方式を、fork・派生のコードを読んで比べた
 
 - nishio「参加者の識別の方法について、いろいろなfork/derivedではどのようにしているのか」「ユーザのハードルを下げたいケースと、ユーザが社員などであることを保証したい(SSOなど)のケースとがある、ユーザからの見え方も考慮して」

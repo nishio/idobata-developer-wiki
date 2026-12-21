@@ -25,7 +25,7 @@ nishio「大幅な変更をする前にテストや CI をしっかりさせた�
 
 ## テストの中身（2026-12-22 に読んで走らせた）
 
-本家 0a2758f を `git archive` で `work/` の外に出し、node 20 のコンテナで `npm ci` と `npm run test`・`typecheck`・Biome を走らせた。すべて通った（5 つの workspace で 47 件）。
+本家 0a2758f を `git archive` で `work/` の外に出し、node 20 のコンテナ（このときの本家の Docker の版。PR 525 の後は 24）で `npm ci` と `npm run test`・`typecheck`・Biome を走らせた。すべて通った（5 つの workspace で 47 件）。
 
 | workspace | テスト | 何を確かめているか |
 |---|---|---|
@@ -79,7 +79,7 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 
 どれも本家の中だけで完結する（他の人の返事を待たない）。
 
-1. **CI の土台と「通った」が空の解消**: Node を 20 に固定する（Docker と lockfile の形式に合わせる。[[gotchas]]）。テストの無い workspace が黙って通らないよう `--passWithNoTests` を外す（外すとテストの無い workspace が落ちるので、2 と同時に入れるか、テストを置くまで対象から外すことを明示する）。backend の型検査を、JavaScript も見るようにするか、見ていないことを明示するかを決める。main への merge の前に check を必須にする（branch protection）
+1. **CI の土台と「通った」が空の解消**: Node の版を固定する。これは [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)（2026-12-21 merge）で済んだ。Dockerfile・compose・CI がすべて Node 24（npm 11）に揃った。それまで CI は版を指定しておらず runner の Node 24 で、Docker は EOL の Node 20 だった。Node の公式のスケジュールでは、2026-12 の Active LTS は 26（2026-10-28 から、2029-04-30 まで）、24 は Maintenance LTS（2028-04-30 まで）。26 に上げるかは、kasseika のビジョンを入れる案（kasseika は Node 22）と合わせて決める。テストの無い workspace が黙って通らないよう `--passWithNoTests` を外す（外すとテストの無い workspace が落ちるので、2 と同時に入れるか、テストを置くまで対象から外すことを明示する）。backend の型検査を、JavaScript も見るようにするか、見ていないことを明示するかを決める。main への merge の前に check を必須にする（branch protection）
 2. **核に届く土台（API のテスト）**: CI で MongoDB を立て、LLM は `mockLlmService` で差し替えて、主要な API を本物の Express と MongoDB を通して外から叩く。テーマの作成、チャット、抽出、重要論点の生成。上の「壊れたら困るもの」は拒否の側も書く（他の参加者のスレッドは読めない・書けない、管理者でなければ拒否される）。[Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) もこれで満たす
 3. **変異を当てる**: 2 の土台に mutation test を当てる（JavaScript なら Stryker）。汎用の変異に加えて、恐れる壊れ方の変異を手で数個足す（認可の判定を「常に許可」にする、持ち主の確認を消す、テーマの状態の絞り込みを外す）。生き残った変異の集まる所に、テストを足す
 4. **起動の確認**: CI で Docker のイメージをビルドし、ビジョンのサービス（`frontend idea-backend mongo admin`）を compose で起動して応答を見る
@@ -99,3 +99,4 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - 2026-12-22: 初回作成
 - 2026-12-22: 「テストの中身」の節を足した（テストのファイルを読み、node 20 のコンテナで走らせた）
 - 2026-12-22: etude-verification の「自分のプロジェクトで何から始めるか」を読み、「今の状態をどう言うか」「枠組み」「何が壊れたら困るか」の節を足し、順番の案に「通った」が空の解消、拒否の側のテスト、変異を当てる段を入れた（nishio「go」）
+- 2026-12-22: 「Node を 20 に固定する」を直した。Node 20 は 2026-04-30 に EOL で、本家は PR 525 で 24 に揃った。Active LTS は 26（nishio の指摘で Node の公式のスケジュールを確かめた）

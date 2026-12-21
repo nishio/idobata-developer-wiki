@@ -108,7 +108,7 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 - **最小寄与人数 k と、ログイン必須のモード**: テーマごとの設定で、既定では効かない。本家に入れても、使わない人は困らないはず
 - **本番の構成**: Caddy と Cloudflare の DNS による証明書、VPS への CD、承認制の本番反映。これは kasseika の運用の作りなので、本家では「構成の例」として置くか、外すか
 - **python-service**: 埋め込みの扱いが変わっている（モデルごとにコレクションを分ける）
-- **Node の版**: kasseika は Node 22。本家の CI と Docker は Node 20
+- **Node の版**: kasseika は Node 22（Maintenance LTS、2027-04-30 まで）。本家は [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で Node 24 に揃った。2026-12 の Active LTS は 26
 
 ### 進め方の案
 
@@ -129,3 +129,4 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 - 2026-12-21: 「kasseika 以外の fork」の節を足した（nishio「kasseika 以外の fork は検討した？」）
 - 2026-12-22: 本家の backend を将来は TypeScript にしたいという方向（nishio）と、それが B とどう関わるかを「見立て」に書いた
 - 2026-12-22: 認可の修正のうち管理用の書き込み API の分は、本家で [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) として直した
+- 2026-12-22: Node の版の記述を直した（本家は PR 525 で 24、Active LTS は 26）

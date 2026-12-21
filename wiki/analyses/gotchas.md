@@ -53,6 +53,10 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 いどばたビジョンの backend は、ルートごとに `protect, admin` を付ける作り（router 全体には掛けない。埋め込みのルーターは他のルーターと同じパスに mount されているので、`router.use` で掛けると無関係のリクエストまで 401 になる）。付け忘れが 2025-04 から約 1 年 8 か月残っていた（[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527)、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)）。今は `vision/idea-discussion/backend/routes/routeAuth.test.js` が全ルートを走査するので、付け忘れると `npm run check` が落ちる。参加者が使う書き込みなら、同じテストの `publicWrites` に足す
 
+## 2026-06-30 より前の版から更新すると、プロフィール画像が表示されなくなる
+
+[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501) で `idea-discussion/` が `vision/idea-discussion/` に移った。開発用の compose は backend のディレクトリをそのままマウントしていて、プロフィール画像は git に入らない `idea-discussion/backend/uploads/` に置かれている。データベースの `users.profileImagePath` にはコンテナの中の絶対パス（`/app/idea-discussion/backend/uploads/...`）が入り、URL は今のディレクトリからの相対パスで作る。そのため更新すると、画像のファイルは古い場所に取り残され、URL は `../../../idea-discussion/...` の形に壊れる。MongoDB のボリューム（`mongo_data`）とコンテナ名は変わらないので、ほかのデータはそのまま使える。直すには、画像を `vision/idea-discussion/backend/uploads/` に移し（コンテナが root で作ったので sudo が要る）、`profileImagePath` の `/app/idea-discussion/` を `/app/vision/idea-discussion/` に書き換える。2026-06-23 の版（`7be7549`）で画像を上げてから main に更新して、壊れることと、この手順で直ることを確かめた（2026-12-22）。開発用の compose で backend の `node_modules` を覆う名前の無いボリュームは、依存が root の `node_modules` に入るので、更新しても古い依存は残らない（同じ日に確かめた）
+
 ## 2026-06-30 より前の PR は、パスが今の main と違う
 
 [PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501)（2026-06-30）で、`frontend/`・`idea-discussion/`・`policy-edit/` などをトップレベルの `vision/` と `policy/` の下に移した。続く [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502) で `policy-edit/mcp/` は無くなった。これより前に出た PR や fork の差分は、古いパスのまま書かれている。
@@ -141,3 +145,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-22: 静的ビルドと nginx の形で動いたこと（PR 526）と、`VITE_API_BASE_URL`・`API_BASE_URL` の注意を足した
 - 2026-12-22: 「書き込みのルートを足すときは認証を付ける」を足した
 - 2026-12-22: 「結合テストを書くとき」の節を足した（PR 533）
+- 2026-12-22: 「2026-06-30 より前の版から更新すると、プロフィール画像が表示されなくなる」を足した

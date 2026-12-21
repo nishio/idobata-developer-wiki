@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 01:22] analysis | 運用している人向けの更新の案内を Gist にまとめた
+
+- nishio「稼働した時期ごとに何が必要かをGistにまとめて、リンクをSlackに書くイメージ」。穴は 5 件とも 2025-04〜05 に入っていて、修正前の版すべてに当てはまるので、時期ごとに変わるのは更新のしかただった。境目は 2026-06-30 のディレクトリの再編
+- 2 つを実際に試した。名前の無いボリュームが古い `node_modules` を残す心配は外れた。再編より前の版から更新するとプロフィール画像が壊れることは当たっていて、直す手順も確かめた（[[gotchas]]）
+- [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)（シークレット）: 版の見分け方、共通の手順（書き出し、更新、`.env` の `LLM_MODEL` 3 つ・`PYTHON_SERVICE_API_KEY`・`ADMIN_BOOTSTRAP_TOKEN`、作り直し）、再編より前の版の画像の直し方、被害の確かめ方、fork の人へ、更新できないときの回避策
+- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]
+
 ## [2026-12-22 01:15] work | 本家に結合テストを足す PR 533 を出した
 
 - nishio「go」（案の 2）。本家に [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533) を出した（merge は nishio の判断）。server.js から app.js を切り出し、本物の Express と MongoDB を通す結合テスト 20 件を足した。Issue 519 を閉じる。手で入れた 3 つの変異はどれも結合テストが落ちた。CI は通っている

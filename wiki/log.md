@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 18:27] analysis | Issue 431 をいどばたビジョンの Issue 524 として立て直した
+
+- nishio「431建て直し」。いどばたビジョンの入力欄 2 か所（`ChatInput.tsx`・`ChatSheet.tsx`）が政策と同じく `isComposing` だけで判定しているので、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（bug・vision）を立て、431 にリンクをコメントした。431 は政策の Issue として残した（close は急がない方針のまま）
+- nishio「node 20, EOLは？」。node 20 は 2026-04-30 に EOL。CI は版の指定が無く node 24 で動き、Dockerfile と compose は node 20。[[idobata-repo-docs-2026-12-21]] の Open Questions に書いた
+- 更新: [[policy-editor-issues-lessons]]、[[maintenance-status-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]
+
 ## [2026-12-21 18:16] analysis | コード構造・concepts・entities を書き、Open Questions を 5 つ確かめた
 
 - nishio「情報のたりてないところはある？」への答え（コード構造が無い、concepts/ が無い、よく出る人・組織のページが無い、一人で確かめられる Open Questions）を受けて、「コード構造調べて書いて」「concepts作るべき」「entity作るべき」「2:確かめて」「dynamic workflow でやって」。9 エージェントのワークフローで並行して書き、最後に 1 エージェントが主な主張約 110 件をコードと突き合わせて 13 件を直した

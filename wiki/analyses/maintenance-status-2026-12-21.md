@@ -31,6 +31,7 @@ sources:
 - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）。直すのは nishio の判断で保留（2026-12-21）。kasseika のビジョンを入れる案（[[fork-backport-options-2026-12-21]]）が進めば、そちらで解ける
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
 - [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) MongoDB に触れるテストを足し、mongoose などの破壊的変更を CI で見つけられるようにする（下の「repo-wide の 9 件の見直し」で、閉じた Issue 356 から立て直した）
+- [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) いどばたビジョンのチャット入力で、Mac の Safari だと日本語の変換を確定する Enter で送信される（とコードから判断した）。いどばた政策の [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) と同じ判定がビジョンの入力欄 2 か所にあったので、vision ラベルで立て直した（[[policy-editor-issues-lessons]]）。431 は政策の Issue として残し、524 へのリンクをコメントした
 
 このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、いずれまとめて close するが、急がない（nishio、2026-12-21）。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
@@ -138,3 +139,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: 本家の repo で Dependabot の security updates、secret scanning、push protection を有効にした
 - 2026-12-21: PR 520（AGENTS.md・CLAUDE.md）と PR 521（SECURITY.md）が merge され、Issue 399・507 が close した
 - 2026-12-21: `.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した
+- 2026-12-21: いどばた政策の Issue 431 を、いどばたビジョンの Issue 524 として立て直した

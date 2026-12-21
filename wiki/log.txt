@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 18:27	analysis	Issue 431 をいどばたビジョンの Issue 524 として立て直した
 2026-12-21 18:16	analysis	コード構造・concepts・entities を書き、Open Questions を 5 つ確かめた
 2026-12-21 18:12	source	Cartographer と倍速会議のコードの記録に改名の時期を足した
 2026-12-21 17:56	analysis	`.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した

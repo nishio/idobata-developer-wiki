@@ -241,14 +241,13 @@ Issue 350 が求めた「軽い表現の修正」「文言の追加」「大規�
 | [395](https://github.com/digitaldemocracy2030/idobata/issues/395) | （表示なし） 06-05 | ログインして出した PR を直す | 4 | 手つかず |
 | [398](https://github.com/digitaldemocracy2030/idobata/issues/398) | jujunjun110 06-10 | 文書の検索 | 7 | 327 と同じ |
 | [405](https://github.com/digitaldemocracy2030/idobata/issues/405) | erichfi 06-17 | 多元的な二次投票で PR に優先順位 | 5 | 議論のみ |
-| [431](https://github.com/digitaldemocracy2030/idobata/issues/431) | kurokawamomo 07-21 | Safari で日本語の確定の Enter で送信される | 7 | 手つかず（後からラベル）。今の main でも直っていない（コードから判断）。ビジョンの 2 つの入力欄にも同じ判定 |
+| [431](https://github.com/digitaldemocracy2030/idobata/issues/431) | kurokawamomo 07-21 | Safari で日本語の確定の Enter で送信される | 7 | 手つかず（後からラベル）。今の main でも直っていない（コードから判断）。ビジョンの 2 つの入力欄にも同じ判定があり、ビジョンの [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) として立て直した |
 
 ## Open Questions
 
 - いつ close するか（急がない、と nishio が 2026-12-21 に決めた）と、そのときのコメントに何を書くか。このページへのリンクと「前提のコード（GitHub に PR を作る形）をメンテしないため」を書く想定
 - 後継（[[idobata-bot]] など）に Issue として引き継ぐものがあるか。上の「後継を作る人へ」の 7 項目は、後継の repo で確かめる方がよい
 - [Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)・[Issue 301](https://github.com/digitaldemocracy2030/idobata/issues/301)・[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) がまだ起きるかは、コードを読んで判断しただけ。ブラウザで（431 は Mac の Safari で）動かして確かめてはいない
-- 431 と同じ判定がいどばたビジョンの入力欄にもある。政策の Issue をまとめて close するときに、ビジョンの Issue として立て直すか、431 だけ残してビジョンのことを書き足すかは決めていない
 - masatosasano2 が何をもって [Issue 350](https://github.com/digitaldemocracy2030/idobata/issues/350) を「解決済み」とみたかは分からない。[PR 25](https://github.com/team-mirai/random/pull/25) には性質の分類が無いので、節ごとにまとまれば優先度を決められると考えたのかもしれない（推測）。team-mirai/random のほかのスクリプトや [team-mirai-volunteer/policy-pr-hub](https://github.com/team-mirai-volunteer/policy-pr-hub) に性質の分類があるかは確かめていない
 
 ## Updates
@@ -259,3 +258,4 @@ Issue 350 が求めた「軽い表現の修正」「文言の追加」「大規�
 - 2026-12-21: このページを書いた後で、[Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語入力の確定の Enter で送信される）にも policy-editor ラベルを付けた。この 2 件はここでは読んでいない（[[maintenance-status-2026-12-21]]）
 - 2026-12-21: 冒頭に「要点」を足し、要点・各節の知見・「後継を作る人へ」から出元の Issue へリンクした
 - 2026-12-21: 初回作成。55 件の本文とコメントを全部読み、関連 PR は GitHub の cross-reference と 2025-04〜08 の policy に触れる PR の一覧から拾った
+- 2026-12-21: 431 と同じ判定がいどばたビジョンにもあるので、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（vision）として立て直し、431 にリンクをコメントした。431 は政策の Issue として残した。Open Questions の「立て直すかは決めていない」を消した

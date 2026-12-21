@@ -1,7 +1,7 @@
 ---
 title: "いどばたの開発でつまずきやすい点"
 type: analysis
-summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、vision/frontend の自前の lockfile、古い PR が今の main に当たるかの確かめ方。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
+summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、backend の NODE_ENV=production の経路が動いたことがなかったこと、vision/frontend の自前の lockfile、古い PR が今の main に当たるかの確かめ方。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
 sources:
   - idobata-dependabot-fix-2026-12-20.md
   - slack-idobata-2025-03-to-2026-10.md
@@ -42,6 +42,12 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 ## 確かめ方: main とブランチで同じことを流して比べる
 
 「動いた」だけでなく、更新前と同じ振る舞いかを見る。比べることで、見つけた不具合が今回の変更によるものか、前からあるものかも切り分けられる（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) はどちらも main で同じ結果だった）。
+
+## backend の `NODE_ENV=production` の経路は動いたことがなかった
+
+いどばたビジョンの backend（`vision/idea-discussion/backend`）は、compose でも各地の運用でも `NODE_ENV=development` で動いてきた。`production` で動かすと、`server.js` の静的配信の分岐にある `app.get("*")` が Express 5（2025-04 の最初から 5 系）の書き方ではないので、起動の時点で `PathError` で落ちる。この分岐がフロントの dist として指す `../frontend/dist` も、[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501) の前も後も実在しない場所だった。Dockerfile の `production` ステージの `npm start` も、作られない `build/server.js` を指していた（[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)、[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した）。
+
+手元でイメージを起動して確かめるときは、`.env.template` の変数を一通り渡す。`JWT_EXPIRES_IN` が無いと、管理者のログインが「認証に失敗しました」になる（ログには jsonwebtoken の `"expiresIn" should be a number of seconds...` が出る）。
 
 ## 2026-06-30 より前の PR は、パスが今の main と違う
 
@@ -113,3 +119,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-21: 議事録から、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、minify、非アクティブなテーマが管理画面から消える件を足した（[[idobata-dev-meeting-minutes]]）
 - 2026-12-21: 手元で起動して見つけた 3 つ（既定のモデルの提供終了、トップに出るのは重要論点、イラストまとめのボタン）を足した（[[local-trial-2026-12-21]]）
 - 2026-12-21: 2026-06-30 より前の PR のパスと、古い PR が当たるかの確かめ方を足した（PR の棚卸しで分かったこと）
+- 2026-12-21: backend の `NODE_ENV=production` の経路が動いたことがなかったこと（Issue 515、PR 523）を足した

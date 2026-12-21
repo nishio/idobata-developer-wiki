@@ -3,6 +3,14 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:56] analysis | `.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した
+
+- nishio「go」（`.clinerules` を消すことと、Issue 83 の前提の Issue 515 を直すこと）
+- PR 522: 2025-06 の Cline 向けの 6 行の指示を消した。AI 向けの指示は AGENTS.md に移っている
+- PR 523: backend の `start` を `node server.js` にし、`NODE_ENV=production` のときだけ通る静的配信の分岐（Express 5 で起動時に落ちる `app.get("*")`、実在しない `../frontend/dist`）を消した。まっさらな clone で `--target production` のイメージを作り、MongoDB 7 につないで、起動・管理者の作成とログイン・テーマの作成と一覧を確かめた
+- どちらも CI は通過、未 merge。PR テンプレートの CLA のチェックは nishio が付ける
+- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]
+
 ## [2026-12-21 17:49] source | Slack を「多元現実」「倍速」で検索し、Cartographer のその後を書いた
 
 - nishio「"多元現実" で検索してみて」「"たか"=tkgshn」「まとめてpush」

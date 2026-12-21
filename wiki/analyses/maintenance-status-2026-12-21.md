@@ -31,9 +31,27 @@ sources:
 - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
 
-このほかに、いどばた政策の Issue（policy-editor ラベル）が 55 件、2025-04〜06 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、まとめて close する予定。その前に全件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた。
+このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、まとめて close する予定。その前に 55 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（残りの 2 件は、読んだ後でラベルを付けた。下の節）。
 
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
+
+### Issue のラベルでの仕分け（2026-12-21）
+
+開いている Issue（仕分けた時点で 131 件。うち Issue 80 は close した）は、2025-04〜05 のハッカソン期に立ったものが大半で、どのプロダクトの話かがタイトルだけでは分からなかった。nishio の判断で、プロダクトのラベルを 1 つずつ付けた。
+
+| ラベル | 件数 | 中身 |
+|---|---|---|
+| [policy-editor](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Apolicy-editor)（既存） | 57 | いどばた政策（`policy/`）。PR の作成・レビュー、マニフェスト、policy.team-mir.ai の話 |
+| [vision](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision)（新設） | 64 | いどばたビジョン（`vision/`）。チャット・レポート・論点まとめ・キークエスチョン・マイページ・管理画面。2025-05 の体験会のフィードバックの Issue 群を含む |
+| [repo-wide](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Arepo-wide)（新設） | 9 | repo 全体: ホスティング、CI、CLAUDE.md、SECURITY.md、JSDoc とテスト、アクセシビリティ、OGP、ログイン |
+
+分けた基準と、迷ったもの:
+
+- タイトルの `[いどばた政策立案]` `[いどばたビジョン]` を最初の手がかりにし、無いものは本文・添付・関連 PR で決めた
+- [Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）は添付のスクショが policy.team-mir.ai、[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語入力の確定の Enter で送信される）は本文に「マニフェスト提案機能」とあったので、policy-editor にした
+- OGP（[Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19)）は、関連する PR が政策とビジョンの両方を触っていたので repo-wide。ログイン（[Issue 16](https://github.com/digitaldemocracy2030/idobata/issues/16)・[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)）は本文が空でどちらの話か決められず repo-wide
+- 音声入力（[Issue 406](https://github.com/digitaldemocracy2030/idobata/issues/406)）は本文からは決められなかったが、言葉づかいがビジョン寄りで、ビジョンに同じ要望の [Issue 222](https://github.com/digitaldemocracy2030/idobata/issues/222) があるので vision にし、222 との関係をコメントした
+- 中身の無いテスト用の [Issue 80](https://github.com/digitaldemocracy2030/idobata/issues/80) は close した
 
 ## 本家の PR の棚卸し（2026-12-21）
 
@@ -87,3 +105,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: PR 465 の目的を Issue 516 に戻した。PR 427 は戻さない
 - 2026-12-21: policy-editor ラベルの Issue 55 件を読み、[[policy-editor-issues-lessons]] にまとめた
 - 2026-12-21: 手元で起動して見つけた Issue 517・518 を足した（[[local-trial-2026-12-21]]）
+- 2026-12-21: 開いている Issue をプロダクトのラベルで仕分けた（policy-editor 57・vision 64・repo-wide 9）。Issue 80 を close

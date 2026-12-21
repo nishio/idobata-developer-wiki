@@ -12,6 +12,14 @@
 - idobata-bot（82a2dc2）は `deno task dev` で起動し、テスト 95 件が通った。文書の表示と段落の選択までは動くが、AI との対話は Workers AI が要るので手元では 503
 - 新規: [[local-trial-2026-12-21]]。更新: [[gotchas]]、[[maintenance-status-2026-12-21]]、[[idobata]]、[[idobata-bot]]
 
+## [2026-12-21 16:30] analysis | 本家の開いている Issue をプロダクトのラベルで仕分けた
+
+- nishio「いどばた政策系にラベルをつけて分ける」「全体IssueとビジョンIssueを分けたい」「80は閉じて」
+- 既存の `policy-editor` に加え、`vision` と `repo-wide` のラベルを作り、開いている Issue 全件に 1 つずつ付けた（policy-editor 57・vision 64・repo-wide 9）。タイトルの接頭辞を手がかりにし、無いものは本文・添付のスクショ・関連 PR で決めた
+- Issue 300・431 は政策側と分かり policy-editor にした。[[policy-editor-issues-lessons]] で読んだ 55 件には入っていないので、そのページの Updates に書いた
+- Issue 406（音声入力）は vision にし、同じ要望の Issue 222 との関係をコメントした。中身の無い Issue 80 は close した
+- 更新: [[maintenance-status-2026-12-21]]、[[policy-editor-issues-lessons]]
+
 ## [2026-12-21 16:07] analysis | いどばた政策の Issue のまとめに要点を足し、出元の Issue へリンクした
 
 - nishio「わかったことを Wiki にまとめて、それらのまとめからは出元の Issue へリンクして」

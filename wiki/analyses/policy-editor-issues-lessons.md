@@ -242,5 +242,6 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 
 ## Updates
 
+- 2026-12-21: このページを書いた後で、[Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語入力の確定の Enter で送信される）にも policy-editor ラベルを付けた。この 2 件はここでは読んでいない（[[maintenance-status-2026-12-21]]）
 - 2026-12-21: 冒頭に「要点」を足し、要点・各節の知見・「後継を作る人へ」から出元の Issue へリンクした
 - 2026-12-21: 初回作成。55 件の本文とコメントを全部読み、関連 PR は GitHub の cross-reference と 2025-04〜08 の policy に触れる PR の一覧から拾った

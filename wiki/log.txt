@@ -4,6 +4,7 @@
 # Regenerate: python3 scripts/refresh_logs.py
 
 2026-12-21 16:31	analysis	いどばたビジョンと idobata-bot を手元で起動して試し、見つけた不具合を Issue 517・518 にした
+2026-12-21 16:30	analysis	本家の開いている Issue をプロダクトのラベルで仕分けた
 2026-12-21 16:07	analysis	いどばた政策の Issue のまとめに要点を足し、出元の Issue へリンクした
 2026-12-21 16:01	analysis	いどばた政策の Issue（policy-editor ラベル 55 件）を全部読み、分かったことをまとめた
 2026-12-21 15:53	analysis	close した PR 465 の目的を Issue 516 に戻した

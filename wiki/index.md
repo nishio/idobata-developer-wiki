@@ -20,6 +20,8 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [idobata](entities/idobata.md) — 本家。いどばたビジョンといどばた政策
 - [idobata-bot](entities/idobata-bot.md) — kuboon の後継の試作。GitHub を使わずに文書へ意見を集める
 - [kuboon](entities/kuboon.md) — いどばたの PO
+- [Cartographer](entities/cartographer.md) — いどばたの創始者による試作（2025-10）。断定文に 5 段階で答えてもらい、合意と対立を地図にする
+- [倍速会議](entities/baisoku-kaigi.md) — Cartographer の後継。多元現実の OSS（AGPL-3.0）とサービス
 - [dd2030](entities/dd2030.md) — いどばたを作るプロジェクト
 
 ## 調べた記録
@@ -33,6 +35,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [slack-idobata-2026-10-to-12](sources/slack-idobata-2026-10-to-12.md) — Slack のいどばたのチャンネル（2026-10〜12）
 - [idobata-strategy-meeting-2026-10-28](sources/idobata-strategy-meeting-2026-10-28.md) — いどばた戦略会議の議事メモ（デモを作って試す、新規はスクラッチ、既存も保守、Coreloop で dogfooding）
 - [slack-cartographer-2025-10-to-11](sources/slack-cartographer-2025-10-to-11.md) — Slack の Cartographer のチャンネル（定例で 3 回試した感想と改善点）
+- [cartographer-baisoku-kaigi-code-2026-12-21](sources/cartographer-baisoku-kaigi-code-2026-12-21.md) — Cartographer と倍速会議 OSS のコードを読んだ記録（問いの生成、深掘り、レポートと地図）
 - [idobata-public-practices-2026-06-30](sources/idobata-public-practices-2026-06-30.md) — 公開されている利用例
 
 ## 作業の記録と考察

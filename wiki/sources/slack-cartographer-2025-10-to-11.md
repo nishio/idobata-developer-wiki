@@ -61,8 +61,9 @@ sources:
 ## Open Questions
 
 - 10-22 の広聴AI の定例と 11-15 の定例で、参加者がどんなフィードバックを返したか。呼びかけの投稿のスレッドに返信があったはずだが、slack-logs の raw 層には返信が入っていない
-- 11-24 以降、Cartographer の開発がどこで続いたか。repo（tkgshn/cartographer）はアーカイブされ、倍速会議 OSS が続く（[[idobata-lineage-2026-12-20]]）が、このチャンネルには記録が無い
+- ~~11-24 以降、Cartographer の開発がどこで続いたか~~ → 非公開の repo（`baisoku-kaigi-app`）で続き、2026-11-06 に倍速会議 OSS として公開された。11-24 の選択肢と自由記述も OSS 版に入っている（[[cartographer-baisoku-kaigi-code-2026-12-21]]）
 
 ## Updates
 
 - 2026-12-21: 初回作成
+- 2026-12-21: repo を読み、Open Questions の 2 つ目に答えた。製品のページは [[cartographer]] と [[baisoku-kaigi]]

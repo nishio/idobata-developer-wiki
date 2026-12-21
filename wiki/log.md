@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:47] source | Cartographer と倍速会議 OSS の repo を clone して読み、製品のページを作った
+
+- nishio「clone して、baisoku-kaigi-oss もね」「概念ページとして Cartographer と倍速会議をページにすべきだね」。製品は AGENTS.md で entities/ に置く決まりなので entities にした
+- `work/cartographer`（af41c10。コードは 2025-10-24 まで）と `work/baisoku-kaigi-oss`（8673299）に clone した。cartographer は自分で読み、baisoku-kaigi-oss はエージェントに読ませて要の主張を手で確かめた
+- 分かったこと: cartographer の repo は 2025-10-24 のスナップショットで、その後の開発は非公開の repo で続き、2026-11-06 に倍速会議 OSS として切り出された。Slack の「3 段階」はコードに段階の上限があるのではなく、管理者が問いを 10 個ずつ足す繰り返し。倍速会議は、Yes でも No でもないときの候補と自由記述、回答 8 割で進むエージェント（既定は off）、じぶんレポートの埋め込みで作る地図、Decidim からの取り込みを持つ。README は Haskell backend を任意と書くが、セッション作成には必須
+- 作成: [[cartographer-baisoku-kaigi-code-2026-12-21]]、[[cartographer]]、[[baisoku-kaigi]]。更新: [[slack-cartographer-2025-10-to-11]]（Open Questions の 1 つに答えた）、[[idobata]]、[[idobata-lineage-2026-12-20]]、index
+
 ## [2026-12-21 17:45] source | いどばた戦略会議（2026-10-28）の議事メモを読んだ
 
 - nishio「議事メモは読むべきだ」。Slack に貼られた 2 本（大木の議事録 PDF、Gemini のメモの Google Doc）は認証が要って取れなかったので、nishio が落として `raw/gdocs/` に置いた。以前 `raw/gdocs/` にあった同じ Doc の書き出しは、中身ではなくログイン画面だった

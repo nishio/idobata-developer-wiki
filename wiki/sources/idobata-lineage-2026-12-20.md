@@ -112,3 +112,4 @@ flowchart LR
 - 2026-12-20: 初回作成
 - 2026-12-21: 広聴AI 開発者Wiki から idobata-developer-wiki に移した
 - 2026-12-21: Cartographer を定例で試した記録は [[slack-cartographer-2025-10-to-11]] にある
+- 2026-12-21: Cartographer と倍速会議 OSS のコードを読んだ記録は [[cartographer-baisoku-kaigi-code-2026-12-21]]。製品のページは [[cartographer]]、[[baisoku-kaigi]]

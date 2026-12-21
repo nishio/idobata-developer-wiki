@@ -103,6 +103,7 @@ services:
 
 - いどばたビジョン: `work/idobata` で `docker compose -f docker-compose.yml -f ../idobata-compose.port.yml start`。上書き用の compose ファイル（ポート 3100）は `work/idobata-compose.port.yml` に置いた。`.env` には差し替えたモデルが入っている。MongoDB の volume（`idobata_mongo_data`）に、試したテーマ・重要論点 6 件・3 種のまとめが残っている。管理者は手順書の例のまま（`admin@example.com`）
 - idobata-bot: `work/idobata-bot` で `deno task dev`。試した文書は `data/app.db` に残っている
+- idobata-bot の開発サーバーを止めるときは、起動した `deno task dev` ごと止める（端末なら Ctrl-C）。`deno serve --watch` のプロセスだけに `pkill -f` で SIGTERM を送ると、ポート 8000 は閉じるのに、`deno serve --watch` と親の `deno task` は残っていた。止まったかはポートではなく `pgrep -af deno` で確かめる
 - まっさらにするなら、`work/idobata` で `docker compose down -v`（volume ごと消える）、`work/idobata-bot` で `data/app.db` を消す
 
 `work/` は gitignored なので、別の機械や clone し直した環境には無い。
@@ -116,3 +117,4 @@ services:
 ## Updates
 
 - 2026-12-21: 「再開するとき」の節を足した（環境を止めて残したこと、再開と片付けのしかた）
+- 2026-12-21: idobata-bot の開発サーバーの止め方を足した（`deno serve` だけを止めると親が残る）

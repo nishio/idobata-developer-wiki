@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:10] analysis | idobata-bot の開発サーバーが止まりきっていなかったので止め、止め方を書いた
+
+- nishio「何が走ってる？」「file back」
+- 16:55 の entry で「止めた」と書いた idobata-bot の開発サーバーは、ポート 8000 は閉じていたが、`deno serve --watch` と親の `deno task dev` が残っていた。起動したタスクごと止め、`deno` のプロセスが無いことを確かめた
+- 更新: [[local-trial-2026-12-21]] の「再開するとき」に止め方
+
 ## [2026-12-21 17:09] analysis | 本家の repo のセキュリティの設定を有効にした
 
 - nishio「有効にしよう」「push protectionもOK」

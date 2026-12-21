@@ -67,3 +67,4 @@ sources:
 
 - 2026-12-21: 初回作成
 - 2026-12-21: repo を読み、Open Questions の 2 つ目に答えた。製品のページは [[cartographer]] と [[baisoku-kaigi]]
+- 2026-12-21: このチャンネルの後（2025-12〜2026-03）を全チャンネルの検索で追い、[[slack-plural-reality-baisoku-2025-12-to-2026-03]] に書いた

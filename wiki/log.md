@@ -3,6 +3,14 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:49] source | Slack を「多元現実」「倍速」で検索し、Cartographer のその後を書いた
+
+- nishio「"多元現実" で検索してみて」「"たか"=tkgshn」「まとめてpush」
+- 多元現実はぶるーもが共同創業した会社で、たか（tkgshn）もその一員。Cartographer は 2025-12 には「倍速会議」の名前で、構想日本の自分ごと化会議（太田市）と dd2030 のコアループの市民熟議（2026-01-10）で使われていた。たかは「いどばたどうする？」の会議の後、多元現実はすでに現場に入っていた、と書いている
+- 2026-02 の OSS にするか・AGPL にするかの相談、yes / no の問いで熟議ができるかの議論、派生の倍速アンケート（鈴木健の「意見を持った人には向かないのでは」という指摘と作り直し）と Flux
+- 動いている URL、個人の連絡先、「非公開情報から抜いた」とされた個人の経歴は書かなかった
+- 作成: [[slack-plural-reality-baisoku-2025-12-to-2026-03]]。更新: [[cartographer]]、[[baisoku-kaigi]]（改名の時期の Open Question に答えた）、[[idobata-lineage-2026-12-20]]、[[slack-cartographer-2025-10-to-11]]、index
+
 ## [2026-12-21 17:47] source | Cartographer と倍速会議 OSS の repo を clone して読み、製品のページを作った
 
 - nishio「clone して、baisoku-kaigi-oss もね」「概念ページとして Cartographer と倍速会議をページにすべきだね」。製品は AGENTS.md で entities/ に置く決まりなので entities にした

@@ -6,6 +6,7 @@ type: entity
 sources:
   - cartographer-baisoku-kaigi-code-2026-12-21.md
   - slack-cartographer-2025-10-to-11.md
+  - slack-plural-reality-baisoku-2025-12-to-2026-03.md
   - idobata-lineage-2026-12-20.md
   - kouchou-ai-developer-wiki/sources/meeting-cartographer-idobata-boundary-2026-06-30.md
 ---
@@ -36,7 +37,9 @@ sources:
 - 2025-10-16、いどばたの定例で話が出た。いどばたビジョンと一長一短があるので「v3」とは呼ばず、Slack のチャンネルを分けた（[[slack-idobata-2025-03-to-2026-10]]）
 - 2025-10-16・10-22・11-15 に dd2030 の定例で試した。出た課題（足した問いに参加者が気づかない、レポートの前に誤解を正したい、生成のタイムアウト）と、11-24 の「Yes でも No でもないときの選択肢と自由記述」の追加は [[slack-cartographer-2025-10-to-11]]
 - 2025-10-24 以降の開発は非公開の repo で続き、2026-11-06 に [[baisoku-kaigi]] として公開された
+- repo の持ち主 `tkgshn` は、ぶるーもと同じ合同会社多元現実のたか（高木）。2025-12 には「倍速会議」の名前で、構想日本の自分ごと化会議（群馬県太田市）や dd2030 のコアループの市民熟議（2026-01-10）で使われていた（[[slack-plural-reality-baisoku-2025-12-to-2026-03]]）
 
 ## Updates
 
 - 2026-12-21: 初回作成。repo を読んだ結果（[[cartographer-baisoku-kaigi-code-2026-12-21]]）と、Slack・系譜のページの記述をまとめた
+- 2026-12-21: repo の持ち主 tkgshn が多元現実のたかであることと、倍速会議としての現場での利用を足した（[[slack-plural-reality-baisoku-2025-12-to-2026-03]]）

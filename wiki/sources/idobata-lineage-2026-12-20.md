@@ -113,3 +113,4 @@ flowchart LR
 - 2026-12-21: 広聴AI 開発者Wiki から idobata-developer-wiki に移した
 - 2026-12-21: Cartographer を定例で試した記録は [[slack-cartographer-2025-10-to-11]] にある
 - 2026-12-21: Cartographer と倍速会議 OSS のコードを読んだ記録は [[cartographer-baisoku-kaigi-code-2026-12-21]]。製品のページは [[cartographer]]、[[baisoku-kaigi]]
+- 2026-12-21: Cartographer の repo の持ち主 tkgshn は、ぶるーもと同じ合同会社多元現実のたか（nishio が確認）。Cartographer → 倍速会議 OSS の間（改名、現場での利用、2026-02 の OSS にするかの相談）は [[slack-plural-reality-baisoku-2025-12-to-2026-03]]

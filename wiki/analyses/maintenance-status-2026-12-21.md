@@ -56,7 +56,7 @@ sources:
 
 ### repo-wide の 9 件の見直し（2026-12-21）
 
-repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。
+repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f6713e9`）のコードで確かめ、nishio の判断で次のように扱った。repo-wide に残ったのは、repo そのものの話の 3 件（83・399・507）。うち 399・507 は PR 520・521 の merge で close し、開いているのは 83 だけになった。
 
 | Issue | 今の main で分かったこと | 扱い |
 |---|---|---|
@@ -67,12 +67,12 @@ repo-wide の 9 件を、本文・コメント・関連 PR と今の main（`f67
 | [Issue 83](https://github.com/digitaldemocracy2030/idobata/issues/83) クラウドで動かす仕組み | docs にあるのは手元の docker compose だけ。本番用の `production` ステージは起動しない（Issue 515） | 「本番で動かす手順を docs に書く」に絞って改題 |
 | [Issue 313](https://github.com/digitaldemocracy2030/idobata/issues/313) Issue のタイトルを Actions で整形 | Devin に Issue を渡していた 2025-05 の運用のための案 | close（not planned） |
 | [Issue 356](https://github.com/digitaldemocracy2030/idobata/issues/356) JSDoc とユニットテスト | テストの対象だった `policy-edit/mcp` は PR 502 で無くなった | close し、DB に触れるテストを [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) に立て直した |
-| [Issue 399](https://github.com/digitaldemocracy2030/idobata/issues/399) CLAUDE.md | AI 向けの指示は `.clinerules`（2025-06、Cline 向け、6 行）だけ | [PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) で `AGENTS.md` と `CLAUDE.md`（`@AGENTS.md` の 1 行）を出した |
-| [Issue 507](https://github.com/digitaldemocracy2030/idobata/issues/507) SECURITY.md | SECURITY.md も、GitHub の非公開の脆弱性報告も無かった | 非公開の脆弱性報告を有効にし、[PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521) で SECURITY.md を出した |
+| [Issue 399](https://github.com/digitaldemocracy2030/idobata/issues/399) CLAUDE.md | AI 向けの指示は `.clinerules`（2025-06、Cline 向け、6 行）だけ [PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) で `AGENTS.md` と `CLAUDE.md`（`@AGENTS.md` の 1 行）を足した（2026-12-21 merge、Issue は close） |
+| [Issue 507](https://github.com/digitaldemocracy2030/idobata/issues/507) SECURITY.md | SECURITY.md も、GitHub の非公開の脆弱性報告も無かった | 非公開の脆弱性報告を有効にし、[PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521) で SECURITY.md を足した（2026-12-21 merge、Issue は close） |
 
 見直しの後の件数は policy-editor 58・vision 70・repo-wide 3（2026-12-21、GitHub の API で数えた）。vision が増えたのは、移した 3 件と、新しく立った Issue 517（policy-editor と両方）・518・519 の分。
 
-PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマンド、作業の約束（CLA への同意のチェックはコントリビュータ本人が付け、エージェントは付けない、など）と、[[gotchas]] から選んだつまずきやすい点を書いた。`.clinerules`（`xxxx/project/` に指示書を書いてから実装する、という当時の運用）は触らず、残すか消すかは PR で相談することにした。
+PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマンド、作業の約束（CLA への同意のチェックはコントリビュータ本人が付け、エージェントは付けない、など）と、[[gotchas]] から選んだつまずきやすい点を書いた。`.clinerules`（`xxxx/project/` に指示書を書いてから実装する、という当時の運用）は触らず、残すか消すかは PR で相談することにした（merge の時点では決めていない）。
 
 ## 本家の PR の棚卸し（2026-12-21）
 
@@ -136,3 +136,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: 「急がない」を「後でよい」と書いていたのを、「他人のアクションが要るものより、一人で完結するものを先に片付ける」という意味に直した
 - 2026-12-21: repo-wide の 9 件を見直した（16・313・356 を close、20・19・339 を vision へ、83 を改題、Issue 519 を新設）。Issue 399・507 に PR 520・521 を出し、非公開の脆弱性報告を有効にした
 - 2026-12-21: 本家の repo で Dependabot の security updates、secret scanning、push protection を有効にした
+- 2026-12-21: PR 520（AGENTS.md・CLAUDE.md）と PR 521（SECURITY.md）が merge され、Issue 399・507 が close した

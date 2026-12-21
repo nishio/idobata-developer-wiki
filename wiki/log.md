@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:11] analysis | PR 520（AGENTS.md）と PR 521（SECURITY.md）が merge された
+
+- nishio が CLA のチェックを付けて merge した（PR 521 は 17:05、PR 520 は 17:06）。Issue 399・507 は自動で close し、開いている repo-wide は Issue 83 だけになった
+- 本家に `AGENTS.md`・`CLAUDE.md`・`SECURITY.md` が入った。作業ブランチは消した
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-21 17:10] analysis | idobata-bot の開発サーバーが止まりきっていなかったので止め、止め方を書いた
 
 - nishio「何が走ってる？」「file back」

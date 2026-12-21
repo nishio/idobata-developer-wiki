@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 00:59] analysis | いどばたの概要と入口に、2026-12-21〜22 の保守の結果を反映した
+
+- nishio「file back」
+- [[idobata]] の「本家の状態」に、Issue のラベル、AGENTS.md・SECURITY.md、repo のセキュリティの設定、本番で動かす手順と設定、node 24 を足した。「機能の変更は 2026-07-03 が最後」を「2026-12-19 まで止まっていた」に直した
+- index.md の「目的から選ぶ」に「自分の組織でホスティングする」を足し、「開発に参加する」に AGENTS.md を添えた
+
 ## [2026-12-22 00:57] analysis | fork の監査で見つかった穴を本家に当てはめ、PR 529〜532 を出した
 
 - nishio「file backしてから続きの脆弱性も修正して」。samboofficeota-hue の fork の監査の 9 件と kasseika の Issue 135 を手がかりに本家を確かめ、当てはまった 4 件を公開の PR で直した（既知の問題なので、memory の「既知の脆弱性は公開 PR で早く直す」に従った）

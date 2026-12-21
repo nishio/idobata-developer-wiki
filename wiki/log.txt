@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 16:01	analysis	いどばた政策の Issue（policy-editor ラベル 55 件）を全部読み、分かったことをまとめた
 2026-12-21 15:53	analysis	close した PR 465 の目的を Issue 516 に戻した
 2026-12-21 15:46	analysis	本家の PR を棚卸しした（open 4 → 0）
 2026-12-21 15:43	ingest	Slack から辿れる Google Docs（定例の議事録など）を読んだ

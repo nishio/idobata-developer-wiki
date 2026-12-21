@@ -29,6 +29,8 @@ sources:
 - [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）
 - [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
 
+このほかに、いどばた政策の Issue（policy-editor ラベル）が 55 件、2025-04〜06 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、まとめて close する予定。その前に全件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた。
+
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
 
 ## 本家の PR の棚卸し（2026-12-21）
@@ -81,3 +83,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: 初回作成
 - 2026-12-21: 「本家の PR の棚卸し」の節を足した（PR 506 を merge、PR 465・427・407 を close）
 - 2026-12-21: PR 465 の目的を Issue 516 に戻した。PR 427 は戻さない
+- 2026-12-21: policy-editor ラベルの Issue 55 件を読み、[[policy-editor-issues-lessons]] にまとめた

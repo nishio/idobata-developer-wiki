@@ -3,6 +3,14 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:01] analysis | いどばた政策の Issue（policy-editor ラベル 55 件）を全部読み、分かったことをまとめた
+
+- nishio「policy-edit のタグが付いた Issue は、ベースのコードをメンテしないのでまとめて close したい。人々の貢献を無為にしないよう、まず全部読んで実験の知見としてまとめよう」。ラベルの実名は `policy-editor`
+- 55 件（全件 open、2025-04-22〜06-17、Devin 21・masatosasano2 19 ほか）の本文とコメントを読み、関連 PR を cross-reference と 2025-04〜08 の policy に触れる PR から拾った。ファイル選択とファクトチェックは設計書だけが merge され、実装の PR は close されていた
+- 知見は 8 つ: Git を見せない、LLM の応答が手順書になる、tool がファイル全体を書き直すので差分が揺れる、1 会話 = 1 PR の縛り、入口を広げると受け手が詰まる、意見を言いたいだけの人、文書を読む体験、MCP は不要だった。全 55 件の一覧と「後継を作る人へ」の 7 項目を付けた
+- 新規: [[policy-editor-issues-lessons]]。更新: [[maintenance-status-2026-12-21]]
+- まだ close していない
+
 ## [2026-12-21 15:53] analysis | close した PR 465 の目的を Issue 516 に戻した
 
 - nishio「戻して」「427 はなくていいかも」。PR 465（アバターを選ぶ）の目的を [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) に立て、PR 465 にリンクのコメントを書いた。PR 427 は戻さない。PR 407 は元の Issue 203 が開いたまま

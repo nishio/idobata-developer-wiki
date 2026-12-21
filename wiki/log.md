@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:19] cleanup | PR 537 が merge されたので、作業ブランチを消した
+
+- nishio「削除して」。PR 537 は merge 済みだった。本家の test/db-integration・test/mutation・fix/land-536 の中身がすべて main に入っていることを確かめてから、GitHub と手元の両方で消した。[[test-ci-plan-2026-12-22]] と [[gotchas]] の「merge 待ち」を直した
+
 ## [2026-12-22 02:18] analysis | 次にやるとよいことを並べ直した
 
 - nishio「次にやると良いこととして file back」

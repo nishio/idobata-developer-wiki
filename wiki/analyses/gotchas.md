@@ -142,7 +142,7 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - **MongoDB 7.0 には Ubuntu 24.04 向けと Debian 12 の aarch64 向けの配布物が無い**。mongodb-memory-server には `MONGOMS_DISTRO=ubuntu-22.04` を渡す
 - **mongod はテストの実行全体で 1 つだけ起動する**。ファイルごとに起動すると、並行して走るファイルの初回のダウンロードの lock がぶつかる（手元では、mongod がもう手元にあると出ない）
 - **一意のインデックスの作成を待つ**。接続のあと非同期で作られるので、作られる前のテストでは重複が通ってしまう。`startDb` で `Model.init()` を待つ
-- **テーマの `title` は一意**。同じ title のテーマを作る・変えると 500 になっていた（PR 537 で 400 に直した。merge 待ち）
+- **テーマの `title` は一意**。同じ title のテーマを作る・変えると 500 になっていた（PR 537 で 400 に直した）
 - **結合テストでは回数制限を外す**。[PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534) で入ったログインの失敗とチャットの回数制限に、テストが短い間に繰り返すログインの失敗が当たり、後のテストが 429 で落ちる。`TEST_ENV` で `RATE_LIMIT_*` を 0 にする（0 で無効）
 - **`mongodb-memory-server`（無印）ではなく `-core` を使う**。無印は install のときに mongod をダウンロードし、dev の依存も入れる backend の Dockerfile のビルドで毎回走る
 

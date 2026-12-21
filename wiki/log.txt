@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-21 15:46	analysis	本家の PR を棚卸しした（open 4 → 0）
 2026-12-21 15:43	ingest	Slack から辿れる Google Docs（定例の議事録など）を読んだ
 2026-12-21 15:31	ingest	Slack のいどばたのチャンネルを 2025-03〜2026-10 まで読んだ
 2026-12-21 15:30	setup	Wiki を作り、広聴AI 開発者Wiki からいどばたの記述を移した

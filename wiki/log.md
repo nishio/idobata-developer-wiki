@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 15:46] analysis | 本家の PR を棚卸しした（open 4 → 0）
+
+- nishio「PR 506 は merge。残りの 3 本と Draft は、作ってから merge するまでに policy と vision の分割が入ってコードベースが大きく変わったので close。何を解決したかったかは Issue に戻すかも」
+- PR 506（CI で `npm ci` を使う）は nishio が merge 済みだった。PR 465・427・407 は、PR 501・502 で変わったことを書いたコメントを付けて close した
+- 閉じる前に、各 PR を今の main に `git merge-tree` で当てた。PR 427 と PR 407 は衝突し、PR 465 はリネーム検出で当たった
+- 更新: [[maintenance-status-2026-12-21]] に「本家の PR の棚卸し」の節、[[slack-idobata-2025-03-to-2026-10]] の PR 465 の記述
+
 ## [2026-12-21 15:43] ingest | Slack から辿れる Google Docs（定例の議事録など）を読んだ
 
 - nishio「Slack は公開なので、そこから辿れる Google Docs も公開である」。AGENTS.md の公開境界の節にこの扱いを書き足し、raw/init.txt に Docs の取り方を書いた

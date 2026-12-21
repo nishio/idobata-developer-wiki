@@ -1,7 +1,7 @@
 ---
 title: "いどばた本家の保守の現状 2026-12-21"
 type: analysis
-summary: "2026-12-21 時点で誰が何を持っているか（本家の保守は nishio、後継の試作 idobata-bot は kuboon）、本家で開いている Issue、fork から本家に戻す価値が高そうな改良、次にやること"
+summary: "2026-12-21 時点で誰が何を持っているか（本家の保守は nishio、後継の試作 idobata-bot は kuboon）、本家で開いている Issue、PR の棚卸し（open 0 件にした）、fork から本家に戻す価値が高そうな改良、次にやること"
 sources:
   - slack-idobata-2026-10-to-12.md
   - idobata-dependabot-fix-2026-12-20.md
@@ -29,6 +29,21 @@ sources:
 - [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）
 
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
+
+## 本家の PR の棚卸し（2026-12-21）
+
+棚卸しの前は、本家で PR が 4 本開いていた。nishio の判断で 1 本を merge し、3 本を close して、open は 0 件になった。
+
+| PR | 内容 | 扱い |
+|---|---|---|
+| [PR 506](https://github.com/digitaldemocracy2030/idobata/pull/506)（2026-07、noritaka1166） | CI のチェックで `npm install` を `npm ci` に変える（1 行） | 2026-12-21 に merge |
+| [PR 465](https://github.com/digitaldemocracy2030/idobata/pull/465)（2025-08、blu3mo） | マイページで、画像のアップロードの代わりに 6 種類のアバターから選ぶ | close |
+| [PR 427](https://github.com/digitaldemocracy2030/idobata/pull/427)（2025-07、chaspy、Draft） | README のページから、政策マニフェスト全体を GitHub の検索 API で探す | close |
+| [PR 407](https://github.com/digitaldemocracy2030/idobata/pull/407)（2025-06、UYAMO、承認済み） | チャットで Markdown を表示する（[Issue 203](https://github.com/digitaldemocracy2030/idobata/issues/203)） | close |
+
+close の理由は 3 本で共通している。PR が出てから merge されないうちに、`vision/` と `policy/` をトップレベルのフォルダに分ける整理（[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501)）と、いどばた政策の MCP 機構の廃止（[PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502)）が入り、コードベースが大きく変わった。今の main に `git merge-tree` で当ててみると、PR 427 は消えた `policy-edit/mcp/` を触っていて衝突し、PR 407 は `ExtendedChatHistory.tsx` で衝突した。PR 465 は git のリネーム検出で当たったが、GitHub は衝突と表示していた。どれも CI は今の main で走っていない。
+
+各 PR が何を解決したかったかは、Issue に戻すかもしれない（PR 407 の元の [Issue 203](https://github.com/digitaldemocracy2030/idobata/issues/203) は開いたまま）。
 
 ## fork から本家に戻す候補
 
@@ -59,7 +74,9 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 
 - いどばた政策を GitHub なしで使える形にする（idobata-bot の方向）のと、本家のいどばた政策を保守するのを、どう並べるか
 - fork の作者に本家へ PR を出してもらうか、本家の側で取り込むか
+- close した PR 465（アバターを選ぶ）と PR 427（マニフェスト全体の検索）の目的を、Issue として立て直すか
 
 ## Updates
 
 - 2026-12-21: 初回作成
+- 2026-12-21: 「本家の PR の棚卸し」の節を足した（PR 506 を merge、PR 465・427・407 を close）

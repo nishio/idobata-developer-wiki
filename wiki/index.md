@@ -34,7 +34,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 
 ## 作業の記録と考察
 
-- [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状と次にやること
+- [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
 - [idobata-dependabot-fix-2026-12-20](analyses/idobata-dependabot-fix-2026-12-20.md) — Dependabot の alert 246 件をまとめて解消した記録
 - [gotchas](analyses/gotchas.md) — つまずきやすい点の一覧
 

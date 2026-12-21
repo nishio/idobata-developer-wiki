@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:05] analysis | 回数制限は費用の上限にならないことを PR 534 の手順書に書いた
+
+- nishio「回数制限は今の状況でいいの？」。事故（1 人のループ）と総当たりは防げ、300 人規模の研修は止まらない。ただ費用の上限にはならない: 1 回の送信で LLM はチャット 1 回・抽出 1 回・抽出した意見ごとに全部の重要論点と結び付けの判定（`linkingWorker.js`）で呼ばれ、論点 6 つ・抽出 2 件なら約 14 回。IP を変えれば逃れられ、`TRUST_PROXY` を設定しない前段のプロキシの後ろでは IP ごとの上限がサイト全体の上限になる
+- 費用の上限は OpenRouter の API キーの Credit limit（日・週・月ごとのリセット付き）で付ける、と手順書の「研修や授業で使うとき」に足した。nishio「go」
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 02:01] analysis | LLM と埋め込みの送り先を設定できるようにする PR 535 を出した
 
 - nishio「go」（[[organization-internal-use-design]] の入れる順番の 1）

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 00:57	analysis	fork の監査で見つかった穴を本家に当てはめ、PR 529〜532 を出した
 2026-12-22 00:53	analysis	PR 528（web.Dockerfile の node 24 化）が merge された
 2026-12-22 00:43	fix	Node の版の記述を最新の情報に直した
 2026-12-22 00:42	analysis	管理用の書き込み API に認証を付ける PR 527 を merge し、Advisory を公表した

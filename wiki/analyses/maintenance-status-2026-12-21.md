@@ -42,7 +42,18 @@ sources:
 - nishio の判断で、Advisory の非公開の fork ではなく、CI の走る公開の PR で直した（公開の場で知られているので、早く直すほうを取った）。[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で 16 のルートに `protect, admin` を付け、全ルートを走査して参加者用として明示したもの以外の書き込みに検査が付いていることを確かめるテスト（`routes/routeAuth.test.js`）を足した。2026-12-21 15:40 UTC に merge（`342976d`）
 - Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)（High、CWE-306）を 2026-12-21 15:41 UTC に公表した。本文に、更新できない環境向けの回避策（リバースプロキシで参加者用以外の書き込みを絞る）を書いた
 - 修正の後、旧 UI（`/legacy`）の生成ボタン 3 つは 401 になる。今の画面からは呼んでいない
-- 残り: 最初の管理者を作る `/api/auth/initialize` は、管理者がまだいない間は誰でも呼べる（samboofficeota-hue は `ADMIN_BOOTSTRAP_TOKEN` で直した）。参加者の表示名とプロフィール画像は、userId が分かれば他人の分も変えられる（参加者にログインが無い設計による。[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)）
+- 残りの穴は、samboofficeota-hue の fork の `docs/セキュリティ対策_2026-10.md`（外部の監査で見つかった 9 件）と kasseika の Issue 135 を手がかりに、本家の main（`342976d`）に当てはまるかを確かめた。どれも公開の場で既知なので、公開の PR で直した（2026-12-22、どれも open。4 本を合わせても衝突せず、`npm run check` が通ることを確かめた）
+
+| 穴 | 本家での状態 | 直す PR |
+|---|---|---|
+| 参加者のチャットを他人が読み書きできる（fork の 5・6、kasseika の Issue 135） | 課題の一覧（認証なし）が出どころのスレッド ID（`sourceOriginId`）を返し、スレッド ID だけで会話の全文と userId を読めた。userId が分かればなりすましもできた。他人のスレッドへの書き込みは警告のログだけ。本文の `{"$ne": null}` のような値も通った | [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529): `sourceOriginId` を応答と socket のイベントから外す、スレッドの読み書きは持ち主の userId のときだけ、`$` で始まるキーを 400 |
+| 最初の管理者を誰でも作れる（fork の 8） | 管理者がいない間、`/api/auth/initialize` に秘密が要らない | [PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530): `ADMIN_BOOTSTRAP_TOKEN` と `x-admin-bootstrap-token` ヘッダーを必須にし、立ち上げの手順書を直す |
+| プロフィール画像に HTML を上げられる（fork の 4） | 形式は送り手の申告、拡張子は元のファイル名から取り、`/uploads` がそのまま配信する。nginx で 1 つのオリジンにまとめると、管理画面の token を盗める XSS になる | [PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531): 先頭のバイトで JPEG・PNG・GIF を判定し拡張子もそこから決める、`/uploads` に nosniff と CSP の sandbox、画像の拡張子だけ配信 |
+| python-service が誰でも呼べる（fork の 1） | root の `nginx.conf` が `/api/python/` で外に出し、CORS は全許可、認証なし | [PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532): `PYTHON_SERVICE_API_KEY` の共有の鍵を `x-service-key` で求める、nginx から外す、ポートは 127.0.0.1 だけに出す |
+| 管理画面の XSS（fork の 3） | 本家の管理画面にはイラストまとめの表示が無く、利用者画面の iframe は `allow-scripts` の無い sandbox。当てはまらない | なし |
+| 回数制限（fork の 2）、セキュリティヘッダー（fork の 7）、socket の認証（fork の 9） | 本家にも無い。socket はスレッド ID を知らないと購読できず、[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529) の後はスレッド ID が漏れない | まだ。次の候補 |
+
+- 参加者の識別そのもの（ログインが無く、端末の UUID が本人の証明）は [Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20) で扱う。fork の samboofficeota-hue は、署名付きの利用者トークンに移した
 
 このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、いずれまとめて close するが、急がない（nishio、2026-12-21）。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
@@ -160,3 +171,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-22: PR 526 が merge され Issue 83 が close。web.Dockerfile の node 24 化を PR 528 に出し、本物のキーで本番の形を最後まで通した
 - 2026-12-22: 管理用の書き込み API に認証が無かったのを [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で直し、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) を公表した
 - 2026-12-22: PR 528（web.Dockerfile の node 24 化）が merge された
+- 2026-12-22: fork の監査の 9 件を本家に当てはめ、[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)・[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)・[PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531)・[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) を出した

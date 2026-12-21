@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 17:09] analysis | 本家の repo のセキュリティの設定を有効にした
+
+- nishio「有効にしよう」「push protectionもOK」
+- 本家の repo で Dependabot の security updates、secret scanning、secret scanning の push protection を有効にした（非公開の脆弱性報告は 16:55 の entry で有効にした）。secret scanning の初回の alert は nishio の判断で処理した（中身は公開境界により書かない）
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-21 16:55] analysis | repo-wide の Issue 9 件を見直し、Issue 399・507 に PR を出した
 
 - nishio「9件を詳細にみよう」「go」「file backと399, 507をやって」

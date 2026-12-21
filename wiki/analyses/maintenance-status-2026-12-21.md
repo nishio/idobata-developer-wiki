@@ -109,7 +109,7 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 3. fork のコードを見て、取り入れる機能を選ぶ
    - 2026-12-21: 候補と戻し方を [[fork-backport-options-2026-12-21]] にまとめた。作者に意向を聞くこと（kasseika の作者にはビジョン全体を本家に入れる案、samboofficeota-hue の作者には認可などの監査対応）は、返事を待つことになるので後ろに回す。先に、本家の中だけで完結すること（本家での自前の修正、テスト、調査）を片付ける（nishio の「急がない」の意味。2026-12-21）
 
-あわせて、Dependabot の security updates を有効にするか（今は無効で、`.github/dependabot.yml` も無い）を決める。
+あわせて、Dependabot の security updates を有効にするか（今は無効で、`.github/dependabot.yml` も無い）を決める。→ 2026-12-21 に nishio の判断で、本家の repo の Dependabot の security updates、secret scanning、secret scanning の push protection、非公開の脆弱性報告を有効にした（`.github/dependabot.yml` による定期の依存更新は入れていない）
 
 ## 使われかたについて分かっていること
 
@@ -135,3 +135,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: fork の取り込みの次の一手（作者に意向を聞く）と、急がないという判断を書いた
 - 2026-12-21: 「急がない」を「後でよい」と書いていたのを、「他人のアクションが要るものより、一人で完結するものを先に片付ける」という意味に直した
 - 2026-12-21: repo-wide の 9 件を見直した（16・313・356 を close、20・19・339 を vision へ、83 を改題、Issue 519 を新設）。Issue 399・507 に PR 520・521 を出し、非公開の脆弱性報告を有効にした
+- 2026-12-21: 本家の repo で Dependabot の security updates、secret scanning、push protection を有効にした

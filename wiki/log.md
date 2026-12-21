@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:07] analysis | いどばた政策の Issue のまとめに要点を足し、出元の Issue へリンクした
+
+- nishio「わかったことを Wiki にまとめて、それらのまとめからは出元の Issue へリンクして」
+- [[policy-editor-issues-lessons]] の冒頭に「要点」10 項目を足し、各項目から出元の Issue と該当の節を示した。各節の「知見:」の行と「後継を作る人へ」の 7 項目にも出元の Issue のリンクを付けた
+
 ## [2026-12-21 16:01] analysis | いどばた政策の Issue（policy-editor ラベル 55 件）を全部読み、分かったことをまとめた
 
 - nishio「policy-edit のタグが付いた Issue は、ベースのコードをメンテしないのでまとめて close したい。人々の貢献を無為にしないよう、まず全部読んで実験の知見としてまとめよう」。ラベルの実名は `policy-editor`

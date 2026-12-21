@@ -10,6 +10,21 @@ sources:
 
 # いどばた政策の Issue（policy-editor ラベル 55 件）から分かったこと
 
+## 要点
+
+詳しくは下の「分かったこと」の各節。括弧の中は出元の Issue。
+
+1. Git の用語を言い換えても、手順が Git のままだと AI が仕組みを説明してしまい、利用者が混乱する（[Issue 6](https://github.com/digitaldemocracy2030/idobata/issues/6)、[Issue 302](https://github.com/digitaldemocracy2030/idobata/issues/302)、[Issue 308](https://github.com/digitaldemocracy2030/idobata/issues/308)、[Issue 367](https://github.com/digitaldemocracy2030/idobata/issues/367)）→ 1 節
+2. tool を順に呼ぶ LLM に進み具合を会話で報告させると、応答が長い手順書になり、飽きたり、終わったと思って離脱したりする。AI が利用者の返事まで書く例もあった（[Issue 303](https://github.com/digitaldemocracy2030/idobata/issues/303)、[Issue 304](https://github.com/digitaldemocracy2030/idobata/issues/304)、[Issue 312](https://github.com/digitaldemocracy2030/idobata/issues/312)、[Issue 328](https://github.com/digitaldemocracy2030/idobata/issues/328)、[Issue 369](https://github.com/digitaldemocracy2030/idobata/issues/369)）→ 2 節
+3. AI にファイル全体を書き直させる tool の形では、関係の無い箇所の差分や構造の破壊が起きる。利用者は最後は自分の手で直したがった（[Issue 35](https://github.com/digitaldemocracy2030/idobata/issues/35)、[Issue 352](https://github.com/digitaldemocracy2030/idobata/issues/352)、[Issue 351](https://github.com/digitaldemocracy2030/idobata/issues/351)、[Issue 330](https://github.com/digitaldemocracy2030/idobata/issues/330)、[Issue 5](https://github.com/digitaldemocracy2030/idobata/issues/5)）→ 3 節
+4. 「1 つの会話 = 1 つのブランチ = 1 つの PR」の作りでは、話題を変えて別の提案にする、後から直す、自分の提案の行方を追う、のどれもできない（[Issue 329](https://github.com/digitaldemocracy2030/idobata/issues/329)、[Issue 305](https://github.com/digitaldemocracy2030/idobata/issues/305)、[Issue 395](https://github.com/digitaldemocracy2030/idobata/issues/395)、[Issue 314](https://github.com/digitaldemocracy2030/idobata/issues/314)）→ 4 節
+5. 誰でも手軽に提案できると、受け手が詰まる。受け手の側の機能を GitHub の PR の上に後から足す案は、ほとんど実現しなかった（[Issue 9](https://github.com/digitaldemocracy2030/idobata/issues/9)、[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)、[Issue 342](https://github.com/digitaldemocracy2030/idobata/issues/342)、[Issue 343](https://github.com/digitaldemocracy2030/idobata/issues/343)、[Issue 346](https://github.com/digitaldemocracy2030/idobata/issues/346)、[Issue 349](https://github.com/digitaldemocracy2030/idobata/issues/349)、[Issue 350](https://github.com/digitaldemocracy2030/idobata/issues/350)、[Issue 345](https://github.com/digitaldemocracy2030/idobata/issues/345)、[Issue 405](https://github.com/digitaldemocracy2030/idobata/issues/405)）→ 5 節
+6. 却下の文面は AI に作らせず、意思決定者の言葉として記録し、提案から辿れるようにすべき、という反論があった（[Issue 18](https://github.com/digitaldemocracy2030/idobata/issues/18)、[Issue 347](https://github.com/digitaldemocracy2030/idobata/issues/347)）→ 5 節
+7. AI にどれだけ反論させるか（確信度レバー）には、設定の恣意性と、AI も完全には中立になれないという論点がある（[Issue 57](https://github.com/digitaldemocracy2030/idobata/issues/57)）→ 5 節
+8. 文面を直したいのではなく、意見を言いたいだけの人がいる（[Issue 7](https://github.com/digitaldemocracy2030/idobata/issues/7)、[Issue 396](https://github.com/digitaldemocracy2030/idobata/issues/396)）→ 6 節
+9. 提案の前に文書を読む体験（最初の案内、ページの移動、検索、見出しへのリンク）への要望も多い（[Issue 3](https://github.com/digitaldemocracy2030/idobata/issues/3)、[Issue 348](https://github.com/digitaldemocracy2030/idobata/issues/348)、[Issue 316](https://github.com/digitaldemocracy2030/idobata/issues/316)、[Issue 327](https://github.com/digitaldemocracy2030/idobata/issues/327)、[Issue 398](https://github.com/digitaldemocracy2030/idobata/issues/398)、[Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)）→ 7 節
+10. tool の呼び出しに MCP サーバーを挟む必要は無かった（[Issue 470](https://github.com/digitaldemocracy2030/idobata/issues/470)）→ 8 節
+
 ## このページについて
 
 本家 [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) の Issue のうち、[policy-editor ラベル](https://github.com/digitaldemocracy2030/idobata/issues?q=label%3Apolicy-editor)が付いた 55 件を、2026-12-21 に本文とコメントまで全部読んだ。nishio は、これらが前提にしているいどばた政策のコード（GitHub に PR を作る形）をこの先メンテしないので、まとめて close するつもりでいる。その前に、書いた人たちの観察を「いどばた政策の実験で分かったこと」として残すためのページ。
@@ -51,7 +66,7 @@ sources:
 - 「変更を保存」（commit）と「提案を投稿」（PR）の 2 段の確認が冗長。commit 単位の確認を飛ばして、いきなり PR の状態で推敲させた方がよい（[Issue 302](https://github.com/digitaldemocracy2030/idobata/issues/302)）
 - 「✔︎接続済み」や「チャット」の見出しのような、裏側の仕組みを意識させる表示を消す（[Issue 306](https://github.com/digitaldemocracy2030/idobata/issues/306)、[Issue 307](https://github.com/digitaldemocracy2030/idobata/issues/307)）
 
-知見: 語を言い換えても、手順の数と区切り（ブランチに commit してから PR を作る）が Git のままだと、AI がその手順を一つずつ説明し、仕組みが会話に漏れ出す。利用者から見た手順（話す → 文案を直す → 提案を出す）を先に決め、Git の操作はその裏に隠す必要がある。
+知見: 語を言い換えても、手順の数と区切り（ブランチに commit してから PR を作る）が Git のままだと、AI がその手順を一つずつ説明し、仕組みが会話に漏れ出す。利用者から見た手順（話す → 文案を直す → 提案を出す）を先に決め、Git の操作はその裏に隠す必要がある（[Issue 6](https://github.com/digitaldemocracy2030/idobata/issues/6)、[Issue 302](https://github.com/digitaldemocracy2030/idobata/issues/302)、[Issue 367](https://github.com/digitaldemocracy2030/idobata/issues/367)）。
 
 ### 2. LLM の応答が長く、手順の報告と確認が多すぎる
 
@@ -66,7 +81,7 @@ masatosasano2 は、文言の変更を提案してから PR ができるまで�
 - OpenRouter のエラーメッセージがそのまま表示された。もう一度「OK」を送ると続きから再開できた（[Issue 309](https://github.com/digitaldemocracy2030/idobata/issues/309)）。運用の振り返りでも、生のエラーメッセージが利用者に出たことが挙がっている（[[slack-idobata-2025-03-to-2026-10]]より）
 - PR の本文がコードブロックになり、横スクロールで Markdown を読むことになった（[Issue 320](https://github.com/digitaldemocracy2030/idobata/issues/320)）。利用者は Markdown の記法を知らない前提で作る
 
-知見: tool を順に呼ぶ LLM に、手順の進み具合を会話で報告させると、会話が手順書になる。進み具合は UI に出し、会話は中身（何をどう直すか）に使う方がよい。
+知見: tool を順に呼ぶ LLM に、手順の進み具合を会話で報告させると、会話が手順書になる。進み具合は UI に出し、会話は中身（何をどう直すか）に使う方がよい（[Issue 303](https://github.com/digitaldemocracy2030/idobata/issues/303)、[Issue 304](https://github.com/digitaldemocracy2030/idobata/issues/304)、[Issue 369](https://github.com/digitaldemocracy2030/idobata/issues/369)）。
 
 ### 3. AI がファイル全体を書き直すので、差分が大きく、壊れやすい
 
@@ -78,7 +93,7 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 - 長文を貼り付けると、元の文書の大半が書き換えられる（[Issue 330](https://github.com/digitaldemocracy2030/idobata/issues/330)）
 - PR を作るときにファイルが重複することが確率的に起きる（[Issue 284](https://github.com/digitaldemocracy2030/idobata/issues/284)）。PR の Draft が確実に保存されない（[Issue 23](https://github.com/digitaldemocracy2030/idobata/issues/23)）
 
-ファイルを書き換える tool（`upsert_file_and_commit`）は、MCP をやめた今の main でも、ファイルのパスとブランチ名と**ファイルの中身全体**を受け取る形のまま（`policy/backend/src/tools/upsertFile.ts`）。LLM は 1 行を直すためにもファイル全体を出し直すので、関係の無い箇所が揺れる。プロンプトで「元の文を尊重しろ」と言うより、置換や patch の形で変更箇所だけを渡す tool にする方が根本的な対策になる（考察。Issue ではプロンプトの調整が提案されていた）。
+ファイルを書き換える tool（`upsert_file_and_commit`）は、MCP をやめた今の main でも、ファイルのパスとブランチ名と**ファイルの中身全体**を受け取る形のまま（`policy/backend/src/tools/upsertFile.ts`）。LLM は 1 行を直すためにもファイル全体を出し直すので、関係の無い箇所が揺れる。プロンプトで「元の文を尊重しろ」と言うより、置換や patch の形で変更箇所だけを渡す tool にする方が根本的な対策になる（考察。Issue ではプロンプトの調整が提案されていた: [Issue 35](https://github.com/digitaldemocracy2030/idobata/issues/35)、[Issue 351](https://github.com/digitaldemocracy2030/idobata/issues/351)、[Issue 352](https://github.com/digitaldemocracy2030/idobata/issues/352)）。
 
 利用者の側の要望は逆向きで、AI が直した文を最後は自分の手で直したい、というものだった。「チャットで 70 点に持っていくのはスムーズだが、80 点、90 点と磨くほどタイパが悪くなる」（[Issue 5](https://github.com/digitaldemocracy2030/idobata/issues/5)）。どこが変わったかが分かること（[Issue 4](https://github.com/digitaldemocracy2030/idobata/issues/4)、[Issue 310](https://github.com/digitaldemocracy2030/idobata/issues/310)、[Issue 283](https://github.com/digitaldemocracy2030/idobata/issues/283)）も繰り返し求められた。
 
@@ -90,7 +105,7 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 - 自分の過去の提案と AI との対話を見返したい（[Issue 314](https://github.com/digitaldemocracy2030/idobata/issues/314)）
 - 提案者の名前の書き方が PR ごとにばらばら（「〇〇さん提案」「by 〇〇」など）で、PR の一覧を見た有権者が不審に思う。名前はタイトルではなく本文の末尾に揃えたい。一方で shingo-ohki は「自分の意見が反映された」と分かる仕組みは別に要ると書いた（[Issue 311](https://github.com/digitaldemocracy2030/idobata/issues/311)）
 
-知見: 利用者・会話・ブランチ・PR の対応を最初にどう決めるかで、話題の切り替え、後からの修正、自分の提案の行方を追うことの可否がすべて決まる。ログインが無い形では、提案した人は自分の提案の行方を追えない。これは運用の振り返りの「提案した側に何も返らない」「提案した人が自分の提案の行方を追えない」と同じ結論（[[idobata-dev-meeting-minutes]]より）。
+知見: 利用者・会話・ブランチ・PR の対応を最初にどう決めるかで、話題の切り替え、後からの修正、自分の提案の行方を追うことの可否がすべて決まる。ログインが無い形では、提案した人は自分の提案の行方を追えない（[Issue 329](https://github.com/digitaldemocracy2030/idobata/issues/329)、[Issue 395](https://github.com/digitaldemocracy2030/idobata/issues/395)、[Issue 314](https://github.com/digitaldemocracy2030/idobata/issues/314)）。これは運用の振り返りの「提案した側に何も返らない」「提案した人が自分の提案の行方を追えない」と同じ結論（[[idobata-dev-meeting-minutes]]より）。
 
 ### 5. 入口を広げると、受け手が詰まる
 
@@ -114,7 +129,7 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 - **AI はどれだけ反論するか**。安野の発案で「確信度レバー」が起票された（[Issue 57](https://github.com/digitaldemocracy2030/idobata/issues/57)）。運営の確信度が低いうちは提案を広く集め、高くなったら AI に強めに反論させる。議論の中で、これは「棄却」ではなく「聞き続ける」と「提案を作る」の確率の配分だと整理された。配分を変えることの恣意性、事実と意見は切り分けられず AI も運営が入れた現時点の案という立場に乗っている（完全に無色にはなれない）こと、炎上の可能性が論点として残った
 - **優先順位付けと本人確認**（[Issue 405](https://github.com/digitaldemocracy2030/idobata/issues/405)）。erichfi は、X のいいね（多くが 2〜5）で優先順位を付けようとしていた状況を見て提案した。tkgshn が識別子を何にするかを問い、erichfi は、多様な支持を測る方式なら偽アカウントは一つの立場を強めるだけで点数は上がりにくい、関係する人の範囲を緩く区切るなら台湾の Join のような SMS 認証、と答えた。nishio は、チームみらいの側で PR 全体を LLM に読ませて分析する仕組みができつつあり、福祉のカテゴリを足したいという依頼に $10 でレポートが作れたと書いた（[team-mirai-volunteer/policy-pr-hub](https://github.com/team-mirai-volunteer/policy-pr-hub) の実験）
 
-知見: これらの案はどれも「GitHub の PR の上に後から機能を足す」形で、[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341) のラベル付け以外は本家に入らなかった。kuboon は 2025-10 に「AI が PR を参照するのは GitHub API の設計上現実的でない、だから要望を保存する DB を用意する」と書いている（[[slack-idobata-2025-03-to-2026-10]]より）。受け手の側の機能（似た提案をまとめる、優先順位を付ける、却下の経緯を残す）は、提案を自前の DB に持っている方が作りやすい。
+知見: これらの案はどれも「GitHub の PR の上に後から機能を足す」形で、[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341) のラベル付け以外は本家に入らなかった。kuboon は 2025-10 に「AI が PR を参照するのは GitHub API の設計上現実的でない、だから要望を保存する DB を用意する」と書いている（[[slack-idobata-2025-03-to-2026-10]]より）。受け手の側の機能（似た提案をまとめる、優先順位を付ける、却下の経緯を残す）は、提案を自前の DB に持っている方が作りやすい（[Issue 346](https://github.com/digitaldemocracy2030/idobata/issues/346)、[Issue 349](https://github.com/digitaldemocracy2030/idobata/issues/349)、[Issue 18](https://github.com/digitaldemocracy2030/idobata/issues/18)、[Issue 405](https://github.com/digitaldemocracy2030/idobata/issues/405)）。
 
 ### 6. 文面を直したいのではなく、意見を言いたいだけの人がいる
 
@@ -148,13 +163,13 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 
 上の知見を、後継の設計で確かめることの一覧にした。
 
-1. 利用者から見た手順を先に決め、Git などの保存の仕組みを会話に出さない。進み具合は UI に出す
-2. 文書を直す tool は変更箇所だけを渡す形にし、差分が小さく、構造が壊れないようにする。最後は利用者が手で直せるようにする
-3. 利用者・会話・提案の対応を決める。1 つの会話から複数の提案を出せるか、後から提案を直せるか、提案した人が行方を追えるか
-4. 文面を直す提案だけでなく、意見を言うだけの入口を用意する
-5. 提案を自前の DB に持ち、受け手の側の機能（似た提案をまとめる、優先順位を付ける、受け入れの基準を公開する）を最初から設計に入れる
-6. 却下や採用の判断の言葉は、意思決定者のものとして記録し、提案から辿れるようにする
-7. AI がどれだけ反論するか、何を事実として扱うかは、運営が設定し、その設定を公開する前提で考える
+1. 利用者から見た手順を先に決め、Git などの保存の仕組みを会話に出さない。進み具合は UI に出す（[Issue 6](https://github.com/digitaldemocracy2030/idobata/issues/6)、[Issue 367](https://github.com/digitaldemocracy2030/idobata/issues/367)、[Issue 369](https://github.com/digitaldemocracy2030/idobata/issues/369)）
+2. 文書を直す tool は変更箇所だけを渡す形にし、差分が小さく、構造が壊れないようにする。最後は利用者が手で直せるようにする（[Issue 35](https://github.com/digitaldemocracy2030/idobata/issues/35)、[Issue 352](https://github.com/digitaldemocracy2030/idobata/issues/352)、[Issue 351](https://github.com/digitaldemocracy2030/idobata/issues/351)、[Issue 5](https://github.com/digitaldemocracy2030/idobata/issues/5)）
+3. 利用者・会話・提案の対応を決める。1 つの会話から複数の提案を出せるか、後から提案を直せるか、提案した人が行方を追えるか（[Issue 329](https://github.com/digitaldemocracy2030/idobata/issues/329)、[Issue 395](https://github.com/digitaldemocracy2030/idobata/issues/395)、[Issue 314](https://github.com/digitaldemocracy2030/idobata/issues/314)）
+4. 文面を直す提案だけでなく、意見を言うだけの入口を用意する（[Issue 7](https://github.com/digitaldemocracy2030/idobata/issues/7)、[Issue 396](https://github.com/digitaldemocracy2030/idobata/issues/396)）
+5. 提案を自前の DB に持ち、受け手の側の機能（似た提案をまとめる、優先順位を付ける、受け入れの基準を公開する）を最初から設計に入れる（[Issue 346](https://github.com/digitaldemocracy2030/idobata/issues/346)、[Issue 349](https://github.com/digitaldemocracy2030/idobata/issues/349)、[Issue 350](https://github.com/digitaldemocracy2030/idobata/issues/350)、[Issue 345](https://github.com/digitaldemocracy2030/idobata/issues/345)、[Issue 405](https://github.com/digitaldemocracy2030/idobata/issues/405)）
+6. 却下や採用の判断の言葉は、意思決定者のものとして記録し、提案から辿れるようにする（[Issue 18](https://github.com/digitaldemocracy2030/idobata/issues/18)、[Issue 347](https://github.com/digitaldemocracy2030/idobata/issues/347)）
+7. AI がどれだけ反論するか、何を事実として扱うかは、運営が設定し、その設定を公開する前提で考える（[Issue 57](https://github.com/digitaldemocracy2030/idobata/issues/57)、[Issue 343](https://github.com/digitaldemocracy2030/idobata/issues/343)）
 
 ## 全件の一覧
 
@@ -227,4 +242,5 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 
 ## Updates
 
+- 2026-12-21: 冒頭に「要点」を足し、要点・各節の知見・「後継を作る人へ」から出元の Issue へリンクした
 - 2026-12-21: 初回作成。55 件の本文とコメントを全部読み、関連 PR は GitHub の cross-reference と 2025-04〜08 の policy に触れる PR の一覧から拾った

@@ -21,7 +21,7 @@ sources:
 
 ## 2 つのモジュール
 
-本体の repo はモノレポで、独立した 2 つのモジュールが入っている。単体でも使え、組み合わせると「ビジョンで論点を整理 → 政策で施策を具体化」とつながる。[[idobata-and-idobata-bot-repos-2026-12-11]]より
+本体の repo はモノレポで、独立した 2 つのモジュールが入っている。単体でも使え、組み合わせると「ビジョンで論点を整理 → 政策で施策を具体化」とつながる。[[idobata-and-idobata-bot-repos-2026-12-11]]より。ただしコードもデータも共有せず、2 つをつなぐ部分は無い（[[idobata-architecture]]）
 
 - **いどばたビジョン**（`vision/`）— テーマを設定し、利用者がチャットで意見や質問を書く。システムが意見を整理し「重要論点」を抽出する
 - **いどばた政策**（`policy/`）— Markdown の施策案を公開し、利用者が AI と対話しながら改善提案を作る。提案は GitHub の Pull Request になり、議論・評価・merge を経て施策に反映される
@@ -47,11 +47,14 @@ sources:
 
 ## 関連
 
+- **コード** — 全体の構成は [[idobata-architecture]]。中身は [[idobata-vision-code-2026-12-21]]（ビジョン）、[[idobata-policy-code-2026-12-21]]（政策）、[[idobata-repo-docs-2026-12-21]]（文書・CI・CLA）。ビジョンの中心の考え方は [[important-points]]、初期の設計判断は [[early-design-decisions]]
+- **人と利用者** — 創始者の [[blu3mo]]、2025 年に最も多く commit した [[jujunjun110]]、開発の中心だった AI エージェントの [[devin]]、いどばた政策の最大の利用者の [[team-mirai]]
+- **fork** — [[kasseika-idobata]]、[[samboofficeota-hue-idobata]]、和歌山の [[wakayama-talk]]
 - **[[idobata-bot]]** — kuboon が個人 repo で作っている後継の試作。いどばた政策と同じく文書に意見を付けるが、GitHub を使わない
 - **[[cartographer]]** — いどばたの創始者 blu3mo が新規に作った派生。追加質問の生成や調査設計の理解補助に寄る。まず広く聞いてから深め、yes / no で答えられないときは人ごとに生成した選択肢か自由記述で答える。2025-10〜11 に定例で 3 回試した（[[slack-cartographer-2025-10-to-11]]）。倍速会議 OSS に続く（[[idobata-lineage-2026-12-20]]）
 - **[[baisoku-kaigi]]（倍速会議）** — Cartographer の後継。多元現実が 2026-11 に AGPL-3.0 で公開し、ホスト版も出している。5 段階の回答に、候補と自由記述、エージェントによる深掘りの繰り返しを足した
 - **wakayama 版いどばた（Wakayama Talk）** — 和歌山県向け。2026-05-23 に地元新聞社向けの記者会見があった（Slack の報告）。公開 repo は見つかっていない
-- **広聴AI** — 同じ団体の OSS で、集まった自由記述を分析・可視化する。いどばたは「対話で集める・深く聴く」側、広聴AIは「集めた後に地図にする」側として役割を分ける（[広聴AI 開発者Wiki のいどばたのページ](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)）
+- **[[kouchou-ai]]（広聴AI）** — 同じ団体の OSS で、集まった自由記述を分析・可視化する。いどばたは「対話で集める・深く聴く」側、広聴AIは「集めた後に地図にする」側として役割を分ける（[広聴AI 開発者Wiki のいどばたのページ](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)）
 - 公開されている利用例は [[idobata-public-practices-2026-06-30]]
 
 ## Updates
@@ -62,3 +65,4 @@ sources:
 - 2026-12-21: 議事録の数字（約 9,000 件、254 件が採用）と、議事録・Docs のページへのリンクを足した
 - 2026-12-21: Cartographer の項に、Slack の専用チャンネルで分かった仕組みと試用を足した（[[slack-cartographer-2025-10-to-11]]）
 - 2026-12-21: 手元でいどばたビジョンを起動し、チャットからイラストまとめまで通した記録を [[local-trial-2026-12-21]] に書いた。既定の LLM モデルは差し替えが要る
+- 2026-12-21: コード構造・concepts・新しい entity のページへのリンクを「関連」に足した

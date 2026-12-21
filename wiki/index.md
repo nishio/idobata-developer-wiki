@@ -11,8 +11,9 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **いどばたが何かを知る**　[いどばた](entities/idobata.md)の 2 つのモジュール（ビジョンと政策）と、[公開されている利用例](sources/idobata-public-practices-2026-06-30.md)
 - **なぜ今の形になったかを知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
 - **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（2026-12-21）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
+- **コードの全体像をつかむ**　[全体構成](concepts/idobata-architecture.md)（ビジョンと政策はコードもデータも共有しない 2 つのアプリ）から、[ビジョンのコード](sources/idobata-vision-code-2026-12-21.md)・[政策のコード](sources/idobata-policy-code-2026-12-21.md)へ
 - **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。既定の LLM モデルは差し替えが要る）
-- **開発に参加する**　[つまずきやすい点](analyses/gotchas.md)を読んでから、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ
+- **開発に参加する**　[本家の文書と PR を出すまでの流れ](sources/idobata-repo-docs-2026-12-21.md)（CLA・CI）と[つまずきやすい点](analyses/gotchas.md)を読んでから、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ
 - **fork や派生を知る**　[系譜の樹形図](sources/idobata-lineage-2026-12-20.md)と、[公開 fork の観測](sources/idobata-forks-observation-2026-12-20.md)
 
 ## プロダクトと人
@@ -23,9 +24,28 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [Cartographer](entities/cartographer.md) — いどばたの創始者による試作（2025-10）。断定文に 5 段階で答えてもらい、合意と対立を地図にする
 - [倍速会議](entities/baisoku-kaigi.md) — Cartographer の後継。多元現実の OSS（AGPL-3.0）とサービス
 - [dd2030](entities/dd2030.md) — いどばたを作るプロジェクト
+- [blu3mo](entities/blu3mo.md) — ぶるーも。いどばたの創始者で 2025-11 までの PM。課題と解決策を重要論点で束ねる形を作り、その後 Cartographer・倍速会議へ
+- [jujunjun110](entities/jujunjun110.md) — 2025 年の本家で最も多く commit した開発者。Devin に指示書を渡す開発の型を作った
+- [devin](entities/devin.md) — 2025 年の開発の中心だった AI コーディングエージェント。本家の commit の約 3 分の 1・PR の約半分
+- [team-mirai](entities/team-mirai.md) — チームみらい。参院選 2025 でいどばた政策を使った最大の利用者
+- [kouchou-ai](entities/kouchou-ai.md) — 広聴AI。同じ団体の、集めた声を分析・可視化する OSS。いどばたとの役割分担
+- [kasseika-idobata](entities/kasseika-idobata.md) — 企業研修向けにいどばたビジョンを深掘りした fork。本家に戻す案の主な対象
+- [samboofficeota-hue-idobata](entities/samboofficeota-hue-idobata.md) — 教育・地域での実践から新しい製品を探る fork（広聴AI連携、いどばた会議室）
+- [wakayama-talk](entities/wakayama-talk.md) — 和歌山でいどばたを元に作られた Wakayama Talk（公開 repo は見つかっていない）
+
+## 考え方
+
+- [idobata-architecture](concepts/idobata-architecture.md) — 本家の全体構成。ビジョンと政策はコードもデータも共有しない 2 つのアプリで、共通なのは workspace・.env・compose・CI だけ
+- [important-points](concepts/important-points.md) — 重要論点: 意見を課題と解決策に分け、問いで束ねる。経緯と今のコードとのずれ
+- [prevent-duplicates-before-posting](concepts/prevent-duplicates-before-posting.md) — idobata-bot の「重複は投稿前に防ぎ、投稿後にまとめない」
+- [deepening-dialogue](concepts/deepening-dialogue.md) — AI と対話して意見を深める: ビジョン・政策・Cartographer と倍速会議・idobata-bot の聞き方の比べ
+- [early-design-decisions](concepts/early-design-decisions.md) — 2025-03〜05 の 4 つの設計判断と、今のコードへの影響
 
 ## 調べた記録
 
+- [idobata-vision-code-2026-12-21](sources/idobata-vision-code-2026-12-21.md) — いどばたビジョンのコード構造（サービス、MongoDB のモデル、チャットから重要論点・まとめまでの処理、環境変数、テスト）
+- [idobata-policy-code-2026-12-21](sources/idobata-policy-code-2026-12-21.md) — いどばた政策のコード構造（Drizzle のスキーマ、チャットから Draft PR まで、GitHub App と LLM、環境変数、テスト）
+- [idobata-repo-docs-2026-12-21](sources/idobata-repo-docs-2026-12-21.md) — 本家の開発者向け文書と実態のずれ、PR を出すまでの流れ（CLA・CI）、workspace と compose
 - [idobata-and-idobata-bot-repos-2026-12-11](sources/idobata-and-idobata-bot-repos-2026-12-11.md) — 本家の 2 つのモジュールと idobata-bot の repo を読んだ記録
 - [idobata-forks-observation-2026-12-20](sources/idobata-forks-observation-2026-12-20.md) — 公開 fork 52 件の観測
 - [idobata-lineage-2026-12-20](sources/idobata-lineage-2026-12-20.md) — 初代から fork・派生までの樹形図

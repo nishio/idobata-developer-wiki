@@ -91,9 +91,9 @@ sources:
 
 ### 4. fork どうしが別々に解いている問題
 
-- **LLM の接続先の差し替え**: Azure OpenAI（blu3mo）、LiteLLM（KKA-KBS）、OpenAI / Anthropic（samboofficeota-hue）、OpenRouter に統一してキーを管理画面から設定（kasseika）、モデルを環境変数で指定（kosuke-miyagi）。本家は [PR 500](https://github.com/digitaldemocracy2030/idobata/pull/500) でモデル名を環境変数にしただけ
-- **提供終了したモデルの置き換え**: kasseika、tahashika0712、本家 PR 500 がそれぞれ別に対応
-- **管理画面に非アクティブなテーマが出ない**: kasseika が直した。本家 PR 500 は応答に `isActive` を足したが、一覧の絞り込みは残っている
+- **LLM の接続先の差し替え**: Azure OpenAI（blu3mo）、LiteLLM（KKA-KBS）、OpenAI / Anthropic（samboofficeota-hue）、OpenRouter に統一してキーを管理画面から設定（kasseika）、モデルを環境変数で指定（kosuke-miyagi）。本家は [PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504)（[Issue 500](https://github.com/digitaldemocracy2030/idobata/issues/500) への対応）でモデル名を環境変数にしただけ
+- **提供終了したモデルの置き換え**: kasseika、tahashika0712、本家 PR 504 がそれぞれ別に対応
+- **管理画面に非アクティブなテーマが出ない**: kasseika が直した。本家 PR 504 は応答に `isActive` を足したが、一覧の絞り込みは残っている
 - **利用者の識別と認可**: kasseika はログイン必須モードと閲覧専用ロール、KKA-KBS は ALB の OIDC、samboofficeota-hue は署名付きの利用者トークン。どれも本家に戻っていない
 - **教育での利用**: 高校の授業（samboofficeota-hue）、中学校の授業（yama36）、生徒会選挙（kosuke-miyagi）
 - **意見の黙殺を防ぐ**: kasseika の「その他の意見」。[[idobata-bot]] の「投稿前に重複を防ぎ、投稿後にまとめない」も同じ動機（[[idobata-and-idobata-bot-repos-2026-12-11]]）
@@ -111,3 +111,4 @@ sources:
 - 2026-12-20: 広聴AI本体の fork も同じ日に観測した（[kouchou-ai-forks-observation-2026-12-20](https://nishio.github.io/kouchou-ai-developer-wiki/sources/kouchou-ai-forks-observation-2026-12-20)）。KKA-KBS は広聴AIでも AWS でのマルチテナント化を進めていて、101ta28 は広聴AIのほうで複数ユーザー化と監査記録を作っている
 - 2026-12-20: fork の分岐点を、初代から作り直した派生までまとめて樹形図にした（[[idobata-lineage-2026-12-20]]）
 - 2026-12-21: 広聴AI 開発者Wiki から idobata-developer-wiki に移した
+- 2026-12-21: 「PR 500」を PR 504 に直した（500 は Issue。PR 504 がそれに対応した）

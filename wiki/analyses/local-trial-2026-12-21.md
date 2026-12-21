@@ -1,9 +1,12 @@
 ---
 title: "いどばたビジョンと idobata-bot を手元で起動して試した記録 2026-12-21"
 type: analysis
-summary: "本家のいどばたビジョン（f6713e9）を docker compose で起動し、チャットからイラストまとめまで通した。既定の LLM モデルが 3 つとも OpenRouter で提供終了しており、差し替えが要った（Issue 517）。管理画面のイラストまとめのボタンが前に選んだ論点に対して動く不具合を見つけた（Issue 518）。idobata-bot（82a2dc2）は Deno で起動でき、文書の表示と段落の選択までは動くが、AI との対話は Cloudflare Workers AI が要るので手元では 503 になる"
+summary: "本家のいどばたビジョン（f6713e9）を docker compose で起動し、チャットからイラストまとめまで通した。既定の LLM モデルが 3 つとも OpenRouter で提供終了しており、差し替えが要った（Issue 517）。管理画面のイラストまとめのボタンが前に選んだ論点に対して動く不具合を見つけた（Issue 518）。idobata-bot（82a2dc2）は Deno で起動でき、文書の表示と段落の選択までは動くが、AI との対話は Cloudflare Workers AI が要るので手元では 503 になる。Workers AI は wrangler の手元のモードでも Cloudflare に remote で繋ぐのでログインが要るが、`env.AI` の代わりに OpenAI 互換の API を呼ぶ 15 行ほどの入口ファイルで、アカウントなしでも対話の窓に返事を出せた"
 sources:
   - idobata-and-idobata-bot-repos-2026-12-11.md
+  - https://developers.cloudflare.com/workers-ai/configuration/bindings/
+  - https://developers.cloudflare.com/workers/local-development/
+  - https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/
 ---
 
 # いどばたビジョンと idobata-bot を手元で起動して試した記録 2026-12-21
@@ -80,10 +83,69 @@ services:
 ### 手元で動くところと動かないところ
 
 - **動く**: トップの文書一覧。文書のページの段落・目次・共有ボタン。段落をクリックすると選択され、URL に `#p=<段落の key>` が付き、その段落への意見パネルが浮かんで出る。右下の「AI と対話」で会話の窓が開く
-- **動かない（AI）**: 会話の窓で送ると `The assistant is unavailable (503 Service Unavailable)` と出る。モデルは Workers AI の `env.AI` binding で呼ぶ作りで、手元（`deno serve`）には binding が無い。設計書（`docs/architecture.md`）にも「binding が無い（ローカル・テスト）と対話は 503」とある。OpenRouter などのキーを入れても動かない
+- **動かない（AI）**: 会話の窓で送ると `The assistant is unavailable (503 Service Unavailable)` と出る。モデルは Workers AI の `env.AI` binding で呼ぶ作りで、手元（`deno serve`）には binding が無い。設計書（`docs/architecture.md`）にも「binding が無い（ローカル・テスト）と対話は 503」とある。OpenRouter などのキーを入れても、そのままでは動かない（試す方法は次の節）
 - **動かない（ログイン）**: 文書の登録と意見の投稿は、id.kbn.one のトークンを DPoP で検証する（`web/server/middleware/auth.ts`）。外部の IdP のアカウントを使うことになるので試していない。テストは偽の IdP（`web/server/testing/auth.ts` の `fakeIdp`）で回している
 
 文書のページを見るために、`web/server/lib/documents.ts` の `createDocument` を直接呼ぶ小さなスクリプトで、ローカルの DB に文書を 1 件入れた。先に `users` に owner の行を作らないと、外部キーの制約で失敗する。
+
+### 対話を手元で試すには
+
+結論: repo のままでは手元で対話できない。Workers として手元で動かしても、Workers AI は Cloudflare のアカウントへ remote に繋ぐので、Cloudflare のログイン（か API token）が要り、推論は課金の対象になる。アカウントなしで試すなら、`env.AI` の代わりに OpenAI 互換の API を呼ぶ小さな入口ファイルを足すのが早い。偽の OpenAI 互換サーバーで、会話の窓に返事が出るところまで確かめた。以下は 82a2dc2 で読んだ・試したこと。
+
+**repo に Workers を手元で動かす手順は無い。** `wrangler.toml` も `wrangler.jsonc` も無く、Worker の設定は `cloudflare.config.ts`（Cloudflare の新しい CLI の `cf`、`npm:cf@1.0.0-beta.16` が読む）にある。`deno.json` の tasks は `dev`（`deno serve` で `web/server/router.tsx` を動かす）、`build:cf`、`deploy`、`deploy:preview`、`cf`（`cf` CLI をそのまま呼ぶ）などで、Worker を手元で起動する task は無い。手元の `deno task dev` は `router.tsx` を動かし、Workers の入口 `web/server/worker.ts` は通らない。`env.AI` を `useAi()` に渡すのは `worker.ts` だけなので、手元では binding が無く、`web/server/controllers/api/chat.ts` が 503（「チャットは準備中です。」）を返す。`cf` CLI には `cf dev` があるが、repo の文書（`CLAUDE.md`・`docs/architecture.md`）には出てこない。
+
+**Workers AI は手元にシミュレーションが無い。** Cloudflare の公式の文書は次のように書いている（2026-12-21 に確かめた）。
+
+- [Workers Bindings（Workers AI）](https://developers.cloudflare.com/workers-ai/configuration/bindings/): Workers AI には手元のシミュレーションが無く、`cf dev` や `wrangler dev` でも推論は Cloudflare のネットワークで走り、通常の利用料がかかる。`cloudflare.config.ts` では `bindings.ai({ dev: { remote: true } })` としないと、`cf dev` で `env.AI.run()` が remote binding のエラーで失敗する
+- [Local development](https://developers.cloudflare.com/workers/local-development/): Workers AI のように手元のシミュレーションが無い binding は remote の接続が要る。`wrangler dev --local` は remote の接続を切るが、そうした binding はそのモードでは動かない。ログインしていないと、Wrangler は `Failed to start the remote proxy session` で止まることがある
+
+idobata-bot の `cloudflare.config.ts` は `AI: bindings.ai()` で、`dev: { remote: true }` は付いていない。
+
+これを、`env.AI` で qwen を呼ぶだけの小さな Worker と `wrangler.jsonc`（`"ai": { "binding": "AI" }`）を repo の外に作り、wrangler 4.176.0 で確かめた。ログインの情報が無い状態（空の HOME、`CLOUDFLARE_API_TOKEN` なし）にした。
+
+- `wrangler dev`: binding の表に `env.AI  AI  remote` と出たあと、`Failed to start the remote proxy session` で止まった。理由は、非対話の環境では `CLOUDFLARE_API_TOKEN` が要る、だった（端末からなら `wrangler login` を促すはず。試していない）
+- `wrangler dev --local`: サーバーは起動し、binding は `not supported` と出た。「AI binding は常に remote の資源を使うので、手元の開発でも課金されうる」という警告も出た。リクエストを送ると `env.AI.run()` が `Binding AI needs to be run remotely` で失敗した
+
+つまり Workers AI のまま手元で対話を試すには、Cloudflare のアカウントとログインが要る。idobata-bot の `cloudflare.config.ts` の `accountId` は kuboon のアカウントなので、自分のアカウントで試すならそこも差し替えることになる。`cf dev` で repo の Worker（`deno task build:cf` の出力）がそもそも起動するかは試していない。
+
+**AI を差し替える口は、コードの側にほぼある。** AI に触るのは次の 3 か所だけで、どれも小さい。
+
+- `web/server/lib/chat/ai.ts`: binding を `AiBinding`（`run(model, input)` だけを持つ interface）として保持する。`useAi()` で入れ、`getAi()` で取る
+- `web/server/lib/chat/model.ts`: `workersAiModel(ai)` が `ai.run("@cf/qwen/qwen3.8-27b", { messages, tools, tool_choice: "auto", stream: true, reasoning_effort: "low", max_completion_tokens: 4096 })` を呼ぶ。入力は OpenAI の chat completions の形で、返りが `ReadableStream` なら SSE の `data:` 行を chat completions の `choices[].delta` として読む（Workers AI の古い `{ response, tool_calls }` の形も読む）
+- `web/server/lib/chat/filter.ts`: 前段フィルタの Clef（`@cf/cloudflare/clef`）を同じ binding で呼ぶ。binding が無いときや例外が出たときは素通しにする
+
+なので、OpenAI 互換の `/chat/completions` に、受け取った入力へ `model` を足して POST し、`res.body`（SSE のストリーム）を返す `AiBinding` を作って `useAi()` に渡せば、`model.ts` には手を入れずに済む。Clef は例外を投げて素通しにすればよい。手元では repo のファイルを変えずに、`router.tsx` を import して `useAi()` を呼ぶ入口ファイルを repo の外に置いて試した（下）。本文は 15 行ほど。
+
+```ts
+import { useAi } from "<idobata-bot>/web/server/lib/chat/ai.ts";
+import router from "<idobata-bot>/web/server/router.tsx";
+
+const base = Deno.env.get("LLM_BASE_URL")!; // 例: http://localhost:11434/v1
+const model = Deno.env.get("LLM_MODEL")!;
+useAi({
+  async run(name, input) {
+    if (name === "@cf/cloudflare/clef") throw new Error("no Clef locally"); // フィルタは素通しになる
+    const res = await fetch(`${base}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${Deno.env.get("LLM_API_KEY") ?? ""}` },
+      body: JSON.stringify({ ...(input as Record<string, unknown>), model }),
+    });
+    if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+    return res.body;
+  },
+});
+export default router;
+```
+
+`web/server` で `LOCAL_DB=<DB のコピー> LLM_BASE_URL=... LLM_MODEL=... deno serve -A --config deno.json --port <空いているポート> <入口ファイル>` として起動した。OpenAI 互換の形で固定の文を SSE で返す偽のサーバー（Python で 20 行ほど）を手元に立てて、Playwright で文書のページの「AI と対話する」から送ると、会話の窓に偽のサーバーの返事が出た。偽のサーバーに届いたリクエストには `messages`（system と user の 2 件）、`tools` 5 件（`search_opinions`・`get_opinion`・`get_selection`・`select_segments`・`draft_opinion`）、`tool_choice`、`stream`、`reasoning_effort`、`max_completion_tokens` が入っていた。
+
+差し替えるときの注意:
+
+- 確かめたのは、返事の文が流れて画面に出るところまで。ツールの呼び出し（段落の選択、意見の下書き）が本物のモデルで回るかは、そのモデルが function calling に対応しているか、ストリームでの `tool_calls` の形が合うかによる。試していない
+- `reasoning_effort` は Workers AI の qwen に向けた引数で、相手の API によっては拒まれるかもしれない（未確認）
+- repo の `deno task dev` は `-P=dev` の権限で動き、ネットワークは `localhost`・`127.0.0.1`・`0.0.0.0`・`id.kbn.one` だけ、環境変数も決まったものだけを許す（`web/server/deno.json`）。手元の LLM（localhost）なら環境変数の許可を足すだけで済むが、OpenRouter などの外の API を呼ぶにはネットワークの許可も足す。上の試しでは `-A` で全部許した
+- repo に入れるなら、`router.tsx` に上の 15 行ほど（環境変数があるときだけ `useAi()` する）と、`web/server/deno.json` の `dev` の権限に数行。Workers の本番（`worker.ts`）には触らない
+- Workers AI 自体にも OpenAI 互換の endpoint（`https://api.cloudflare.com/client/v4/accounts/<account_id>/ai/v1/chat/completions`、[OpenAI compatible API endpoints](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/)）がある。同じ入口ファイルの `LLM_BASE_URL` をそこに向け、`LLM_MODEL=@cf/qwen/qwen3.8-27b` にすれば、本番と同じモデルを手元から呼べるはず。ただし自分の Cloudflare のアカウントと API token が要る（試していない）
 
 ## 本家と idobata-bot の比べ
 
@@ -91,7 +153,7 @@ services:
 |---|---|---|
 | 手元での起動 | docker compose で 4 サービス | `deno task dev` だけ |
 | 要るもの | OpenRouter のキー（と使えるモデル名） | 無し（表示まで） |
-| AI との対話 | 手元で動く | Cloudflare Workers AI が要り、手元では 503 |
+| AI との対話 | 手元で動く | Cloudflare Workers AI が要り、手元では 503。OpenAI 互換の API に差し替える入口ファイルを足せば試せる |
 | ログイン | 管理者だけ（自前の JWT） | 文書のオーナーと投稿者は id.kbn.one |
 | 最後まで試せるか | 試せる | 手元では試せない。本番を触るか、開発用の手順を kuboon に聞く |
 
@@ -112,9 +174,10 @@ services:
 
 - 抽出が 3 件中 1 件しか取れなかったのは、モデルを替えたからか、元からか。元のモデルはもう使えないので、同じ条件では比べられない
 - 既定のモデルを何にするか（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)）。提供終了は今後も起きるので、気づきやすくする仕組みも要る
-- idobata-bot の対話を手元で試す方法（Workers AI を手元から呼ぶ、`wrangler dev` 相当で動かす、など）があるか
+- idobata-bot の対話を手元で試す方法: 「対話を手元で試すには」に書いた。残るのは、`cf dev` で repo の Worker が手元で起動するか（`deno task build:cf` の出力と D1 のローカルのシミュレーションを含めて）、OpenAI 互換の API に差し替えたときにツールの呼び出しが本物のモデル（OpenRouter の qwen など）で回るか、`reasoning_effort` を相手の API が受けるか
 
 ## Updates
 
 - 2026-12-21: 「再開するとき」の節を足した（環境を止めて残したこと、再開と片付けのしかた）
 - 2026-12-21: idobata-bot の開発サーバーの止め方を足した（`deno serve` だけを止めると親が残る）
+- 2026-12-21: Open Questions の「idobata-bot の対話を手元で試す方法」を確かめ、「対話を手元で試すには」の節を足した（repo に Workers を手元で動かす task は無い、Workers AI は wrangler の手元のモードでもログインが要る、OpenAI 互換の API に差し替える入口ファイルで偽のサーバーの返事が出た）。summary・比べの表・Open Questions もそれに合わせた

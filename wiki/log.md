@@ -3,6 +3,15 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 18:16] analysis | コード構造・concepts・entities を書き、Open Questions を 5 つ確かめた
+
+- nishio「情報のたりてないところはある？」への答え（コード構造が無い、concepts/ が無い、よく出る人・組織のページが無い、一人で確かめられる Open Questions）を受けて、「コード構造調べて書いて」「concepts作るべき」「entity作るべき」「2:確かめて」「dynamic workflow でやって」。9 エージェントのワークフローで並行して書き、最後に 1 エージェントが主な主張約 110 件をコードと突き合わせて 13 件を直した
+- 作成（source）: [[idobata-vision-code-2026-12-21]]、[[idobata-policy-code-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]。分かったこと: ビジョンの結び付けは埋め込みを使わず論点×意見の組ごとに LLM が判定する、抽出・まとめは setTimeout でジョブキューが無い、テストは mock の 2 ファイルだけ。政策はモデルを直書きしていて LLM_MODEL が効かない、DB は interaction_logs だけを書く。CI は node を指定しておらず実際は node 24
+- 作成（concept、`concepts/` を新設）: [[idobata-architecture]]、[[important-points]]、[[prevent-duplicates-before-posting]]、[[deepening-dialogue]]、[[early-design-decisions]]
+- 作成（entity）: [[blu3mo]]、[[jujunjun110]]、[[devin]]、[[team-mirai]]、[[kouchou-ai]]、[[kasseika-idobata]]、[[samboofficeota-hue-idobata]]、[[wakayama-talk]]。fork の作者を Slack の人と名前の対応で結び付けた推測は、本人に確かめていないので消した
+- Open Questions: [[policy-editor-issues-lessons]]（Issue 374・301・431 は main で直っていない。431 と同じ判定がビジョンの入力欄 2 か所にもある。Issue 350 のチームみらい側の PR を読んだ）、[[idobata-dev-meeting-minutes]]（バックエンドを統合しなかったのは 2 つの運用を並行するため。「関心がある」ボタンは「気になる」とは別の案で、コードには入っていない）、[[local-trial-2026-12-21]]（Workers AI は手元でも remote で動きアカウントが要る。OpenAI 互換の API を呼ぶ AiBinding に差し替えれば手元で対話できることを確かめた）
+- 更新: [[idobata]]、[[idobata-bot]] からリンク。[[idobata-forks-observation-2026-12-20]] の実在しない「PR 500」を PR 504 に直した。index
+
 ## [2026-12-21 18:12] source | Cartographer と倍速会議のコードの記録に改名の時期を足した
 
 - nishio「file back」。別のセッションが Slack から見つけた改名の時期（[[slack-plural-reality-baisoku-2025-12-to-2026-03]]）を、[[cartographer-baisoku-kaigi-code-2026-12-21]] の Open Questions にも反映した

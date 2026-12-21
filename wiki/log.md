@@ -3,7 +3,7 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
-## [2026-12-21 18:30] analysis | PR 522（`.clinerules` の削除）と PR 523（Issue 515 の修正）が merge された
+## [2026-12-21 18:28] analysis | PR 522（`.clinerules` の削除）と PR 523（Issue 515 の修正）が merge された
 
 - nishio が merge した（どちらも 18:27）。Issue 515 は自動で close した。作業ブランチは消した
 - これで Issue 83（本番で動かす手順を docs に書く）の前提が整った

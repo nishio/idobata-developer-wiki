@@ -1,11 +1,12 @@
 ---
 title: "いどばたの開発でつまずきやすい点"
 type: analysis
-summary: "いどばた本家の開発・依存更新で踏んだ、非自明な落とし穴の一覧。mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、vision/frontend の自前の lockfile。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
+summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、vision/frontend の自前の lockfile。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
 sources:
   - idobata-dependabot-fix-2026-12-20.md
   - slack-idobata-2025-03-to-2026-10.md
   - idobata-dev-meeting-minutes.md
+  - local-trial-2026-12-21.md
 ---
 
 # いどばたの開発でつまずきやすい点
@@ -41,6 +42,18 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 「動いた」だけでなく、更新前と同じ振る舞いかを見る。比べることで、見つけた不具合が今回の変更によるものか、前からあるものかも切り分けられる（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) はどちらも main で同じ結果だった）。
 
+## 既定の LLM モデルが提供終了していると、AI チャットが 500 になる
+
+いどばたビジョンの既定のモデル（`google/gemini-2.5-flash`・`google/gemini-2.5-pro`・`anthropic/claude-sonnet-4`）は、2026-12-21 には 3 つとも OpenRouter で提供が終わっていた。画面には「メッセージの送信中にエラーが発生しました」としか出ず、原因はバックエンドのログの 404 で分かる。`.env` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` で今あるモデルに差し替え、`docker compose up -d idea-backend` でコンテナを作り直す。いどばた政策はモデルを直書きしていて、環境変数では差し替えられない（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)、[[local-trial-2026-12-21]]）。
+
+## 利用者画面のトップに出るのはテーマではなく重要論点
+
+テーマを作ってアクティブにしても、利用者画面のトップのプルダウンと「お題リスト」には何も出ない。出るのは重要論点だけなので、管理画面で「重要論点生成」を押すまでは、テーマには `/themes` からしか辿れない（[[local-trial-2026-12-21]]）。
+
+## 管理画面の「イラストまとめ」は、前に選んだ重要論点に対して動く
+
+重要論点一覧の「イラストまとめ」列の「更新する」は、1 回目は何も起きず、別の行で押すと前に選んだ行のイラストまとめを作り直す。先に行そのものをクリックして選んでから押せば、その行に対して動く（[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)、[[local-trial-2026-12-21]]）。
+
 ## Slack で報告されてきた落とし穴
 
 ここから下は [[slack-idobata-2025-03-to-2026-10]] と [[idobata-dev-meeting-minutes]] で利用者や開発者が報告したもの。今の main（7035ffa）でコードに同じ形が残っていることは確かめたが、再現はしていない。
@@ -60,6 +73,8 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 ### 管理画面で作ったテーマが一覧に出ない
 
 2025-10 と 2025-12 に、複数の人が同じところで詰まった。議事録には、テーマのアクティブ／非アクティブの表示がおかしく、非アクティブにすると管理画面からも消える、という報告もある（2025-10-16、別の環境でも再現したらしい）。kasseika の fork が「非アクティブなテーマ」まわりを直している（[[idobata-forks-observation-2026-12-20]]）。
+
+2026-12-21 に手元で試すと、利用者画面のトップは重要論点だけを出すので、テーマを作っただけではトップに何も出なかった（上の「利用者画面のトップに出るのはテーマではなく重要論点」）。報告された件の原因がこれだったかは確かめていない。
 
 ### compose はフロントを vite の開発サーバで動かす
 
@@ -82,3 +97,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-21: 初回作成
 - 2026-12-21: Slack で報告されてきた落とし穴を足した（[[slack-idobata-2025-03-to-2026-10]]）
 - 2026-12-21: 議事録から、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、minify、非アクティブなテーマが管理画面から消える件を足した（[[idobata-dev-meeting-minutes]]）
+- 2026-12-21: 手元で起動して見つけた 3 つ（既定のモデルの提供終了、トップに出るのは重要論点、イラストまとめのボタン）を足した（[[local-trial-2026-12-21]]）

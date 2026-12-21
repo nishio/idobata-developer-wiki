@@ -11,6 +11,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **いどばたが何かを知る**　[いどばた](entities/idobata.md)の 2 つのモジュール（ビジョンと政策）と、[公開されている利用例](sources/idobata-public-practices-2026-06-30.md)
 - **なぜ今の形になったかを知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
 - **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（2026-12-21）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
+- **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。既定の LLM モデルは差し替えが要る）
 - **開発に参加する**　[つまずきやすい点](analyses/gotchas.md)を読んでから、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ
 - **fork や派生を知る**　[系譜の樹形図](sources/idobata-lineage-2026-12-20.md)と、[公開 fork の観測](sources/idobata-forks-observation-2026-12-20.md)
 
@@ -35,6 +36,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 ## 作業の記録と考察
 
 - [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
+- [local-trial-2026-12-21](analyses/local-trial-2026-12-21.md) — いどばたビジョンと idobata-bot を手元で起動して試した記録（Issue 517・518 を立てた）
 - [policy-editor-issues-lessons](analyses/policy-editor-issues-lessons.md) — いどばた政策の Issue 55 件（policy-editor ラベル）から分かったこと。後継を作る人向けの一覧つき
 - [idobata-dependabot-fix-2026-12-20](analyses/idobata-dependabot-fix-2026-12-20.md) — Dependabot の alert 246 件をまとめて解消した記録
 - [gotchas](analyses/gotchas.md) — つまずきやすい点の一覧

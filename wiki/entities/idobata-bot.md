@@ -38,6 +38,9 @@ kuboon の説明では「任意の文書をアップロードしていどばた�
 
 出典はどれも [[slack-idobata-2026-10-to-12]]。
 
+2026-12-21 に手元（`deno task dev`）で起動すると、文書の表示と段落の選択までは動いた。AI との対話は Cloudflare Workers AI の binding が要るので 503 になり、文書の登録と意見の投稿は id.kbn.one でのログインが要る。手元では通しては試せない（[[local-trial-2026-12-21]]）。
+
 ## Updates
 
 - 2026-12-21: このページを idobata-developer-wiki に作った。広聴AI 開発者Wiki の [idobata-bot](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata-bot)（2026-12-11 作成）から移し、Slack で分かった試行の結果を足した
+- 2026-12-21: 手元で起動して試した結果を足した（[[local-trial-2026-12-21]]）

@@ -3,6 +3,15 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-21 16:31] analysis | いどばたビジョンと idobata-bot を手元で起動して試し、見つけた不具合を Issue 517・518 にした
+
+- nishio「work/ の中に idobata を clone して起動し、vision 部分が使えるか試してみて」「idobata-bot も同様に clone して起動してみて」「go」
+- いどばたビジョン（f6713e9）を docker compose で起動し、チャット → 抽出 → 重要論点生成 → 論点まとめ・市民意見レポート・イラストまとめまで通した。既定の LLM モデルが 3 つとも OpenRouter で提供終了していて、`.env` で差し替えた
+- 管理画面のイラストまとめのボタンが、前に選んだ重要論点に対して動く不具合を Playwright で確かめた
+- 本家に [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)（既定のモデルの提供終了）と [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)（イラストまとめのボタン）を立てた
+- idobata-bot（82a2dc2）は `deno task dev` で起動し、テスト 95 件が通った。文書の表示と段落の選択までは動くが、AI との対話は Workers AI が要るので手元では 503
+- 新規: [[local-trial-2026-12-21]]。更新: [[gotchas]]、[[maintenance-status-2026-12-21]]、[[idobata]]、[[idobata-bot]]
+
 ## [2026-12-21 16:07] analysis | いどばた政策の Issue のまとめに要点を足し、出元の Issue へリンクした
 
 - nishio「わかったことを Wiki にまとめて、それらのまとめからは出元の Issue へリンクして」

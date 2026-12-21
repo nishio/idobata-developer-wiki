@@ -28,6 +28,8 @@ sources:
 - [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の pre フックが実質働いていない（依存更新の途中で見つけた既存の不具合）
 - [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）
 - [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
+- [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）
+- [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
 
 このほかに、いどばた政策の Issue（policy-editor ラベル）が 55 件、2025-04〜06 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、まとめて close する予定。その前に全件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた。
 
@@ -84,3 +86,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: 「本家の PR の棚卸し」の節を足した（PR 506 を merge、PR 465・427・407 を close）
 - 2026-12-21: PR 465 の目的を Issue 516 に戻した。PR 427 は戻さない
 - 2026-12-21: policy-editor ラベルの Issue 55 件を読み、[[policy-editor-issues-lessons]] にまとめた
+- 2026-12-21: 手元で起動して見つけた Issue 517・518 を足した（[[local-trial-2026-12-21]]）

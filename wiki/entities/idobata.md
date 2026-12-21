@@ -58,3 +58,4 @@ sources:
 - 2026-12-21: このページを idobata-developer-wiki に作った。広聴AI 開発者Wiki の [idobata](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)（2026-05-17 作成）から、いどばた自体の記述を移した
 - 2026-12-21: 「経緯」の節を足した（[[slack-idobata-2025-03-to-2026-10]]）
 - 2026-12-21: 議事録の数字（約 9,000 件、254 件が採用）と、議事録・Docs のページへのリンクを足した
+- 2026-12-21: 手元でいどばたビジョンを起動し、チャットからイラストまとめまで通した記録を [[local-trial-2026-12-21]] に書いた。既定の LLM モデルは差し替えが要る

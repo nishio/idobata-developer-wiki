@@ -32,6 +32,7 @@ sources:
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
 - [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) MongoDB に触れるテストを足し、mongoose などの破壊的変更を CI で見つけられるようにする（下の「repo-wide の 9 件の見直し」で、閉じた Issue 356 から立て直した）
 - [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) いどばたビジョンのチャット入力で、Mac の Safari だと日本語の変換を確定する Enter で送信される（とコードから判断した）。いどばた政策の [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) と同じ判定がビジョンの入力欄 2 か所にあったので、vision ラベルで立て直した（[[policy-editor-issues-lessons]]）。431 は政策の Issue として残し、524 へのリンクをコメントした
+- [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) Node.js を 20 から 24 に上げる（node 20 は 2026-04-30 に EOL）。Dockerfile・compose・CI・lockfile・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた（2026-12-22 に出した。open）
 
 このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、いずれまとめて close するが、急がない（nishio、2026-12-21）。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
@@ -144,3 +145,4 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - 2026-12-21: PR 522（`.clinerules` の削除）と PR 523（Issue 515 の修正）が merge された
 - 2026-12-22: 本家の backend を将来 TypeScript にしたいという方向を書いた
 - 2026-12-22: テストと CI を固める計画（[[test-ci-plan-2026-12-22]]）へのリンクを書いた
+- 2026-12-22: node 24 に上げる [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出した

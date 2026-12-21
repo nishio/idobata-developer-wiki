@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 00:14] analysis | node 20 が EOL なので、本家を node 24 に上げる PR 525 を出した
+
+- nishio「両方」（node 24 の PR と、管理用 API の認可の確認）。認可の確認の結果は公開境界により wiki に書かない
+- [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525): Dockerfile 3 本・compose・CI（`node-version: 24`）・root の lockfile（npm 11 の形式）・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、`npm install` の 2 回目で差分なし、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた。CI も通った
+- 途中でディスクが一杯（空き 505M）で node のイメージを展開できず、nishio に空けてもらった
+- 更新: [[gotchas]]（lockfile と最終確認の node の版）、[[maintenance-status-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]、AGENTS.md の作業の注意
+
 ## [2026-12-22 00:12] analysis | 大きな変更の前にテストと CI を固める計画を書いた
 
 - nishio「大幅な変更をする前にテストや CI をしっかりさせたいね」。本家（0a2758f）の CI とテストを確かめ、[[test-ci-plan-2026-12-22]] に今の状態と順番の案を書いた。kasseika を入れても TypeScript に移しても捨てずに済むよう、API と画面を外から叩くテストを先に書く。[[maintenance-status-2026-12-21]] の「次にやること」からリンクした

@@ -210,7 +210,7 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 ## Open Questions
 
 - Issue を Project 6 に足す workflow がいつから失敗しているか。Actions に残っている実行は 2026-06-22 以降の 10 回だけで、それより前の記録は見えなかった。直すか、workflow を消すかは決まっていない
-- CI の node がいつから 24 か（それ以前が 20 だったか）。2026-06-30 の実行のログは取れなかった。node 20 は 2026-04-30 に EOL になっている（[Node.js Releases](https://nodejs.org/en/about/previous-releases)。2026-12 時点で 24 が Active LTS、22 が Maintenance LTS で 2027-04 まで）。CI を 20 に揃えるのではなく、Dockerfile と compose を 24 に上げて CI に `node-version: 24` を書くかが問いになる
+- CI の node がいつから 24 か（それ以前が 20 だったか）。2026-06-30 の実行のログは取れなかった。node 20 は 2026-04-30 に EOL になっている（[Node.js Releases](https://nodejs.org/en/about/previous-releases)。2026-12 時点で 24 が Active LTS、22 が Maintenance LTS で 2027-04 まで）。CI を 20 に揃えるのではなく、Dockerfile と compose を 24 に上げて CI に `node-version: 24` を書く [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出した（2026-12-22、open）
 - knip を今の main で走らせると何が出るか（CI に入っていないので、通っているか分からない）
 - `vision/admin/biome.json` は root の `biome check .` のときに読まれるのか、どちらの設定が効くのか（中身はほぼ同じなので、実害は無いはず）
 - `nginx.conf` の `/admin/`・`/policy/` の振り分けは、Vite の `base` の指定が無いまま動くのか（試していない）
@@ -222,3 +222,4 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 - 2026-12-21: 初回作成
 - 2026-12-21: 「PR 500」と書いていた箇所を直した。500 は Issue で、README と docs の整備は commit `ccef8b0`（[PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504) で merge）（検証）
 - 2026-12-21: node 20 が 2026-04-30 に EOL であることを Open Questions に書いた
+- 2026-12-22: node 24 に揃える [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出したことを書いた

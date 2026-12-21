@@ -24,12 +24,12 @@ sources:
 
 ## 開発者 wiki の `work/` に clone すると、wiki の `node_modules` で依存の欠けが隠れる
 
-この wiki の root には Quartz 用の `node_modules` がある。`work/idobata` で動かすと、lockfile から欠けた依存が wiki 側から読まれて動いてしまう。最終確認は `work/` の外のまっさらな clone と、CI と同じ node 20 のコンテナで行う。
+この wiki の root には Quartz 用の `node_modules` がある。`work/idobata` で動かすと、lockfile から欠けた依存が wiki 側から読まれて動いてしまう。最終確認は `work/` の外のまっさらな clone と、CI と同じ版の node のコンテナで行う（[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) の merge 後は node 24）。
 
 ## npm の版で結果が変わる
 
 - npm 9.2・10.9 は workspace の依存更新の途中で `Cannot read properties of null (reading 'edgesOut')` で落ちた。npm 11 なら通る
-- npm 11 が書く lockfile は npm 10 と形が違う。CI と Docker は node 20（npm 10）なので、最後に node 20 のコンテナで `npm install` し直して形式を揃え、2 回目の install で差分が出ないことを確かめる
+- npm 11 が書く lockfile は npm 10 と形が違う（esbuild のプラットフォーム別パッケージの `"peer": true` の有無など）。最後に CI と Docker と同じ版の node のコンテナで `npm install` し直して形式を揃え、2 回目の install で差分が出ないことを確かめる。CI は版の指定が無く実際は node 24（npm 11）、Docker は node 20 だった。node 20 は 2026-04-30 に EOL なので、[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で Docker と CI を node 24 に揃え、lockfile も npm 11 の形式にした（open）
 
 ## Dockerfile は依存の配置を前提にしている
 
@@ -120,3 +120,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-21: 手元で起動して見つけた 3 つ（既定のモデルの提供終了、トップに出るのは重要論点、イラストまとめのボタン）を足した（[[local-trial-2026-12-21]]）
 - 2026-12-21: 2026-06-30 より前の PR のパスと、古い PR が当たるかの確かめ方を足した（PR の棚卸しで分かったこと）
 - 2026-12-21: backend の `NODE_ENV=production` の経路が動いたことがなかったこと（Issue 515、PR 523）を足した
+- 2026-12-21: CI が実際は node 24 だったこと、node 20 が EOL なこと、[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で node 24 に揃えることを、lockfile と最終確認の項に書いた

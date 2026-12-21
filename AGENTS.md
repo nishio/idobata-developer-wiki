@@ -62,5 +62,5 @@ idobata-developer-wiki/
 
 ## 作業の注意
 
-- 本家のコードを読む・試すときは `work/idobata/` に clone する。ただし wiki の root の `node_modules`（Quartz 用）で依存の欠けが隠れるので、依存を変えたときの最終確認は `work/` の外のまっさらな clone と node 20 のコンテナで行う（[[gotchas]]）
+- 本家のコードを読む・試すときは `work/idobata/` に clone する。ただし wiki の root の `node_modules`（Quartz 用）で依存の欠けが隠れるので、依存を変えたときの最終確認は `work/` の外のまっさらな clone と、本家の CI と同じ版の node のコンテナ（PR 525 の merge 後は node 24）で行う（[[gotchas]]）
 - fork の改良を本家に取り込むときは、fork のライセンス（本家は GPL-3.0）と作者の意向を確かめる

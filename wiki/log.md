@@ -3,6 +3,14 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 02:01] analysis | LLM と埋め込みの送り先を設定できるようにする PR 535 を出した
+
+- nishio「go」（[[organization-internal-use-design]] の入れる順番の 1）
+- PR 535: backend の LLM の送り先を `LLM_BASE_URL`、キーを `LLM_API_KEY` で替えられるようにした（未設定なら OpenRouter と `OPENROUTER_API_KEY`）。python-service の埋め込みのモデル名を `EMBEDDING_MODEL` で替えられるようにした。`docs/production-setup.md` に「外部への送り先」の節
+- 確かめたこと: node 24 で `npm run check`（backend 113 件）。手作りの OpenAI 互換の受け口にパス・キー・モデル名が届くこと。本物の OpenRouter に明示の設定で 2 回呼べること。CI 通過、未 merge
+- 途中で、arm64 のホストで `npm ci` の結果に 0 バイトの `package.json` が残り、Biome が起動しなかった。`node_modules` を消して入れ直すと通った（ディスクが一杯だった時の名残とみられる）
+- 更新: [[organization-internal-use-design]]
+
 ## [2026-12-22 02:00] work | Stryker を当て、守れていなかった所にテストを足す PR 536 を出した
 
 - nishio「stryker go」。本家のビジョンの backend に Stryker を当てた（1 回目 14 分、2 回目 20 分）。PR 533 の結合テストでも、NoSQL インジェクション対策・テーマ一覧の絞り込み・別のテーマのスレッド・本人の 2 通目・抽出結果の付け先・管理者だけのルートの多くは、壊してもどのテストも落ちなかった。テストを足して [PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536)（PR 533 の上に積んだ）を出した

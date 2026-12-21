@@ -99,6 +99,7 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 ## 入れる順番
 
 1. LLM の送り先を設定できるようにする（小さい。どの場面にも害が無い）。あわせて、外部への送り先の一覧を文書にする
+   - 2026-12-22: [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) に出した（未 merge）。`LLM_BASE_URL`・`LLM_API_KEY` で backend の LLM の送り先を、`EMBEDDING_MODEL`（と OpenAI の SDK が読む `OPENAI_BASE_URL`）で埋め込みを替えられる。本番の手順 `docs/production-setup.md` に「外部への送り先」の節を足した。手作りの OpenAI 互換の受け口と、本物の OpenRouter で確かめた。Azure OpenAI では試していない
 2. 署名付きの匿名トークンを既定にする（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)。参加者からの見え方は変わらない）
 3. 信頼できるプロキシのモード。まず ID（`sub`）だけ、次に署名を検証した属性
 4. テーマごとの参加できる区分と情報区分の表示
@@ -118,3 +119,4 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 ## Updates
 
 - 2026-12-22: 初回作成
+- 2026-12-22: 入れる順番の 1（LLM の送り先の設定と、外部への送り先の文書）を PR 535 に出した

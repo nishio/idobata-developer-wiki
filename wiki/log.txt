@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 00:35	analysis	テストと CI の計画を、etude-verification の枠組みで直した
 2026-12-22 00:17	analysis	いどばたビジョンを本番の形で動かして確かめ、Issue 83 に PR 526 を出した
 2026-12-22 00:16	analysis	本家の今のテストを読んで走らせた
 2026-12-22 00:14	analysis	node 20 が EOL なので、本家を node 24 に上げる PR 525 を出した

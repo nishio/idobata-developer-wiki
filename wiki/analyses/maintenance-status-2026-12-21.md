@@ -57,7 +57,7 @@ sources:
 - 自分で動かしている人への案内: 動かしている版（2026-06-29 以前・2026-06-30 以降・修正済み）ごとに、更新の手順、`.env` に足す変数、被害の確かめ方、更新できないときの回避策を [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) にまとめ、nishio が Slack の `#2_開発_いどばた` でアナウンスした（2026-12-22）。2026-06-30 の再編より前の版から更新するとプロフィール画像が表示されなくなることを、実際に試して見つけた（[[gotchas]]）
 - 参加者の識別そのもの（ログインが無く、端末の UUID が本人の証明）は [Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20) で扱う。fork の samboofficeota-hue は、署名付きの利用者トークンに移した
 
-このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）はこの先メンテしない可能性が高いが、それだけを理由には close しない（nishio、2026-12-22。前の日は「メンテしないので、いずれまとめて close する」としていた）。棚卸しの結果は下の「政策の Issue の棚卸し」。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
+このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っていた（2026-12-22 に 7 件を close した）。前提のコード（GitHub に PR を作る形）はこの先メンテしない可能性が高いが、それだけを理由には close しない（nishio、2026-12-22。前の日は「メンテしないので、いずれまとめて close する」としていた）。棚卸しの結果は下の「政策の Issue の棚卸し」。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
 
@@ -131,9 +131,10 @@ PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマン
 `policy-editor` ラベルの開いている Issue 58 件（[517](https://github.com/digitaldemocracy2030/idobata/issues/517) を含む）を、今の main（`0b662ee`）のコードと照らした。コードを読んだだけで、動かしてはいない。政策のコードはメンテしない可能性が高いが、決まったわけではないので、それを理由には閉じず、解決済みと重複だけを閉じた（nishio）。開いているのは 51 件になった。
 
 - **閉じた（7 件）**: 解決済みの [3](https://github.com/digitaldemocracy2030/idobata/issues/3)・[306](https://github.com/digitaldemocracy2030/idobata/issues/306)・[348](https://github.com/digitaldemocracy2030/idobata/issues/348)・[375](https://github.com/digitaldemocracy2030/idobata/issues/375) と、重複の [17](https://github.com/digitaldemocracy2030/idobata/issues/17)（→ [343](https://github.com/digitaldemocracy2030/idobata/issues/343)）・[347](https://github.com/digitaldemocracy2030/idobata/issues/347)（→ [18](https://github.com/digitaldemocracy2030/idobata/issues/18)）・[398](https://github.com/digitaldemocracy2030/idobata/issues/398)（→ [327](https://github.com/digitaldemocracy2030/idobata/issues/327)）。重複の具体案は残す側にコメントで移した
-- **残すもの（高）**: [517](https://github.com/digitaldemocracy2030/idobata/issues/517)。政策のモデル名は `policyChatService.ts` の 2 か所に直書きで、`.env` で替えられない。提供が終わっているので、コードを直さない限り政策のチャットは動かないはず。ビジョンの既定のモデルを差し替えるときに一緒に直す
-- **残すもの（中）**: 今も残っている不具合で、小さく直せる見込みのもの。[431](https://github.com/digitaldemocracy2030/idobata/issues/431)（ビジョンの [524](https://github.com/digitaldemocracy2030/idobata/issues/524) と一緒に直す）、[309](https://github.com/digitaldemocracy2030/idobata/issues/309)（backend が LLM のエラーの文をそのまま返し、画面に出る）、[374](https://github.com/digitaldemocracy2030/idobata/issues/374)（見出しに `id` が無い）、[301](https://github.com/digitaldemocracy2030/idobata/issues/301)（入力の改行が潰れる）、[283](https://github.com/digitaldemocracy2030/idobata/issues/283)（下書きの表示は更新されるようになったが、同じブランチの 2 回目以降の commit は、1 時間のキャッシュのため古いまま見える見込み）。431 のほかは、政策を触る機会があるときに直す
+- **残すもの（高）**: [517](https://github.com/digitaldemocracy2030/idobata/issues/517)。政策のモデル名は `policyChatService.ts` の 2 か所に直書きで、`.env` で替えられない。提供が終わっているので、コードを直さない限り政策のチャットは動かないはず。ビジョンの既定のモデルを差し替えるときに一緒に直す。[431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Safari の変換の確定の Enter で送信される）も、高にしたビジョンの [524](https://github.com/digitaldemocracy2030/idobata/issues/524) と一緒に直すので高
+- **残すもの（中）**: 今も残っている不具合で、小さく直せる見込みのもの。[309](https://github.com/digitaldemocracy2030/idobata/issues/309)（backend が LLM のエラーの文をそのまま返し、画面に出る）、[374](https://github.com/digitaldemocracy2030/idobata/issues/374)（見出しに `id` が無い）、[301](https://github.com/digitaldemocracy2030/idobata/issues/301)（入力の改行が潰れる）、[283](https://github.com/digitaldemocracy2030/idobata/issues/283)（下書きの表示は更新されるようになったが、同じブランチの 2 回目以降の commit は、1 時間のキャッシュのため古いまま見える見込み）。どれも、政策を触る機会があるときに直す
 - **残すもの（低）**: ほかの 45 件。政策を使う人か直したい人が出るまで着手しない。政策を再び動かすなら、最初に差分の問題（[35](https://github.com/digitaldemocracy2030/idobata/issues/35)・[330](https://github.com/digitaldemocracy2030/idobata/issues/330)・[351](https://github.com/digitaldemocracy2030/idobata/issues/351)・[352](https://github.com/digitaldemocracy2030/idobata/issues/352)）を見る。AI がファイル全体を書き直す作りが共通の原因とみられる。[353](https://github.com/digitaldemocracy2030/idobata/issues/353)（デザインをビジョンに合わせる）は、土台は入ったが見比べていないので残した
+- **優先度のラベル**: ビジョンと同じ `priority: high`・`priority: medium`・`priority: low` を、開いている 51 件すべてに付けた（高 2・中 4・低 45）
 
 Issue から得た知見は [[policy-editor-issues-lessons]]。
 
@@ -223,6 +224,7 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 
 ## Updates
 
+- 2026-12-22: 政策の Issue にも優先度のラベルを付けた。431 は中と書いていたのを、524 に合わせて高に直した
 - 2026-12-22: 「政策の Issue の棚卸し」の節を足した。「メンテしないので、いずれまとめて close する」を「メンテしない可能性が高いが、それだけを理由には close しない」に改めた
 - 2026-12-21: 初回作成
 - 2026-12-21: 「本家の PR の棚卸し」の節を足した（PR 506 を merge、PR 465・427・407 を close）

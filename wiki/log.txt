@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 12:08	analysis	政策の Issue にも優先度のラベルを付けた
 2026-12-22 12:01	analysis	政策の Issue 58 件を棚卸しし、7 件を close した
 2026-12-22 11:57	analysis	vision の Issue に優先度のラベルを付けた
 2026-12-22 11:55	analysis	Issue 441（意見を X に自動で投稿する）を close した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 13:39] analysis | 入口・概要・次にやることに、Issue の棚卸しと優先度のラベルを反映した
+
+- nishio「file back」
+- index.md の「開発に参加する」に、プロダクトと優先度のラベルで Issue を絞れることと、ビジョンの優先度の高い Issue へのリンクを足した。[[idobata]] の「本家の状態」に棚卸し（vision 69 → 39 件）を足した。[[maintenance-status-2026-12-21]] の「次にやること」に `priority: high` の案内を足した
+
 ## [2026-12-22 13:24] analysis | kasseika の TypeScript 実装を本家の vision に入れられるか試した
 
 - nishio「kasseikaのTypeScript実装を現状のvisionにマージすることの実現可能性と困難について技術的に検討して」。合成ツリーでテストと、本家で作った DB からの更新を試した。実現できるが、`vision/` を置き換えて本家だけの変更を入れ直す形になる

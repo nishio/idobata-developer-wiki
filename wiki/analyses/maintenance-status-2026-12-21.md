@@ -188,6 +188,7 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
   2. 信頼できるプロキシのモード。まず ID（`sub`）だけ、次に署名を検証した属性
   3. テーマごとの参加できる区分と、情報区分の表示
   4. LLM の入出力の監査ログ（仮名の ID 付き）と、管理画面の SSO
+- **Issue の優先度**: 2026-12-22 の棚卸しで、`vision` の Issue に優先度のラベルを付けた。いま手を付けるなら [`priority: high`](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision+label%3A%22priority%3A+high%22) から（参加者の識別 20、公開前の確認 512、Safari の確定の Enter 524・431、QuestionLink 514、イラストまとめのボタン 518、既定のモデル 517）
 - **小さく直せるもの**（緊急ではないので、しばらくたってから。下の 4 も同じ扱い）
   - [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の `pre("save")`。結合テストが今の誤った振る舞いを期待値にしているので、直すときはテストも直す
   - [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（ビジョン）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（政策）: Mac の Safari で、日本語の確定の Enter で送信される。両方の入力欄をまとめて直せる
@@ -279,3 +280,4 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 - 2026-12-22: 判断待ちだった vision の Issue のうち 9 件を close した（441 は残す）
 - 2026-12-22: Issue 441 も not planned で close した（開いている vision は 39 件）
 - 2026-12-22: vision の Issue に優先度のラベル（priority: high・medium・low）を付けた
+- 2026-12-22: 「次にやること」に、優先度のラベルで Issue を絞る案内を足した

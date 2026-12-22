@@ -16,7 +16,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。既定の LLM モデルは差し替えが要る）
 - **自分の組織でホスティングする**　本家の [`docs/production-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/production-setup.md)（いどばたビジョンを docker compose と nginx で本番の形で動かす手順、2026-12-22）。確かめた経緯は[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)
 - **すでに動かしている環境を更新する**　2026-12-22 にセキュリティの穴を 5 件直した（[一覧と Security Advisory](analyses/maintenance-status-2026-12-21.md)）。動かしている版ごとの更新の手順、`.env` に足す変数、被害の確かめ方は [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)
-- **開発に参加する**　[本家の文書と PR を出すまでの流れ](sources/idobata-repo-docs-2026-12-21.md)（CLA・CI）と[つまずきやすい点](analyses/gotchas.md)を読んでから（AI のエージェントで開発するなら、本家の `AGENTS.md` も）、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ
+- **開発に参加する**　[本家の文書と PR を出すまでの流れ](sources/idobata-repo-docs-2026-12-21.md)（CLA・CI）と[つまずきやすい点](analyses/gotchas.md)を読んでから（AI のエージェントで開発するなら、本家の `AGENTS.md` も）、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ。プロダクトのラベル（`vision`・`policy-editor`・`repo-wide`）と優先度のラベル（`priority: high`・`medium`・`low`）で絞れる。まずは[いどばたビジョンの優先度の高いもの](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision+label%3A%22priority%3A+high%22)
 - **fork や派生を知る**　[系譜の樹形図](sources/idobata-lineage-2026-12-20.md)と、[公開 fork の観測](sources/idobata-forks-observation-2026-12-20.md)
 
 ## プロダクトと人

@@ -48,6 +48,7 @@ sources:
   - AI のエージェント向けの `AGENTS.md`・`CLAUDE.md`（[PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520)）と、脆弱性の非公開の報告先を示す `SECURITY.md`（[PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521)）を足した。repo の設定で、非公開の脆弱性報告・Dependabot の security updates・secret scanning・push protection を有効にした
   - backend の `production` ステージを起動できるようにし（[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523)）、いどばたビジョンを本番で動かす手順 `docs/production-setup.md` と設定 `deploy/vision/` を足した（[PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526)）。フロントと管理画面は静的にビルドして nginx で配信する。この形で、本物の LLM を使ってチャットからイラストまとめまで通ることを確かめた
   - Node.js を 24 にした（PR 525・[PR 528](https://github.com/digitaldemocracy2030/idobata/pull/528)）
+  - Issue を棚卸しした。`vision` の開いている Issue は 69 件から 39 件になり、残りには優先度のラベル（`priority: high`・`medium`・`low`）を付けた。閉じた多くは 2025-04〜05 の体験会のフィードバックで、2025 年夏の新しい UI で解消していた（[[maintenance-status-2026-12-21]] の「vision の Issue の棚卸し」）
   - いどばたビジョンのセキュリティの問題を直し（PR 527・529〜532）、5 件の Security Advisory を公開した。対応は [[maintenance-status-2026-12-21]] の「セキュリティの修正と Security Advisory」
 - 公開 fork は 52 件あり、kasseika と samboofficeota-hue が本格的に枝分かれしている。どの fork も本家に PR を出していない（[[idobata-forks-observation-2026-12-20]]）
 
@@ -74,3 +75,4 @@ sources:
 - 2026-12-21: コード構造・concepts・新しい entity のページへのリンクを「関連」に足した
 - 2026-12-22: 「本家の状態」に、2026-12-21〜22 の保守（Issue のラベル、AGENTS.md・SECURITY.md、repo のセキュリティの設定、本番で動かす手順、node 24）を足した
 - 2026-12-22: 「本家の状態」に、セキュリティの修正と Security Advisory の公開を足した
+- 2026-12-22: 「本家の状態」に、vision の Issue の棚卸しと優先度のラベルを足した

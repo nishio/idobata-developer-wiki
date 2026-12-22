@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 13:05	update	「いどばた2027」を Slack で告知した
 2026-12-22 13:00	update	「いどばた2027」を idobata-bot に載せて意見の募集を始めた
 2026-12-22 12:29	update	idobata-bot のいまの段階を kuboon の答えで確かめて書いた
 2026-12-22 12:26	update	kuboon の引き継ぎの経緯の説明を足した

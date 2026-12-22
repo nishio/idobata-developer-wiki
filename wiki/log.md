@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 13:05] update | 「いどばた2027」を Slack で告知した
+
+- nishio「告知した。file back」。意見の募集は 2026-12-31 の終わりまで
+- 更新: [[maintenance-status-2026-12-21]]、[[slack-idobata-2026-10-to-12]]
+
 ## [2026-12-22 13:00] update | 「いどばた2027」を idobata-bot に載せて意見の募集を始めた
 
 - nishio が 2027 年の進め方の案（policy の archive、vision の TypeScript への移行、idobata-bot の提供のしかた）を [いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26) として登録した。決定ではなく、2026-12-31 の終わりまで反論を募る

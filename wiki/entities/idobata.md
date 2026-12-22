@@ -50,7 +50,8 @@ sources:
   - Node.js を 24 にした（PR 525・[PR 528](https://github.com/digitaldemocracy2030/idobata/pull/528)）
   - Issue を棚卸しした。`vision` の開いている Issue は 69 件から 39 件になり、残りには優先度のラベル（`priority: high`・`medium`・`low`）を付けた。閉じた多くは 2025-04〜05 の体験会のフィードバックで、2025 年夏の新しい UI で解消していた（[[maintenance-status-2026-12-21]] の「vision の Issue の棚卸し」）
   - いどばたビジョンのセキュリティの問題を直し（PR 527・529〜532）、5 件の Security Advisory を公開した。対応は [[maintenance-status-2026-12-21]] の「セキュリティの修正と Security Advisory」
-- 次は、今の版を v1.0 として出してから、kasseika の TypeScript 版を本家に入れ、v2.0 にする予定（2026-12-22、[[maintenance-status-2026-12-21]] の「v1.0 から v2.0 までの予定」）
+- 2026-12-23 に最初のリリース [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を出した。`main` ではこの後、互換性の無い大きな変更をするので、安定した版を使う人は `v1.0` ブランチを使う。次の版が出るまで、重大な不具合と脆弱性の修正だけを入れる
+- 次は、kasseika の TypeScript 版を本家に入れ、v2.0 にする予定（[[maintenance-status-2026-12-21]] の「v1.0 から v2.0 までの予定」）
 - 公開 fork は 52 件あり、kasseika と samboofficeota-hue が本格的に枝分かれしている。どの fork も本家に PR を出していない（[[idobata-forks-observation-2026-12-20]]）
 
 ## 関連
@@ -78,3 +79,4 @@ sources:
 - 2026-12-22: 「本家の状態」に、セキュリティの修正と Security Advisory の公開を足した
 - 2026-12-22: 「本家の状態」に、vision の Issue の棚卸しと優先度のラベルを足した
 - 2026-12-23: v1.0・v2.0 の予定と、いどばた政策の扱いが検討中であることを書いた
+- 2026-12-23: v1.0.0 の公開を書いた

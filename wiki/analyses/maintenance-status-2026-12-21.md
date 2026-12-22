@@ -16,8 +16,9 @@ sources:
 下の節は、その日付の時点の記録。食い違うときはこの節を見る。
 
 - **担当**: 本家の保守は nishio。後継の試作 [[idobata-bot]] は [[kuboon]]
-- **順番**: v1.0 を出す → kasseika の TypeScript 版を本家に入れる → 本家だけの機能を積み直す → v2.0（下の「v1.0 から v2.0 までの予定」）
-- **v1.0**: まだ出ていない。準備の [PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)（サポートの対象と本番の手順）と [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544)（既知の不具合の修正）が open
+- **順番**: v1.0 を出す（済み）→ kasseika の TypeScript 版を本家に入れる → 本家だけの機能を積み直す → v2.0（下の「v1.0 から v2.0 までの予定」）
+- **v1.0**: 2026-12-23 に [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を公開した。修正版（v1.0.1 以降）は `v1.0` ブランチに入れる。安定した版を使う人は `main` ではなくこちらを使う
+- **メンテナ**: 種延（mtane0412）に `maintain` の権限で招待を送り、nishio が Slack で知らせた（2026-12-23）。kasseika 版の取り込みの進め方は本人に任せる
 - **既定の LLM モデル**: [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) は close）。いどばた政策のモデルも `POLICY_LLM_MODEL` で替えられる
 - **いどばた政策（`policy/`）の扱い**: 決まっていない。public archive にする案に、12-31 の終わりまで意見を募集中（下の「いどばた2027」）
 - **使われ方の調査**: 会を開いた人に、集めた意見を何に使ったかを聞く（[Issue 545](https://github.com/digitaldemocracy2030/idobata/issues/545)）
@@ -36,13 +37,13 @@ sources:
 - [Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511) 他の人の意見を起点に、自分の意見を伝えられるようにしたい（自治体の要望）
 - [Issue 512](https://github.com/digitaldemocracy2030/idobata/issues/512) 抽出された意見を公開する前に管理者が確認できるようにしたい（自治体の要望）
 - [Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) 「気になる」ボタンの活用
-- [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の pre フックが実質働いていない（依存更新の途中で見つけた既存の不具合）
+- [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の pre フックが実質働いていない（依存更新の途中で見つけた既存の不具合）。[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23 merge、Issue は close）
 - [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）。[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge、Issue は close）。`npm start` が無い `build/server.js` を指していたのに加え、`NODE_ENV=production` のときだけ通る `app.get("*")` が Express 5 で起動時に落ちていた
 - [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
 - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）。いったん保留にしたが、[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で直した（2026-12-22 merge、Issue は close）
-- [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
+- [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）。[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23 merge、Issue は close）
 - [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) MongoDB に触れるテストを足し、mongoose などの破壊的変更を CI で見つけられるようにする（下の「repo-wide の 9 件の見直し」で、閉じた Issue 356 から立て直した）。2026-12-22 に [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533) で閉じた（[[test-ci-plan-2026-12-22]]）
-- [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) いどばたビジョンのチャット入力で、Mac の Safari だと日本語の変換を確定する Enter で送信される（とコードから判断した）。いどばた政策の [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) と同じ判定がビジョンの入力欄 2 か所にあったので、vision ラベルで立て直した（[[policy-editor-issues-lessons]]）。431 は政策の Issue として残し、524 へのリンクをコメントした
+- [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) いどばたビジョンのチャット入力で、Mac の Safari だと日本語の変換を確定する Enter で送信される（とコードから判断した）。いどばた政策の [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) と同じ判定がビジョンの入力欄 2 か所にあったので、vision ラベルで立て直した（[[policy-editor-issues-lessons]]）。431 は政策の Issue として残し、524 へのリンクをコメントした。[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で両方とも直した（2026-12-23 merge、Issue は close）。Mac の Safari の実機で、修正前は再現し、修正後は直っていることを nishio が確かめた
 - [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) Node.js を 20 から 24 に上げる（node 20 は 2026-04-30 に EOL）。Dockerfile・compose・CI・lockfile・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた（2026-12-22 merge）
 
 ### 管理用の書き込み API に認証が無かった（2026-12-22 に直して公表）
@@ -130,7 +131,7 @@ PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマン
 
 `vision` ラベルの開いている Issue 69 件を、本文・コメントと今の main（`0b662ee`）のコードで確かめた。多くは 2025-04〜05 の体験会のフィードバックで、2025 年夏の新しい UI（PR 452）や、その後の修正で解消していた。
 
-- **閉じた（20 件）**: 解決済みの 13 件（[130](https://github.com/digitaldemocracy2030/idobata/issues/130)・[235](https://github.com/digitaldemocracy2030/idobata/issues/235)・[132](https://github.com/digitaldemocracy2030/idobata/issues/132)・[127](https://github.com/digitaldemocracy2030/idobata/issues/127)・[205](https://github.com/digitaldemocracy2030/idobata/issues/205)・[273](https://github.com/digitaldemocracy2030/idobata/issues/273)・[217](https://github.com/digitaldemocracy2030/idobata/issues/217)・[257](https://github.com/digitaldemocracy2030/idobata/issues/257)・[266](https://github.com/digitaldemocracy2030/idobata/issues/266)・[272](https://github.com/digitaldemocracy2030/idobata/issues/272)・[377](https://github.com/digitaldemocracy2030/idobata/issues/377)・[277](https://github.com/digitaldemocracy2030/idobata/issues/277)・[265](https://github.com/digitaldemocracy2030/idobata/issues/265)）と、前提が無くなった 7 件（[364](https://github.com/digitaldemocracy2030/idobata/issues/364)・[214](https://github.com/digitaldemocracy2030/idobata/issues/214)・[36](https://github.com/digitaldemocracy2030/idobata/issues/36)・[38](https://github.com/digitaldemocracy2030/idobata/issues/38)・[40](https://github.com/digitaldemocracy2030/idobata/issues/40)・[39](https://github.com/digitaldemocracy2030/idobata/issues/39)・[133](https://github.com/digitaldemocracy2030/idobata/issues/133)）。36・38・39・40 は 2025-04 の試作の「AI レポート」の書式への指摘で、今のレポートは構造化したデータを画面の部品で表示していて Markdown を使わない。どれも根拠をコメントしてから閉じた。開いている `vision` は 49 件になった
+- **閉じた（20 件）**: 解決済みの 13 件（[130](https://github.com/digitaldemocracy2030/idobata/issues/130)・[235](https://github.com/digitaldemocracy2030/idobata/issues/235)・[132](https://github.com/digitaldemocracy2030/idobata/issues/132)・[127](https://github.com/digitaldemocracy2030/idobata/issues/127)・[205](https://github.com/digitaldemocracy2030/idobata/issues/205)・[273](https://github.com/digitaldemocracy2030/idobata/issues/273)・[217](https://github.com/digitaldemocracy2030/idobata/issues/217)・[257](https://github.com/digitaldemocracy2030/idobata/issues/257)・[266](https://github.com/digitaldemocracy2030/idobata/issues/266)・[272](https://github.com/digitaldemocracy2030/idobata/issues/272)・[377](https://github.com/digitaldemocracy2030/idobata/issues/377)・[277](https://github.com/digitaldemocracy2030/idobata/issues/277)・[265](https://github.com/digitaldemocracy2030/idobata/issues/265)）と、前提が無くなった 7 件（[364](https://github.com/digitaldemocracy2030/idobata/issues/364)・[214](https://github.com/digitaldemocracy2030/idobata/issues/214)・[36](https://github.com/digitaldemocracy2030/idobata/issues/36)・[38](https://github.com/digitaldemocracy2030/idobata/issues/38)・[40](https://github.com/digitaldemocracy2030/idobata/issues/40)・[39](https://github.com/digitaldemocracy2030/idobata/issues/39)・[133](https://github.com/digitaldemocracy2030/idobata/issues/133)）。36・38・39・40 は 2025-04 の試作の「AI レポート」の書式への指摘で、今のレポートは構造化したデータを画面の部品で表示していて Markdown を使わない。どれも根拠をコメントしてから閉じた。開いている `vision` は 49 件になった。**訂正（2026-12-22）**: 217（レポートの書き出し）は解決していなかった。ダウンロードのボタンはあったが、押しても何も起きなかった。再開し、動かないボタンは [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で外した
 - **判断待ちだった 10 件**: 9 件を nishio の判断で close した（同じ日）。[228](https://github.com/digitaldemocracy2030/idobata/issues/228)・[271](https://github.com/digitaldemocracy2030/idobata/issues/271)（新しい UI にタブが無い。271 のキーボード操作の観点と [126](https://github.com/digitaldemocracy2030/idobata/issues/126) の文字サイズは [339](https://github.com/digitaldemocracy2030/idobata/issues/339) に寄せた）、[264](https://github.com/digitaldemocracy2030/idobata/issues/264)（PR 531 と 516 で置き換わる）、[21](https://github.com/digitaldemocracy2030/idobata/issues/21)（20 の重複として）、[207](https://github.com/digitaldemocracy2030/idobata/issues/207)（チャットの system prompt に「質問攻めを避ける」「4 文以内」がある）、[261](https://github.com/digitaldemocracy2030/idobata/issues/261)（管理画面のテーマごとのプロンプト `customPrompt` が system prompt を置き換えるので、運営者が背景を渡せる）、[269](https://github.com/digitaldemocracy2030/idobata/issues/269)・[274](https://github.com/digitaldemocracy2030/idobata/issues/274)（not planned）。[441](https://github.com/digitaldemocracy2030/idobata/issues/441)（意見を X に自動で投稿する）は、そのあと nishio の判断で not planned として close した（参加者の同意、個人情報や誹謗中傷の確認、運営者の負担を先に決める必要があり、今の優先度より後）。開いている `vision` は 39 件になった
 - **残すもの（高）**: [20](https://github.com/digitaldemocracy2030/idobata/issues/20)（参加者の識別）、[512](https://github.com/digitaldemocracy2030/idobata/issues/512)（抽出した意見を公開前に確かめる）、[524](https://github.com/digitaldemocracy2030/idobata/issues/524)（と政策側の 431）、[514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[518](https://github.com/digitaldemocracy2030/idobata/issues/518)・[517](https://github.com/digitaldemocracy2030/idobata/issues/517)
 - **残すもの（中）**: [511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[275](https://github.com/digitaldemocracy2030/idobata/issues/275)（賛同と「気になる」）、[516](https://github.com/digitaldemocracy2030/idobata/issues/516)・[397](https://github.com/digitaldemocracy2030/idobata/issues/397)・[50](https://github.com/digitaldemocracy2030/idobata/issues/50)・[204](https://github.com/digitaldemocracy2030/idobata/issues/204)・[203](https://github.com/digitaldemocracy2030/idobata/issues/203)・[336](https://github.com/digitaldemocracy2030/idobata/issues/336)・[477](https://github.com/digitaldemocracy2030/idobata/issues/477)・[19](https://github.com/digitaldemocracy2030/idobata/issues/19)・[339](https://github.com/digitaldemocracy2030/idobata/issues/339)。今のコードで分かったこと: チャットは Markdown を表示せず素の文字列（203）、重要論点のページのパンくずにテーマが無い（336）、コメントを受け付けないテーマでも「お題を変える」が押せる（477）、`index.html` は `lang="en"` で OGP が無い（339・19）
@@ -191,13 +192,28 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 
 「いどばた2027」のうち vision を TypeScript に移す件は、募集の締め切りを待たずに進める。tanenobu（種延。GitHub は mtane0412）の反応が前向きだったので、nishio がメンテナの権限を付けてよいかを kuboon に尋ね、「12/31 まで待つ必要はない」とした。そのうえで次の予定を共有した（[[slack-idobata-2026-10-to-12]] の 7 節）。
 
-1. 細かい修正を片付けて v1.0 をリリースする
-2. 大きく変える間、新しく使いたい人には v1.0 を案内するよう、文書を直す
-3. tanenobu にメンテナの権限を付け、kasseika から本家に移してよいコードを push してもらう。このとき、本家の既存のコードは残さなくてよく、テストも通さなくてよい
+1. 細かい修正を片付けて v1.0 をリリースする → 済み（2026-12-23、[v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0)）
+2. 大きく変える間、新しく使いたい人には v1.0 を案内するよう、文書を直す → 済み（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）
+3. tanenobu にメンテナの権限を付け、kasseika から本家に移してよいコードを push してもらう（2026-12-23 に招待を送った）。このとき、本家の既存のコードは残さなくてよく、テストも通さなくてよい
 4. その後でテストを通し、v1.0 にあって TypeScript 版に無い機能を移す（nishio がやってもよい）
 5. v1.0 の上位互換になったら v2.0 としてリリースする
 
 既存のコードを残さないのは、分かれた後の変更の量が kasseika の方が明らかに多く、kasseika を入れてから本家の修正を積み直す方が安いから。v1.0 に入れるのは重大な不具合と脆弱性の修正だけで、期間は次の版が出るまで（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）。
+
+### v1.0.0 に入れたもの（2026-12-23）
+
+リリースの直前に、次を直した。取り込みで `vision/` を置き換えると消えるので、積み直すときの一覧に入れる。
+
+| PR | 内容 | 積み直すときの注意 |
+|---|---|---|
+| [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) | 既定の LLM モデルを `google/gemini-3.8-flash` に置き換え | このモデルは、政策ドラフトの JSON の末尾に余分な `}` を付けることがある（9 回中 2 回）。`callLLM` で 1 つ外して読み直す |
+| [PR 542](https://github.com/digitaldemocracy2030/idobata/pull/542) | 横幅の広い画面で、フッターがテーマのページのチャットの入力欄を覆い、クリックできなかった | 1440×900 以上の画面で、入力欄をクリックできるかを見る |
+| [PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543) | `SECURITY.md` と本番の手順に v1.0 を書いた | 本番の手順は `v1.0` ブランチを clone する形。次の版を出すときに直す |
+| [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) | Safari の確定の Enter（524・431）、イラストまとめのボタン（518）、QuestionLink の動かないフック（514）、動かないダウンロードのボタン（217） | Safari の判定は `isComposing` だけでは足りず、`keyCode` の 229 も見る（[[gotchas]]） |
+
+出す前に、開発の構成と本番の構成の両方で、本物の LLM を使ってビジョンを一通り動かした。12-22 の修正より前の DB の引き継ぎも確かめた。**試していないもの**: いどばた政策から本物の GitHub への書き込み、埋め込みとクラスタリング（python-service は起動だけ）、本番の HTTPS の前段。
+
+わかっている問題として、レポートの書き出しが無いこと（[Issue 217](https://github.com/digitaldemocracy2030/idobata/issues/217)）、参加者のログインが無いこと（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)）、LLM のモデルが提供終了しうることをリリースノートに書いた。
 
 この予定から決まること:
 
@@ -216,11 +232,11 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
   2. 信頼できるプロキシのモード。まず ID（`sub`）だけ、次に署名を検証した属性
   3. テーマごとの参加できる区分と、情報区分の表示
   4. LLM の入出力の監査ログ（仮名の ID 付き）と、管理画面の SSO
-- **Issue の優先度**: 2026-12-22 の棚卸しで、`vision` の Issue に優先度のラベルを付けた。いま手を付けるなら [`priority: high`](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision+label%3A%22priority%3A+high%22) から（参加者の識別 20、公開前の確認 512、Safari の確定の Enter 524・431、QuestionLink 514、イラストまとめのボタン 518、既定のモデル 517）
+- **Issue の優先度**: 2026-12-22 の棚卸しで、`vision` の Issue に優先度のラベルを付けた。いま手を付けるなら [`priority: high`](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision+label%3A%22priority%3A+high%22) から（参加者の識別 20、公開前の確認 512。524・431・514・518・517 は v1.0.0 までに直した）
 - **小さく直せるもの**（緊急ではないので、しばらくたってから。下の 4 も同じ扱い）
-  - [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の `pre("save")`。結合テストが今の誤った振る舞いを期待値にしているので、直すときはテストも直す
-  - [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（ビジョン）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（政策）: Mac の Safari で、日本語の確定の Enter で送信される。両方の入力欄をまとめて直せる
-  - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) イラストまとめの更新ボタン
+  - ~~[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の `pre("save")`。結合テストが今の誤った振る舞いを期待値にしているので、直すときはテストも直す~~ → [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23）
+  - ~~[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（ビジョン）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（政策）: Mac の Safari で、日本語の確定の Enter で送信される。両方の入力欄をまとめて直せる~~ → [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23）
+  - ~~[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) イラストまとめの更新ボタン~~ → [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23）
   - [Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19) ビジョンの OGP、[Issue 339](https://github.com/digitaldemocracy2030/idobata/issues/339) のうち `index.html` の `lang="en"` を `ja` にする
   - root の `nginx.conf`: 開発サーバ（5173・5175）を前提にし、`/api/idea/` を剥がして渡す書き方が backend の `/api/...` と合っていない。本番の形は `deploy/vision/` に移ったので、消すか直すかを決める
   - 生成された重要論点の文が崩れることがある（「〜状態になるの望ましいだろうか」）。プロンプトの見直し
@@ -311,3 +327,4 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 - 2026-12-22: vision の Issue に優先度のラベル（priority: high・medium・low）を付けた
 - 2026-12-22: 「次にやること」に、優先度のラベルで Issue を絞る案内を足した
 - 2026-12-23: 頭に「今の状態」を、後ろに「v1.0 から v2.0 までの予定」を足した。PR 525・534、Issue 517 の状態を直し、「既知の穴は残っていない」がビジョンについての確認であることを書いた
+- 2026-12-23: v1.0.0 の公開、入れた修正と試していないもの、メンテナの招待を書いた。217 を解決済みとした棚卸しの誤りを訂正した

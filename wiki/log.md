@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-23 01:20] work | いどばた v1.0.0 を公開し、種延にメンテナの招待を送った
+
+- nishio「現状のバージョンに v1.0 のタグを打ってリリースをする」「既知の問題を一旦こっちで直してしまうのではだめ？」。既定のモデル（PR 541）、フッターが入力欄を覆う不具合（PR 542）、v1.0 の文書（PR 543）、Safari の Enter ほか 4 件（PR 544）を入れてから、[v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) と `v1.0` ブランチを作った。Safari は nishio が実機で確かめた
+- 棚卸しで解決済みとして閉じた Issue 217 は、ボタンがあるだけで動いていなかったので、再開して訂正した
+- 種延（mtane0412）に `maintain` で招待を送った。取り込みの進め方は本人に任せる
+- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]、[[idobata]]、[[kasseika-idobata]]、[[fork-backport-options-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]、index
+
 ## [2026-12-23 01:05] analysis | wiki 全体を読み直し、古くなった記述を直し、使われ方を聞く Issue 545 を立てた
 
 - nishio「Wikiを全体的にみて考察して」。5 つの観点で分担して読み、別のエージェントが反証した。残ったものを [[wiki-review-2026-12-23]] に書いた

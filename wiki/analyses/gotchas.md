@@ -86,7 +86,15 @@ git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1
 
 ## 管理画面の「イラストまとめ」は、前に選んだ重要論点に対して動く
 
-重要論点一覧の「イラストまとめ」列の「更新する」は、1 回目は何も起きず、別の行で押すと前に選んだ行のイラストまとめを作り直す。先に行そのものをクリックして選んでから押せば、その行に対して動く（[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)、[[local-trial-2026-12-21]]）。
+重要論点一覧の「イラストまとめ」列の「更新する」は、1 回目は何も起きず、別の行で押すと前に選んだ行のイラストまとめを作り直す。先に行そのものをクリックして選んでから押せば、その行に対して動く。v1.0.0 で直った（[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544)、[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)、[[local-trial-2026-12-21]]）。
+
+## Safari の日本語入力は `isComposing` だけでは見分けられない
+
+Enter で送信する入力欄は、変換を確定する Enter を無視する必要がある。Chrome では確定の Enter の `isComposing` が `true` になるが、Safari では `false` で届き、送信されてしまう。`keyCode === 229` も合わせて見る。ビジョンは `vision/frontend/src/lib/ime.ts` の `isImeKeyDown` にまとめた（[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544)、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)・[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)）。Enter で送信する入力欄を増やすときは、これを使う。
+
+## v1.0 を使うつもりで `main` を追いかけている
+
+v1.0.0 より前に clone した環境は `main` を追いかけている。そのまま `git pull` すると、これから入る互換性の無い変更が届く。`git fetch origin && git switch v1.0` で切り替える（本家の `docs/production-setup.md` の「更新」）。
 
 ## Slack で報告されてきた落とし穴
 
@@ -163,3 +171,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-22: 一意のインデックスの作成を待つことと、テーマの title が一意なことを足した（PR 536）
 - 2026-12-22: 「PR を積むとき」の節と、結合テストで回数制限を外すことを足した（PR 536 の merge が main に入らず、PR 537 で出し直した）
 - 2026-12-23: PR 525 が merge 済みであることと、既定の LLM モデルが PR 541 で置き換わったことを書いた
+- 2026-12-23: Safari の IME の見分け方と、`v1.0` ブランチへの切り替えを足した

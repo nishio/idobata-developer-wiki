@@ -112,6 +112,15 @@ PR テンプレート（`.github/PULL_REQUEST_TEMPLATE.md`）の見出しは、�
 
 CONTRIBUTING によると、メンテナーの approve を得たら、原則としてレビューしたメンテナーがそのまま merge する。approve されたのに merge されていない PR は、出した側が merge してもよい。repo では merge commit・squash・rebase のどれも許可されている（GitHub の repo の設定、2026-12-21）。
 
+#### CodeRabbit の自動レビュー（2026-12-22 から）
+
+本家の PR には、AI のレビュー bot の CodeRabbit がコメントを付ける。広聴AI では前から使っていたが、いどばたは対象の repo に入っていなかった。2026-12-22 に nishio が対象に加え、[PR 539](https://github.com/digitaldemocracy2030/idobata/pull/539) で設定ファイル `.coderabbit.yaml` を置いた。
+
+- 設定はレビューを日本語にすること（`language: ja-JP`）と、draft の PR を自動レビューしないこと（`drafts: false`、既定と同じ）の 2 つで、他は CodeRabbit の既定のまま
+- 最初に動いたのは [PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) で、PR を出してから約 3 分で日本語のレビューが付いた。CodeRabbit は PR の本文の末尾にも変更の要約を書き足す
+- **無料枠（公開の OSS 向け）には回数の上限がある。** ほぼ同時に `@coderabbitai review` とコメントした [PR 538](https://github.com/digitaldemocracy2030/idobata/pull/538) は「Review limit reached」になり、次に使えるのは 59 分後と表示された。続けて PR を出すとレビューが付かないことがある。枠が戻ってから `@coderabbitai review` とコメントして頼み直す
+- CLA のチェックが空のときに作成者へ案内を出す設定を [PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) で提案している（2026-12-22 時点で open）。警告だけで merge は止めない。PR 540 自身のチェックが空だったので、警告が出ることは確かめられた
+
 ### 7. Issue と Project の自動化
 
 - `assign-bot.yml`: 上の `/assign`・`/unassign`
@@ -223,3 +232,4 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 - 2026-12-21: 「PR 500」と書いていた箇所を直した。500 は Issue で、README と docs の整備は commit `ccef8b0`（[PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504) で merge）（検証）
 - 2026-12-21: node 20 が 2026-04-30 に EOL であることを Open Questions に書いた
 - 2026-12-22: node 24 に揃える [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出したことを書いた
+- 2026-12-22: 「6. レビューと merge」に CodeRabbit の自動レビューを足した。「5.」の「同意を確かめる bot は無い」は、[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) が merge されると変わる

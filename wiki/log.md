@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 14:06] update | 本家の PR に CodeRabbit の自動レビューが付くようになったことを書いた
+
+- nishio「CodeRabbitはONになってない？」「file back」。対象の repo に入っていなかったので nishio が加え、[PR 539](https://github.com/digitaldemocracy2030/idobata/pull/539) で日本語の設定を置いた。[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) でレビューが付くことと、無料枠の上限で [PR 538](https://github.com/digitaldemocracy2030/idobata/pull/538) のレビューが止まったことを確かめた
+- 更新: [[idobata-repo-docs-2026-12-21]]
+
 ## [2026-12-22 13:40] update | 「いどばた2027」の作り方と、登録して分かったことを書いた
 
 - nishio「file back. いどばた2027を作って意見募集した話は書いた？」。募集したことは書いてあったが、作り方の経緯と登録の仕様が抜けていた

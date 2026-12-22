@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-22 13:40	update	「いどばた2027」の作り方と、登録して分かったことを書いた
 2026-12-22 13:39	analysis	入口・概要・次にやることに、Issue の棚卸しと優先度のラベルを反映した
 2026-12-22 13:24	analysis	kasseika の TypeScript 実装を本家の vision に入れられるか試した
 2026-12-22 13:05	update	「いどばた2027」を Slack で告知した

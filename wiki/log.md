@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 13:40] update | 「いどばた2027」の作り方と、登録して分かったことを書いた
+
+- nishio「file back. いどばた2027を作って意見募集した話は書いた？」。募集したことは書いてあったが、作り方の経緯と登録の仕様が抜けていた
+- 更新: [[idobata-bot]]
+
 ## [2026-12-22 13:39] analysis | 入口・概要・次にやることに、Issue の棚卸しと優先度のラベルを反映した
 
 - nishio「file back」

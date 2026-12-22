@@ -20,6 +20,8 @@ kuboon の説明では「任意の文書をアップロードしていどばた�
 
 [[idobata]] の 2 つのモジュールのうち、**いどばた政策**と同じく「文書に意見を付ける」使われかたをする。違いは、GitHub を裏側に使わず、文書の版・段落・意見を自前の DB で持つこと。これで Markdown 以外の文書にも広げられるようにする。git の履歴は本家から引き継いでいない（[[idobata-lineage-2026-12-20]]）。
 
+文書を DB に持つ形にした理由として、kuboon は「使う側に個別にデプロイさせるデザインに無理があるのでは、という話もあった」ことを挙げている（2026-12-22、[[slack-idobata-2026-10-to-12]]）。
+
 ## 構成の要点
 
 - Remix v3 + Deno、Cloudflare Workers・D1・Workers AI
@@ -45,3 +47,4 @@ kuboon の説明では「任意の文書をアップロードしていどばた�
 - 2026-12-21: このページを idobata-developer-wiki に作った。広聴AI 開発者Wiki の [idobata-bot](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata-bot)（2026-12-11 作成）から移し、Slack で分かった試行の結果を足した
 - 2026-12-21: 手元で起動して試した結果を足した（[[local-trial-2026-12-21]]）
 - 2026-12-21: 設計原理のページ [[prevent-duplicates-before-posting]] へのリンクを足した
+- 2026-12-22: 文書を DB に持つ形にした理由（個別のデプロイの無理）を足した

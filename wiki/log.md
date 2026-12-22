@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 12:26] update | kuboon の引き継ぎの経緯の説明を足した
+
+- nishio が Slack の kuboon の説明（12-22）を共有した。公開ログの過去の発言と突き合わせ、「引き継ぎの会議」は 2026-10-28 の戦略会議ではなく 2025 年の会とみられること、公開のログが無い理由、idobata-bot が文書を DB に持つ理由を書いた
+- 更新: [[kuboon]]、[[idobata-bot]]、[[slack-idobata-2026-10-to-12]]、[[slack-idobata-2025-03-to-2026-10]]、[[idobata-strategy-meeting-2026-10-28]]
+
 ## [2026-12-22 12:08] analysis | 政策の Issue にも優先度のラベルを付けた
 
 - nishio「file back」。ビジョンの側で「優先度判断したものはラベルを反映しておいてね」と頼まれていたのに合わせ、開いている policy-editor の 51 件すべてに付いている状態にした（高 2・中 4・低 45）。431 は棚卸しで中としたが、先に付いていた高（524 と一緒に直す）に揃えた

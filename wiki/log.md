@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-23 02:11] update | 使われていない GitHub Project への自動追加をやめ、Dependabot の PR の見方を書いた
+
+- nishio「どうみても今使われてるようには見えないので連携のactionは止めていいよ」。失敗し続けていた workflow を無効にし、[PR 548](https://github.com/digitaldemocracy2030/idobata/pull/548) で消した
+- nishio「dependabotのPRはmergeしたが、これでいい？」。[PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` の lockfile だけを直していた。本番のビルドが使う root の lockfile を確かめ、追加の作業は要らないと分かった
+- 更新: [[idobata-repo-docs-2026-12-21]]、[[gotchas]]
+
 ## [2026-12-23 02:02] source | オードリー・タンの書面インタビューから、いどばたに関わる部分を要約した
 
 - nishio が公開の記録（[archive.tw](https://archive.tw/2026-11-21-cybozu-shiki-civic-ai-in-the-workplace)）を共有した。「go」。指摘された「フィードバックループを閉じる」「まとめを一緒に直す」を、今のいどばたビジョンのコードと比べた

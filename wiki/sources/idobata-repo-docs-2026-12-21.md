@@ -126,7 +126,7 @@ CONTRIBUTING によると、メンテナーの approve を得たら、原則と�
 ### 7. Issue と Project の自動化
 
 - `assign-bot.yml`: 上の `/assign`・`/unassign`
-- `auto-add-issue-to-project.yml`: Issue が開かれたら、GraphQL の `addProjectV2ItemById` で org の [Project 6](https://github.com/orgs/digitaldemocracy2030/projects/6) に足す。トークンは secret で渡している。**Actions に残っている 10 回（2026-06-22〜2026-12-21）はすべて失敗していた。** 2026-12 に立てた Issue 515〜519 でも失敗しているので、新しい Issue は Project に自動では入っていない。`docs/project_status.md` は「最新の状況は Slack や Project を確認」と案内しているが、Project は最新の Issue を含んでいない可能性が高い
+- `auto-add-issue-to-project.yml`: Issue が開かれたら、GraphQL の `addProjectV2ItemById` で org の [Project 6](https://github.com/orgs/digitaldemocracy2030/projects/6) に足す。トークンは secret で渡している。**Actions に残っている 10 回（2026-06-22〜2026-12-21）はすべて失敗していた。** 2026-12 に立てた Issue 515〜519 でも失敗しているので、新しい Issue は Project に自動では入っていない。`docs/project_status.md` は「最新の状況は Slack や Project を確認」と案内していた。→ Project が使われていないので、2026-12-23 に workflow を消し、案内を Issue へのリンクに替えた（nishio の判断、[PR 548](https://github.com/digitaldemocracy2030/idobata/pull/548)）。Project そのものは残っているが、Project は最新の Issue を含んでいない可能性が高い
 
 ## workspace の構成
 
@@ -237,3 +237,4 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 - 2026-12-22: 「6. レビューと merge」に CodeRabbit の自動レビューを足した。「5.」の「同意を確かめる bot は無い」は、[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) が merge されて変わった（2026-12-22）
 - 2026-12-23: 冒頭に「この版の後に変わったこと」を足し、PR 522・525・540 の状態を直した
 - 2026-12-23: SECURITY.md と本番の手順の v1.0 への対応を書いた
+- 2026-12-23: Project への自動追加をやめたことを書いた（PR 548）

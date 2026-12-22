@@ -96,6 +96,10 @@ Enter で送信する入力欄は、変換を確定する Enter を無視する�
 
 v1.0.0 より前に clone した環境は `main` を追いかけている。そのまま `git pull` すると、これから入る互換性の無い変更が届く。`git fetch origin && git switch v1.0` で切り替える（本家の `docs/production-setup.md` の「更新」）。
 
+## repo を分けるとき、commit メッセージの番号に注意する
+
+履歴ごと別の repo に移すと、commit メッセージの `#123` は新しい repo の番号を指す。`owner/repo#123` に書き換えると、push したときに元の Issue に参照が付き、`fix` などの語が前にあれば閉じてしまうことがある。[idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) では、リンクにならない `idobata-123` にした（[[maintenance-status-2026-12-21]] の「いどばた政策の分割」）。
+
 ## Slack で報告されてきた落とし穴
 
 ここから下は [[slack-idobata-2025-03-to-2026-10]] と [[idobata-dev-meeting-minutes]] で利用者や開発者が報告したもの。今の main（7035ffa）でコードに同じ形が残っていることは確かめたが、再現はしていない。
@@ -172,3 +176,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-22: 「PR を積むとき」の節と、結合テストで回数制限を外すことを足した（PR 536 の merge が main に入らず、PR 537 で出し直した）
 - 2026-12-23: PR 525 が merge 済みであることと、既定の LLM モデルが PR 541 で置き換わったことを書いた
 - 2026-12-23: Safari の IME の見分け方と、`v1.0` ブランチへの切り替えを足した
+- 2026-12-23: repo を分けるときの commit メッセージの番号のことを足した

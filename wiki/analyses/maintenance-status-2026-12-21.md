@@ -20,7 +20,7 @@ sources:
 - **v1.0**: 2026-12-23 に [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を公開した。修正版（v1.0.1 以降）は `v1.0` ブランチに入れる。安定した版を使う人は `main` ではなくこちらを使う
 - **メンテナ**: 種延（mtane0412）に `maintain` の権限で招待を送り、nishio が Slack で知らせた（2026-12-23）。kasseika 版の取り込みの進め方は本人に任せる
 - **既定の LLM モデル**: [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) は close）。いどばた政策のモデルも `POLICY_LLM_MODEL` で替えられる
-- **いどばた政策（`policy/`）の扱い**: 決まっていない。public archive にする案に、12-31 の終わりまで意見を募集中（下の「いどばた2027」。12-23 の時点で 12 件。凍結への賛否を直接書いたものは無い）
+- **いどばた政策**: 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分けた。本家の `main` はいどばたビジョンだけになった（下の「いどばた政策の分割」）。public archive にするかどうかは決まっていない。12-31 の終わりまで意見を募集中（下の「いどばた2027」）
 - **使われ方の調査**: 会を開いた人に、集めた意見を何に使ったかを聞く（[Issue 545](https://github.com/digitaldemocracy2030/idobata/issues/545)）
 
 ## 誰が何を持っているか
@@ -229,6 +229,16 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 
 わかっている問題として、レポートの書き出しが無いこと（[Issue 217](https://github.com/digitaldemocracy2030/idobata/issues/217)）、参加者のログインが無いこと（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)）、LLM のモデルが提供終了しうることをリリースノートに書いた。
 
+### いどばた政策の分割（2026-12-23）
+
+kasseika 版には政策が無く、試しの合成では政策の衝突と vitest の版のずれが余計な手間になった（[[fork-backport-options-2026-12-21]]）。そこで nishio の判断で、取り込みの前に政策を [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分け、本家から外した（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。archive するかどうかとは別の話で、PR を revert すれば戻せる。
+
+- **履歴**: `git filter-repo` で、`policy/` と、前のフォルダ名（`policy-edit/`・`mcp/` など）の commit を残した。commit メッセージの `#123` は `idobata-123` に書き換えた。元のままだと新しい repo の別の番号を指し、`owner/repo#123` の形にすると、push したときに本家の Issue に参照が付いたり、Issue が閉じたりしうるため
+- **形**: `policy/backend` が `backend/`、`policy/frontend` が `frontend/` になった。依存の版、compose のサービス名、環境変数の名前は同じ
+- **政策を `main` で動かしている人**: `git pull` で `policy/` が消える。`v1.0` ブランチ（政策も入ったまま）か新しい repo に移る。DB の移し方は新しい repo の [開発環境構築ガイド](https://github.com/digitaldemocracy2030/idobata-policy/blob/main/docs/development-setup.md)にある
+- **Issue**: `policy-editor` の Issue は、扱いが決まるまで本家に残す。新しい repo の Issue 機能は切ってある
+- **試していないもの**: 本物の GitHub への書き込み（偽のサーバーで、下書きの保存までは確かめた）
+
 この予定から決まること:
 
 - 3 で入れるのは kasseika の全部ではない。mtane0412 は、企業向けの試験機能が多いのでそのまま取り込むのは無理がある、と書いている（上の「付いた意見」）
@@ -344,3 +354,4 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 - 2026-12-23: 頭に「今の状態」を、後ろに「v1.0 から v2.0 までの予定」を足した。PR 525・534、Issue 517 の状態を直し、「既知の穴は残っていない」がビジョンについての確認であることを書いた
 - 2026-12-23: v1.0.0 の公開、入れた修正と試していないもの、メンテナの招待を書いた。217 を解決済みとした棚卸しの誤りを訂正した
 - 2026-12-23: 「いどばた2027」に付いた意見 12 件の要点を足した
+- 2026-12-23: いどばた政策を idobata-policy に分けたことを書いた

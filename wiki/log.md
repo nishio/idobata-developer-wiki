@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-23 01:38] work | いどばた政策を idobata-policy に分けた
+
+- nishio「policyを別のrepoに分割する作業まで僕が先にやった方がいいかな？」「go」。kasseika 版の取り込みを楽にするため、履歴ごと [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) に移し、本家から [PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546) で外した。archive するかどうかは決めていない
+- 更新: [[maintenance-status-2026-12-21]]、[[idobata]]、[[idobata-architecture]]、[[idobata-policy-code-2026-12-21]]、[[early-design-decisions]]、[[idobata-repo-docs-2026-12-21]]、[[fork-backport-options-2026-12-21]]、[[gotchas]]、index
+
 ## [2026-12-23 01:29] update | 「いどばた2027」に付いた意見 12 件を読んで書いた
 
 - nishio「いどばた2027は読めてる？」「go」。それまで現物を読んでいなかったので、公開ページを開いて本文と意見を読んだ。要点を [[maintenance-status-2026-12-21]] に足し、意見が集まっていない前提で書いていた [[wiki-review-2026-12-23]] の節を書き直した

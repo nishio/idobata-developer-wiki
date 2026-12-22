@@ -21,7 +21,7 @@ sources:
 
 2026-12-21 に、本家の main の `b53e05b`（[PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) の merge）を読んだ。同じ日に [PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521)（SECURITY.md）も merge されていて、この commit に含まれる。読んでいる途中で、root の `.clinerules` を消す [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) が出た（同じ日に merge）。
 
-**この版の後に変わったこと**（2026-12-23）: `SECURITY.md` は `main` と最新のリリースの v1.0 を対象にし、本番の手順は `v1.0` ブランチを使う形になった（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）。root の `.clinerules` は消えた（PR 522）。本番の手順 `docs/production-setup.md` ができた（[PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526)）。Docker と CI は node 24 に揃った（[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)）。既定の LLM モデルは今あるものに置き換わった（[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541)）。PR では CodeRabbit が CLA への同意を確かめる（[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540)）。
+**この版の後に変わったこと**（2026-12-23）: いどばた政策は [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれ、本家の文書から政策の部分が消えた（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。`SECURITY.md` は `main` と最新のリリースの v1.0 を対象にし、本番の手順は `v1.0` ブランチを使う形になった（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）。root の `.clinerules` は消えた（PR 522）。本番の手順 `docs/production-setup.md` ができた（[PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526)）。Docker と CI は node 24 に揃った（[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)）。既定の LLM モデルは今あるものに置き換わった（[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541)）。PR では CodeRabbit が CLA への同意を確かめる（[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540)）。
 
 ## 要点
 

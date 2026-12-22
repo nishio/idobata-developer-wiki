@@ -14,6 +14,8 @@ sources:
 
 # いどばた政策（policy/）のコード構造を読んだ記録（2026-12-21）
 
+> **このコードは 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ移った**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。フォルダが 1 段上がったので、下の `policy/backend/…` は新しい repo では `backend/…` と読み替える。
+
 ## このページについて
 
 **扱いは検討中**: いどばた政策を public archive にする案が出ていて、意見を募っている（2026-12-31 の終わりまで。決定ではない。[[maintenance-status-2026-12-21]]）。

@@ -15,6 +15,8 @@ sources:
 
 # いどばた本家の全体構成
 
+> **2026-12-23 に、いどばた政策は [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれた**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。このページは、2 つが同居していた版（v1.0 も同じ形）の説明。今の `main` にはビジョンだけがある。
+
 想定読者: [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) を初めて開く開発者。どのディレクトリが何で、どのサービスがどこを呼び、データがどこに溜まるかを先に 1 枚でつかみたい人。ファイル単位の話はコード構造のページ（[[idobata-vision-code-2026-12-21]]、[[idobata-policy-code-2026-12-21]]）に、repo 全体の仕組み（CI・CLA・workspace）は [[idobata-repo-docs-2026-12-21]] にある。ここでは重ねて書かない。
 
 対象は main の `b53e05b`（2026-12-21）。その後に merge された [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522)（ブランチの commit `c364627`）は root の `.clinerules` を消すだけで、`vision/` と `policy/` には触らない（`git diff --stat b53e05b c364627` で確かめた）。

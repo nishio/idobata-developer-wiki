@@ -158,7 +158,7 @@ node 22 で走らせた。
 ### 段取りの案
 
 1. 作者（tanenobu）に意向を聞き、kasseika に固有の決めごとを決める
-2. policy を先に分ける。policy の衝突と vitest の版のずれが消える（nishio の「いどばた2027」の案。[[maintenance-status-2026-12-21]]）
+2. policy を先に分ける（2026-12-23 に済み、[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。policy の衝突と vitest の版のずれが消える（nishio の「いどばた2027」の案。[[maintenance-status-2026-12-21]]）
 3. kasseika の側でフォルダを `vision/` に移してもらい、両方の履歴を残して merge する
 4. 本家だけの変更を入れ直し、結合テストを通す
 5. DB の移行のスクリプトを付け、既存の環境のコピーで試す

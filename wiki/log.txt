@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-23 01:29	update	「いどばた2027」に付いた意見 12 件を読んで書いた
 2026-12-23 01:20	work	いどばた v1.0.0 を公開し、種延にメンテナの招待を送った
 2026-12-23 01:05	analysis	wiki 全体を読み直し、古くなった記述を直し、使われ方を聞く Issue 545 を立てた
 2026-12-22 14:21	work	まだ叩いていなかった API の認可のテストと、PBT を手元で書いた

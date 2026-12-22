@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-23 01:29] update | 「いどばた2027」に付いた意見 12 件を読んで書いた
+
+- nishio「いどばた2027は読めてる？」「go」。それまで現物を読んでいなかったので、公開ページを開いて本文と意見を読んだ。要点を [[maintenance-status-2026-12-21]] に足し、意見が集まっていない前提で書いていた [[wiki-review-2026-12-23]] の節を書き直した
+
 ## [2026-12-23 01:20] work | いどばた v1.0.0 を公開し、種延にメンテナの招待を送った
 
 - nishio「現状のバージョンに v1.0 のタグを打ってリリースをする」「既知の問題を一旦こっちで直してしまうのではだめ？」。既定のモデル（PR 541）、フッターが入力欄を覆う不具合（PR 542）、v1.0 の文書（PR 543）、Safari の Enter ほか 4 件（PR 544）を入れてから、[v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) と `v1.0` ブランチを作った。Safari は nishio が実機で確かめた

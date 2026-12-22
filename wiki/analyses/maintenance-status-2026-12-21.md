@@ -57,7 +57,7 @@ sources:
 - 自分で動かしている人への案内: 動かしている版（2026-06-29 以前・2026-06-30 以降・修正済み）ごとに、更新の手順、`.env` に足す変数、被害の確かめ方、更新できないときの回避策を [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) にまとめ、nishio が Slack の `#2_開発_いどばた` でアナウンスした（2026-12-22）。2026-06-30 の再編より前の版から更新するとプロフィール画像が表示されなくなることを、実際に試して見つけた（[[gotchas]]）
 - 参加者の識別そのもの（ログインが無く、端末の UUID が本人の証明）は [Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20) で扱う。fork の samboofficeota-hue は、署名付きの利用者トークンに移した
 
-このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）をメンテしないので、いずれまとめて close するが、急がない（nishio、2026-12-21）。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
+このほかに、いどばた政策の Issue（policy-editor ラベル）が 57 件、2025-04〜07 から open のまま残っている。前提のコード（GitHub に PR を作る形）はこの先メンテしない可能性が高いが、それだけを理由には close しない（nishio、2026-12-22。前の日は「メンテしないので、いずれまとめて close する」としていた）。棚卸しの結果は下の「政策の Issue の棚卸し」。全 57 件を読み、分かったことを [[policy-editor-issues-lessons]] にまとめた（うち 2 件は、55 件を読んだ後でラベルを付けたもの。下の節）。
 
 一覧は GitHub の [Issues](https://github.com/digitaldemocracy2030/idobata/issues) が正本。
 
@@ -126,6 +126,17 @@ PR 520 の `AGENTS.md` には、リポジトリの構成、よく使うコマン
 - **残すもの（低）**: レポートの質のまとめ役の [185](https://github.com/digitaldemocracy2030/idobata/issues/185)（配下に 215・216・221・258）、[220](https://github.com/digitaldemocracy2030/idobata/issues/220)・[260](https://github.com/digitaldemocracy2030/idobata/issues/260)・[267](https://github.com/digitaldemocracy2030/idobata/issues/267)・[268](https://github.com/digitaldemocracy2030/idobata/issues/268)・[270](https://github.com/digitaldemocracy2030/idobata/issues/270)・[206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[208](https://github.com/digitaldemocracy2030/idobata/issues/208)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210)・[262](https://github.com/digitaldemocracy2030/idobata/issues/262)・[263](https://github.com/digitaldemocracy2030/idobata/issues/263)・[276](https://github.com/digitaldemocracy2030/idobata/issues/276)・[219](https://github.com/digitaldemocracy2030/idobata/issues/219)・[222](https://github.com/digitaldemocracy2030/idobata/issues/222)・[406](https://github.com/digitaldemocracy2030/idobata/issues/406)・[332](https://github.com/digitaldemocracy2030/idobata/issues/332)・[41](https://github.com/digitaldemocracy2030/idobata/issues/41)。262・263: チャットの system prompt に参加者の表示名を渡していないので、LLM が名前を作って呼ぶことがある。41: 政策ドラフトの生成のプロンプト（`workers/policyGenerator.js`）に「M 個の提案」という例文が残っていて、そのまま出る原因になりうる（今の管理画面からは呼ばれない）
 - **優先度のラベル**: 上の高・中・低を、新しく作ったラベル `priority: high`・`priority: medium`・`priority: low` として GitHub に付けた（nishio の依頼）。高は 20・512・524・514・518・517 と、524 と一緒に直す政策側の 431。低には、判断から漏れていた [218](https://github.com/digitaldemocracy2030/idobata/issues/218)（貢献者の可視化。参加人数の表示は済み、残りは 20 が先）と、185 の配下の 215・216・221・258 も入れた。開いている `vision` の 39 件すべてに付いている
 
+## 政策の Issue の棚卸し（2026-12-22）
+
+`policy-editor` ラベルの開いている Issue 58 件（[517](https://github.com/digitaldemocracy2030/idobata/issues/517) を含む）を、今の main（`0b662ee`）のコードと照らした。コードを読んだだけで、動かしてはいない。政策のコードはメンテしない可能性が高いが、決まったわけではないので、それを理由には閉じず、解決済みと重複だけを閉じた（nishio）。開いているのは 51 件になった。
+
+- **閉じた（7 件）**: 解決済みの [3](https://github.com/digitaldemocracy2030/idobata/issues/3)・[306](https://github.com/digitaldemocracy2030/idobata/issues/306)・[348](https://github.com/digitaldemocracy2030/idobata/issues/348)・[375](https://github.com/digitaldemocracy2030/idobata/issues/375) と、重複の [17](https://github.com/digitaldemocracy2030/idobata/issues/17)（→ [343](https://github.com/digitaldemocracy2030/idobata/issues/343)）・[347](https://github.com/digitaldemocracy2030/idobata/issues/347)（→ [18](https://github.com/digitaldemocracy2030/idobata/issues/18)）・[398](https://github.com/digitaldemocracy2030/idobata/issues/398)（→ [327](https://github.com/digitaldemocracy2030/idobata/issues/327)）。重複の具体案は残す側にコメントで移した
+- **残すもの（高）**: [517](https://github.com/digitaldemocracy2030/idobata/issues/517)。政策のモデル名は `policyChatService.ts` の 2 か所に直書きで、`.env` で替えられない。提供が終わっているので、コードを直さない限り政策のチャットは動かないはず。ビジョンの既定のモデルを差し替えるときに一緒に直す
+- **残すもの（中）**: 今も残っている不具合で、小さく直せる見込みのもの。[431](https://github.com/digitaldemocracy2030/idobata/issues/431)（ビジョンの [524](https://github.com/digitaldemocracy2030/idobata/issues/524) と一緒に直す）、[309](https://github.com/digitaldemocracy2030/idobata/issues/309)（backend が LLM のエラーの文をそのまま返し、画面に出る）、[374](https://github.com/digitaldemocracy2030/idobata/issues/374)（見出しに `id` が無い）、[301](https://github.com/digitaldemocracy2030/idobata/issues/301)（入力の改行が潰れる）、[283](https://github.com/digitaldemocracy2030/idobata/issues/283)（下書きの表示は更新されるようになったが、同じブランチの 2 回目以降の commit は、1 時間のキャッシュのため古いまま見える見込み）。431 のほかは、政策を触る機会があるときに直す
+- **残すもの（低）**: ほかの 45 件。政策を使う人か直したい人が出るまで着手しない。政策を再び動かすなら、最初に差分の問題（[35](https://github.com/digitaldemocracy2030/idobata/issues/35)・[330](https://github.com/digitaldemocracy2030/idobata/issues/330)・[351](https://github.com/digitaldemocracy2030/idobata/issues/351)・[352](https://github.com/digitaldemocracy2030/idobata/issues/352)）を見る。AI がファイル全体を書き直す作りが共通の原因とみられる。[353](https://github.com/digitaldemocracy2030/idobata/issues/353)（デザインをビジョンに合わせる）は、土台は入ったが見比べていないので残した
+
+Issue から得た知見は [[policy-editor-issues-lessons]]。
+
 ## 本家の PR の棚卸し（2026-12-21）
 
 棚卸しの前は、本家で PR が 4 本開いていた。nishio の判断で 1 本を merge し、3 本を close して、open は 0 件になった。
@@ -179,7 +190,6 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 - **決めること**
   - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルの差し替え（nishio の判断で保留中。kasseika のビジョンを入れる案が進めば、そちらで解ける）
   - `.github/dependabot.yml` による定期の依存更新を入れるか（security updates だけは有効）
-  - いどばた政策の Issue（policy-editor ラベル 58 件）をいつ close するか（急がない）
 - **他人の返事を待つもの**（後ろに回す）: fork の作者に意向を聞く（[[fork-backport-options-2026-12-21]]）
 - 機能の要望で開いているもの: [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516)（アバターを選ぶ）、[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 512](https://github.com/digitaldemocracy2030/idobata/issues/512)（自治体の要望）
 
@@ -213,6 +223,7 @@ kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision
 
 ## Updates
 
+- 2026-12-22: 「政策の Issue の棚卸し」の節を足した。「メンテしないので、いずれまとめて close する」を「メンテしない可能性が高いが、それだけを理由には close しない」に改めた
 - 2026-12-21: 初回作成
 - 2026-12-21: 「本家の PR の棚卸し」の節を足した（PR 506 を merge、PR 465・427・407 を close）
 - 2026-12-21: PR 465 の目的を Issue 516 に戻した。PR 427 は戻さない

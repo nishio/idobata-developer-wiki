@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 11:57] analysis | vision の Issue に優先度のラベルを付けた
+
+- nishio「優先度判断したものはラベルを反映しておいてね」
+- ラベル `priority: high`・`priority: medium`・`priority: low` を作り、棚卸しの優先度を付けた（高 7 件、中 11 件、低 22 件）。判断から漏れていた 218 は低にした。政策側の 431 は 524 と一緒に直すので高。開いている vision の 39 件すべてに付いていることを確かめた
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 11:55] analysis | Issue 441（意見を X に自動で投稿する）を close した
 
 - nishio「閉じる」。参加者の同意、個人情報や誹謗中傷の確認（Issue 512）、運営者の負担を先に決める必要があり、今の優先度より後、とコメントして not planned で close した。開いている vision は 39 件

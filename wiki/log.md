@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 11:38] update | 参加者の識別のページに、管理者・主催者と認可の比べを足した
+
+- nishio「改めて、他の fork での認可認証の仕組みの選択を見比べてみて」→「file back」
+- [[participant-identification]] に「管理者・主催者と認可」の節: 入口・人・役割の 3 つの層、本家・kasseika・KKA-KBS・Cartographer・倍速会議 OSS・idobata-bot の管理者の入り方と役割の決め方（全体の役割・作った人だけ・秘密の URL、テナント）、組織の中で使う観点の比べ、id.kbn.one が持つもの（パスキーと Google の `sub` の対応だけ）。Open Questions の仮名の切り離しに、鍵付き HMAC と、idobata-bot の API が `author.id`・`owner.id` を誰にでも返すことを追記
+- [[organization-internal-use-design]] の設計の案 5 に、仮名の ID を鍵付き HMAC にする手を追記
+- [[local-trial-2026-12-21]] の Open Questions に、OpenAI 互換の API（Ollama の qwen3:4b-instruct）でツールの呼び出しが回るかを試した結果を足した（`get_selection`・`select_segments`・`search_opinions` は回った、`draft_opinion` は呼ばなかった、`reasoning_effort` は受け付けた）
+
 ## [2026-12-22 02:20] update | テストと CI の計画の残りと、Issue 519 が閉じたことを書いた
 
 - nishio「file back」。[[test-ci-plan-2026-12-22]] に「次にやること」（後回しにした branch protection・`--passWithNoTests`・`checkJs`、Stryker の残り、案の 4〜6、Issue 514）を書き、案の 2 の `mockLlmService` の記述を直した。[[maintenance-status-2026-12-21]] に Issue 519 が PR 533 で閉じたことと、PR 537 で入ったものを書いた

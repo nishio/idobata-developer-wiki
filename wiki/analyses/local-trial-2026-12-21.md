@@ -174,10 +174,12 @@ export default router;
 
 - 抽出が 3 件中 1 件しか取れなかったのは、モデルを替えたからか、元からか。元のモデルはもう使えないので、同じ条件では比べられない
 - 既定のモデルを何にするか（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)）。提供終了は今後も起きるので、気づきやすくする仕組みも要る
-- idobata-bot の対話を手元で試す方法: 「対話を手元で試すには」に書いた。残るのは、`cf dev` で repo の Worker が手元で起動するか（`deno task build:cf` の出力と D1 のローカルのシミュレーションを含めて）、OpenAI 互換の API に差し替えたときにツールの呼び出しが本物のモデル（OpenRouter の qwen など）で回るか、`reasoning_effort` を相手の API が受けるか
+- idobata-bot の対話を手元で試す方法: 「対話を手元で試すには」に書いた。残るのは、`cf dev` で repo の Worker が手元で起動するか（`deno task build:cf` の出力と D1 のローカルのシミュレーションを含めて）
+  - 2026-12-22: 本物のモデルでも試した。「対話を手元で試すには」と同じ差し替え（`AiBinding` から OpenAI 互換の `/chat/completions` を呼ぶ）で、Ollama 0.40.25 の `qwen3:4b-instruct` に CPU で繋いだ。ブラウザから文書のページで話すと、モデルが `get_selection`・`select_segments`・`search_opinions` を呼び、段落が選ばれ、返事が流れた。`reasoning_effort: "low"` は Ollama が受け付けた（思考は応答の `reasoning` に分かれて返り、`model.ts` は読まない）。ただしこの 4B のモデルは `draft_opinion` を呼ばず、下書きを本文に書いたり聞き返したりしたので、投稿のダイアログまでは届かなかった。思考する `qwen3:4b` は、system prompt（約 1,900 token）の読み込みと思考に時間がかかり、CPU では返事の前に打ち切った。`reasoning_effort: "none"` を送ると、思考が `content` に混ざって返った
 
 ## Updates
 
 - 2026-12-21: 「再開するとき」の節を足した（環境を止めて残したこと、再開と片付けのしかた）
 - 2026-12-21: idobata-bot の開発サーバーの止め方を足した（`deno serve` だけを止めると親が残る）
 - 2026-12-21: Open Questions の「idobata-bot の対話を手元で試す方法」を確かめ、「対話を手元で試すには」の節を足した（repo に Workers を手元で動かす task は無い、Workers AI は wrangler の手元のモードでもログインが要る、OpenAI 互換の API に差し替える入口ファイルで偽のサーバーの返事が出た）。summary・比べの表・Open Questions もそれに合わせた
+- 2026-12-22: Open Questions に、OpenAI 互換の API（Ollama）の本物のモデルでツールの呼び出しが回るかを試した結果を足した

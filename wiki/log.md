@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-23 02:11] analysis | ユースケースのページを作り、社内ワークショップを 1 つ目として詳しく書いた
+
+- nishio「具体的なユースケースをもっと詳細化することに有益さを感じる、サイボウズの事例はワークショップでの使い方の紹介として一つのユースケースである」。公開の記事から当日の流れを起こし、研修・選挙・住民・授業は、分かっていることと空いているところを表にした
+- 新規: [[use-cases]]。更新: [[idobata-public-practices-2026-06-30]]、index
+
 ## [2026-12-23 02:11] update | 使われていない GitHub Project への自動追加をやめ、Dependabot の PR の見方を書いた
 
 - nishio「どうみても今使われてるようには見えないので連携のactionは止めていいよ」。失敗し続けていた workflow を無効にし、[PR 548](https://github.com/digitaldemocracy2030/idobata/pull/548) で消した

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-23 02:11	analysis	ユースケースのページを作り、社内ワークショップを 1 つ目として詳しく書いた
 2026-12-23 02:11	update	使われていない GitHub Project への自動追加をやめ、Dependabot の PR の見方を書いた
 2026-12-23 02:02	source	オードリー・タンの書面インタビューから、いどばたに関わる部分を要約した
 2026-12-23 01:38	work	いどばた政策を idobata-policy に分けた

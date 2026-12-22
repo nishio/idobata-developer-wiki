@@ -1,7 +1,7 @@
 ---
 title: "公開されているいどばたの利用例 2026-06-30"
 type: source
-summary: "公開 Web で確かめられる、いどばたの利用例の一覧（チームみらいのマニフェスト、東京都AI戦略いどばた会議、中央区みんなでアップデート会議、北見）と、利用の提案にとどまるもの（相模原市）。広聴AI 開発者Wiki の 2026-06-30 の公開 Web 調査から、いどばたに関わる行を抜き出した"
+summary: "公開 Web で確かめられる、いどばたの利用例の一覧（チームみらいのマニフェスト、東京都AI戦略いどばた会議、中央区みんなでアップデート会議、北見、サイボウズの社内ワークショップ）と、利用の提案にとどまるもの（相模原市）。広聴AI 開発者Wiki の 2026-06-30 の公開 Web 調査から、いどばたに関わる行を抜き出した"
 last_checked: 2026-06-30
 sources:
   - kouchou-ai-developer-wiki/sources/public-web-broadlistening-japan-use-cases-2026-06-30.md
@@ -10,12 +10,13 @@ sources:
   - https://note.com/yukihoz/n/nce0d25fafd68
   - https://idobata.yukihoz.tokyo/top
   - https://kitami-kocho-ai-dd2030.pages.dev/portal
+  - https://cybozushiki.cybozu.co.jp/articles/m006299.html
   - https://www.city.sagamihara.kanagawa.jp/_res/projects/default_project/_page_/001/015/646/2026jikisagamiharashisougoukeikakusuishin.pdf
 ---
 
 ## Freshness
 
-広聴AI 開発者Wiki の [日本国内の公開事例の調査](https://nishio.github.io/kouchou-ai-developer-wiki/sources/public-web-broadlistening-japan-use-cases-2026-06-30)（2026-06-30 の公開 Web 検索）から、いどばたに関わるものだけを抜き出した。2026-12-21 時点で取り直してはいない。
+広聴AI 開発者Wiki の [日本国内の公開事例の調査](https://nishio.github.io/kouchou-ai-developer-wiki/sources/public-web-broadlistening-japan-use-cases-2026-06-30)（2026-06-30 の公開 Web 検索）から、いどばたに関わるものだけを抜き出した。2026-12-21 時点で取り直してはいない。サイボウズの行だけは 2026-12-23 に足した。
 
 ## 公開ページで確かめられる利用例
 
@@ -25,6 +26,7 @@ sources:
 | 東京都AI戦略いどばた会議 | [公開サイト](https://2025ai.takahiroanno.com/) | 東京都AI戦略会議向けの政策議論の場。いどばた熟議システム、X、YouTube などから意見を集め、AI も使って政策提言を作り直す |
 | 中央区みんなでアップデート会議 | 中央区議会議員の [note](https://note.com/yukihoz/n/nce0d25fafd68) と [公開サイト](https://idobata.yukihoz.tokyo/top) | 区民が中央区の課題を議論できる場として、議員個人が立てた。自治体の公式の事業ではない |
 | 北見デジタル民主主義2030 | [ポータル](https://kitami-kocho-ai-dd2030.pages.dev/portal) | 市民の声をアンケート・メール・SNS・広聴AI・いどばたAIで集めて可視化する、と説明している。地域のプロジェクトで、自治体の公式ではない |
+| サイボウズの社内ワークショップ | [サイボウズ式の記事](https://cybozushiki.cybozu.co.jp/articles/m006299.html)（2025-12-04） | 2025 年の夏、約 50 人が会議室とオンラインから参加し、「社内でのAI利用推進」について 5 分間 AI とチャットした。数分後に重要論点が 6 つ出て、合意点と対立点も示された。開発者の青山は、企業の現場で使うのは初めてだと話している。参加者からは「意外と自分だけじゃなかった」という気づきと、少数意見が見つかりづらくならないかという問いが出た |
 
 ## 利用の提案にとどまるもの
 
@@ -32,9 +34,10 @@ sources:
 
 ## 公開ページの無いもの
 
-- 企業の研修・社内会議での利用（いどばたビジョン）は Slack で報告されているが、公開ページは無い（[[slack-idobata-2026-10-to-12]]）
+- 上のサイボウズのほかにも、企業の研修・社内会議での利用（いどばたビジョン）が Slack で報告されているが、公開ページは見つかっていない（[[slack-idobata-2026-10-to-12]]）
 - 学校の授業での利用は fork の repo から分かる（[[idobata-forks-observation-2026-12-20]]）
 
 ## Updates
 
 - 2026-12-21: 初回作成
+- 2026-12-23: サイボウズの社内ワークショップを足し、「企業での利用に公開ページは無い」という記述を直した

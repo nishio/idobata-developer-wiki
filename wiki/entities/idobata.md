@@ -12,6 +12,7 @@ sources:
   - slack-idobata-2025-03-to-2026-10.md
   - idobata-dev-meeting-minutes.md
   - idobata-related-gdocs-2025-2026.md
+  - audrey-tang-interview-2026-11-21.md
   - kouchou-ai-developer-wiki/sources/meeting-cartographer-idobata-boundary-2026-06-30.md
 ---
 
@@ -67,6 +68,7 @@ sources:
 - **wakayama 版いどばた（Wakayama Talk）** — 和歌山県向け。2026-05-23 に地元新聞社向けの記者会見があった（Slack の報告）。公開 repo は見つかっていない
 - **[[kouchou-ai]]（広聴AI）** — 同じ団体の OSS で、集まった自由記述を分析・可視化する。いどばたは「対話で集める・深く聴く」側、広聴AIは「集めた後に地図にする」側として役割を分ける（[広聴AI 開発者Wiki のいどばたのページ](https://nishio.github.io/kouchou-ai-developer-wiki/entities/idobata)）
 - 公開されている利用例は [[idobata-public-practices-2026-06-30]]
+- **次の課題についての外からの指摘** — オードリー・タンは、サイボウズの社内での試行（約 50 人が 5 分ずつ AI と対話）を最初の一歩と評価し、次に大事なのは、結果で何が変わったかを公表して「フィードバックループを閉じる」ことと、参加者がまとめを一緒に直せることだとした（[[audrey-tang-interview-2026-11-21]]。今のコードとの比較もある）
 
 ## Updates
 
@@ -83,3 +85,4 @@ sources:
 - 2026-12-23: v1.0・v2.0 の予定と、いどばた政策の扱いが検討中であることを書いた
 - 2026-12-23: v1.0.0 の公開を書いた
 - 2026-12-23: いどばた政策が別の repo に分かれたことを書いた
+- 2026-12-23: 関連に、オードリー・タンの書面インタビューでの指摘を足した（[[audrey-tang-interview-2026-11-21]]）

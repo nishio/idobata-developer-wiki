@@ -1,7 +1,7 @@
 ---
 title: "fork の改良を本家に戻す方法の検討 2026-12-21"
 type: analysis
-summary: "fork の改良を本家のいどばたビジョンに戻す方法を比べた。kasseika は backend を TypeScript に移していて commit を cherry-pick できない。一方で、分かれた後に本家のビジョンに入った変更は実質 4 件しかなく、kasseika は本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを PR で本家に入れてもらう方がよい、という見立て。kasseika 以外の 8 つの fork も調べ、本家と同じ JavaScript で書かれた samboofficeota-hue の監査対応、トップをテーマ単位で出す変更（3 つの fork が別々に実装）などを候補に挙げた"
+summary: "fork の改良を本家のいどばたビジョンに戻す方法を比べた。kasseika は backend を TypeScript に移していて commit を cherry-pick できない。一方で、分かれた後に本家のビジョンに入った変更は実質 4 件しかなく、kasseika は本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを PR で本家に入れてもらう方がよい、という見立て。kasseika 以外の 8 つの fork も調べ、本家と同じ JavaScript で書かれた samboofficeota-hue の監査対応、トップをテーマ単位で出す変更（3 つの fork が別々に実装）などを候補に挙げた。2026-12-22 に合成ツリーで試し、実現できるが、slug の一意インデックス、mongoose 9、本家だけの変更の入れ直しが要ると分かった"
 sources:
   - idobata-forks-observation-2026-12-20.md
   - maintenance-status-2026-12-21.md
@@ -117,6 +117,51 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 3. 作者が、kasseika の main を本家の `vision/` の形に合わせたブランチを作り、本家に PR を出す。本家の [PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504) の環境変数まわりのような、kasseika に無い変更を落とさないよう、本家の分かれた後の 5 件を確かめる
 4. 本家の保守者は、本家の手順書どおりに起動して最後まで通るかを確かめる（[[local-trial-2026-12-21]] と同じ流れ）
 
+## B を実際に試した結果（2026-12-22）
+
+本家 `0b662ee` と kasseika `b35950e` で合成ツリーを作り、動かして確かめた。**実現できる**。ただし普通の `git merge` ではなく、「`vision/` の中身を kasseika 版に置き換え、本家だけの変更を TypeScript で入れ直す」形になる。難所はコードの衝突より、既存のデータの移行、本家の変更の入れ直し、仕様の選択。
+
+### 普通の merge が向かない理由
+
+- 分かれた点（46412f1、2026-02-18）から、本家は 60 commit、kasseika は 205 commit 進んだ
+- `git merge` の衝突は 664 件。大半は、本家の `vision/` への移動、kasseika の `.js` から `.ts` への移行、kasseika が policy を消したことによる
+- backend は、テスト込みで本家が約 9,400 行、kasseika が約 54,700 行
+
+### 置き換えたツリーでの検査
+
+node 22 で走らせた。
+
+| 確かめたこと | 結果 |
+|---|---|
+| backend の型検査・ビルド・テスト | 通る（1,341 件） |
+| frontend の型検査・テスト | 通る（207 件） |
+| admin の型検査 | 317 件のエラー。policy の vitest を 4 から 5 に上げて揃えると 0 件 |
+| admin のテスト | 292 件。最初の 2 回は別々のテストが 1 件ずつ落ちた。vitest を揃えた後は 2 回とも全件通った |
+| policy のテスト（vitest 5） | 通る（31 件） |
+| 管理者専用の API 18 本（本家の結合テストの一覧） | トークン無し・不正なトークンは 401、editor は 403 で、すべて拒否する |
+
+### 見つかった困難
+
+1. **既存の DB で、新しいテーマが 2 件目から作れない**。kasseika は `slug` を廃止したが、本家で作った DB には一意のインデックス `slug_1` が残り、`slug` の無いテーマどうしが重複とみなされる。画面には「同じタイトルのテーマがあります」という 409 が出る。`slug_1` を消すと作れた。本家で作った管理者のログイン、テーマの公開状態（`isActive`・`disableNewComment` から `status` への移行は kasseika の起動時に走る）、過去のチャットは引き継げた
+2. **mongoose 9 で壊れるが、単体テストは全部通る**。本家は 9、kasseika は 8。9 では pre フックに `next` が渡らず、`AdminUser`・`User`・`QuestionLink` の 3 か所が失敗する。管理者がログインできず、表示名の変更は成功と返るのに保存されない。`next()` を外すとどちらも動いた。別に型エラーが 33 件出る（直していない）。本物の MongoDB を通すテストが要る例（[[test-ci-plan-2026-12-22]]）
+3. **本家だけの変更が置き換えで消える**。分かれた後の変更（[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)〜[PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537) を含む）を 1 件ずつ照らし、要るものを TypeScript で入れ直す
+4. **運用が変わる**。OpenRouter のキーは `.env` ではなく管理画面で登録し、DB に暗号化して置く。更新の後、登録するまで AI は動かない。回数制限の環境変数の名前も一部違う
+5. **チャットのスレッドの重複**。kasseika は参加者・テーマ・論点の組に一意のインデックスを張るが、重複があると作られず、起動もそのまま進む。先に kasseika の `scripts/findDuplicateChatThreads.js` などで調べて整理する
+6. **レビューの量**。全行を読むのは現実的でないので、外から API を叩く本家の結合テストを合格の基準にする。`slug`・`isActive` を使う部分は書き換えが要る
+
+### 段取りの案
+
+1. 作者（tanenobu）に意向を聞き、kasseika に固有の決めごとを決める
+2. policy を先に分ける。policy の衝突と vitest の版のずれが消える（nishio の「いどばた2027」の案。[[maintenance-status-2026-12-21]]）
+3. kasseika の側でフォルダを `vision/` に移してもらい、両方の履歴を残して merge する
+4. 本家だけの変更を入れ直し、結合テストを通す
+5. DB の移行のスクリプトを付け、既存の環境のコピーで試す
+6. 以後の開発を本家に一本化する。2026-12-11 時点の kasseika を取り込んだ後に最新へ追従する試行では、中身の衝突は 0 件だったが、ファイルの置き場所の確認などが 64 件出た
+
+### まだ試していないこと
+
+本物の LLM での対話から抽出まで、python-service、Docker、Node 24、画面の操作、本家の結合テストの移植。
+
 ## Open Questions
 
 - 作者に、本家に戻す意向があるか（まだ聞いていない）
@@ -130,3 +175,4 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 - 2026-12-22: 本家の backend を将来は TypeScript にしたいという方向（nishio）と、それが B とどう関わるかを「見立て」に書いた
 - 2026-12-22: 認可の修正のうち管理用の書き込み API の分は、本家で [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) として直した
 - 2026-12-22: Node の版の記述を直した（本家は PR 525 で 24、Active LTS は 26）
+- 2026-12-22: 「B を実際に試した結果」の節を足した。「分かれた後に本家のビジョンに入った変更は 5 件だけ」は 12-21 時点のもので、その後 PR 525〜537 が入った

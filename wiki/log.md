@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 13:24] analysis | kasseika の TypeScript 実装を本家の vision に入れられるか試した
+
+- nishio「kasseikaのTypeScript実装を現状のvisionにマージすることの実現可能性と困難について技術的に検討して」。合成ツリーでテストと、本家で作った DB からの更新を試した。実現できるが、`vision/` を置き換えて本家だけの変更を入れ直す形になる
+- 更新: [[fork-backport-options-2026-12-21]]
+
 ## [2026-12-22 13:05] update | 「いどばた2027」を Slack で告知した
 
 - nishio「告知した。file back」。意見の募集は 2026-12-31 の終わりまで

@@ -49,7 +49,7 @@ sources:
 | LLM の送り先を替える | `services/llmService.js` が送り先を OpenRouter に固定していた。→ PR 535（2026-12-22）で `LLM_BASE_URL`・`LLM_API_KEY` により替えられるようになった |
 | 埋め込みの送り先を替える | python-service（`app/main.py`）は OpenAI の Python SDK の既定のクライアント（`OpenAI()`）。SDK は環境変数 `OPENAI_BASE_URL` を読むので、OpenAI 互換の送り先には替えられるはず（試していない） |
 | 管理者の役割 | `AdminUser` の `role` は `admin`・`editor` の 2 つ。区分ごとの閲覧の制限は無い。管理者はメールとパスワードで、SSO ではない |
-| LLM への入出力のログ | 標準出力に、呼び出しのたびのオプションなどを `console.log` で出しているだけ。誰の操作か、どのテーマかを結び付けた記録は無い |
+| LLM への入出力のログ | `llmService.js` が、送るメッセージと応答の全文を標準出力に出している。参加者の発言がサーバーのログに残るので、保存先・期間・読める人は今から決めておく必要がある（本家の `docs/production-setup.md` にも注意がある）。出力を止める設定は無い。誰の操作か、どのテーマかを結び付けた記録も無い |
 | 外部への送り先の一覧 | 文書に無い。LLM（OpenRouter）、埋め込み（OpenAI）のほか、イラストまとめの HTML は閲覧者のブラウザで Google Fonts を読む |
 
 fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）を参加者 ID にし、LLM を LiteLLM 経由で呼んでいる。どちらも本家には戻っていない（[[idobata-forks-observation-2026-12-20]]、[[participant-identification]]）。
@@ -99,6 +99,8 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 
 ## 入れる順番
 
+2026-12-22 に、kasseika の TypeScript 版を本家に入れる予定が決まった（[[maintenance-status-2026-12-21]]）。kasseika の参加者の識別も端末の ID のままなので、下の 2 以降はその後も要る。JavaScript で先に作ると入れ直しになるので、TypeScript 版の上で作る。
+
 1. LLM の送り先を設定できるようにする（小さい。どの場面にも害が無い）。あわせて、外部への送り先の一覧を文書にする
    - 2026-12-22: [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) で入れた（2026-12-22 merge）。`LLM_BASE_URL`・`LLM_API_KEY` で backend の LLM の送り先を、`EMBEDDING_MODEL`（と OpenAI の SDK が読む `OPENAI_BASE_URL`）で埋め込みを替えられる。本番の手順 `docs/production-setup.md` に「外部への送り先」の節を足した。手作りの OpenAI 互換の受け口と、本物の OpenRouter で確かめた。Azure OpenAI では試していない
 2. 署名付きの匿名トークンを既定にする（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)。参加者からの見え方は変わらない）
@@ -114,7 +116,7 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 - ALB の OIDC と各 IdP の組み合わせで、`x-amzn-oidc-data` にグループや役割が入るか（入らない前提で、IdP 側の割り当てで区分する形を第一の案にするか）
 - 情報区分の数と名前を、いどばたの側で決め打ちにするか、組織ごとに自由に名付けられるようにするか
 - 運営者（管理画面）の側も、区分ごとに見られる範囲を分ける必要があるか
-- 入出力のログには参加者の発言がそのまま入る。ログの保存期間と、ログ自体を読める人をどう決めるか
+- 入出力のログには参加者の発言がそのまま入る（今の標準出力のログも同じ）。仮名の ID にしても、文面から書き手が推定されうる。監査ログを足す前に、今の全文の出力を設定で止められるようにするか。ログの保存期間と、ログ自体を読める人をどう決めるか
 - 意見の抽出・重要論点・各種レポートのように、複数の参加者の意見をまとめて LLM に送る処理で、区分の違う意見が混ざるテーマを許すか
 
 ## Updates
@@ -123,3 +125,5 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 - 2026-12-22: 入れる順番の 1（LLM の送り先の設定と、外部への送り先の文書）を PR 535 に出した
 - 2026-12-22: PR 535 が merge された
 - 2026-12-22: 設計の案 5 に、仮名の ID を鍵付き HMAC にする手を追記した
+- 2026-12-23: LLM の入出力の全文が今も標準出力に出ていることを、表と Open Questions に書いた
+- 2026-12-23: 入れる順番に、TypeScript 版の取り込みとの前後を書いた

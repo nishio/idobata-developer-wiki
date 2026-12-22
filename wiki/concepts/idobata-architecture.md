@@ -17,7 +17,7 @@ sources:
 
 想定読者: [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) を初めて開く開発者。どのディレクトリが何で、どのサービスがどこを呼び、データがどこに溜まるかを先に 1 枚でつかみたい人。ファイル単位の話はコード構造のページ（[[idobata-vision-code-2026-12-21]]、[[idobata-policy-code-2026-12-21]]）に、repo 全体の仕組み（CI・CLA・workspace）は [[idobata-repo-docs-2026-12-21]] にある。ここでは重ねて書かない。
 
-対象は main の `b53e05b`（2026-12-21）。2026-12-21 の時点で open の [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522)（ブランチの commit `c364627`）は root の `.clinerules` を消すだけで、`vision/` と `policy/` には触らない（`git diff --stat b53e05b c364627` で確かめた）。
+対象は main の `b53e05b`（2026-12-21）。その後に merge された [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522)（ブランチの commit `c364627`）は root の `.clinerules` を消すだけで、`vision/` と `policy/` には触らない（`git diff --stat b53e05b c364627` で確かめた）。
 
 ## 要点
 
@@ -137,3 +137,4 @@ flowchart LR
 
 - 2026-12-21: 初回作成。コード構造のページ 2 本と repo の文書のページから、全体の図と比べの表を作った
 - 2026-12-21: `c364627` は main ではなく open の PR 522 のブランチの commit なので書き方を直した。makefile の政策のターゲットと、`env_file` を渡す範囲の書き方を直した（検証）
+- 2026-12-23: PR 522 が merge 済みであることを反映した

@@ -10,10 +10,10 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 
 - **いどばたが何かを知る**　[いどばた](entities/idobata.md)の 2 つのモジュール（ビジョンと政策）と、[公開されている利用例](sources/idobata-public-practices-2026-06-30.md)
 - **なぜ今の形になったかを知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
-- **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（2026-12-21）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
+- **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（頭の「今の状態」と「v1.0 から v2.0 までの予定」）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
 - **2027 年の進め方に意見を言う**　[いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26)（nishio の案。2026-12-31 の終わりまで反論を募集中。[要約](analyses/maintenance-status-2026-12-21.md)）
 - **コードの全体像をつかむ**　[全体構成](concepts/idobata-architecture.md)（ビジョンと政策はコードもデータも共有しない 2 つのアプリ）から、[ビジョンのコード](sources/idobata-vision-code-2026-12-21.md)・[政策のコード](sources/idobata-policy-code-2026-12-21.md)へ
-- **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。既定の LLM モデルは差し替えが要る）
+- **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。その後に変わった手順も書いてある）
 - **自分の組織でホスティングする**　本家の [`docs/production-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/production-setup.md)（いどばたビジョンを docker compose と nginx で本番の形で動かす手順、2026-12-22）。確かめた経緯は[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)
 - **すでに動かしている環境を更新する**　2026-12-22 にセキュリティの穴を 5 件直した（[一覧と Security Advisory](analyses/maintenance-status-2026-12-21.md)）。動かしている版ごとの更新の手順、`.env` に足す変数、被害の確かめ方は [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)
 - **開発に参加する**　[本家の文書と PR を出すまでの流れ](sources/idobata-repo-docs-2026-12-21.md)（CLA・CI）と[つまずきやすい点](analyses/gotchas.md)を読んでから（AI のエージェントで開発するなら、本家の `AGENTS.md` も）、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ。プロダクトのラベル（`vision`・`policy-editor`・`repo-wide`）と優先度のラベル（`priority: high`・`medium`・`low`）で絞れる。まずは[いどばたビジョンの優先度の高いもの](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision+label%3A%22priority%3A+high%22)
@@ -70,6 +70,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 ## 作業の記録と考察
 
 - [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
+- [wiki-review-2026-12-23](analyses/wiki-review-2026-12-23.md) — wiki 全体を読み直した考察。集めた意見で何が決まったかの記録が無いこと、置き換えで落ちうるもの など
 - [local-trial-2026-12-21](analyses/local-trial-2026-12-21.md) — いどばたビジョンと idobata-bot を手元で起動して試した記録（Issue 517・518 を立てた）
 - [policy-editor-issues-lessons](analyses/policy-editor-issues-lessons.md) — いどばた政策の Issue 57 件（policy-editor ラベル）から分かったこと。後継を作る人向けの一覧つき
 - [idobata-dependabot-fix-2026-12-20](analyses/idobata-dependabot-fix-2026-12-20.md) — Dependabot の alert 246 件をまとめて解消した記録

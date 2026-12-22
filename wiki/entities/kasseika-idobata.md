@@ -46,13 +46,13 @@ README は目的を「PoC のいどばたビジョンを組織内で継続的に
 
 - 本家の 2026-02-18 の commit（46412f1）から分かれ、その後の本家の変更（`vision/` / `policy/` への再編など）は取り込んでいない。差分は 716 ファイル（[[idobata-lineage-2026-12-20]]、[[maintenance-status-2026-12-21]]）
 - 本家への PR・Issue は出していない（[[idobata-forks-observation-2026-12-20]]）
-- 本家で開いている [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)・[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)・[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)・[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) を、kasseika はすでに解いている
-- backend が TypeScript なので commit を本家に cherry-pick できない。[[fork-backport-options-2026-12-21]] は、機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを本家の `vision/` に PR で入れてもらう案（B）を勧めている。作者に意向を聞くのは、返事待ちになるので後に回している（[[maintenance-status-2026-12-21]]）
+- 本家の [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)・[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)・[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)・[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) を、kasseika はすでに解いている
+- backend が TypeScript なので commit を本家に cherry-pick できない。[[fork-backport-options-2026-12-21]] は、機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを本家の `vision/` に PR で入れてもらう案（B）を勧めている。作者の反応は前向きで、メンテナの権限を付けて本人に push してもらう予定になった（2026-12-22、[[maintenance-status-2026-12-21]]）
 - repo には本家と同じ CLA の文書がある。CLA は本家に貢献するときに作者が同意するものなので、本家の保守者が勝手に持ち込むのではなく、作者に PR を出してもらうのが筋になる（[[fork-backport-options-2026-12-21]]）
 
 ## Open Questions
 
-- 作者に、本家に戻す意向や共同保守者になる意向があるか（まだ聞いていない）
+- ~~作者に、本家に戻す意向や共同保守者になる意向があるか~~ → 反応は前向き（2026-12-22、[[slack-idobata-2026-10-to-12]] の 7 節）
 - organization `kasseika` は GitHub のプロフィールに説明が無く、会社の名前は公開の出典で確かめていない
 - 2026-12-18 以降の commit（クラスタリングの解決策への適用など）は、[[idobata-forks-observation-2026-12-20]] の観測に入っていない
 
@@ -60,3 +60,4 @@ README は目的を「PoC のいどばたビジョンを組織内で継続的に
 
 - 2026-12-21: 初回作成。fork の観測・戻す方法の検討・Slack のページの記述を集め、GitHub の repo 情報（作成日、最新の commit）と Slack の公開ログ（2025-12・2026-03 の種延の投稿、大木の利用事例の一覧）で確かめた
 - 2026-12-21: テストの「167 本」がファイルの数であることを明記した（検証）
+- 2026-12-23: 本家に入れる予定になったことを書いた

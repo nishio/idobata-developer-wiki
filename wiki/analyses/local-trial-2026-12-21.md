@@ -30,6 +30,8 @@ sources:
 2. `docker compose up --build -d frontend idea-backend mongo admin`。政策のサービスは起動しないので、GitHub App も PostgreSQL も要らない（[[gotchas]] の「ビジョンだけ使いたいのに、いどばた政策の準備までしてしまう」）
 3. `POST /api/auth/initialize` で管理者を作る
 
+**今の main（2026-12-22 以降）で変わったこと**: 手順 1 で `.env` に `ADMIN_BOOTSTRAP_TOKEN` も書き、手順 3 で同じ値を `x-admin-bootstrap-token` ヘッダーに付ける（[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)）。作り終えたら空に戻す。下の「既定の LLM モデルが提供終了していた」は [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で直ったので、差し替えは要らない。正しい手順は本家の [`docs/development-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/development-setup.md)
+
 試した機械では、別のサーバーがポート 3000 を使っていた（[[gotchas]] の「バックエンドのポート 3000 が広聴AI とぶつかる」と同じ形）。本家の `docker-compose.yml` は触らずに、上書き用の compose ファイルで `idea-backend` のホスト側のポートを 3100 にした。`.env` の `IDEA_FRONTEND_API_BASE_URL` と `ADMIN_API_BASE_URL` も 3100 に合わせる。
 
 ```yaml
@@ -173,7 +175,7 @@ export default router;
 ## Open Questions
 
 - 抽出が 3 件中 1 件しか取れなかったのは、モデルを替えたからか、元からか。元のモデルはもう使えないので、同じ条件では比べられない
-- 既定のモデルを何にするか（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)）。提供終了は今後も起きるので、気づきやすくする仕組みも要る
+- ~~既定のモデルを何にするか（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)）~~ → [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で `google/gemini-3.8-flash` にした。提供終了は今後も起きるので、気づきやすくする仕組みは残る課題（[[test-ci-plan-2026-12-22]] の案の 6）
 - idobata-bot の対話を手元で試す方法: 「対話を手元で試すには」に書いた。残るのは、`cf dev` で repo の Worker が手元で起動するか（`deno task build:cf` の出力と D1 のローカルのシミュレーションを含めて）
   - 2026-12-22: 本物のモデルでも試した。「対話を手元で試すには」と同じ差し替え（`AiBinding` から OpenAI 互換の `/chat/completions` を呼ぶ）で、Ollama 0.40.25 の `qwen3:4b-instruct` に CPU で繋いだ。ブラウザから文書のページで話すと、モデルが `get_selection`・`select_segments`・`search_opinions` を呼び、段落が選ばれ、返事が流れた。`reasoning_effort: "low"` は Ollama が受け付けた（思考は応答の `reasoning` に分かれて返り、`model.ts` は読まない）。ただしこの 4B のモデルは `draft_opinion` を呼ばず、下書きを本文に書いたり聞き返したりしたので、投稿のダイアログまでは届かなかった。思考する `qwen3:4b` は、system prompt（約 1,900 token）の読み込みと思考に時間がかかり、CPU では返事の前に打ち切った。`reasoning_effort: "none"` を送ると、思考が `content` に混ざって返った
 
@@ -184,3 +186,4 @@ export default router;
 - 2026-12-21: Open Questions の「idobata-bot の対話を手元で試す方法」を確かめ、「対話を手元で試すには」の節を足した（repo に Workers を手元で動かす task は無い、Workers AI は wrangler の手元のモードでもログインが要る、OpenAI 互換の API に差し替える入口ファイルで偽のサーバーの返事が出た）。summary・比べの表・Open Questions もそれに合わせた
 - 2026-12-22: Open Questions に、OpenAI 互換の API（Ollama）の本物のモデルでツールの呼び出しが回るかを試した結果を足した
 - 2026-12-22: 比べの表の「最後まで試せるか」を、kuboon の答え（デプロイ済みのものを使って意見が欲しい段階）に合わせた
+- 2026-12-23: 起動の手順に、今の main で変わったこと（`ADMIN_BOOTSTRAP_TOKEN`、既定のモデル）を足した

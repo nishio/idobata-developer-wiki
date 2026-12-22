@@ -29,7 +29,7 @@ sources:
 ## npm の版で結果が変わる
 
 - npm 9.2・10.9 は workspace の依存更新の途中で `Cannot read properties of null (reading 'edgesOut')` で落ちた。npm 11 なら通る
-- npm 11 が書く lockfile は npm 10 と形が違う（esbuild のプラットフォーム別パッケージの `"peer": true` の有無など）。最後に CI と Docker と同じ版の node のコンテナで `npm install` し直して形式を揃え、2 回目の install で差分が出ないことを確かめる。CI は版の指定が無く実際は node 24（npm 11）、Docker は node 20 だった。node 20 は 2026-04-30 に EOL なので、[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で Docker と CI を node 24 に揃え、lockfile も npm 11 の形式にした（open）
+- npm 11 が書く lockfile は npm 10 と形が違う（esbuild のプラットフォーム別パッケージの `"peer": true` の有無など）。最後に CI と Docker と同じ版の node のコンテナで `npm install` し直して形式を揃え、2 回目の install で差分が出ないことを確かめる。CI は版の指定が無く実際は node 24（npm 11）、Docker は node 20 だった。node 20 は 2026-04-30 に EOL なので、[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で Docker と CI を node 24 に揃え、lockfile も npm 11 の形式にした（2026-12-22 merge）
 
 ## Dockerfile は依存の配置を前提にしている
 
@@ -78,7 +78,7 @@ git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1
 
 ## 既定の LLM モデルが提供終了していると、AI チャットが 500 になる
 
-いどばたビジョンの既定のモデル（`google/gemini-2.5-flash`・`google/gemini-2.5-pro`・`anthropic/claude-sonnet-4`）は、2026-12-21 には 3 つとも OpenRouter で提供が終わっていた。画面には「メッセージの送信中にエラーが発生しました」としか出ず、原因はバックエンドのログの 404 で分かる。`.env` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` で今あるモデルに差し替え、`docker compose up -d idea-backend` でコンテナを作り直す。いどばた政策はモデルを直書きしていて、環境変数では差し替えられない（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)、[[local-trial-2026-12-21]]）。
+いどばたビジョンの既定のモデル（`google/gemini-2.5-flash`・`google/gemini-2.5-pro`・`anthropic/claude-sonnet-4`）は、2026-12-21 には 3 つとも OpenRouter で提供が終わっていた。画面には「メッセージの送信中にエラーが発生しました」としか出ず、原因はバックエンドのログの 404 で分かる。`.env` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` で今あるモデルに差し替え、`docker compose up -d idea-backend` でコンテナを作り直す。いどばた政策はモデルを直書きしていて、環境変数では差し替えられなかった。2026-12-22 の [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で既定が `google/gemini-3.8-flash` に置き換わり、政策も `POLICY_LLM_MODEL` で替えられるようになった。それより前の版を動かしているか、既定のモデルがまた提供終了になったときは、同じ対処をする（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)、[[local-trial-2026-12-21]]）。
 
 ## 利用者画面のトップに出るのはテーマではなく重要論点
 
@@ -162,3 +162,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-22: 「利用者画面はチャットの送信も自動でやり直す」を足した
 - 2026-12-22: 一意のインデックスの作成を待つことと、テーマの title が一意なことを足した（PR 536）
 - 2026-12-22: 「PR を積むとき」の節と、結合テストで回数制限を外すことを足した（PR 536 の merge が main に入らず、PR 537 で出し直した）
+- 2026-12-23: PR 525 が merge 済みであることと、既定の LLM モデルが PR 541 で置き換わったことを書いた

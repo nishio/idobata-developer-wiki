@@ -90,7 +90,7 @@ sources:
 - テストが少ない。5 つの workspace でテストのファイルは合わせて 5 本（ビジョンの backend に 2 本、政策の backend に 2 本、政策の画面に 1 本）で、どれも DB に触れない。チャットの処理、抽出・結び付け・生成の worker、政策のツールにはテストが無い（[[idobata-vision-code-2026-12-21]] の 6 節、[[idobata-policy-code-2026-12-21]] の 6 節）
 - ビジョンの backend は TypeScript への移行の途中で止まっていて、使われない古い `models/*.ts` が `.js` と並ぶ（`backend/typescript-migration-plan.md`。[[idobata-vision-code-2026-12-21]] の 1 節）。移行の「フェーズ 2：重要なモデルとインターフェースの移行」は [PR 122](https://github.com/digitaldemocracy2030/idobata/pull/122) で 2025-05-01 に merge された（jujunjun110 が Slack でマージを頼んでいた）。使われない `models/*.ts` はこの PR のものと見られる（PR のファイルの中身は確かめていない）
 - prompt はどれもコードの中の文字列で、prompt を集めたファイルは無い（[[idobata-vision-code-2026-12-21]] の 3 節）
-- AI 向けの指示書の置き場（`xxxx/project/`）と Cline 向けの `.clinerules` が残っている。`policy/project/` の 21 本は 2025-05〜06 の設計書で、一部は実装されなかった（[[idobata-policy-code-2026-12-21]] の 4 節、[[idobata-repo-docs-2026-12-21]]）。root の `.clinerules` を消す [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) を 2026-12-21 に出した（その日の時点で open）
+- AI 向けの指示書の置き場（`xxxx/project/`）と Cline 向けの `.clinerules` が残っている。`policy/project/` の 21 本は 2025-05〜06 の設計書で、一部は実装されなかった（[[idobata-policy-code-2026-12-21]] の 4 節、[[idobata-repo-docs-2026-12-21]]）。root の `.clinerules` を消す [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) で消した（2026-12-21 merge）
 - 2026-12-21 に入った `AGENTS.md` は、Issue で相談してから着手する、CLA のチェックはエージェントが代わりに付けない、と約束している（[[idobata-repo-docs-2026-12-21]]）。速さを優先した時期とは別の運用に移っている
 
 **その後**: 2025-06 以降は月に数 commit に減り、2026-07 で機能の変更が止まった（[[idobata-lineage-2026-12-20]]）。テストの無さは、依存を上げたときに `npm run check` が通っても壊れる、という形で表れている（[[gotchas]] の mongoose 9 の項、[[idobata-dependabot-fix-2026-12-20]]）。
@@ -105,3 +105,4 @@ sources:
 
 - 2026-12-21: 初回作成。既存の source の判断の表から 4 つを取り出し、Slack の公開ログ（2025-05-01〜03）と本家の git の履歴（`adb74fe`・`0e0b35c`・`c3361c9`・`ae2da2e`）で確かめた
 - 2026-12-21: PR 522 は 2026-12-21 の時点で open なので、「消した」を「消す PR を出した」に直した（検証）
+- 2026-12-23: PR 522 が merge 済みであることを反映した

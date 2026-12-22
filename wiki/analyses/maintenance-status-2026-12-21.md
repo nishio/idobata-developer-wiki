@@ -11,6 +11,17 @@ sources:
 
 # いどばた本家の保守の現状 2026-12-21
 
+## 今の状態（2026-12-23 時点。ここは上書きで保つ）
+
+下の節は、その日付の時点の記録。食い違うときはこの節を見る。
+
+- **担当**: 本家の保守は nishio。後継の試作 [[idobata-bot]] は [[kuboon]]
+- **順番**: v1.0 を出す → kasseika の TypeScript 版を本家に入れる → 本家だけの機能を積み直す → v2.0（下の「v1.0 から v2.0 までの予定」）
+- **v1.0**: まだ出ていない。準備の [PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)（サポートの対象と本番の手順）と [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544)（既知の不具合の修正）が open
+- **既定の LLM モデル**: [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) は close）。いどばた政策のモデルも `POLICY_LLM_MODEL` で替えられる
+- **いどばた政策（`policy/`）の扱い**: 決まっていない。public archive にする案に、12-31 の終わりまで意見を募集中（下の「いどばた2027」）
+- **使われ方の調査**: 会を開いた人に、集めた意見を何に使ったかを聞く（[Issue 545](https://github.com/digitaldemocracy2030/idobata/issues/545)）
+
 ## 誰が何を持っているか
 
 | 対象 | 持っている人 | 状態 |
@@ -28,11 +39,11 @@ sources:
 - [Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の pre フックが実質働いていない（依存更新の途中で見つけた既存の不具合）
 - [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) Dockerfile の `production` ステージが起動しない（同上）。[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した（2026-12-21 merge、Issue は close）。`npm start` が無い `build/server.js` を指していたのに加え、`NODE_ENV=production` のときだけ通る `app.get("*")` が Express 5 で起動時に落ちていた
 - [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) プロフィール画像をアップロードではなく、用意したアバターから選べるようにしたい（close した PR 465 の目的を戻したもの）
-- [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）。直すのは nishio の判断で保留（2026-12-21）。kasseika のビジョンを入れる案（[[fork-backport-options-2026-12-21]]）が進めば、そちらで解ける
+- [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルがどれも OpenRouter で提供終了しており、起動直後の AI チャットが 500 になる（手元で起動して見つけた。[[local-trial-2026-12-21]]）。いったん保留にしたが、[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で直した（2026-12-22 merge、Issue は close）
 - [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) 管理画面の「イラストまとめ」の更新ボタンが、押した行ではなく前に選んだ重要論点に対して動く（同上）
 - [Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) MongoDB に触れるテストを足し、mongoose などの破壊的変更を CI で見つけられるようにする（下の「repo-wide の 9 件の見直し」で、閉じた Issue 356 から立て直した）。2026-12-22 に [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533) で閉じた（[[test-ci-plan-2026-12-22]]）
 - [Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524) いどばたビジョンのチャット入力で、Mac の Safari だと日本語の変換を確定する Enter で送信される（とコードから判断した）。いどばた政策の [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) と同じ判定がビジョンの入力欄 2 か所にあったので、vision ラベルで立て直した（[[policy-editor-issues-lessons]]）。431 は政策の Issue として残し、524 へのリンクをコメントした
-- [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) Node.js を 20 から 24 に上げる（node 20 は 2026-04-30 に EOL）。Dockerfile・compose・CI・lockfile・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた（2026-12-22 に出した。open）
+- [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) Node.js を 20 から 24 に上げる（node 20 は 2026-04-30 に EOL）。Dockerfile・compose・CI・lockfile・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた（2026-12-22 merge）
 
 ### 管理用の書き込み API に認証が無かった（2026-12-22 に直して公表）
 
@@ -51,7 +62,7 @@ sources:
 | プロフィール画像に HTML を上げられる（fork の 4） | 形式は送り手の申告、拡張子は元のファイル名から取り、`/uploads` がそのまま配信する。nginx で 1 つのオリジンにまとめると、管理画面の token を盗める XSS になる | [PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531): 先頭のバイトで JPEG・PNG・GIF を判定し拡張子もそこから決める、`/uploads` に nosniff と CSP の sandbox、画像の拡張子だけ配信 |
 | python-service が誰でも呼べる（fork の 1） | root の `nginx.conf` が `/api/python/` で外に出し、CORS は全許可、認証なし | [PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532): `PYTHON_SERVICE_API_KEY` の共有の鍵を `x-service-key` で求める、nginx から外す、ポートは 127.0.0.1 だけに出す |
 | 管理画面の XSS（fork の 3） | 本家の管理画面にはイラストまとめの表示が無く、利用者画面の iframe は `allow-scripts` の無い sandbox。当てはまらない | なし |
-| 回数制限（fork の 2） | 本家に無い。参加者はログインせずに AI と話せるので、運営者の LLM の費用を際限なく使われる。管理者のログインも総当たりできる。backend は `trust proxy` を設定しておらず、nginx の後ろでは全員が同じ IP に見える | [PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)（open）: チャットは「IP と userId の組」で 1 分 10 回、IP で 1 分 600 回（1 日の上限は既定で無し）、ログインは失敗を 15 分 10 回。研修・授業で同じ IP から大勢来る前提で、1 人は細かく IP は大きく数える。IP ごとの上限は大教室と攻撃を区別できないので、nishio の「研修実行時本番にエラーになるのはまずい」を受けて、最初の 1 分 120 回・1 日 3000 回から緩めた。上限に当たると backend のログにどの上限かを出し、利用者画面は「多すぎます。しばらく待ってから」と出す。回数制限は事故と総当たりを防ぐもので費用の上限にはならない（1 回の送信で LLM はチャット・抽出・論点ごとの結び付けで何回も呼ばれ、論点 6 つ・抽出 2 件なら約 14 回。IP を変えれば逃れられる）ので、費用の上限は OpenRouter の API キーの Credit limit で付けるよう手順書に書いた。`TRUST_PROXY` を足し、既定は `X-Forwarded-For` を信じず、`deploy/vision/compose.yml` は 1。nginx を通して、偽の `X-Forwarded-For` で逃げられないことを確かめた |
+| 回数制限（fork の 2） | 本家に無かった。参加者はログインせずに AI と話せるので、運営者の LLM の費用を際限なく使われる。管理者のログインも総当たりできる。backend は `trust proxy` を設定しておらず、nginx の後ろでは全員が同じ IP に見える | [PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)（2026-12-22 merge）: チャットは「IP と userId の組」で 1 分 10 回、IP で 1 分 600 回（1 日の上限は既定で無し）、ログインは失敗を 15 分 10 回。研修・授業で同じ IP から大勢来る前提で、1 人は細かく IP は大きく数える。IP ごとの上限は大教室と攻撃を区別できないので、nishio の「研修実行時本番にエラーになるのはまずい」を受けて、最初の 1 分 120 回・1 日 3000 回から緩めた。上限に当たると backend のログにどの上限かを出し、利用者画面は「多すぎます。しばらく待ってから」と出す。回数制限は事故と総当たりを防ぐもので費用の上限にはならない（1 回の送信で LLM はチャット・抽出・論点ごとの結び付けで何回も呼ばれ、論点 6 つ・抽出 2 件なら約 14 回。IP を変えれば逃れられる）ので、費用の上限は OpenRouter の API キーの Credit limit で付けるよう手順書に書いた。`TRUST_PROXY` を足し、既定は `X-Forwarded-For` を信じず、`deploy/vision/compose.yml` は 1。nginx を通して、偽の `X-Forwarded-For` で逃げられないことを確かめた |
 | セキュリティヘッダー（fork の 7）、socket の認証（fork の 9） | 本家にも無い。socket はスレッド ID を知らないと購読できず、[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529) の後はスレッド ID が漏れない | まだ |
 
 - 自分で動かしている人への案内: 動かしている版（2026-06-29 以前・2026-06-30 以降・修正済み）ごとに、更新の手順、`.env` に足す変数、被害の確かめ方、更新できないときの回避策を [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) にまとめ、nishio が Slack の `#2_開発_いどばた` でアナウンスした（2026-12-22）。2026-06-30 の再編より前の版から更新するとプロフィール画像が表示されなくなることを、実際に試して見つけた（[[gotchas]]）
@@ -164,7 +175,7 @@ PR 465 の目的（アバターを選ぶ）は [Issue 516](https://github.com/di
 
 kasseika は本家の 2026-02-18 の時点から分かれ、その後の `vision/` / `policy/` の再編を取り込んでいない。差分は 716 ファイルあるので、機能ごとに切り出して持ってくる必要がある。
 
-どう戻すかは [[fork-backport-options-2026-12-21]] で比べた。kasseika は backend を TypeScript に移していて commit を持ってこられない一方、本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに書き直すより、作者の同意を得て kasseika のビジョンを本家に PR で入れてもらう方がよい、という見立て。まだ作者には聞いていない。本家の backend は将来 TypeScript にしたい（nishio、2026-12-22。idobata-bot・kasseika と揃える）。B が通ればそれも一度に済むので、本家で独自に TypeScript 化を始めるのは B の行方が見えてからにする。
+どう戻すかは [[fork-backport-options-2026-12-21]] で比べた。kasseika は backend を TypeScript に移していて commit を持ってこられない一方、本家の Issue 515・517・518 を先に解いていた（515・517 は、その後本家でも直した）。機能ごとに書き直すより、作者の同意を得て kasseika のビジョンを本家に PR で入れてもらう方がよい、という見立て。作者の反応は前向きで、この形で進める予定になった（2026-12-22。下の「v1.0 から v2.0 までの予定」）。本家の backend は将来 TypeScript にしたい（nishio、2026-12-22。idobata-bot・kasseika と揃える）。B が通ればそれも一度に済むので、本家で独自に TypeScript 化を始めるのは B の行方が見えてからにする。
 
 ## 2027 年の進め方の案「いどばた2027」（2026-12-22、意見を募集中）
 
@@ -176,14 +187,31 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 - **各自の環境にデプロイする方法を説明する**。自治体や企業は dd2030 のサーバーに情報を置きたくないはず、という見立て
 - **idobata-bot のログインを id.kbn.one 以外にも切り替えられるようにする**
 
+## v1.0 から v2.0 までの予定（2026-12-22、nishio が Slack で共有）
+
+「いどばた2027」のうち vision を TypeScript に移す件は、募集の締め切りを待たずに進める。tanenobu（種延。GitHub は mtane0412）の反応が前向きだったので、nishio がメンテナの権限を付けてよいかを kuboon に尋ね、「12/31 まで待つ必要はない」とした。そのうえで次の予定を共有した（[[slack-idobata-2026-10-to-12]] の 7 節）。
+
+1. 細かい修正を片付けて v1.0 をリリースする
+2. 大きく変える間、新しく使いたい人には v1.0 を案内するよう、文書を直す
+3. tanenobu にメンテナの権限を付け、kasseika から本家に移してよいコードを push してもらう。このとき、本家の既存のコードは残さなくてよく、テストも通さなくてよい
+4. その後でテストを通し、v1.0 にあって TypeScript 版に無い機能を移す（nishio がやってもよい）
+5. v1.0 の上位互換になったら v2.0 としてリリースする
+
+既存のコードを残さないのは、分かれた後の変更の量が kasseika の方が明らかに多く、kasseika を入れてから本家の修正を積み直す方が安いから。v1.0 に入れるのは重大な不具合と脆弱性の修正だけで、期間は次の版が出るまで（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）。
+
+この予定から決まること:
+
+- 署名付きの匿名トークンなど、`vision/` の backend の作りを変えるものは、3 の後に TypeScript 版の上で作る。先に JavaScript で作ると、入れ直しになる
+- 4 の「上位互換」を確かめるには、v1.0 にあるものの一覧が要る。API は結合テストで確かめられるが、画面の導線は確かめられない（[[wiki-review-2026-12-23]]）
+
 ## 次にやること（nishio が 2026-12-20 に挙げたもの）
 
 ### 2026-12-22 時点の整理
 
 2026-12-21〜22 に入れた変更（Issue の仕分け、AGENTS.md・SECURITY.md、repo のセキュリティの設定、本番の手順、node 24、セキュリティの修正、結合テスト、回数制限、LLM の送り先の設定）を踏まえて、次にやるとよいことを並べ直した。下の 1〜4 は、この整理の元になった項目。
 
-- **急ぐもの**: なし。外から悪用できる既知の穴は残っていない。一日で大きく変えたので、コミュニティが受け止める時間を置く（nishio）
-- **設計の順番に沿って進めるもの**（[[organization-internal-use-design]] の入れる順番。1 の LLM の送り先は [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) で済んだ）
+- **急ぐもの**: なし。いどばたビジョンには、外から悪用できる既知の穴は残っていない（いどばた政策は、この確認の範囲に入っていない）。一日で大きく変えたので、コミュニティが受け止める時間を置く（nishio）
+- **設計の順番に沿って進めるもの**（TypeScript 版を入れた後に作る。上の「v1.0 から v2.0 までの予定」。[[organization-internal-use-design]] の入れる順番。1 の LLM の送り先は [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) で済んだ）
   1. 署名付きの匿名トークンを既定にする（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)、[[participant-identification]] の B）。参加者からの見え方は変わらない。samboofficeota-hue の実装が本家と同じ JavaScript で持ってきやすい。今の UUID の参加者の引き継ぎ方を決める
   2. 信頼できるプロキシのモード。まず ID（`sub`）だけ、次に署名を検証した属性
   3. テーマごとの参加できる区分と、情報区分の表示
@@ -200,9 +228,9 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
   - Azure OpenAI の v1 API に `LLM_BASE_URL` で送れるか（PR 535 は OpenAI 互換の受け口と OpenRouter でしか試していない）。python-service の埋め込みを `OPENAI_BASE_URL`・`EMBEDDING_MODEL` で別の送り先に向けられるか（構文しか確かめていない）
   - ALB の OIDC と各 IdP の組み合わせで、`x-amzn-oidc-data` にグループや雇用区分が入るか（[[organization-internal-use-design]] の Open Questions）
 - **決めること**
-  - [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルの差し替え（nishio の判断で保留中。kasseika のビジョンを入れる案が進めば、そちらで解ける）
+  - ~~[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルの差し替え~~ → [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（2026-12-22）
   - `.github/dependabot.yml` による定期の依存更新を入れるか（security updates だけは有効）
-- **他人の返事を待つもの**（後ろに回す）: fork の作者に意向を聞く（[[fork-backport-options-2026-12-21]]）
+- **他人の返事を待つもの**（後ろに回す）: samboofficeota-hue の作者に意向を聞く（[[fork-backport-options-2026-12-21]]）。kasseika の作者からは前向きな反応があり、予定が決まった
 - 機能の要望で開いているもの: [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516)（アバターを選ぶ）、[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 512](https://github.com/digitaldemocracy2030/idobata/issues/512)（自治体の要望）
 
 
@@ -212,7 +240,7 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
    - 2026-12-22: 結合テスト（[PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533)）と、Stryker で見つかった穴のテスト・`npm run test:mutation`・title の重複で 500 になる不具合の修正（[PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537)）が main に入った。ビジョンの backend のテストは 142 件
 3. fork のコードを見て、取り入れる機能を選ぶ
    - 2026-12-21: 候補と戻し方を [[fork-backport-options-2026-12-21]] にまとめた。作者に意向を聞くこと（kasseika の作者にはビジョン全体を本家に入れる案、samboofficeota-hue の作者には認可などの監査対応）は、返事を待つことになるので後ろに回す。先に、本家の中だけで完結すること（本家での自前の修正、テスト、調査）を片付ける（nishio の「急がない」の意味。2026-12-21）
-- 2026-12-22: 一日で大きな変更（PR 525〜534、Advisory 5 件）を入れたので、コミュニティが受け止める時間を置き、緊急でない細かいもの（下の 4、helmet、socket の購読の本人確認、Issue 518・524）はしばらくたってから進める（nishio）。外から悪用できる既知の穴は残っていない
+- 2026-12-22: 一日で大きな変更（PR 525〜534、Advisory 5 件）を入れたので、コミュニティが受け止める時間を置き、緊急でない細かいもの（下の 4、helmet、socket の購読の本人確認、Issue 518・524）はしばらくたってから進める（nishio）。いどばたビジョンには、外から悪用できる既知の穴は残っていない
 
 4. チャットの送信に失敗したときの振る舞いを直す（2026-12-22 に検討した。まだ手を付けていない）
    - 今は送信ボタンを押すと入力欄がすぐ空になり、失敗しても自分の発言は送れたように履歴に残る。その下に「エラーが発生しました」が出るだけで、打った文を打ち直すことになる
@@ -232,7 +260,8 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 
 - いどばた政策を GitHub なしで使える形にする（idobata-bot の方向）のと、本家のいどばた政策を保守するのを、どう並べるか。→ 2026-12-22: nishio は policy を archive する案を出し、意見を募っている（「いどばた2027」の節）
 - policy を archive する場合、開いている Issue 51 件をどう扱うか、今のリポジトリを vision と policy のどちらが引き継ぐか
-- fork の作者に本家へ PR を出してもらうか、本家の側で取り込むか
+- ~~fork の作者に本家へ PR を出してもらうか、本家の側で取り込むか~~ → kasseika は、作者がメンテナの権限で本家に push する予定（2026-12-22）。ほかの fork は未定
+- ビジョンを組織で使うとき、契約・更新・障害の対応を誰が引き受けるか。dd2030 は何を引き受けないか
 
 ## Updates
 
@@ -281,3 +310,4 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 - 2026-12-22: Issue 441 も not planned で close した（開いている vision は 39 件）
 - 2026-12-22: vision の Issue に優先度のラベル（priority: high・medium・low）を付けた
 - 2026-12-22: 「次にやること」に、優先度のラベルで Issue を絞る案内を足した
+- 2026-12-23: 頭に「今の状態」を、後ろに「v1.0 から v2.0 までの予定」を足した。PR 525・534、Issue 517 の状態を直し、「既知の穴は残っていない」がビジョンについての確認であることを書いた

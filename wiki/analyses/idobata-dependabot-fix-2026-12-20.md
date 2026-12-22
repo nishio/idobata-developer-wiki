@@ -85,10 +85,11 @@ lockfile の検査だけでは、この配置は分からない。Dockerfile が
 
 ## Open Questions
 
-- いどばたでは Dependabot の security updates（alert から自動で PR を作る設定）が無効で、`.github/dependabot.yml` も無く、Dependabot の PR は過去に 1 本も無い（2026-12-20 に API で確認）。alert が溜まらないよう有効にするかは、いどばたの保守者が決めること
+- ~~いどばたでは Dependabot の security updates（alert から自動で PR を作る設定）が無効で、`.github/dependabot.yml` も無く、Dependabot の PR は過去に 1 本も無い（2026-12-20 に API で確認）。alert が溜まらないよう有効にするかは、いどばたの保守者が決めること~~ → 2026-12-21 に security updates を有効にした。`dependabot.yml` による定期の更新は入れていない（[[maintenance-status-2026-12-21]]）
 - `vision/frontend` が workspace でありながら自前の lockfile を持つ形は、2 つの lockfile が別々にずれていく。compose の frontend を root から install する形に寄せるかは未検討
 
 ## Updates
 
 - 2026-12-20: 初回作成
 - 2026-12-21: 広聴AI 開発者Wiki から idobata-developer-wiki に移した
+- 2026-12-23: security updates の問いを閉じた

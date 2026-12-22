@@ -19,7 +19,9 @@ sources:
 
 ## Freshness
 
-2026-12-21 に、本家の main の `b53e05b`（[PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) の merge）を読んだ。同じ日に [PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521)（SECURITY.md）も merge されていて、この commit に含まれる。読んでいる途中で、root の `.clinerules` を消す [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) が出た（open）。
+2026-12-21 に、本家の main の `b53e05b`（[PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520) の merge）を読んだ。同じ日に [PR 521](https://github.com/digitaldemocracy2030/idobata/pull/521)（SECURITY.md）も merge されていて、この commit に含まれる。読んでいる途中で、root の `.clinerules` を消す [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) が出た（同じ日に merge）。
+
+**この版の後に変わったこと**（2026-12-23）: root の `.clinerules` は消えた（PR 522）。本番の手順 `docs/production-setup.md` ができた（[PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526)）。Docker と CI は node 24 に揃った（[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)）。既定の LLM モデルは今あるものに置き換わった（[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541)）。PR では CodeRabbit が CLA への同意を確かめる（[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540)）。
 
 ## 要点
 
@@ -45,7 +47,7 @@ sources:
 | `CLA.md` | コントリビューターライセンス契約 | 2025-04-26 | 無し（下のライセンスの節） |
 | `.github/PULL_REQUEST_TEMPLATE.md` | 概要・スクリーンショット・背景・関連 Issue・CLA への同意 | 2025-04-26 | 無し |
 | `.github/ISSUE_TEMPLATE/` | バグレポート（`bug` ラベル）と改善提案（`enhancement` ラベル）の 2 つ | — | どちらのモジュールの話かを書く欄は無い。2026-12-21 に付けたプロダクトのラベル（`vision`・`policy-editor`・`repo-wide`）はテンプレートでは付かない（[[maintenance-status-2026-12-21]]） |
-| `.clinerules`（root・`policy/`・`vision/frontend/`） | Cline 向けの指示。日本語で返答する、`xxxx/project/` に指示書を書いて承認を得てから実装する、など | root 2025-06-14、他の 2 本は 2026-06-30 の移動のみ | 指示書を書く運用は使われていない。root の 1 本は [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) で消す提案が出ている（open）。下の「運用の名残」 |
+| `.clinerules`（root・`policy/`・`vision/frontend/`） | Cline 向けの指示。日本語で返答する、`xxxx/project/` に指示書を書いて承認を得てから実装する、など | root 2025-06-14、他の 2 本は 2026-06-30 の移動のみ | 指示書を書く運用は使われていない。root の 1 本は [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522) で消した（2026-12-21 merge）。下の「運用の名残」 |
 | 各ディレクトリの README | `vision/admin`（管理画面の単独起動と初期管理者）、`policy/frontend`（政策のフロントの起動と環境変数）、`vision/idea-discussion`（使い方ガイド） | — | 冒頭だけ読んだ。`vision/idea-discussion/README.md` は「いどばた新分析システム 使い方ガイド」という題で、シードデータの投入（`tmp/import_comments.py`）などを説明している。今の画面と合っているかは確かめていない |
 
 ### `docs/development-setup.md` のずれ
@@ -119,7 +121,7 @@ CONTRIBUTING によると、メンテナーの approve を得たら、原則と�
 - 設定はレビューを日本語にすること（`language: ja-JP`）と、draft の PR を自動レビューしないこと（`drafts: false`、既定と同じ）の 2 つで、他は CodeRabbit の既定のまま
 - 最初に動いたのは [PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) で、PR を出してから約 3 分で日本語のレビューが付いた。CodeRabbit は PR の本文の末尾にも変更の要約を書き足す
 - **無料枠（公開の OSS 向け）には回数の上限がある。** ほぼ同時に `@coderabbitai review` とコメントした [PR 538](https://github.com/digitaldemocracy2030/idobata/pull/538) は「Review limit reached」になり、次に使えるのは 59 分後と表示された。続けて PR を出すとレビューが付かないことがある。枠が戻ってから `@coderabbitai review` とコメントして頼み直す
-- CLA のチェックが空のときに作成者へ案内を出す設定を [PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) で提案している（2026-12-22 時点で open）。警告だけで merge は止めない。PR 540 自身のチェックが空だったので、警告が出ることは確かめられた
+- CLA のチェックが空のときに作成者へ案内を出す設定を [PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) で入れた（2026-12-22 merge）。警告だけで merge は止めない。PR 540 自身のチェックが空だったので、警告が出ることは確かめられた
 
 ### 7. Issue と Project の自動化
 
@@ -219,7 +221,7 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 ## Open Questions
 
 - Issue を Project 6 に足す workflow がいつから失敗しているか。Actions に残っている実行は 2026-06-22 以降の 10 回だけで、それより前の記録は見えなかった。直すか、workflow を消すかは決まっていない
-- CI の node がいつから 24 か（それ以前が 20 だったか）。2026-06-30 の実行のログは取れなかった。node 20 は 2026-04-30 に EOL になっている（[Node.js Releases](https://nodejs.org/en/about/previous-releases)。2026-12 時点で 24 が Active LTS、22 が Maintenance LTS で 2027-04 まで）。CI を 20 に揃えるのではなく、Dockerfile と compose を 24 に上げて CI に `node-version: 24` を書く [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出した（2026-12-22、open）
+- CI の node がいつから 24 か（それ以前が 20 だったか）。2026-06-30 の実行のログは取れなかった。node 20 は 2026-04-30 に EOL になっている（[Node.js Releases](https://nodejs.org/en/about/previous-releases)。2026-12 時点で 24 が Active LTS、22 が Maintenance LTS で 2027-04 まで）。CI を 20 に揃えるのではなく、Dockerfile と compose を 24 に上げて CI に `node-version: 24` を書く [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) が入った（2026-12-22 merge）
 - knip を今の main で走らせると何が出るか（CI に入っていないので、通っているか分からない）
 - `vision/admin/biome.json` は root の `biome check .` のときに読まれるのか、どちらの設定が効くのか（中身はほぼ同じなので、実害は無いはず）
 - `nginx.conf` の `/admin/`・`/policy/` の振り分けは、Vite の `base` の指定が無いまま動くのか（試していない）
@@ -232,4 +234,5 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 - 2026-12-21: 「PR 500」と書いていた箇所を直した。500 は Issue で、README と docs の整備は commit `ccef8b0`（[PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504) で merge）（検証）
 - 2026-12-21: node 20 が 2026-04-30 に EOL であることを Open Questions に書いた
 - 2026-12-22: node 24 に揃える [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) を出したことを書いた
-- 2026-12-22: 「6. レビューと merge」に CodeRabbit の自動レビューを足した。「5.」の「同意を確かめる bot は無い」は、[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) が merge されると変わる
+- 2026-12-22: 「6. レビューと merge」に CodeRabbit の自動レビューを足した。「5.」の「同意を確かめる bot は無い」は、[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) が merge されて変わった（2026-12-22）
+- 2026-12-23: 冒頭に「この版の後に変わったこと」を足し、PR 522・525・540 の状態を直した

@@ -1,7 +1,7 @@
 ---
 title: "fork の改良を本家に戻す方法の検討 2026-12-21"
 type: analysis
-summary: "fork の改良を本家のいどばたビジョンに戻す方法を比べた。kasseika は backend を TypeScript に移していて commit を cherry-pick できない。一方で、分かれた後に本家のビジョンに入った変更は実質 4 件しかなく、kasseika は本家で開いている Issue 515・517・518 をすでに解いている。機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを PR で本家に入れてもらう方がよい、という見立て。kasseika 以外の 8 つの fork も調べ、本家と同じ JavaScript で書かれた samboofficeota-hue の監査対応、トップをテーマ単位で出す変更（3 つの fork が別々に実装）などを候補に挙げた。2026-12-22 に合成ツリーで試し、実現できるが、slug の一意インデックス、mongoose 9、本家だけの変更の入れ直しが要ると分かった"
+summary: "fork の改良を本家のいどばたビジョンに戻す方法を比べた。kasseika は backend を TypeScript に移していて commit を cherry-pick できない。一方で、分かれた後に本家のビジョンに入った変更は実質 4 件しかなく、kasseika は本家の Issue 515・517・518 を先に解いていた。機能ごとに JavaScript で書き直すより、作者の同意を得て kasseika のビジョンを PR で本家に入れてもらう方がよい、という見立て。kasseika 以外の 8 つの fork も調べ、本家と同じ JavaScript で書かれた samboofficeota-hue の監査対応、トップをテーマ単位で出す変更（3 つの fork が別々に実装）などを候補に挙げた。2026-12-22 に合成ツリーで試し、実現できるが、slug の一意インデックス、mongoose 9、本家だけの変更の入れ直しが要ると分かった"
 sources:
   - idobata-forks-observation-2026-12-20.md
   - maintenance-status-2026-12-21.md
@@ -65,7 +65,7 @@ kasseika の他に、本家より先に進んだブランチを持つ fork を G
 | KKA-KBS（feature/admin、13 commit） | 2026-07-03 | 画面・API・Python を別々のコンテナで配信する構成（[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) と同じ問題）、トップの一覧をテーマ単位にする、重要論点を非表示にする、レポート 3 種の一括生成、チャットにテーマ設定を渡し個人情報・誹謗中傷に対応する、`lang` を日本語にしピンチでの拡大を許す | マルチテナント、ALB の OIDC、S3（AWS の運用に固有）。LiteLLM への切り替えは設定で選べる形なら候補 |
 | tahashika0712（feature/vrc-world-transcendent、11 commit） | 2026-07-03 | 残高の少ないキーで OpenRouter が 402 を返さないよう `max_tokens` に上限を付ける、提供終了した既定のモデルの置き換え（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)）、チャットの音声入力のボタン（本家の [Issue 222](https://github.com/digitaldemocracy2030/idobata/issues/222)・[Issue 406](https://github.com/digitaldemocracy2030/idobata/issues/406) の要望） | VRChat との連携 |
 | yama36（develop、3 commit） | 2026-02-18 | compose の公開ポートを 127.0.0.1 に限る（DB や開発用のポートを LAN に出さない）。小さく、そのまま当てられる | 中学校の授業向けの既定値 |
-| kosuke-miyagi（main、9 commit） | 2026-02-18 | いどばた政策の GitHub の鍵をビルド時の COPY から実行時のマウントに変える（[Issue 500](https://github.com/digitaldemocracy2030/idobata/issues/500) の「鍵が無いとビルドが失敗する」を解く）、政策のモデルを環境変数で選べるようにする | 生徒会選挙の背景知識。いどばた政策は保守しない方針なので、鍵のマウント以外は優先度が低い |
+| kosuke-miyagi（main、9 commit） | 2026-02-18 | いどばた政策の GitHub の鍵をビルド時の COPY から実行時のマウントに変える（[Issue 500](https://github.com/digitaldemocracy2030/idobata/issues/500) の「鍵が無いとビルドが失敗する」を解く）、政策のモデルを環境変数で選べるようにする | 生徒会選挙の背景知識。いどばた政策は、この先保守しない可能性が高い（未定）ので、鍵のマウント以外は優先度が低い |
 | 101ta28（contrib/platform-independent-improvements、1 commit） | 2026-02-18 | ブランチ名のとおり本家に戻すつもりで作られた 1 commit（2026-06-16）。トップのテーマと論点の表示、HTTP のキャッシュ、課題・解決策のスキーマ。再編前のパスなので書き換えが要る | Railway / Vercel へのデプロイの調整（別のブランチ） |
 | MORI-cloud-ux（main、23 commit） | 2026-07-03 | トップをテーマ単位にする、Railway 用の Dockerfile | commit の説明がほぼ「Update ファイル名」で、中身を読まないと判断できない |
 | yukihoz（main、28 commit） | 2025-10-29 | 無し（版の番号の更新と Vercel 向けの調整） | |
@@ -117,6 +117,12 @@ kasseika は 6〜20 人の企業研修のために作られている。そのた
 3. 作者が、kasseika の main を本家の `vision/` の形に合わせたブランチを作り、本家に PR を出す。本家の [PR 504](https://github.com/digitaldemocracy2030/idobata/pull/504) の環境変数まわりのような、kasseika に無い変更を落とさないよう、本家の分かれた後の 5 件を確かめる
 4. 本家の保守者は、本家の手順書どおりに起動して最後まで通るかを確かめる（[[local-trial-2026-12-21]] と同じ流れ）
 
+### 決まった進め方（2026-12-22）
+
+B で進める。上の案と違うのは、PR で中身を照らしてから入れるのではなく、**先に kasseika のコードを push してもらい、テストと本家だけの機能は後から積み直す**こと。その間に使う人のために、先に v1.0 を出す。手順は [[maintenance-status-2026-12-21]] の「v1.0 から v2.0 までの予定」。
+
+下の「見つかった困難」のうち、既存の DB の移行と、置き換えで消える本家だけの変更は、v2.0 を「v1.0 の上位互換」と呼ぶ前に確かめる項目になる。
+
 ## B を実際に試した結果（2026-12-22）
 
 本家 `0b662ee` と kasseika `b35950e` で合成ツリーを作り、動かして確かめた。**実現できる**。ただし普通の `git merge` ではなく、「`vision/` の中身を kasseika 版に置き換え、本家だけの変更を TypeScript で入れ直す」形になる。難所はコードの衝突より、既存のデータの移行、本家の変更の入れ直し、仕様の選択。
@@ -164,7 +170,7 @@ node 22 で走らせた。
 
 ## Open Questions
 
-- 作者に、本家に戻す意向があるか（まだ聞いていない）
+- ~~作者に、本家に戻す意向があるか~~ → 反応は前向き。メンテナの権限を付けて本人に push してもらう予定（2026-12-22、[[slack-idobata-2026-10-to-12]] の 7 節）
 - 他の fork（samboofficeota-hue、KKA-KBS など）の改良も、B の後の本家に載せられるか。samboofficeota-hue は本家の 2025-09 から分かれていて、kasseika とも離れている
 - B の後、いどばた政策（`policy/`）とビジョンの Node の版や lint の設定を揃えるか
 
@@ -176,3 +182,4 @@ node 22 で走らせた。
 - 2026-12-22: 認可の修正のうち管理用の書き込み API の分は、本家で [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) として直した
 - 2026-12-22: Node の版の記述を直した（本家は PR 525 で 24、Active LTS は 26）
 - 2026-12-22: 「B を実際に試した結果」の節を足した。「分かれた後に本家のビジョンに入った変更は 5 件だけ」は 12-21 時点のもので、その後 PR 525〜537 が入った
+- 2026-12-23: 作者の反応と、決まった進め方を書いた

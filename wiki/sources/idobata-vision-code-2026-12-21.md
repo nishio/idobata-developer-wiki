@@ -16,6 +16,13 @@ sources:
 
 対象は [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) の main の b53e05b。以下、パスは repo の root からのもの。`backend/` は `vision/idea-discussion/backend/` の略として使う。
 
+> **この版の後に変わったこと**（2026-12-23 に main `d46fb0d` で確かめた。本文は b53e05b のまま）
+>
+> - 最初の管理者を作る `POST /api/auth/initialize` に、`ADMIN_BOOTSTRAP_TOKEN` と `x-admin-bootstrap-token` ヘッダーが要る（[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)）
+> - 参加者のスレッドは持ち主の userId でだけ読み書きできる（[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)）。python-service は共有の鍵で守る（[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532)）。チャットとログインに回数制限が付いた（[PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)）
+> - LLM の送り先を `LLM_BASE_URL`・`LLM_API_KEY` で替えられる（[PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535)）。既定のモデルは 3 つとも `google/gemini-3.8-flash`（[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541)）
+> - 古い `models/*.ts` は消え、MongoDB と Express を通す結合テストが入った（[PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533)・[PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537)。[[test-ci-plan-2026-12-22]]）
+
 ## 要点
 
 - いどばたビジョンは、利用者画面（`vision/frontend`）・管理画面（`vision/admin`）・API サーバー（`backend/`、Express と MongoDB）・埋め込み用の Python サービス（`vision/python-service`）でできている。利用者画面と管理画面は、どちらも同じ API サーバーだけを呼ぶ。Python サービスを呼ぶのは API サーバーだけ
@@ -290,7 +297,7 @@ root の `package.json` の `check` は `npm run lint && npm run typecheck && np
 
 ## Open Questions
 
-- `npx ts-node server.js` で起動したとき、`models/Theme.js` と `models/Theme.ts` のどちらが読まれるのか。手元の起動（[[local-trial-2026-12-21]]）では動いたが、どちらを読んだかは確かめていない。`.ts` のほうが読まれているなら、`customPrompt` などが保存されないはず
+- ~~`npx ts-node server.js` で起動したとき、`models/Theme.js` と `models/Theme.ts` のどちらが読まれるのか。手元の起動（[[local-trial-2026-12-21]]）では動いたが、どちらを読んだかは確かめていない。`.ts` のほうが読まれているなら、`customPrompt` などが保存されないはず~~ → `models/*.ts` は [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533) で消えた（2026-12-22）。それより前にどちらが読まれていたかは確かめていない
 - 抽出と結び付けはプロセス内の `setTimeout` で走るので、途中で API サーバーが再起動すると失われるはず。やり直す仕組みは見当たらなかったが、運用でどう扱ってきたかは分からない
 - 結び付けの LLM の呼び出しは「重要論点の数 × 意見の数」に比例する。意見が多い運用で、費用と時間がどれくらいだったか
 - 埋め込みとクラスタリングの管理画面のページを、実際の運用で使ったことがあるか。チャットから重要論点までの流れに入れる計画があったか（`project/system.md` などの初期の設計メモは読み込んでいない）
@@ -301,3 +308,4 @@ root の `package.json` の `check` は `npm run lint && npm run typecheck && np
 - 2026-12-21: 初回作成
 - 2026-12-21: 初期の設計メモ `project/` の場所（`backend/` ではなく `vision/idea-discussion/project/`）と、`env_file` を渡す範囲（`python-service` は除く）を直した（検証）
 - 2026-12-22: 管理用のルートの認証について、[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で直したことを書いた（公表前は公開境界により書いていなかった）
+- 2026-12-23: 冒頭に「この版の後に変わったこと」を足し、`Theme.ts` の問いを閉じた

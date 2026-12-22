@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 11:55] analysis | Issue 441（意見を X に自動で投稿する）を close した
+
+- nishio「閉じる」。参加者の同意、個人情報や誹謗中傷の確認（Issue 512）、運営者の負担を先に決める必要があり、今の優先度より後、とコメントして not planned で close した。開いている vision は 39 件
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 11:50] analysis | vision の Issue の判断待ちのうち 9 件を close した
 
 - nishio「go」。228・271（タブが無い）、126（339 に寄せる）、264（PR 531・516）、21（20 の重複）、207・261（プロンプトで対応済み）、269・274（not planned）に根拠をコメントして close した。339 に、寄せた 2 件のことをコメントした

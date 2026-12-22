@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 13:00] update | 「いどばた2027」を idobata-bot に載せて意見の募集を始めた
+
+- nishio が 2027 年の進め方の案（policy の archive、vision の TypeScript への移行、idobata-bot の提供のしかた）を [いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26) として登録した。決定ではなく、2026-12-31 の終わりまで反論を募る
+- 更新: [[maintenance-status-2026-12-21]]、[[idobata-bot]]、index
+
 ## [2026-12-22 12:29] update | idobata-bot のいまの段階を kuboon の答えで確かめて書いた
 
 - nishio が Slack のやりとり（12-21〜22、#2_開発_いどばた）を共有した。idobata-bot はデプロイ済みで使った意見が欲しい段階であり、各自が手元で動かすことは前提にしていない。このまま dd2030 のドメインでホストして提供できる仕組みになっている

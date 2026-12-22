@@ -93,6 +93,8 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - **2（核に届く土台）**: [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533)（2026-12-22 merge）。`vision/idea-discussion/backend/tests/integration/` に結合テスト 20 件。本物の Express（`server.js` から切り出した `app.js`）と MongoDB（mongodb-memory-server-core の mongod 7.0.50）を通し、LLM と Socket.IO だけを差し替える。通しの流れ（テーマ → チャット → 抽出 → 重要論点 → 結び付け）、拒否の側（他の参加者のスレッド、トークンが無い・不正・editor、最初の管理者の作成）、Issue 519 のモデルの項目。[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) は、今の誤った振る舞いをそのまま期待値に書いた。あわせて、古い `models/*.ts`・`types/index.ts` と使われていないテストの部品 3 つを消した（案の 1 の縮めた形）
 - **3（変異を当てる）の先取り**: 手で 3 つの変異を入れ、どれも結合テストが落ちることを確かめた（スレッドの持ち主の確認を常に真にする → 3 件、テーマ作成から `admin` を外す → 1 件、抽出した課題を保存しない → 通しの流れ）
 - **3（変異を当てる）**: [PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536)（2026-12-22）。PR 533 が先に main に merge されていたのに base を PR 533 のブランチにしたので、merge が main に入らなかった。同じ中身を [PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537) で main 向けに出し直した（2026-12-22 merge）。Stryker を、壊れたら困るものに関わるファイル（`chatController`・`authController`・`themeController`・`authMiddleware`・`rejectMongoOperators`・`routes/*.js`・`extractionWorker`）に当てた。PR 533 の時点では、次を壊してもどのテストも落ちなかった: NoSQL インジェクション対策のミドルウェアをまるごと外す、テーマ一覧の `isActive` の絞り込みを外す、スレッドがそのテーマのものかの確認を外す、持ち主の確認を常に拒否にする（本人の 2 通目のテストが無い）、抽出結果をスレッドに付ける条件を空にする（スレッドが 1 本のテストでは気づけない）、テーマの入力の検証、管理者だけのルートの多く。これらにテストを足し、狙った 9 か所のうち 8 か所の生き残りが無くなった（残りの変異は等価）。テストが届く所でのスコアは 53.9% → 58.4%。`npm run test:mutation`（約 20 分、CI には入れない）を置いた
+- **3 の続き（まだ叩いていなかった API の認可。PR はまだ出していない）**: 重要論点ごとのチャット（`thread-by-question`）と、管理者のアカウント（`/api/auth/me`・`/api/auth/users`）に結合テストを 10 件書いた（2026-12-22）。他の参加者には自分用の空のスレッドが返り、別の重要論点やテーマ全体のチャットに会話は混ざらない。`/me` はパスワードのハッシュを返さず、`role` を省いて作ったアカウントは editor になる。認可の穴は見つからなかった。この範囲に絞った Stryker で生き残った変異は、主にエラーの文言と必須項目の検証で、他人の会話が読める・権限が上がるものは無かった
+- **PBT**: fast-check で 1 つ書いた（同じ変更に入れる。中身は PR を出すときに書く）
 - **見つけて直した不具合**: 同じ title のテーマを作る・別のテーマと同じ title に変えると 500 になっていた（`title` に一意のインデックスがあるのに、作成の API は slug の重複しか確かめず、更新の API は title を確かめていない）。PR 536（main には PR 537 で入れ直し）で、作成と更新の MongoDB の重複エラー（code 11000）を 400 として返すように直した（nishio「簡単に直るなら直しといて」）
 - 認可の修正そのものは、別のセッションの [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)〜[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) で先に入っていた。PR 533 の拒否の側のテストは、その修正が守られていることを外から確かめる
 
@@ -104,6 +106,7 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - **一意のインデックスは接続のあと非同期で作られる**。作られる前のテストでは重複が通り、結果がタイミングで変わる（同じ title のテーマを 2 つ作るテストが、たまたま通っていた）。`startDb` で `Model.init()` を待つ
 - **残った変異が等価なことがある**。`authMiddleware` の `if (!user)` を外しても次の行で例外になって同じ 401 が返る。生き残りの数だけを見ず、1 つずつ振る舞いが変わるかを確かめる
 - `mongodb-memory-server`（無印）は install のときに mongod をダウンロードする。backend の Dockerfile は dev の依存も入れるので、イメージのビルドでダウンロードが走らないよう `-core` を使った
+- **fast-check 5 の `fc.assert` は待たないと「通った」が空になる**。Promise を返すので、`return` も `await` もしないと、反例が見つかっても個々のテストは ✓ になる（vitest は最後に Unhandled Rejection として報告する）。default export も無いので `import * as fc` で読む
 
 ## 次にやること（2026-12-22 時点）
 
@@ -114,6 +117,7 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
   - `--passWithNoTests` を、テストのある workspace から外す
   - backend の `checkJs`。古い `.ts` を消したので、有効にすると型エラーは 24 件まで減る見込み（2026-12-22 の手元の計測。PR 533 の前）。ただし過去の不具合の形は型で捕まらないものが多く、TypeScript に移す案と重なるので優先度は低い
 - **Stryker で残ったもの**: 対象のファイルで、どのテストも届かない変異が 699 個（`getThreadByUserAndQuestion` など、まだ叩いていない API）。生き残った変異の多くは LLM へのプロンプトの組み立てで、偽の LLM はプロンプトを見ないので捕まらない。「仕様が決まっていない」領域なので、AI に落ちる例を出させて作者が裁く形が要る
+  - 2026-12-22: 699 個のうち、重要論点ごとのチャットと管理者のアカウントの分は手元でテストを書いた。大きな変更の直後なので、PR は数日おいてから出す
 - **案の 4〜6**: 起動の確認（CI で compose を起動）、画面を通した確認（Playwright）、既定のモデルの提供終了の検知
 - **Issue 514 を直す**: 結合テストが今の誤った振る舞いを期待値にしているので、直すときは期待を反転する
 
@@ -133,3 +137,4 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - 2026-12-22: 「進み具合」に案の 3（Stryker、PR 536）と、見つけた不具合を書いた
 - 2026-12-22: title の重複で 500 になる不具合を PR 536 で直したことを書いた
 - 2026-12-22: 「次にやること」の節を足した（1〜3 が main に入った後の残り）
+- 2026-12-22: 「進み具合」に、重要論点ごとのチャットと管理者のアカウントのテスト、PBT を手元で書いたことを足した。「PBT は後に回す」は土台ができる前の判断で、土台ができたので 1 つ始めた（nishio「go」）

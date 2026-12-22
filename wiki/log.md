@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 14:21] work | まだ叩いていなかった API の認可のテストと、PBT を手元で書いた
+
+- nishio「mutation testはしたね」「go」。etude-verification の「自分のプロジェクトで何から始めるか」と今の状態を照らし、残っていた所を進めた。重要論点ごとのチャットと管理者のアカウントに結合テストを 10 件書き、認可の穴は見つからなかった。PR は数日おいてから出す
+- 更新: [[test-ci-plan-2026-12-22]]
+
 ## [2026-12-22 14:06] update | 本家の PR に CodeRabbit の自動レビューが付くようになったことを書いた
 
 - nishio「CodeRabbitはONになってない？」「file back」。対象の repo に入っていなかったので nishio が加え、[PR 539](https://github.com/digitaldemocracy2030/idobata/pull/539) で日本語の設定を置いた。[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) でレビューが付くことと、無料枠の上限で [PR 538](https://github.com/digitaldemocracy2030/idobata/pull/538) のレビューが止まったことを確かめた

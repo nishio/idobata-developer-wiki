@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 11:50] analysis | vision の Issue の判断待ちのうち 9 件を close した
+
+- nishio「go」。228・271（タブが無い）、126（339 に寄せる）、264（PR 531・516）、21（20 の重複）、207・261（プロンプトで対応済み）、269・274（not planned）に根拠をコメントして close した。339 に、寄せた 2 件のことをコメントした
+- 441（X への自動投稿）は、案が条件付きで決まっていなかったので残した。判断待ちを「11 件」と数え違えていたのを「10 件」と直して伝えた。開いている vision は 40 件
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-22 11:40] analysis | vision の Issue 69 件を棚卸しし、20 件を close した
 
 - nishio「Issueのビジョンに対するものを見て、優先順位や、closeすべきものの棚卸しをして」「OK」

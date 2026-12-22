@@ -155,7 +155,7 @@ export default router;
 | 要るもの | OpenRouter のキー（と使えるモデル名） | 無し（表示まで） |
 | AI との対話 | 手元で動く | Cloudflare Workers AI が要り、手元では 503。OpenAI 互換の API に差し替える入口ファイルを足せば試せる |
 | ログイン | 管理者だけ（自前の JWT） | 文書のオーナーと投稿者は id.kbn.one |
-| 最後まで試せるか | 試せる | 手元では試せない。本番を触るか、開発用の手順を kuboon に聞く |
+| 最後まで試せるか | 試せる | 手元では試せない。デプロイ済みのものを使う（kuboon が使った意見を求めている段階。[[idobata-bot]]） |
 
 本家は外部の LLM の API に依存するので、モデルの提供終了でそのまま止まる（今回がそれ）。idobata-bot は Cloudflare に依存するので手元で通しては試せないが、モデルは Workers AI 側で選ぶ。
 
@@ -183,3 +183,4 @@ export default router;
 - 2026-12-21: idobata-bot の開発サーバーの止め方を足した（`deno serve` だけを止めると親が残る）
 - 2026-12-21: Open Questions の「idobata-bot の対話を手元で試す方法」を確かめ、「対話を手元で試すには」の節を足した（repo に Workers を手元で動かす task は無い、Workers AI は wrangler の手元のモードでもログインが要る、OpenAI 互換の API に差し替える入口ファイルで偽のサーバーの返事が出た）。summary・比べの表・Open Questions もそれに合わせた
 - 2026-12-22: Open Questions に、OpenAI 互換の API（Ollama）の本物のモデルでツールの呼び出しが回るかを試した結果を足した
+- 2026-12-22: 比べの表の「最後まで試せるか」を、kuboon の答え（デプロイ済みのものを使って意見が欲しい段階）に合わせた

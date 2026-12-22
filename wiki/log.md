@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 12:29] update | idobata-bot のいまの段階を kuboon の答えで確かめて書いた
+
+- nishio が Slack のやりとり（12-21〜22、#2_開発_いどばた）を共有した。idobata-bot はデプロイ済みで使った意見が欲しい段階であり、各自が手元で動かすことは前提にしていない。このまま dd2030 のドメインでホストして提供できる仕組みになっている
+- 更新: [[idobata-bot]]、[[slack-idobata-2026-10-to-12]]、[[local-trial-2026-12-21]]、index
+
 ## [2026-12-22 12:26] update | kuboon の引き継ぎの経緯の説明を足した
 
 - nishio が Slack の kuboon の説明（12-22）を共有した。公開ログの過去の発言と突き合わせ、「引き継ぎの会議」は 2026-10-28 の戦略会議ではなく 2025 年の会とみられること、公開のログが無い理由、idobata-bot が文書を DB に持つ理由を書いた

@@ -21,7 +21,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 ## プロダクトと人
 
 - [idobata](entities/idobata.md) — 本家。いどばたビジョンといどばた政策
-- [idobata-bot](entities/idobata-bot.md) — kuboon の後継の試作。GitHub を使わずに文書へ意見を集める
+- [idobata-bot](entities/idobata-bot.md) — kuboon の後継の試作。GitHub を使わずに文書へ意見を集める。デプロイ済みで、使った意見を求めている段階（2026-12-22）
 - [kuboon](entities/kuboon.md) — いどばたの PO
 - [Cartographer](entities/cartographer.md) — いどばたの創始者による試作（2025-10）。断定文に 5 段階で答えてもらい、合意と対立を地図にする
 - [倍速会議](entities/baisoku-kaigi.md) — Cartographer の後継。多元現実の OSS（AGPL-3.0）とサービス

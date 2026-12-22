@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-22 11:40] analysis | vision の Issue 69 件を棚卸しし、20 件を close した
+
+- nishio「Issueのビジョンに対するものを見て、優先順位や、closeすべきものの棚卸しをして」「OK」
+- 本文・コメントと今の main（0b662ee）のコードで確かめた。解決済み 13 件と前提が無くなった 7 件に、根拠をコメントしてから close した（開いている vision は 49 件に）。最初に「22 件」と数え違えていたのを、閉じる前に 20 件と直して伝えた
+- 判断待ち 11 件と、残すものの優先度を [[maintenance-status-2026-12-21]] に書いた
+
 ## [2026-12-22 11:38] update | 参加者の識別のページに、管理者・主催者と認可の比べを足した
 
 - nishio「改めて、他の fork での認可認証の仕組みの選択を見比べてみて」→「file back」

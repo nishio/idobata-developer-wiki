@@ -101,8 +101,11 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 
 2026-12-22 に、kasseika の TypeScript 版を本家に入れる予定が決まった（[[maintenance-status-2026-12-21]]）。kasseika の参加者の識別も端末の ID のままなので、下の 2 以降はその後も要る。JavaScript で先に作ると入れ直しになるので、TypeScript 版の上で作る。
 
+2026-12-23 に TypeScript 版が `main` に入った（[[idobata-main-changes-2026-12-23]]）ので、2 以降に着手できる。下の順番には無かった、入口だけを閉じるログイン必須モード（[[participant-identification]] の C）も、既定では OFF の選択肢として入った。
+
 1. LLM の送り先を設定できるようにする（小さい。どの場面にも害が無い）。あわせて、外部への送り先の一覧を文書にする
    - 2026-12-22: [PR 535](https://github.com/digitaldemocracy2030/idobata/pull/535) で入れた（2026-12-22 merge）。`LLM_BASE_URL`・`LLM_API_KEY` で backend の LLM の送り先を、`EMBEDDING_MODEL`（と OpenAI の SDK が読む `OPENAI_BASE_URL`）で埋め込みを替えられる。本番の手順 `docs/production-setup.md` に「外部への送り先」の節を足した。手作りの OpenAI 互換の受け口と、本物の OpenRouter で確かめた。Azure OpenAI では試していない
+   - 2026-12-23: TypeScript 版の `main` では、`.env` ではなく管理画面で接続先を選ぶ形になった。OpenRouter・OpenAI 互換・Azure OpenAI の 3 種類（[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）
 2. 署名付きの匿名トークンを既定にする（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)。参加者からの見え方は変わらない）
 3. 信頼できるプロキシのモード。まず ID（`sub`）だけ、次に署名を検証した属性
 4. テーマごとの参加できる区分と情報区分の表示
@@ -127,3 +130,4 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 - 2026-12-22: 設計の案 5 に、仮名の ID を鍵付き HMAC にする手を追記した
 - 2026-12-23: LLM の入出力の全文が今も標準出力に出ていることを、表と Open Questions に書いた
 - 2026-12-23: 入れる順番に、TypeScript 版の取り込みとの前後を書いた
+- 2026-12-24: TypeScript 版が入り、2 以降に着手できるようになったことと、接続先が管理画面の設定になったことを書いた

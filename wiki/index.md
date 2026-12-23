@@ -12,10 +12,11 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **どんな場で使えるかを知る**　[ユースケース](analyses/use-cases.md)（社内ワークショップの当日の流れと、研修・選挙・住民・授業の使い方の違い）
 - **なぜ今の形になったかを知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
 - **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（頭の「今の状態」と「v1.0 から v2.0 までの予定」）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
+- **2026-12-23 に `main` で何が変わったかを知る**　[v1.0.0 の公開と TypeScript 版への置き換え](analyses/idobata-main-changes-2026-12-23.md)（使っている人への影響と、v2.0 の前に残っていること）
 - **2027 年の進め方に意見を言う**　[いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26)（nishio の案。2026-12-31 の終わりまで反論を募集中。[要約と、付いた意見](analyses/maintenance-status-2026-12-21.md)）
-- **コードの全体像をつかむ**　[全体構成](concepts/idobata-architecture.md)（ビジョンと政策はコードもデータも共有しない 2 つのアプリ。今は別の repo）から、[ビジョンのコード](sources/idobata-vision-code-2026-12-21.md)・[政策のコード](sources/idobata-policy-code-2026-12-21.md)へ
+- **コードの全体像をつかむ**　[全体構成](concepts/idobata-architecture.md)（ビジョンと政策はコードもデータも共有しない 2 つのアプリ。今は別の repo）から、[ビジョンのコード](sources/idobata-vision-code-2026-12-21.md)（v1.0 まで。`main` は TypeScript 版に変わった）・[政策のコード](sources/idobata-policy-code-2026-12-21.md)へ
 - **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。その後に変わった手順も書いてある）
-- **自分の組織でホスティングする**　本家の [`docs/production-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/v1.0/docs/production-setup.md)（いどばたビジョンを docker compose と nginx で本番の形で動かす手順）。`main` は大きく変わるので、安定した版の [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を使う。確かめた経緯は[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)
+- **自分の組織でホスティングする**　本家の [`docs/production-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/v1.0/docs/production-setup.md)（いどばたビジョンを docker compose と nginx で本番の形で動かす手順）。`main` は 2026-12-23 に大きく変わったので、安定した版の [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を使う。確かめた経緯は[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)
 - **すでに動かしている環境を更新する**　2026-12-22 にセキュリティの穴を 5 件直した（[一覧と Security Advisory](analyses/maintenance-status-2026-12-21.md)）。動かしている版ごとの更新の手順、`.env` に足す変数、被害の確かめ方は [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)
 - **開発に参加する**　[本家の文書と PR を出すまでの流れ](sources/idobata-repo-docs-2026-12-21.md)（CLA・CI）と[つまずきやすい点](analyses/gotchas.md)を読んでから（AI のエージェントで開発するなら、本家の `AGENTS.md` も）、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ。プロダクトのラベル（`vision`・`policy-editor`・`repo-wide`）と優先度のラベル（`priority: high`・`medium`・`low`）で絞れる。まずは[いどばたビジョンの優先度の高いもの](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision+label%3A%22priority%3A+high%22)
 - **fork や派生を知る**　[系譜の樹形図](sources/idobata-lineage-2026-12-20.md)と、[公開 fork の観測](sources/idobata-forks-observation-2026-12-20.md)
@@ -33,7 +34,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [devin](entities/devin.md) — 2025 年の開発の中心だった AI コーディングエージェント。本家の commit の約 3 分の 1・PR の約半分
 - [team-mirai](entities/team-mirai.md) — チームみらい。参院選 2025 でいどばた政策を使った最大の利用者
 - [kouchou-ai](entities/kouchou-ai.md) — 広聴AI。同じ団体の、集めた声を分析・可視化する OSS。いどばたとの役割分担
-- [kasseika-idobata](entities/kasseika-idobata.md) — 企業研修向けにいどばたビジョンを深掘りした fork。本家に戻す案の主な対象
+- [kasseika-idobata](entities/kasseika-idobata.md) — 企業研修向けにいどばたビジョンを深掘りした fork。2026-12-23 に本家のビジョンがこの版に置き換わった
 - [samboofficeota-hue-idobata](entities/samboofficeota-hue-idobata.md) — 教育・地域での実践から新しい製品を探る fork（広聴AI連携、いどばた会議室）
 - [wakayama-talk](entities/wakayama-talk.md) — 和歌山でいどばたを元に作られた Wakayama Talk（公開 repo は見つかっていない）
 
@@ -72,6 +73,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 ## 作業の記録と考察
 
 - [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
+- [idobata-main-changes-2026-12-23](analyses/idobata-main-changes-2026-12-23.md) — 2026-12-23 の本家の更新のまとめ
 - [wiki-review-2026-12-23](analyses/wiki-review-2026-12-23.md) — wiki 全体を読み直した考察。集めた意見で何が決まったかの記録が無いこと、置き換えで落ちうるもの など
 - [local-trial-2026-12-21](analyses/local-trial-2026-12-21.md) — いどばたビジョンと idobata-bot を手元で起動して試した記録（Issue 517・518 を立てた）
 - [policy-editor-issues-lessons](analyses/policy-editor-issues-lessons.md) — いどばた政策の Issue 57 件（policy-editor ラベル）から分かったこと。後継を作る人向けの一覧つき

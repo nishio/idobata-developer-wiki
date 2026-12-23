@@ -11,15 +11,16 @@ sources:
 
 # いどばた本家の保守の現状 2026-12-21
 
-## 今の状態（2026-12-23 時点。ここは上書きで保つ）
+## 今の状態（2026-12-23 の終わりの時点。ここは上書きで保つ）
 
 下の節は、その日付の時点の記録。食い違うときはこの節を見る。
 
-- **担当**: 本家の保守は nishio。後継の試作 [[idobata-bot]] は [[kuboon]]
-- **順番**: v1.0 を出す（済み）→ kasseika の TypeScript 版を本家に入れる → 本家だけの機能を積み直す → v2.0（下の「v1.0 から v2.0 までの予定」）
+- **担当**: 本家の保守は nishio と種延（mtane0412）。後継の試作 [[idobata-bot]] は [[kuboon]]
+- **順番**: v1.0 を出す（済み）→ kasseika の TypeScript 版を本家に入れる（済み）→ 本家だけの変更を積み直す（済み）→ v2.0（まだ）。2026-12-23 に入ったものと残っていることは [[idobata-main-changes-2026-12-23]]
 - **v1.0**: 2026-12-23 に [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を公開した。修正版（v1.0.1 以降）は `v1.0` ブランチに入れる。安定した版を使う人は `main` ではなくこちらを使う
-- **メンテナ**: 種延（mtane0412）に `maintain` の権限で招待を送り、nishio が Slack で知らせた（2026-12-23）。kasseika 版の取り込みの進め方は本人に任せる
-- **既定の LLM モデル**: [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) は close）。いどばた政策のモデルも `POLICY_LLM_MODEL` で替えられる
+- **メンテナ**: 種延（mtane0412）が `maintain` の権限で加わった（2026-12-23）。kasseika 版の取り込みは本人が進めている
+- **LLM の設定**: `main` では、接続先・キー・モデルを管理画面で登録する（[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）。v1.0 は `.env` のまま
+- **既定の LLM モデル（v1.0）**: [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) は close）。いどばた政策のモデルも `POLICY_LLM_MODEL` で替えられる
 - **いどばた政策**: 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分けた。本家の `main` はいどばたビジョンだけになった（下の「いどばた政策の分割」）。public archive にするかどうかは決まっていない。12-31 の終わりまで意見を募集中（下の「いどばた2027」）
 - **使われ方の調査**: 会を開いた人に、集めた意見を何に使ったかを聞く（[Issue 545](https://github.com/digitaldemocracy2030/idobata/issues/545)）
 
@@ -208,8 +209,8 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 
 1. 細かい修正を片付けて v1.0 をリリースする → 済み（2026-12-23、[v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0)）
 2. 大きく変える間、新しく使いたい人には v1.0 を案内するよう、文書を直す → 済み（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）
-3. tanenobu にメンテナの権限を付け、kasseika から本家に移してよいコードを push してもらう（2026-12-23 に招待を送った）。このとき、本家の既存のコードは残さなくてよく、テストも通さなくてよい
-4. その後でテストを通し、v1.0 にあって TypeScript 版に無い機能を移す（nishio がやってもよい）
+3. tanenobu にメンテナの権限を付け、kasseika から本家に移してよいコードを push してもらう。このとき、本家の既存のコードは残さなくてよく、テストも通さなくてよい → 済み（2026-12-23、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)）
+4. その後でテストを通し、v1.0 にあって TypeScript 版に無い機能を移す（nishio がやってもよい） → 積み直しは済み（2026-12-23、[PR 553](https://github.com/digitaldemocracy2030/idobata/pull/553)・[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）。画面の導線の突き合わせは残っている
 5. v1.0 の上位互換になったら v2.0 としてリリースする
 
 既存のコードを残さないのは、分かれた後の変更の量が kasseika の方が明らかに多く、kasseika を入れてから本家の修正を積み直す方が安いから。v1.0 に入れるのは重大な不具合と脆弱性の修正だけで、期間は次の版が出るまで（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）。
@@ -356,3 +357,4 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
 - 2026-12-23: 「いどばた2027」に付いた意見 12 件の要点を足した
 - 2026-12-23: いどばた政策を idobata-policy に分けたことを書いた
 - 2026-12-23: 「非同期では集まらない」に、「いどばた2027」の結果を足した
+- 2026-12-24: TypeScript 版への置き換えと積み直しが済んだことを「今の状態」と「v1.0 から v2.0 までの予定」に反映した（[[idobata-main-changes-2026-12-23]]）

@@ -18,6 +18,14 @@ sources:
 
 `function (next) { ...; next(); }` のままだと保存のたびに TypeError で落ちる。async 関数にしてエラーは throw する形に直す（mongoose 8 でも動く）。本家の単体テストは DB に触れないので、依存を上げただけでは `npm run check` が通ってしまう。
 
+## mongoose 9 は、配列で書く更新（更新パイプライン）を既定で拒否する
+
+`findByIdAndUpdate(id, [{ $set: ... }])` のように配列を渡すと、`Cannot pass an array to query updates` で落ちる。options に `{ updatePipeline: true }` を渡す。model を mock にした単体テストでは捕まらないので、本物の MongoDB を通す結合テストで確かめる（[Issue 556](https://github.com/digitaldemocracy2030/idobata/issues/556)、[PR 561](https://github.com/digitaldemocracy2030/idobata/pull/561)）。
+
+## 画面が 200 を返しても、表示されているとは限らない
+
+`deploy/vision` の nginx は、無いパスにも `index.html` を 200 で返す。vite の `base` と配信するパスが食い違うと、JavaScript の代わりに `index.html` が返り、画面は真っ白なのに、どのリクエストも 200 になる。ビルドや配信の設定を変えたら、ブラウザで開いて確かめる（[Issue 557](https://github.com/digitaldemocracy2030/idobata/issues/557)、[PR 562](https://github.com/digitaldemocracy2030/idobata/pull/562)）。
+
 ## npm の override は lockfile の既存のエントリを消さないと効かない
 
 `overrides` を足して `npm install` しても、lockfile にある版は残る。エントリを消して入れ直すと効くが、子の依存が lockfile から黙って欠けることがある（`npm install` も `npm audit` も成功する）。lockfile の各エントリの依存が解決できるかを確かめ、欠けたら親のエントリも消して入れ直す。
@@ -80,7 +88,7 @@ git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1
 
 ## 既定の LLM モデルが提供終了していると、AI チャットが 500 になる
 
-いどばたビジョンの既定のモデル（`google/gemini-2.5-flash`・`google/gemini-2.5-pro`・`anthropic/claude-sonnet-4`）は、2026-12-21 には 3 つとも OpenRouter で提供が終わっていた。画面には「メッセージの送信中にエラーが発生しました」としか出ず、原因はバックエンドのログの 404 で分かる。`.env` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` で今あるモデルに差し替え、`docker compose up -d idea-backend` でコンテナを作り直す。いどばた政策はモデルを直書きしていて、環境変数では差し替えられなかった。2026-12-22 の [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で既定が `google/gemini-3.8-flash` に置き換わり、政策も `POLICY_LLM_MODEL` で替えられるようになった。それより前の版を動かしているか、既定のモデルがまた提供終了になったときは、同じ対処をする（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)、[[local-trial-2026-12-21]]）。
+いどばたビジョンの既定のモデル（`google/gemini-2.5-flash`・`google/gemini-2.5-pro`・`anthropic/claude-sonnet-4`）は、2026-12-21 には 3 つとも OpenRouter で提供が終わっていた。画面には「メッセージの送信中にエラーが発生しました」としか出ず、原因はバックエンドのログの 404 で分かる。`.env` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` で今あるモデルに差し替え、`docker compose up -d idea-backend` でコンテナを作り直す。いどばた政策はモデルを直書きしていて、環境変数では差し替えられなかった。2026-12-22 の [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で既定が `google/gemini-3.8-flash` に置き換わり、政策も `POLICY_LLM_MODEL` で替えられるようになった。それより前の版を動かしているか、既定のモデルがまた提供終了になったときは、同じ対処をする。2026-12-23 より後の `main` では、`.env` ではなく管理画面のシステム設定の「用途ごとのモデル」で替える（[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)、[[local-trial-2026-12-21]]）。
 
 ## 利用者画面のトップに出るのはテーマではなく重要論点
 
@@ -96,7 +104,7 @@ Enter で送信する入力欄は、変換を確定する Enter を無視する�
 
 ## v1.0 を使うつもりで `main` を追いかけている
 
-v1.0.0 より前に clone した環境は `main` を追いかけている。そのまま `git pull` すると、これから入る互換性の無い変更が届く。`git fetch origin && git switch v1.0` で切り替える（本家の `docs/production-setup.md` の「更新」）。
+v1.0.0 より前に clone した環境は `main` を追いかけている。そのまま `git pull` すると、2026-12-23 に入った TypeScript 版（[[idobata-main-changes-2026-12-23]]）に変わる。`git fetch origin && git switch v1.0` で切り替える（本家の `docs/production-setup.md` の「更新」）。
 
 ## repo を分けるとき、commit メッセージの番号に注意する
 
@@ -180,3 +188,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-23: Safari の IME の見分け方と、`v1.0` ブランチへの切り替えを足した
 - 2026-12-23: repo を分けるときの commit メッセージの番号のことを足した
 - 2026-12-23: 2 つの lockfile がそれぞれどこで使われるかと、Dependabot の PR の見方を足した
+- 2026-12-24: mongoose 9 の更新パイプラインと、200 でも画面が真っ白になる場合を足した。`main` が TypeScript 版になったことに合わせて 2 か所を直した（[[idobata-main-changes-2026-12-23]]）

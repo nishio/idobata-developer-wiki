@@ -1,7 +1,7 @@
 ---
 title: "kasseika/idobata（企業研修向けにいどばたビジョンを深掘りした fork）"
 name: kasseika-idobata
-summary: "種延（GitHub の mtane0412）が会社の organization で開発している、いどばた本家の fork。6〜20 人の組織内研修で使い続けるために、いどばたビジョンだけを残して backend を TypeScript に移し、最小寄与人数・参考資料・クラスタリングで作る重要論点などを足した。公開 fork の中で最も活発で、本家に戻す案の主な対象になっている"
+summary: "種延（GitHub の mtane0412）が会社の organization で開発している、いどばた本家の fork。6〜20 人の組織内研修で使い続けるために、いどばたビジョンだけを残して backend を TypeScript に移し、最小寄与人数・参考資料・クラスタリングで作る重要論点などを足した。公開 fork の中で最も活発で、2026-12-23 に本家のいどばたビジョンがこの版に置き換わった"
 type: entity
 sources:
   - idobata-forks-observation-2026-12-20.md
@@ -44,6 +44,8 @@ README は目的を「PoC のいどばたビジョンを組織内で継続的に
 
 ## 本家との関係
 
+**2026-12-23 に、作者が本家のメンテナになり、本家の `vision/` をこの fork の版（`3db4c0e`）に置き換えた**（[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)、[[idobata-main-changes-2026-12-23]]）。fork の運用に固有のもの（CD や VPS の設定など）は入れていない。ログイン必須モードは最初は外したが、同じ日に、既定では OFF の選択肢として入れた。下は、それより前の記録。
+
 - 本家の 2026-02-18 の commit（46412f1）から分かれ、その後の本家の変更（`vision/` / `policy/` への再編など）は取り込んでいない。差分は 716 ファイル（[[idobata-lineage-2026-12-20]]、[[maintenance-status-2026-12-21]]）
 - 本家への PR・Issue は出していない（[[idobata-forks-observation-2026-12-20]]）
 - 本家の [Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)・[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)・[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)・[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) を、kasseika はすでに解いている
@@ -62,3 +64,4 @@ README は目的を「PoC のいどばたビジョンを組織内で継続的に
 - 2026-12-21: テストの「167 本」がファイルの数であることを明記した（検証）
 - 2026-12-23: 本家に入れる予定になったことを書いた
 - 2026-12-23: メンテナの招待を送ったことを書いた
+- 2026-12-24: 本家のビジョンがこの fork の版に置き換わったことを書いた（[[idobata-main-changes-2026-12-23]]）

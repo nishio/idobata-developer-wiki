@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 01:49] analysis | 本家の 2026-12-23 の更新をまとめ、TypeScript 版への置き換えを関連ページに反映した
+
+- nishio「idobata repoの現状を観察しといて」「12/23の更新に関してまとめといて」。`main` の `cde3eef` までの PR・Issue の本文とコードを読んだ。手元では動かしていない
+- 新規: [[idobata-main-changes-2026-12-23]]。更新: [[maintenance-status-2026-12-21]]、[[idobata]]、[[kasseika-idobata]]、[[fork-backport-options-2026-12-21]]、[[idobata-architecture]]、[[idobata-vision-code-2026-12-21]]、[[participant-identification]]、[[organization-internal-use-design]]、[[gotchas]]、index
+
 ## [2026-12-23 02:12] update | 「いどばた2027」の結果を関連ページに反映し、付いた意見の読み方を書いた
 
 - nishio「file back」。[[idobata-bot]] に結果と、AI のエージェントが意見を読む方法（ヘッドレスブラウザで開く）を足した。「非同期では集まらない」「試行の結果が無い」と書いていた [[maintenance-status-2026-12-21]]・[[prevent-duplicates-before-posting]] に、12 件付いたことを足した

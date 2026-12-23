@@ -15,7 +15,7 @@ sources:
 
 # いどばた本家の全体構成
 
-> **2026-12-23 に、いどばた政策は [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれた**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。このページは、2 つが同居していた版（v1.0 も同じ形）の説明。今の `main` にはビジョンだけがある。
+> **2026-12-23 に、いどばた政策は [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれた**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。このページは、2 つが同居していた版（v1.0 も同じ形）の説明。今の `main` にはビジョンだけがある。同じ日にビジョンも TypeScript 版に置き換わった（[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)、[[idobata-main-changes-2026-12-23]]）ので、ビジョンのファイル名と LLM の設定の仕方も、このページとは違う。
 
 想定読者: [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) を初めて開く開発者。どのディレクトリが何で、どのサービスがどこを呼び、データがどこに溜まるかを先に 1 枚でつかみたい人。ファイル単位の話はコード構造のページ（[[idobata-vision-code-2026-12-21]]、[[idobata-policy-code-2026-12-21]]）に、repo 全体の仕組み（CI・CLA・workspace）は [[idobata-repo-docs-2026-12-21]] にある。ここでは重ねて書かない。
 
@@ -140,3 +140,4 @@ flowchart LR
 - 2026-12-21: 初回作成。コード構造のページ 2 本と repo の文書のページから、全体の図と比べの表を作った
 - 2026-12-21: `c364627` は main ではなく open の PR 522 のブランチの commit なので書き方を直した。makefile の政策のターゲットと、`env_file` を渡す範囲の書き方を直した（検証）
 - 2026-12-23: PR 522 が merge 済みであることを反映した
+- 2026-12-24: 冒頭に、ビジョンが TypeScript 版に置き換わったことを書いた（[[idobata-main-changes-2026-12-23]]）

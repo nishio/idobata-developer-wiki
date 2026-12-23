@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 05:58] update | ユースケースのページを、確かめられた項目だけを書く形に直した
+
+- 更新: [[use-cases]]、[[audrey-tang-interview-2026-11-21]]
+
 ## [2026-12-24 05:35] analysis | 主催者向けの手引きの下書きを書き、会を開く人に効く挙動をまとめた
 
 - nishio「566の主催者向け手引きの下書きを作って」「いまはしない mtaneの作業が終わってから」。`v1.0` と `main` のコードを読んだ。手元では動かしていない。手引きの PR は `main` の作業が落ち着いてから

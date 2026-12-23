@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 05:35	analysis	主催者向けの手引きの下書きを書き、会を開く人に効く挙動をまとめた
 2026-12-24 05:02	update	Issue 511 と 275 が `main` で解決しているかを動かして確かめた
 2026-12-24 03:58	analysis	文書の入口と読者別の案内を考察し、更新計画を Issue 3 件にした
 2026-12-24 01:49	analysis	本家の 2026-12-23 の更新をまとめ、TypeScript 版への置き換えを関連ページに反映した

@@ -81,6 +81,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [test-ci-plan-2026-12-22](analyses/test-ci-plan-2026-12-22.md) — 大きな変更の前にテストと CI を固める計画
 - [fork-backport-options-2026-12-21](analyses/fork-backport-options-2026-12-21.md) — fork（kasseika）の改良を本家に戻す方法の比較と見立て
 - [docs-entry-and-reader-guide-2026-12-24](analyses/docs-entry-and-reader-guide-2026-12-24.md) — 文書の入口と読者別の案内。足りない文書、全体の案内の置き場所、改名の注意、更新計画の Issue
+- [vision-behavior-for-organizers-2026-12-24](analyses/vision-behavior-for-organizers-2026-12-24.md) — 会を開く人に効く、いどばたビジョンの挙動。参加者に見える範囲、v1.0 と main の違い
 - [gotchas](analyses/gotchas.md) — つまずきやすい点の一覧
 
 ## 関連する Wiki

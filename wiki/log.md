@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 05:35] analysis | 主催者向けの手引きの下書きを書き、会を開く人に効く挙動をまとめた
+
+- nishio「566の主催者向け手引きの下書きを作って」「いまはしない mtaneの作業が終わってから」。`v1.0` と `main` のコードを読んだ。手元では動かしていない。手引きの PR は `main` の作業が落ち着いてから
+- 新規: [[vision-behavior-for-organizers-2026-12-24]]。更新: [[use-cases]]、[[docs-entry-and-reader-guide-2026-12-24]]、index
+
 ## [2026-12-24 05:02] update | Issue 511 と 275 が `main` で解決しているかを動かして確かめた
 
 - nishio「Issue 511と275の動きを確かめて」「操作するのは修正が落ち着いてからでいいんじゃない？」「wikiにだけ残しておいて」。511 は要望どおり動き、275 は一部だけだった。Issue への書き込みは、`main` の修正が落ち着いてから

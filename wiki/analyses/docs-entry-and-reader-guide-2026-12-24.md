@@ -93,3 +93,4 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 ## Updates
 
 - 2026-12-24: 初回作成
+- 2026-12-24: 主催者向けの手引き（Issue 566）の下書きを書いた。PR は `main` の作業が落ち着いてから。書きながら分かった挙動は [[vision-behavior-for-organizers-2026-12-24]]

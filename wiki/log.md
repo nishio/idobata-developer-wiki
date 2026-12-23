@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 06:04] update | 事例の書き方の決まりと、会の後に残すものを足した
+
+- nishio「file back」。名前の出る事例には確かめられたことだけを書く、という決まりを AGENTS.md に足した。ワークショップを開く人への助言に、終わった後に短く残すものを足した
+- 更新: [[use-cases]]、AGENTS.md
+
 ## [2026-12-24 05:58] update | ユースケースのページを、確かめられた項目だけを書く形に直した
 
 - 更新: [[use-cases]]、[[audrey-tang-interview-2026-11-21]]

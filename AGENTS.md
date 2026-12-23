@@ -40,6 +40,7 @@ idobata-developer-wiki/
 - 主張には出典を書く: `[[source名]]より`、commit、PR・Issue のリンク
 - 矛盾・未解決は `## Open Questions`、更新は上書きせず `## Updates` に追記
 - 書く前に想定読者を決める。公開サイトの読者は背景を知らないので、内輪の前提に寄りかからない
+- 名前の出る組織や人の事例には、出典で確かめられたことだけを書く。「その後は不明」のような欠けは、責めているように読めるので書かない。聞きたいことは、組織名を付けずに一般の問いとして書く
 - いどばたの PR / Issue は `[PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513)` のようにリンクで書く。素の `#NNN` は Quartz がタグとして描画する
 - 地の文の山括弧の語はバッククォートで囲む（Quartz が HTML タグとして出し、CI のリンク検査が落ちる）
 - 広聴AI 開発者Wiki のページを指すときは `https://nishio.github.io/kouchou-ai-developer-wiki/<folder>/<stem>` のリンクにする（wikilink は別の wiki には効かない）。frontmatter の `sources` では `kouchou-ai-developer-wiki/<folder>/<stem>.md` と書く

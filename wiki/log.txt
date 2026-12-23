@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 03:58	analysis	文書の入口と読者別の案内を考察し、更新計画を Issue 3 件にした
 2026-12-24 01:49	analysis	本家の 2026-12-23 の更新をまとめ、TypeScript 版への置き換えを関連ページに反映した
 2026-12-23 02:12	update	「いどばた2027」の結果を関連ページに反映し、付いた意見の読み方を書いた
 2026-12-23 02:11	analysis	ユースケースのページを作り、社内ワークショップを 1 つ目として詳しく書いた

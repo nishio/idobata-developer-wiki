@@ -1,0 +1,95 @@
+---
+title: "いどばたの文書の入口と読者別の案内（2026-12-24 の考察と更新計画）"
+type: analysis
+summary: "いろいろな目的の人が自分の見るべき場所を選べるように、いどばた全体の案内を dd2030.org/idobata に置き、製品名ではなく目的で分ける案。本家の docs は開発者とサーバーを動かす人向けだけで、主催者・導入を検討する人・参加者に向けた文書が無い。更新計画は idobata の Issue 566・567 と website の Issue 236 にした"
+sources:
+  - idobata-repo-docs-2026-12-21.md
+  - slack-idobata-2026-10-to-12.md
+  - use-cases.md
+  - https://dd2030.org/idobata
+  - https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository
+  - kouchou-ai-developer-wiki/analyses/kouchou-ai-docs-policy-history.md
+---
+
+# いどばたの文書の入口と読者別の案内
+
+想定読者: いどばたの文書を書く人と、repo の分け方や名前を決める人。2026-12-24 に、本家の `main` と `v1.0` の文書の一覧、dd2030.org のページを見て書いた。**案であり、決定ではない。**
+
+## きっかけ
+
+いどばた政策が 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれた後、[[kuboon]] が、残った repo も `idobata-vision` に改名しないのかと尋ねた。nishio は外からのリンクが切れることを心配し、kuboon は GitHub がリダイレクトすると答えて「このままでもいい」とした（2026-12-23、公開 Slack の `#2_開発_いどばた`）。
+
+nishio の考えは、名前がどうなるにしても、idobata-policy・idobata-vision・idobata-bot が並ぶだけでは、いどばたに興味を持った人が何を見ればよいか分からない、というもの。まとまったページが要り、それを repo に置くか website に置くかは選べる（2026-12-24、nishio）。
+
+## 今あるもの
+
+本家の `docs/` は 4 ファイルで、`v1.0` も同じ構成。docs サイトは無い。
+
+| ファイル | 読者 | 状態 |
+|---|---|---|
+| `development-setup.md` | 開発者 | 使える |
+| `production-setup.md` | サーバーを動かす人 | 充実している |
+| `CONTRIBUTING.md` | 開発者 | メンテナーの一覧が 2025-04-29 時点 |
+| `project_status.md` | 開発者 | マイルストーンが 2025 年 5〜6 月の計画 |
+
+**会を開く人、導入を検討する人、参加する人に向けた文書は無い。** 材料の一部は `production-setup.md` の「外部への送り先」「研修や授業で使うとき」にあるが、サーバーを建てる人しか開かない場所にある。
+
+[dd2030.org/idobata](https://dd2030.org/idobata) は前からあるが、「具体的な仕様を固めている段階」と書かれ、v1.0.0 も、ビジョンと政策の違いも出てこない。GitHub のリンク先は org のトップ。
+
+## 全体の案内をどこに置くか
+
+| 案 | 見立て |
+|---|---|
+| **dd2030.org/idobata を書き直す** | 推奨。repo を分けても改名しても URL が変わらず、GitHub に慣れない人も読める |
+| idobata の README | ビジョンのコードの説明と、いどばた全体の案内が混ざる。今がこの状態 |
+| `idobata` を `idobata-vision` に改名し、空いた名前で案内用の repo を作る | 避ける。下の注意を参照 |
+| 専用の docs サイト | まだ早い。載せるページが少ない |
+
+**改名するときの注意**: GitHub は改名した repo への Web のアクセスと git の操作をリダイレクトする。ただし、**元の名前で新しい repo を作ると、リダイレクトは働かなくなる**（[GitHub の文書](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)）。Issue・PR・リリースへの今のリンクが切れるので、改名しても `idobata` の名前は空けておく。案内を website に置けば、改名は急いで決めなくてよい。
+
+## 何で分けるか
+
+広聴AI では、文書がセットアップから始まっていたために、「興味を持った人は自分で動かす開発者」という偏りが生まれ、それ以外の読者が振り落とされていた。2026-10 に、目的別の案内に組み替えた（[広聴AI の docs 方針の系譜](https://nishio.github.io/kouchou-ai-developer-wiki/analyses/kouchou-ai-docs-policy-history)）。
+
+いどばたではもう 1 つ、**製品名で分けない**ことが要る。初めて来た人は、ビジョン・政策・bot の違いを知らない。
+
+| 目的 | 案内先 | 今あるか |
+|---|---|---|
+| どんなものか見たい | 活用事例、実際の出力 | 事例はある。常設のデモは確かめていない |
+| ある**問い**について意見を集めたい | いどばたビジョン | v1.0 |
+| **文書の案**に意見をもらいたい | [[idobata-bot]]、いどばた政策 | bot は試作、政策は今後の扱いを検討中 |
+| 会を開きたい、導入を検討している | 主催者向けの手引き | 無い（[[use-cases]] が材料になる） |
+| 意見を書くよう頼まれた | 何が公開され、AI に何が渡るかの説明 | 無い |
+| 自分で動かしたい | v1.0 の `production-setup.md` | ある |
+| 開発に参加したい | 各 repo の README、この Wiki | ある |
+
+- **参加者**は自分の発言を預けるので、説明が特に要る。答えは会を開いた人の設定で変わるため、主催者が書き換えて使えるひな形が合いそう
+- **状態**（安定版・試作・検討中）と最終確認日を製品ごとに書く。無いと、試作を本番用に選ぶ人が出る
+
+## 役割分担
+
+- **dd2030.org/idobata**: 目的別の分岐と、製品の状態だけ
+- **各 repo の README**: 冒頭で全体の案内にリンクし、あとはその repo の話だけ
+- **各 repo の docs**: 手順の正本。版と一緒に管理する
+- **この Wiki**: 経緯と設計判断。一般の人の入口にはしない
+
+## 更新計画（2026-12-24 に Issue にした）
+
+| Issue | 内容 |
+|---|---|
+| [idobata 566](https://github.com/digitaldemocracy2030/idobata/issues/566) | 主催者向けの手引きを `docs/` に書く。導入の検討と、参加者に伝えることのひな形も含む |
+| [website 236](https://github.com/digitaldemocracy2030/website/issues/236) | dd2030.org/idobata を目的別の案内に書き換え、各 repo の README からリンクする |
+| [idobata 567](https://github.com/digitaldemocracy2030/idobata/issues/567) | `project_status.md` を廃止し、メンテナーの一覧を更新する |
+
+- 並行して進められる。手引きができるまで、案内のその行は「準備中」にする
+- 画面の操作手順は、v1.0 と `main` で大きく違うので、次の版が出てから書く
+
+## Open Questions
+
+- `idobata` を改名するか
+- idobata-bot を案内にどう載せるか（kuboon の個人 repo なので本人に確かめる）
+- 常設のデモを用意するか（[website 66](https://github.com/digitaldemocracy2030/website/issues/66)）
+
+## Updates
+
+- 2026-12-24: 初回作成

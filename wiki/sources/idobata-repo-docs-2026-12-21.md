@@ -226,7 +226,7 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 - `vision/admin/biome.json` は root の `biome check .` のときに読まれるのか、どちらの設定が効くのか（中身はほぼ同じなので、実害は無いはず）
 - `nginx.conf` の `/admin/`・`/policy/` の振り分けは、Vite の `base` の指定が無いまま動くのか（試していない）
 - `vision/idea-discussion/README.md` の使い方ガイドが、今の画面と合っているか
-- `docs/CONTRIBUTING.md` のメンテナーの一覧を今の体制に合わせて直すか
+- `docs/CONTRIBUTING.md` のメンテナーの一覧を今の体制に合わせて直すか → 直す計画を [Issue 567](https://github.com/digitaldemocracy2030/idobata/issues/567) にした（2026-12-24）
 
 ## Updates
 
@@ -238,3 +238,4 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 - 2026-12-23: 冒頭に「この版の後に変わったこと」を足し、PR 522・525・540 の状態を直した
 - 2026-12-23: SECURITY.md と本番の手順の v1.0 への対応を書いた
 - 2026-12-23: Project への自動追加をやめたことを書いた（PR 548）
+- 2026-12-24: `project_status.md` の廃止とメンテナーの一覧の更新を Issue 567 にしたことを書いた。文書全体の計画は [[docs-entry-and-reader-guide-2026-12-24]]

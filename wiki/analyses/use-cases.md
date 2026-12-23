@@ -90,3 +90,4 @@ sources:
 ## Updates
 
 - 2026-12-23: 初回作成
+- 2026-12-24: このページを材料に、主催者向けの手引きを本家の docs に書く計画を [Issue 566](https://github.com/digitaldemocracy2030/idobata/issues/566) にした（[[docs-entry-and-reader-guide-2026-12-24]]）

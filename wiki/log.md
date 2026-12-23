@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 03:58] analysis | 文書の入口と読者別の案内を考察し、更新計画を Issue 3 件にした
+
+- nishio「色々なニーズの人がドキュメントを見て、自分の興味関心に従ってどこを見ればいいかわかる仕組みが必要」「そもそもdocsがないのか？」「ドキュメント更新計画をIssuesにして」。本家の文書は開発者とサーバーを動かす人向けだけだった
+- 立てた Issue: [idobata 566](https://github.com/digitaldemocracy2030/idobata/issues/566)、[idobata 567](https://github.com/digitaldemocracy2030/idobata/issues/567)、[website 236](https://github.com/digitaldemocracy2030/website/issues/236)
+- 新規: [[docs-entry-and-reader-guide-2026-12-24]]。更新: [[use-cases]]、[[idobata-repo-docs-2026-12-21]]、index
+
 ## [2026-12-24 01:49] analysis | 本家の 2026-12-23 の更新をまとめ、TypeScript 版への置き換えを関連ページに反映した
 
 - nishio「idobata repoの現状を観察しといて」「12/23の更新に関してまとめといて」。`main` の `cde3eef` までの PR・Issue の本文とコードを読んだ。手元では動かしていない

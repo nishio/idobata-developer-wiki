@@ -187,6 +187,8 @@ LLM を呼ぶ回数は「重要論点の数 × 意見の数」に比例する。
 
 ほかに政策ドラフト（`backend/workers/policyGenerator.js`）とダイジェスト（`backend/workers/digestGenerator.js`。最新の政策ドラフトが無いと何もしない）の生成もある。どちらも Pro のモデルを使う。呼ぶボタンは利用者画面の `/legacy` の下の古い画面（`vision/frontend/src/components/VisualizationArea.tsx`）にだけあり、管理画面からは呼ばない。
 
+ただし `/legacy` は、b53e05b でも v1.0.0 でも開いた時点でエラーになる（`Cannot destructure property 'userId' of 'useOutletContext(...)'`）。`AppLayout.tsx` は親の `Outlet` から `userId` を受け取るつもりで書かれているが、`App.tsx` は `<Outlet />` に何も渡していない。v1.0.0 の直前の版をブラウザで開いて見つけ（[scripts/verify/pr-544-ime-and-buttons](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-544-ime-and-buttons)）、2 つの版のコードで原因を確かめた。つまり v1.0 では、政策ドラフトとダイジェストは API を直接呼ばないと作れない。`main`（`dac8160`）では `/legacy` は `/top` に転送され、利用者画面と管理画面のどちらにも、これらを生成する API の呼び出しは無い。
+
 ### 埋め込みとクラスタリング（Python サービス）
 
 `vision/python-service/app/main.py` は FastAPI で 4 つの API を出す。
@@ -312,3 +314,4 @@ root の `package.json` の `check` は `npm run lint && npm run typecheck && np
 - 2026-12-22: 管理用のルートの認証について、[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で直したことを書いた（公表前は公開境界により書いていなかった）
 - 2026-12-23: 冒頭に「この版の後に変わったこと」を足し、`Theme.ts` の問いを閉じた
 - 2026-12-24: v1.0 までの版の記録であることを冒頭に書いた（[[idobata-main-changes-2026-12-23]]）
+- 2026-12-24: `/legacy` が開いた時点でエラーになることと、その原因を足した

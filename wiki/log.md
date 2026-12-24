@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 23:44] decision | 論点に結び付ける意見の基準は、関連度 0.8 のままにする
+
+- nishio の決定。いったん受け入れるが、LLM が適切に採点できるかには疑いがある。リリースノートに書く
+- `.env` の回数制限が空だと起動しない点は、[PR 590](https://github.com/digitaldemocracy2030/idobata/pull/590) で直って merge 済み
+- 更新: [[v1-main-screen-parity-2026-12-24]]、index
+
 ## [2026-12-24 23:41] update | 見直しの残りの作業と、先に決めることをまとめた
 
 - 小さな修正はほぼ終わり、残りは本物の LLM での確認と、パイプラインの編集の範囲の判断が先に要る。まだブラウザで見ていない PR も並べた

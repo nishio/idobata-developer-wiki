@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 21:09	analysis	PR 585 を merge し、開いている Dependabot alert が 0 件になった
 2026-12-24 20:00	analysis	残りの Dependabot alert を直す PR 585 を出した
 2026-12-24 19:56	update	政策ドラフトとダイジェストの API を外す PR を出した
 2026-12-24 18:56	analysis	v1.0.0 と main の画面の機能を突き合わせた

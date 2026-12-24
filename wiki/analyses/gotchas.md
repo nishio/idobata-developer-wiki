@@ -33,7 +33,7 @@ sources:
 
 ## fork を取り込むと、直した依存の版と `overrides` が戻ることがある
 
-fork が古い lockfile を持っていると、取り込みで lockfile が前の版に戻る。[PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) で上げた推移依存の一部と `vision/frontend/package.json` の `overrides` が、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで戻った。テストは通るので気づきにくい。取り込みの PR では、`package.json` の `overrides` が残っているかと、`npm audit` が root と `vision/frontend` の両方で 0 件かを見る。[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585) で入れ直す。
+fork が古い lockfile を持っていると、取り込みで lockfile が前の版に戻る。[PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) で上げた推移依存の一部と `vision/frontend/package.json` の `overrides` が、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで戻った。テストは通るので気づきにくい。取り込みの PR では、`package.json` の `overrides` が残っているかと、`npm audit` が root と `vision/frontend` の両方で 0 件かを見る。[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585) で入れ直した。
 
 ## 開発者 wiki の `work/` に clone すると、wiki の `node_modules` で依存の欠けが隠れる
 

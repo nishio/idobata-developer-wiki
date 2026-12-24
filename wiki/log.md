@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:22] update | v1.0 から移すと古いテーマが「下書き」になることを再現した
+
+- nishio「はい、再現確認を始めて」。2025-05 の版、v1.0.0、`main` の `dac8160` を同じ DB で順に起動した。古い版で作って保存し直していないテーマだけが、公開中から下書きに変わり、参加者には 404 になった。管理者が公開中に戻せば見える。スクリプトは `scripts/verify/theme-status-migration/`
+- 更新: [[gotchas]]、[[idobata-merge-report-2026-12-24]]、[[idobata-main-changes-2026-12-23]]、[[idobata-review-candidates-2026-12-24]]
+
 ## [2026-12-24 18:18] update | v1.0 の前の確認に使ったブラウザ操作のスクリプト 14 個を repo に置いた
 
 - `scripts/verify/` に、画面を通した確認・PR 542・PR 544 の 3 つに分けて置いた。当時の結果と、失敗した 2 個の理由を README に書いた。動かし直してはいない

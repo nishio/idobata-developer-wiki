@@ -5,6 +5,7 @@ wiki や PR に書いた結果の裏付け。1 件 1 フォルダ。
 | フォルダ | 何を確かめたか | そのまま動くか |
 |---|---|---|
 | [issue-511-275](issue-511-275/) | Issue 511・275 の画面の動き | 動く（`run.sh`） |
+| [theme-status-migration](theme-status-migration/) | v1.0 から `main` に移すと、古いテーマが下書きになること | 動く（`run.sh`） |
 | [local-trial-2026-12-21](local-trial-2026-12-21/) | いどばたビジョンと idobata-bot の手元での試用 | 当時の記録。環境と ID を合わせる必要がある |
 | [pr-525-node24](pr-525-node24/) | node 24 で参加者 3 人の流れが通ること | 当時の記録。同上 |
 | [pr-541-default-models](pr-541-default-models/) | 既定の LLM モデルの置き換え | 当時の記録。同上 |

@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 23:34] update | モデルの変更履歴と、トークン数のログの PR を出した
+
+- [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591): システム設定からのモデルの変更を、テーマの変更履歴に残す
+- [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592): LLM の呼び出しごとに、処理名とトークン数をログに出す
+- 画面はブラウザでは見ておらず、本物の LLM でも動かしていない
+- 更新: [[idobata-review-candidates-2026-12-24]]
+
 ## [2026-12-24 23:25] update | v2.0 の前に直すもの 3 つと、「いいね」の脆弱性の修正が main に入った
 
 - [PR 586](https://github.com/digitaldemocracy2030/idobata/pull/586): 本文に MongoDB の演算子を含むリクエストを断る。TypeScript 版への置き換えで落ちていた [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529) の対策を積み直した

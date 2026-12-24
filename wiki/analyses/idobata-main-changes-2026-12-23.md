@@ -107,6 +107,18 @@ PR 549 の時点では OpenRouter に固定で、v1.0 で足した接続先の�
   - 「私もそう思う」の件数が、どの画面にも出ない。Issue のコメントにある「どのような意見に賛同が集まっているかを把握したい」という自治体の要望に、まだ応えていない。反応は対話の記録（`messages.origin`）に残っているので、数えることはできる
   - トップページに「気になる」の件数が出ない
 
+## 翌日（2026-12-24）に入ったもの
+
+`cde3eef` の後、13:32 の `dac8160` までに 6 本が入った。その後 13:56 に、種延が移行の区切りを知らせた。見直す候補は [[idobata-review-candidates-2026-12-24]]。
+
+| PR | 内容 |
+|---|---|
+| [PR 569](https://github.com/digitaldemocracy2030/idobata/pull/569) | 本番の構成で、プロフィール画像が 404 になるのを直した |
+| [PR 570](https://github.com/digitaldemocracy2030/idobata/pull/570) | 管理画面の更新履歴を、GitHub のリリースノートへのリンクに替えた |
+| [PR 571](https://github.com/digitaldemocracy2030/idobata/pull/571) | システム設定で、API キーの状態と保存、モデルの選択を分かりやすくした |
+| [PR 572](https://github.com/digitaldemocracy2030/idobata/pull/572) | OpenRouter への問い合わせに失敗したとき、API キーがログに出るのを直した |
+| [PR 573](https://github.com/digitaldemocracy2030/idobata/pull/573)・[PR 574](https://github.com/digitaldemocracy2030/idobata/pull/574) | 使われるモデルを画面に出し、選びやすくした。埋め込みのモデルの決め方をそろえた（[Issue 568](https://github.com/digitaldemocracy2030/idobata/issues/568)） |
+
 ## この日の不具合から分かること
 
 見つかった 2 件は、どちらも自動テストが通ったまま main に入り、実際に動かして見つかった。
@@ -121,3 +133,4 @@ PR 549 の時点では OpenRouter に固定で、v1.0 で足した接続先の�
 - 2026-12-24: 初回作成
 - 2026-12-24: Issue 511 と 275 を動かして確かめた結果を足した
 - 2026-12-24: 上の確認に使ったスクリプトを、どこでも動くように直して repo に置いた。動かし直して同じ結果になった
+- 2026-12-24: 翌日に入った PR 569〜574 と、移行の区切りの知らせを足した

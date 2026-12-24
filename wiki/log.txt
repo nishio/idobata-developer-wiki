@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 18:00	analysis	移行の区切りの知らせを取り込み、見直す候補 5 つをコードと照らした
 2026-12-24 12:54	update	過去の動作確認と fork 調査のスクリプトを repo に置いた
 2026-12-24 12:19	update	Issue 511 と 275 の確認に使ったスクリプトを repo に置いた
 2026-12-24 06:04	update	事例の書き方の決まりと、会の後に残すものを足した

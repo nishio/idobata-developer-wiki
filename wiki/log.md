@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 21:20] update | main の新しい機能の不具合 3 つを直す PR を出した
+
+- [PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589): 管理画面で会話を読めない、取り込みデータのあるテーマを書き出せない、「気になる」が断られたことが分からない。画面はブラウザでは見ていない
+- [PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581)・[PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584) は merge 済み
+- 更新: [[v1-main-screen-parity-2026-12-24]]、[[idobata-merge-report-2026-12-24]]、[[gotchas]]
+
 ## [2026-12-24 21:09] analysis | PR 585 を merge し、開いている Dependabot alert が 0 件になった
 
 [PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585)。[[gotchas]] の記述も merge 後の形に直した。

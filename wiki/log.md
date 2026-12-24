@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:28] work | Issue 511 を close し、275 に残りを書いた
+
+- nishio「Issue 511と275への書き込みもやって」「511は確認できたらcloseして」。`dac8160` で確かめ直し、`cde3eef` と同じ結果だった。[511](https://github.com/digitaldemocracy2030/idobata/issues/511) は close、[275](https://github.com/digitaldemocracy2030/idobata/issues/275) は並べ替えと「私もそう思う」の件数が残っている
+- 更新: [[idobata-main-changes-2026-12-23]]
+
 ## [2026-12-24 18:26] update | v1.0 の前の画面の確認で分かったことを、コードの記録とテストの計画に戻した
 
 - nishio「file back」。古い画面 `/legacy` は開いた時点でエラーになり、v1.0 では政策ドラフトとダイジェストを画面から作れないことを、コードで原因を確かめて書いた。画面のテストを自動化するときに効くことを 4 つ足した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 23:45] update | モデルの変更履歴と、トークン数のログが main に入った
+
+- [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591)・[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) が merge 済み
+- 更新: [[idobata-review-candidates-2026-12-24]]、[[organization-internal-use-design]]
+
 ## [2026-12-24 23:44] decision | 論点に結び付ける意見の基準は、関連度 0.8 のままにする
 
 - nishio の決定。いったん受け入れるが、LLM が適切に採点できるかには疑いがある。リリースノートに書く

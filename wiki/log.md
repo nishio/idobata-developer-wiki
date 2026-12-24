@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 00:10] decision | 重要論点を 1 件ずつ選べるようにする（Issue 593）
+
+- nishio: 「都合よく選べない」ことはマイナスの価値。恣意的に選ばれる心配には、禁止ではなく、取り下げた論点を理由とともに見せることで応える。[Issue 593](https://github.com/digitaldemocracy2030/idobata/issues/593)
+- 実装の PR を用意し、本番の構成と偽の LLM で、ブラウザから 12 項目を確かめた。スクリプトは `scripts/verify/issue-593/`
+- 更新: [[v1-main-screen-parity-2026-12-24]]
+
 ## [2026-12-24 23:45] update | モデルの変更履歴と、トークン数のログが main に入った
 
 - [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591)・[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) が merge 済み

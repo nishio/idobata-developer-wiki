@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 00:10	decision	重要論点を 1 件ずつ選べるようにする（Issue 593）
 2026-12-24 23:45	update	モデルの変更履歴と、トークン数のログが main に入った
 2026-12-24 23:44	decision	論点に結び付ける意見の基準は、関連度 0.8 のままにする
 2026-12-24 23:41	update	見直しの残りの作業と、先に決めることをまとめた

@@ -14,6 +14,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **なぜ今の形になったかを知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
 - **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（頭の「今の状態」と「v1.0 から v2.0 までの予定」）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
 - **2026-12-23 に `main` で何が変わったかを知る**　[v1.0.0 の公開と TypeScript 版への置き換え](analyses/idobata-main-changes-2026-12-23.md)（使っている人への影響と、v2.0 の前に残っていること）
+- **その後 v2.0 に向けて何が進んだかを知る**　[取り込みから 2026-12-25 までの作業のまとめ](analyses/kasseika-merge-followup-2026-12-25.md)
 - **2027 年の進め方に意見を言う**　[いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26)（nishio の案。2026-12-31 の終わりまで反論を募集中。[要約と、付いた意見](analyses/maintenance-status-2026-12-21.md)）
 - **コードの全体像をつかむ**　[全体構成](concepts/idobata-architecture.md)（ビジョンと政策はコードもデータも共有しない 2 つのアプリ。今は別の repo）から、[ビジョンのコード](sources/idobata-vision-code-2026-12-21.md)（v1.0 まで。`main` は TypeScript 版に変わった）・[政策のコード](sources/idobata-policy-code-2026-12-21.md)へ
 - **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。その後に変わった手順も書いてある）
@@ -76,6 +77,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 
 - [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
 - [idobata-main-changes-2026-12-23](analyses/idobata-main-changes-2026-12-23.md) — 2026-12-23 の本家の更新のまとめ
+- [kasseika-merge-followup-2026-12-25](analyses/kasseika-merge-followup-2026-12-25.md) — kasseika 版の取り込みから 2026-12-25 までの作業のまとめ。入った PR、決めたこと、v2.0 の前に残っていること
 - [idobata-review-candidates-2026-12-24](analyses/idobata-review-candidates-2026-12-24.md) — TypeScript 版の移行の区切りと、v2.0 までに見直す候補 5 つ
 - [v1-main-screen-parity-2026-12-24](analyses/v1-main-screen-parity-2026-12-24.md) — v1.0.0 と main の画面の機能の突き合わせ。v2.0 の前に直すもの 3 つ（修正済み）と、決めること 4 つ（うち 1 つが残る）。関連度 0.8 の基準の意味
 - [wiki-review-2026-12-23](analyses/wiki-review-2026-12-23.md) — wiki 全体を読み直した考察。集めた意見で何が決まったかの記録が無いこと、置き換えで落ちうるもの など

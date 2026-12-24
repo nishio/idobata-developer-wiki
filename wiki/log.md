@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 00:58] analysis | kasseika 版の取り込みから今までの作業をまとめた
+
+- nishio の依頼。[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) から [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597) までの 36 本を、直したこと・決めたこと・残っていることに分けて 1 ページにした
+- 公開中のプロンプトの変更に理由の入力と公開を求め続けるかは、保留（nishio）
+- 新規: [[kasseika-merge-followup-2026-12-25]]。更新: [[v1-main-screen-parity-2026-12-24]]、[[idobata-review-candidates-2026-12-24]]、[[idobata-main-changes-2026-12-23]]、[[maintenance-status-2026-12-21]]、index
+
 ## [2026-12-25 00:53] update | 本物の LLM での確認の進め方と、費用の内訳を書いた
 
 - 次に再開するときの手順。更新: [[idobata-review-candidates-2026-12-24]]

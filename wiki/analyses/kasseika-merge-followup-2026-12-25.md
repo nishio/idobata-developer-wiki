@@ -1,0 +1,97 @@
+---
+title: "kasseika 版の取り込みから 2026-12-25 までの作業のまとめ"
+type: analysis
+summary: "いどばたビジョンを kasseika の TypeScript 版に置き換えた PR 549（2026-12-23）から、2026-12-25 0:51 までに main に入った 36 本の PR のまとめ。何を直し、何を決め、v2.0 の前に何が残っているか。v1.0 との差で先に直すとした 3 つは済んだ。残る大きなものは、本物の LLM での通しの確認"
+sources:
+  - idobata-main-changes-2026-12-23.md
+  - idobata-merge-report-2026-12-24.md
+  - idobata-review-candidates-2026-12-24.md
+  - v1-main-screen-parity-2026-12-24.md
+  - https://github.com/digitaldemocracy2030/idobata
+---
+
+# kasseika 版の取り込みから 2026-12-25 までの作業のまとめ
+
+想定読者: 取り込みの後に何が起きたかを 1 ページで知りたい開発者。細かい経緯は、各節からリンクしたページにある。時刻は日本時間で、対象は [PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)（2026-12-23 12:01 merge）から [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597)（2026-12-25 0:51 merge）まで。
+
+## 要点
+
+- 本家の `main` のいどばたビジョンは、[[kasseika-idobata]] の TypeScript 版になった。取り込みは種延（mtane0412）、その後の修正は主に nishio の側で進めた
+- この間に `main` に入った PR は 36 本。取り込みとその手直しが 17 本、取り込み後の修正・改善・文書が 16 本、Dependabot の更新が 3 本
+- v1.0.0 と画面を突き合わせ、v2.0 の前に直すとした 3 つは直した
+- **v2.0 はまだ出ていない。** 残る大きなものは、本物の LLM での通しの確認
+
+## 流れ
+
+| 時期 | したこと | 詳しいページ |
+|---|---|---|
+| 12-23 | `vision/` を置き換え、消えた v1.0 の修正を積み直した。LLM の接続先を管理画面で選べるようにし、v1.0 から移す手順を書いた | [[idobata-main-changes-2026-12-23]] |
+| 12-24 の昼まで | プロフィール画像の 404、API キーがログに出る問題、モデル設定の分かりにくさを直した。種延が移行の区切りを知らせ、報告書を共有した | [[idobata-merge-report-2026-12-24]] |
+| 12-24 の夕方 | 会を開く人向けの手引きを足した。v1.0.0 と `main` の画面を 148 項目で比べた | [[v1-main-screen-parity-2026-12-24]] |
+| 12-24 の夜〜12-25 | 突き合わせと報告書で見つかったものを直し、残すか落とすかを決めた | このページの下 |
+
+## 12-24 の夕方から後に入ったもの
+
+### v1.0 から移る人が困ること
+
+| PR | 直したこと |
+|---|---|
+| [PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581) | 公開中の古いテーマが「下書き」になり、参加者に見えなくなる（[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576)） |
+| [PR 587](https://github.com/digitaldemocracy2030/idobata/pull/587) | 終了したテーマを、公開中に戻せない |
+| [PR 588](https://github.com/digitaldemocracy2030/idobata/pull/588) | v1.0 で書いた AI プロンプトが管理画面に出ず、既定にも戻せない |
+| [PR 590](https://github.com/digitaldemocracy2030/idobata/pull/590) | `.env` の回数制限の値が空だと起動しない |
+| [PR 594](https://github.com/digitaldemocracy2030/idobata/pull/594) | `TRUST_PROXY=true` では起動しないので、段数に変えることを移行の手順に足した（文書） |
+
+### 安全
+
+- [PR 586](https://github.com/digitaldemocracy2030/idobata/pull/586): 本文に MongoDB の演算子を含むリクエストを断る。v1.0 にあった対策が、置き換えで落ちていた。`main` だけの問題で、v1.0.0 には影響しない
+- [PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585): 置き換えで前の版に戻っていた依存を上げ直した。Dependabot の [PR 550](https://github.com/digitaldemocracy2030/idobata/pull/550)・[PR 551](https://github.com/digitaldemocracy2030/idobata/pull/551)・[PR 580](https://github.com/digitaldemocracy2030/idobata/pull/580) も入れ、開いている alert は 0 件になった（2026-12-24 21:09 の時点）
+
+### 会を開く人・管理者の使い勝手
+
+| PR | 内容 |
+|---|---|
+| [PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) | 会を開く人向けの手引き（[Issue 566](https://github.com/digitaldemocracy2030/idobata/issues/566)） |
+| [PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595) | 重要論点を 1 件ずつ公開・追加・取り下げできる。取り下げた論点と理由は、必ず参加者に見える（[Issue 593](https://github.com/digitaldemocracy2030/idobata/issues/593)） |
+| [PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582) | OpenRouter 以外の接続先でも、LLM の設定が足りないことを知らせる（[Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)） |
+| [PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583) | 類似度など、管理画面の表示の誤り 3 点（[Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579)） |
+| [PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589) | 管理画面で会話を読めない、テーマを書き出せない、「気になる」が断られたことが分からない |
+| [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591)・[PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597) | システム設定でモデルが変わったことも、テーマの変更履歴に残し、見やすくまとめる |
+| [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) | LLM の呼び出しごとに、処理名とトークン数をログに出す |
+| [PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584) | 画面の無い政策ドラフトとダイジェストの API を外した。保存済みのドラフトは残る（[Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)） |
+
+## 決めたこと
+
+| こと | 決定（nishio） |
+|---|---|
+| 重要論点を選べるか | 1 件ずつ選べるようにする。恣意的に選ばれる心配には、禁止ではなく、取り下げを見せることで応える（[[important-points]]） |
+| 論点に結び付ける意見の基準 | 関連度 0.8 のまま。ただし、LLM が適切に採点できるかには疑いがある |
+| 政策ドラフトとダイジェスト | 外す |
+| 公開中のプロンプトの変更に、理由の入力と公開を求め続けるか | **保留**（2026-12-25）。決めるまでは今の動き（理由は必須で、透明性の表示が ON なら参加者にも見える）のまま |
+
+## どう確かめたか
+
+- 突き合わせ、テーマの状態の移行、管理画面の修正、論点を 1 件ずつ選ぶ機能は、本番用の構成などで実際に起動して確かめた。スクリプトは [scripts/verify](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify) にある
+- **この間の動作の確認は、すべて偽の LLM で行った。** AI の返事や論点の質は確かめていない
+
+置き換えで分かったこと: 本家で直したものが、fork の版に戻ると静かに消える。コードの修正（[PR 553](https://github.com/digitaldemocracy2030/idobata/pull/553) で積み直し、[PR 586](https://github.com/digitaldemocracy2030/idobata/pull/586) で漏れを補った）も、依存の版（[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585)）もそうだった。消えると落ちるテストがあれば気づける（[[gotchas]]）。
+
+## 残っていること
+
+**v2.0 の前**
+
+1. 本物の LLM での通しの確認。手順と費用の見積もり（1 回 約 1.5 ドル、仮の値）は [[idobata-review-candidates-2026-12-24]] にある。関連度の採点と、重要論点の「6 個」のプロンプトも、このときに見られる
+2. リリースノート。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
+
+**急がないもの**
+
+- 取り下げた論点の文だけを伏せる操作（[Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596)）
+- 「気になる」の並べ替えと、「私もそう思う」の件数の表示（[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) の残り）
+- 参考資料の全文を渡す上限と、抽出に渡す会話の範囲。[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログで実際の量を見てから決める
+- 参加者の識別（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)、[[participant-identification]]）
+
+**まだ確かめていないもの**: 本物の埋め込みと Azure OpenAI での動き、Safari と Firefox での画面。
+
+## Updates
+
+- 2026-12-25: 初回作成

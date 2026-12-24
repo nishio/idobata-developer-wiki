@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:13] ingest | 本家への取り込みの報告書を取り込んだ
+
+- nishio が貼った報告書の本文を要約し、残った不具合 5 件を `main` の `dac8160` のコードで確かめた。見直す候補のページの、モデルの選択と重要論点の案を直した
+- 新規: [[idobata-merge-report-2026-12-24]]。更新: [[idobata-review-candidates-2026-12-24]]、[[idobata-main-changes-2026-12-23]]、[[slack-idobata-2026-10-to-12]]、[[kasseika-idobata]]、index
+
 ## [2026-12-24 18:00] analysis | 移行の区切りの知らせを取り込み、見直す候補 5 つをコードと照らした
 
 - 種延の 2026-12-24 13:56 の Slack の投稿を公開ログで確かめ、挙がった 5 点を `main` の `dac8160` のコードと照らした。動かしてはいない。公開中のテーマのモデルがシステム設定から変わっても履歴に残らないことを見つけた。投稿に付いた報告書はまだ取り込んでいない

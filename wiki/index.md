@@ -69,6 +69,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [cartographer-baisoku-kaigi-code-2026-12-21](sources/cartographer-baisoku-kaigi-code-2026-12-21.md) — Cartographer と倍速会議 OSS のコードを読んだ記録（問いの生成、深掘り、レポートと地図）
 - [idobata-public-practices-2026-06-30](sources/idobata-public-practices-2026-06-30.md) — 公開されている利用例
 - [audrey-tang-interview-2026-11-21](sources/audrey-tang-interview-2026-11-21.md) — オードリー・タンの書面インタビューのうち、いどばたに関わる部分。次の課題は「フィードバックループを閉じる」こと
+- [idobata-merge-report-2026-12-24](sources/idobata-merge-report-2026-12-24.md) — TypeScript 版を本家に取り込んだ報告書の要約。動作確認の結果と、残った不具合 5 件
 
 ## 作業の記録と考察
 

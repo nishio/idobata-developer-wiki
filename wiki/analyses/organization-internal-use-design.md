@@ -131,3 +131,4 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 - 2026-12-23: LLM の入出力の全文が今も標準出力に出ていることを、表と Open Questions に書いた
 - 2026-12-23: 入れる順番に、TypeScript 版の取り込みとの前後を書いた
 - 2026-12-24: TypeScript 版が入り、2 以降に着手できるようになったことと、接続先が管理画面の設定になったことを書いた
+- 2026-12-24: [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592)（merge 待ち）は、処理名・モデル・トークン数だけの 1 行をログに足す。発言の本文は含まない。入出力の全文を出すログはそのままで、止める設定もまだ無い

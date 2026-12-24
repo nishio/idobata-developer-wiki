@@ -131,6 +131,25 @@ sources:
 
 移行が区切れたので、待っていた作業も始められる。主催者向けの手引き（[Issue 566](https://github.com/digitaldemocracy2030/idobata/issues/566)）、[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) の確認の結果の書き込み（[[idobata-main-changes-2026-12-23]]）、v1.0 の画面の導線の突き合わせ（[[wiki-review-2026-12-23]]）。手引きは、2 と 4 で画面が変わると書き直しになる所がある。
 
+## 残りの作業（2026-12-24 の夜の時点）
+
+判断なしで進められる小さな修正は、ほぼ終わった。残りは、先に決めることがある。
+
+| 残り | 先に決めること |
+|---|---|
+| 本物の LLM での通しの確認（v2.0 の前） | 使う API キーと費用の上限 |
+| `llm` のプロンプトの見直し（4 の「6 個」と、kasseika の PR 309） | 上の確認のときに、出力を比べて決める |
+| 資料の全文を渡す上限（10 万字）と、抽出に渡す会話の範囲 | [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログで、処理ごとの実際の量を見てから決める |
+| パイプラインの編集をどこまで残すか（2 の案） | メンテナの判断。履歴の抜けは [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) で直すので、編集の範囲だけを決めればよい |
+
+まだ確かめていないこと:
+
+- [PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589)・[PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) の画面は、自動テストだけで、ブラウザでは見ていない
+- [PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583) の類似度の表示は、本物の ChromaDB では見ていない
+- [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログは、本物の LLM の応答では見ていない。キャッシュの分のトークン数を返すかは、接続先による
+
+[PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) の動きで知っておくこと: 接続先の種類を切り替えると用途ごとのモデルが空になる。切り替えとモデルの登録を分けて保存すると、履歴には「前のモデル → モデル未設定」と「モデル未設定 → 新しいモデル」の 2 件が残る。
+
 ## Open Questions
 
 - 「試験的に作ってるだけの機能」「いらないもの」は、5 つのほかに何があるか。報告書には、削る候補の一覧は無い。画面の無い政策ドラフトとダイジェストの API は、外すことに決めた（2026-12-24、[Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)、[PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584)）
@@ -144,3 +163,4 @@ sources:
 - 2026-12-24: 「2. 小さく直せる」のうち 2 つの PR を出した（どちらも merge 待ち）
   - [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591): システム設定からモデルが変わったことを、下書き以外のテーマの変更履歴に残す。参加者の画面に、処理ごとの前後のモデルが出る。埋め込みのモデルと、版を上げてコードの既定のモデルが変わったときは残らない
   - [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592): LLM の呼び出しごとに、処理名とトークン数（キャッシュが効いた分を含む）を 1 行のログに出す。資料の全文を渡す上限（10 万字）の見直しは、これで実際の量を見てから決める
+- 2026-12-24: 「残りの作業」の節を足した

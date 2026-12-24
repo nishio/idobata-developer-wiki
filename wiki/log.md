@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 23:41] update | 見直しの残りの作業と、先に決めることをまとめた
+
+- 小さな修正はほぼ終わり、残りは本物の LLM での確認と、パイプラインの編集の範囲の判断が先に要る。まだブラウザで見ていない PR も並べた
+- 更新: [[idobata-review-candidates-2026-12-24]]、[[organization-internal-use-design]]
+
 ## [2026-12-24 23:34] update | モデルの変更履歴と、トークン数のログの PR を出した
 
 - [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591): システム設定からのモデルの変更を、テーマの変更履歴に残す

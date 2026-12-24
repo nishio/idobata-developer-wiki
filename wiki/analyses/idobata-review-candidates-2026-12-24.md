@@ -133,7 +133,7 @@ sources:
 
 ## Open Questions
 
-- 「試験的に作ってるだけの機能」「いらないもの」は、5 つのほかに何があるか。報告書には、削る候補の一覧は無い。画面の無い政策ドラフトとダイジェストの API は、画面を作るか外すかを決める必要がある
+- 「試験的に作ってるだけの機能」「いらないもの」は、5 つのほかに何があるか。報告書には、削る候補の一覧は無い。画面の無い政策ドラフトとダイジェストの API は、外すことに決めた（2026-12-24、[Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)、[PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584)）
 
 ## Updates
 

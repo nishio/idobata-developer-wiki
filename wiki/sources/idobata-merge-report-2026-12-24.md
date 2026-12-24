@@ -55,7 +55,7 @@ kasseika で 2026-03〜12 に merge した約 210 件の PR を、報告書が�
 
 ## 残った不具合 5 件
 
-報告の時点で Issue は無かった。同じ日に、1 を [Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)、2 を [Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)、3〜5 を [Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579) にした。2 は [PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)、3〜5 は [PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583) で直し方を出した（merge 待ち）。1 は、作るか外すかを決めるところから。どれも回避できるか、見た目だけのもの。場所は `dac8160` で確かめ直した（報告書の行番号とは少しずれる）。
+報告の時点で Issue は無かった。同じ日に、1 を [Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)、2 を [Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)、3〜5 を [Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579) にした。2 は [PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)、3〜5 は [PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583) で直し方を出した（merge 待ち）。1 は外すことに決め（nishio、2026-12-24）、[PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584) を出した（merge 待ち）。保存済みのドラフトは消さず、テーマのエクスポートで取り出せる。どれも回避できるか、見た目だけのもの。場所は `dac8160` で確かめ直した（報告書の行番号とは少しずれる）。
 
 | | 不具合 | 原因（コードで確かめた） |
 |---|---|---|

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 19:56	update	政策ドラフトとダイジェストの API を外す PR を出した
 2026-12-24 18:56	analysis	v1.0.0 と main の画面の機能を突き合わせた
 2026-12-24 18:48	work	Dependabot の PR 3 件の衝突を解いて merge した
 2026-12-24 18:46	update	Issue 576・578・579 を直す PR を出した

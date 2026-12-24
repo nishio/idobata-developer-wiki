@@ -89,7 +89,7 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 - **移す前に避ける**: v1.0 の管理画面で、公開しているテーマを一度保存する。当てはまるテーマは、DB で `db.themes.find({isActive: true, disableNewComment: {$exists: false}}, {title: 1})` とすると分かる
 - **移した後に気づく**: backend のログに `fallback(draft)=1` のように 1 以上の数が出る。テーマの状態を管理画面で確かめる
-- **直すなら**: `isActive: true` で `disableNewComment` が `true` でないテーマを、すべて「公開中」にする。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576) で知らせた（2026-12-24）
+- **直すなら**: `isActive: true` で `disableNewComment` が `true` でないテーマを、すべて「公開中」にする。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576) で知らせ、[PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581) で直し方を出した（2026-12-24。merge 待ち）。この PR のブランチでは、上の表の 1 行目も「公開中」のままになることを確かめた
 
 詳しくは [[idobata-merge-report-2026-12-24]]。
 

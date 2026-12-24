@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:46] update | Issue 576・578・579 を直す PR を出した
+
+- nishio「未完了のTODOはこっちで進める方針で」。[PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581)（移行で古いテーマが下書きになる）、[PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)（LLM の設定が足りないことの案内）、[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)（表示の誤り 3 点）。581 は再現スクリプトで直ったことを確かめた。582・583 の画面はブラウザでは見ていない
+- 更新: [[gotchas]]、[[idobata-merge-report-2026-12-24]]
+
 ## [2026-12-24 18:31] update | 報告書に残った不具合を Issue 3 件にし、残りの作業をこちらで進めることを書いた
 
 - nishio「はい、3件に分けてIssueを立てて」「未完了のTODOはこっちで進める方針で」。[Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)・[Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)・[Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579)

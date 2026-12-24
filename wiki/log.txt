@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 18:31	update	報告書に残った不具合を Issue 3 件にし、残りの作業をこちらで進めることを書いた
 2026-12-24 18:29	work	会を開く人向けの手引きが本家に入った
 2026-12-24 18:28	work	Issue 511 を close し、275 に残りを書いた
 2026-12-24 18:26	update	v1.0 の前の画面の確認で分かったことを、コードの記録とテストの計画に戻した

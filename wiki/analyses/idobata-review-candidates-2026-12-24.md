@@ -124,7 +124,7 @@ sources:
 ## 進める順番の案
 
 1. **先に決める**: 2 のパイプラインの編集。削るなら、v2.0 で使う人が増える前のほうが影響が小さい
-2. **小さく直せる**: 2 の履歴の抜け、5 のトークン数の記録、4 のプロンプト（kasseika の PR 309 を入れ、「6 個」を見直す）、報告書に残った不具合 5 件（[[idobata-merge-report-2026-12-24]]）
+2. **小さく直せる**: 2 の履歴の抜け、5 のトークン数の記録、4 のプロンプト（kasseika の PR 309 を入れ、「6 個」を見直す）、報告書に残った不具合 5 件（[Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)・[Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)・[Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579)。[[idobata-merge-report-2026-12-24]]）
 3. **比べてから決める**: 4 の既定の方式、5 の抽出に渡す会話の範囲
 4. **別の Issue で進める**: 3 の本人の識別（Issue 20）
 5. **v2.0 の前に確かめる**: 本物の LLM での通しの確認。取り込みの確認は、すべて偽のサーバーで行われた。あわせて、v1.0 から移すと公開中の古いテーマが「下書き」になる不具合（再現済み。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576)、[[gotchas]]）を、起動時の処理で直す

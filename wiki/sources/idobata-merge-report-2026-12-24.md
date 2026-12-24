@@ -55,7 +55,7 @@ kasseika で 2026-03〜12 に merge した約 210 件の PR を、報告書が�
 
 ## 残った不具合 5 件
 
-報告の時点で Issue は無い。どれも回避できるか、見た目だけのもの。場所は `dac8160` で確かめ直した（報告書の行番号とは少しずれる）。
+報告の時点で Issue は無かった。同じ日に、1 を [Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)、2 を [Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)、3〜5 を [Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579) にした。どれも回避できるか、見た目だけのもの。場所は `dac8160` で確かめ直した（報告書の行番号とは少しずれる）。
 
 | | 不具合 | 原因（コードで確かめた） |
 |---|---|---|
@@ -80,3 +80,4 @@ kasseika で 2026-03〜12 に merge した約 210 件の PR を、報告書が�
 ## Updates
 
 - 2026-12-24: 初回作成
+- 2026-12-24: 残った不具合 5 件を Issue 577〜579 にした

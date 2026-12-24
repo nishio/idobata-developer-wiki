@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:31] update | 報告書に残った不具合を Issue 3 件にし、残りの作業をこちらで進めることを書いた
+
+- nishio「はい、3件に分けてIssueを立てて」「未完了のTODOはこっちで進める方針で」。[Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)・[Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)・[Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579)
+- 更新: [[idobata-merge-report-2026-12-24]]、[[idobata-review-candidates-2026-12-24]]、[[maintenance-status-2026-12-21]]
+
 ## [2026-12-24 18:29] work | 会を開く人向けの手引きが本家に入った
 
 - nishio「CIが通ったらPR 575をmergeして」。[PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) を merge し、Issue 566 が閉じた。入口から手引きへ案内した

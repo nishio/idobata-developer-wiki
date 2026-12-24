@@ -18,7 +18,7 @@ sources:
 - **担当**: 本家の保守は nishio と種延（mtane0412）。後継の試作 [[idobata-bot]] は [[kuboon]]
 - **順番**: v1.0 を出す（済み）→ kasseika の TypeScript 版を本家に入れる（済み）→ 本家だけの変更を積み直す（済み）→ v2.0（まだ）。2026-12-23 に入ったものと残っていることは [[idobata-main-changes-2026-12-23]]
 - **v1.0**: 2026-12-23 に [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を公開した。修正版（v1.0.1 以降）は `v1.0` ブランチに入れる。安定した版を使う人は `main` ではなくこちらを使う
-- **メンテナ**: 種延（mtane0412）が `maintain` の権限で加わった（2026-12-23）。kasseika 版の取り込みは、2026-12-24 に本人が区切りを知らせた。見直す候補は [[idobata-review-candidates-2026-12-24]]
+- **メンテナ**: 種延（mtane0412）が `maintain` の権限で加わった（2026-12-23）。kasseika 版の取り込みは、2026-12-24 に本人が区切りを知らせた。見直す候補は [[idobata-review-candidates-2026-12-24]]。取り込みの後に残った作業は nishio の側で進める
 - **LLM の設定**: `main` では、接続先・キー・モデルを管理画面で登録する（[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）。v1.0 は `.env` のまま
 - **既定の LLM モデル（v1.0）**: [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) は close）。いどばた政策のモデルも `POLICY_LLM_MODEL` で替えられる
 - **いどばた政策**: 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分けた。本家の `main` はいどばたビジョンだけになった（下の「いどばた政策の分割」）。public archive にするかどうかは決まっていない。12-31 の終わりまで意見を募集中（下の「いどばた2027」）

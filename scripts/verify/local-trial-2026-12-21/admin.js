@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({executablePath: process.env.HOME+'/.cache/ms-playwright/chromium-1248/chrome-linux-arm64/chrome'});
+  const p = await b.newPage({viewport:{width:1280,height:900}});
+  const errs=[]; p.on('console', m=>{ if(m.type()==='error') errs.push(m.text())});
+  await p.goto('http://localhost:5175/login');
+  await p.fill('#email','admin@example.com'); await p.fill('#password','SecurePassword123');
+  await p.click('button[type=submit]'); await p.waitForTimeout(2000);
+  console.log('after login', p.url());
+  await p.goto('http://localhost:5175/themes/new'); await p.waitForTimeout(1500);
+  await p.fill('#title','駅前の広場をどう使うか');
+  await p.fill('#description','駅前の広場の使い方について、住民の意見を集めます。');
+  await p.fill('#slug','ekimae');
+  await p.screenshot({path:'01-theme-new.png', fullPage:true});
+  await p.click('button[type=submit]'); await p.waitForTimeout(2500);
+  console.log('after create', p.url());
+  await p.goto('http://localhost:5175/themes'); await p.waitForTimeout(1500);
+  await p.screenshot({path:'02-theme-list.png', fullPage:true});
+  console.log((await p.innerText('body')).slice(0,800));
+  console.log('console errors:', errs);
+  await b.close();
+})();

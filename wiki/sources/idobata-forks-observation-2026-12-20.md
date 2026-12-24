@@ -112,3 +112,4 @@ sources:
 - 2026-12-20: fork の分岐点を、初代から作り直した派生までまとめて樹形図にした（[[idobata-lineage-2026-12-20]]）
 - 2026-12-21: 広聴AI 開発者Wiki から idobata-developer-wiki に移した
 - 2026-12-21: 「PR 500」を PR 504 に直した（500 は Issue。PR 504 がそれに対応した）
+- 2026-12-24: 比較に使ったスクリプトと fork の一覧を [scripts/verify/forks-2026-12-20](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/forks-2026-12-20) に置いた

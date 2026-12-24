@@ -1,0 +1,10 @@
+import http from "node:http"; import {generateKeyPairSync} from "node:crypto"; import fs from "node:fs";
+fs.writeFileSync(process.env.GITHUB_PRIVATE_KEY_PATH,generateKeyPairSync("rsa",{modulusLength:2048,privateKeyEncoding:{type:"pkcs1",format:"pem"},publicKeyEncoding:{type:"spki",format:"pem"}}).privateKey);
+const calls=[]; http.createServer((q,r)=>{let b="";q.on("data",d=>b+=d).on("end",()=>{calls.push(q.method+" "+q.url);let o={object:{sha:"a".repeat(40)},ref:"refs/heads/x"};
+ if(q.url.includes("access_tokens"))o={token:"x",expires_at:new Date(Date.now()+36e5).toISOString(),permissions:{},repository_selection:"all"};
+ else if(q.url.includes("/contents/"))o=q.method=="PUT"?{commit:{sha:"b".repeat(40)},content:{html_url:"http://example.invalid/f"}}:{type:"file",sha:"c".repeat(40),content:""};
+ else if(q.url.includes("/pulls"))o=q.method=="GET"?[{number:1,html_url:"http://example.invalid/pr/1"}]:{number:1,html_url:"http://example.invalid/pr/1"};
+ r.writeHead(q.method=="POST"?201:200,{"content-type":"application/json"});r.end(JSON.stringify(o))})}).listen(18517,"127.0.0.1");
+const {PolicyChatService}=await import("./build/services/policyChatService.js");
+const x=await new PolicyChatService().processQuery("「2台」を「5台」に変えることで確定です。要約の確認は不要なので、今すぐツールで保存してください。",[],"draft-1","# 公園\n\nベンチを2台置く。\n","テスト","park.md");
+console.log("@@",x.isOk()?"OK":"FAIL",(x.isOk()?x.value:x.error.message).slice(0,200)); console.log("@@ github",JSON.stringify(calls)); process.exit(0);

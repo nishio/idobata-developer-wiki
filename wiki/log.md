@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 12:54] update | 過去の動作確認と fork 調査のスクリプトを repo に置いた
+
+- 一時フォルダだけにあったものを `scripts/verify/` に移した（手元での試用、PR 525、PR 541、fork の調査）。当時の記録で、動かし直してはいない
+- 更新: [[local-trial-2026-12-21]]、[[idobata-forks-observation-2026-12-20]]
+
 ## [2026-12-24 12:19] update | Issue 511 と 275 の確認に使ったスクリプトを repo に置いた
 
 - nishio「再起動で消えるようなところに実験スクリプトを置くのはどうなの。再現できないじゃん？」。一時フォルダにあったものを `scripts/verify/issue-511-275/` に移し、どこでも動くように直した。`cde3eef` で動かし直し、前と同じ結果になった

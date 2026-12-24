@@ -187,3 +187,4 @@ export default router;
 - 2026-12-22: Open Questions に、OpenAI 互換の API（Ollama）の本物のモデルでツールの呼び出しが回るかを試した結果を足した
 - 2026-12-22: 比べの表の「最後まで試せるか」を、kuboon の答え（デプロイ済みのものを使って意見が欲しい段階）に合わせた
 - 2026-12-23: 起動の手順に、今の main で変わったこと（`ADMIN_BOOTSTRAP_TOKEN`、既定のモデル）を足した
+- 2026-12-24: 画面操作に使ったスクリプトを [scripts/verify/local-trial-2026-12-21](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/local-trial-2026-12-21) に置いた

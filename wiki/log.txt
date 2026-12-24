@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 00:51	update	TRUST_PROXY=true の直し方が、v1.0 からの移行の手順に入った
 2026-12-25 00:51	update	変更履歴の表示を直す PR が main に入った
 2026-12-25 00:36	update	自動テストだけで merge した PR の画面をブラウザで確かめた
 2026-12-25 00:20	update	Issue 431 が直ったことを、政策の Issue のページに反映した

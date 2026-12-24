@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 00:51] update | TRUST_PROXY=true の直し方が、v1.0 からの移行の手順に入った
+
+- [PR 594](https://github.com/digitaldemocracy2030/idobata/pull/594)。`v1.0.0` と `main` の、値を読む関数に同じ 5 つの値を渡して比べ、違うのは `true` だけだった
+- [PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595)（論点を 1 件ずつ選ぶ）も merge 済み。v2.0 の前に決めることの残りは、公開中のプロンプト変更の扱いだけ
+- 更新: [[v1-main-screen-parity-2026-12-24]]
+
 ## [2026-12-25 00:51] update | 変更履歴の表示を直す PR が main に入った
 
 - [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597)。更新: [[idobata-review-candidates-2026-12-24]]

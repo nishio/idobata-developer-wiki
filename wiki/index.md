@@ -77,7 +77,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
 - [idobata-main-changes-2026-12-23](analyses/idobata-main-changes-2026-12-23.md) — 2026-12-23 の本家の更新のまとめ
 - [idobata-review-candidates-2026-12-24](analyses/idobata-review-candidates-2026-12-24.md) — TypeScript 版の移行の区切りと、v2.0 までに見直す候補 5 つ
-- [v1-main-screen-parity-2026-12-24](analyses/v1-main-screen-parity-2026-12-24.md) — v1.0.0 と main の画面の機能の突き合わせ。v2.0 の前に直すもの 3 つと、決めること 4 つ
+- [v1-main-screen-parity-2026-12-24](analyses/v1-main-screen-parity-2026-12-24.md) — v1.0.0 と main の画面の機能の突き合わせ。v2.0 の前に直すもの 3 つ（修正済み）と、決めること 4 つ
 - [wiki-review-2026-12-23](analyses/wiki-review-2026-12-23.md) — wiki 全体を読み直した考察。集めた意見で何が決まったかの記録が無いこと、置き換えで落ちうるもの など
 - [local-trial-2026-12-21](analyses/local-trial-2026-12-21.md) — いどばたビジョンと idobata-bot を手元で起動して試した記録（Issue 517・518 を立てた）
 - [policy-editor-issues-lessons](analyses/policy-editor-issues-lessons.md) — いどばた政策の Issue 57 件（policy-editor ラベル）から分かったこと。後継を作る人向けの一覧つき

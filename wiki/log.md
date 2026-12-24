@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 23:25] update | v2.0 の前に直すもの 3 つと、「いいね」の脆弱性の修正が main に入った
+
+- [PR 586](https://github.com/digitaldemocracy2030/idobata/pull/586): 本文に MongoDB の演算子を含むリクエストを断る。TypeScript 版への置き換えで落ちていた [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529) の対策を積み直した
+- [PR 587](https://github.com/digitaldemocracy2030/idobata/pull/587): 終了したテーマを公開中に戻せる。[PR 588](https://github.com/digitaldemocracy2030/idobata/pull/588): v1.0 の AI プロンプトを管理画面に出し、既定に戻せる
+- [PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589) も merge 済み
+- 更新: [[v1-main-screen-parity-2026-12-24]]、[[vision-behavior-for-organizers-2026-12-24]]、index
+
 ## [2026-12-24 21:20] update | main の新しい機能の不具合 3 つを直す PR を出した
 
 - [PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589): 管理画面で会話を読めない、取り込みデータのあるテーマを書き出せない、「気になる」が断られたことが分からない。画面はブラウザでは見ていない

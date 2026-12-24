@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:48] work | Dependabot の PR 3 件の衝突を解いて merge した
+
+- nishio「dependabotもresolve conflictしてmergeする方針で」。[550](https://github.com/digitaldemocracy2030/idobata/pull/550)・[551](https://github.com/digitaldemocracy2030/idobata/pull/551)・[580](https://github.com/digitaldemocracy2030/idobata/pull/580)。551 は vite 7 への更新なので、本番の構成で起動して画面を確かめた
+- 更新: [[gotchas]]、[[idobata-main-changes-2026-12-23]]
+
 ## [2026-12-24 18:46] update | Issue 576・578・579 を直す PR を出した
 
 - nishio「未完了のTODOはこっちで進める方針で」。[PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581)（移行で古いテーマが下書きになる）、[PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)（LLM の設定が足りないことの案内）、[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)（表示の誤り 3 点）。581 は再現スクリプトで直ったことを確かめた。582・583 の画面はブラウザでは見ていない

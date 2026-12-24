@@ -50,6 +50,14 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 使われる場面が違う。本番のビルド（`deploy/vision/web.Dockerfile`）と CI は root の lockfile を、開発の compose は `vision/frontend` の lockfile を使う。Dependabot の PR は片方だけを直すことがあり、CI が通っても `vision/frontend` の lockfile を確かめたことにはならない。merge する前に、もう片方に入っている版を見る。例: [PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` だけを直したが、本番で使う root の側はもともと新しい版だったので、追加の作業は要らなかった。v1.0 の開発の compose には古い版が残るので、次に v1.0 を直すときに一緒に上げる。
 
+## Dependabot の PR の lockfile の衝突は、main の版から作り直す
+
+衝突した `package-lock.json` を手で直さず、`main` の版に戻してから、node 24 のコンテナで `npm install --package-lock-only` を流し、もう一度流して差分が出ないことを見る（2026-12-24、[PR 551](https://github.com/digitaldemocracy2030/idobata/pull/551) など）。気をつけること:
+
+- `^` の範囲だと、PR が上げようとした版より新しい版が入ることがある（[PR 580](https://github.com/digitaldemocracy2030/idobata/pull/580) は axios 1.22.0 の PR なのに 1.23.0 が入った）。PR の版に合わせるなら、版を指定して入れ直す
+- `package.json` の版も変わる PR では、`vision/frontend` の lockfile も作り直す。Dependabot は root の側しか直していなかった
+- 1 本 merge すると残りの PR がまた衝突するので、1 本ずつ順に進める
+
 ## 確かめ方: main とブランチで同じことを流して比べる
 
 「動いた」だけでなく、更新前と同じ振る舞いかを見る。比べることで、見つけた不具合が今回の変更によるものか、前からあるものかも切り分けられる（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) はどちらも main で同じ結果だった）。

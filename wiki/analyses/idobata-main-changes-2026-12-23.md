@@ -86,7 +86,7 @@ PR 549 の時点では OpenRouter に固定で、v1.0 で足した接続先の�
 - **Issue の突き合わせ**: PR 549 は [Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)（他の人の意見を起点にする）と [Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275)（「気になる」）を解決したと書いている。動かして確かめたところ、511 は要望どおり動き、275 は一部だけだった（下の「Issue 511 と 275 を動かして確かめた結果」）。2026-12-24 に `dac8160` でも同じ結果になったので、両方の Issue に書き、511 は close した。275 は残りを書いて開いたままにした
 - **本物の LLM での通しの確認**: 取り込みの確認は、すべて偽のサーバーで行われた（[[idobata-merge-report-2026-12-24]]）
 - **残った小さな不具合 5 件**と、v1.0 で無効だったテーマが「下書き」になることの文書への追記（同じページ）
-- **Dependabot の PR**: [PR 550](https://github.com/digitaldemocracy2030/idobata/pull/550) と [PR 551](https://github.com/digitaldemocracy2030/idobata/pull/551) は、置き換えの後の `main` と衝突している
+- **Dependabot の PR**: [PR 550](https://github.com/digitaldemocracy2030/idobata/pull/550) と [PR 551](https://github.com/digitaldemocracy2030/idobata/pull/551) は、置き換えの後の `main` と衝突していた。2026-12-24 に衝突を解いて、後から来た [PR 580](https://github.com/digitaldemocracy2030/idobata/pull/580) と一緒に merge した。551 は vite 7 へのメジャー更新なので、本番の構成で起動してブラウザで確かめてから入れた
 - **確かめていないと PR に書かれているもの**: python-service を起動した画面からの埋め込み生成（PR 561）、ログイン必須モードでの本物の LLM（PR 565）
 - **v1.0 の画面の導線が残っているか**: API は結合テストで確かめられるが、画面は人が見る必要がある（[[wiki-review-2026-12-23]]）
 

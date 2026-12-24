@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:56] analysis | v1.0.0 と main の画面の機能を突き合わせた
+
+- 2 つの版を同じデータと偽の LLM で並べて起動し、148 項目を比べた。v2.0 の前に直すもの 3 つ、残すか落とすかを決めるもの 4 つを分けた
+- 新規: [[v1-main-screen-parity-2026-12-24]]、`scripts/verify/v1-main-screen-parity/`。更新: index
+
 ## [2026-12-24 18:48] work | Dependabot の PR 3 件の衝突を解いて merge した
 
 - nishio「dependabotもresolve conflictしてmergeする方針で」。[550](https://github.com/digitaldemocracy2030/idobata/pull/550)・[551](https://github.com/digitaldemocracy2030/idobata/pull/551)・[580](https://github.com/digitaldemocracy2030/idobata/pull/580)。551 は vite 7 への更新なので、本番の構成で起動して画面を確かめた

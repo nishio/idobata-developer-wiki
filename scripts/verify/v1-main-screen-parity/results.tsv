@@ -1,0 +1,149 @@
+id	状態	main で見たか	判断	v1.0.0 の画面	機能
+user-site-1	same	screen		共通ヘッダー（PC）	サイト名と、トップ・はじめに・使い方・マイページのリンク
+user-site-2	same	screen		共通ヘッダー（携帯）	ハンバーガーメニューを開く、4 つのリンクで移動する、✕ で閉じる
+user-site-3	improved	screen		ブラウザのタブ	ページの題名
+user-site-4	same	screen		共通フッター（PC・携帯）	いどばたについて、プロジェクトサイト、X、note、slack、GitHub への外部リンク
+user-site-6	same	screen		パンくず（PC）	現在地を示し、トップへ戻れる
+user-site-7	same	screen		/top 冒頭	一覧から論点を選び「対話をはじめる」で論点の画面へ進む
+user-site-8	same	screen		/top	新着の意見を 15 件並べ、左右の矢印で送る
+user-site-9	improved	screen		/top 新着の意見のカード	意見の本文、発言者名、論点の見出し、経過時間を見る
+user-site-10	same	screen		/top 注目のお題	論点のカード（見出し・問い・タグ・参加人数・意見抽出数）から論点の画面へ移る。矢印で送る
+user-site-11	same	screen		/top お題リスト	論点の一覧から論点の画面へ移る
+user-site-12	improved	screen		/top の論点と意見	参加者に見せないテーマの中身がトップに出ないこと
+user-site-14	same	screen		/themes	テーマの一覧（題・説明・重要論点の数・コメント数）から選んで移る
+user-site-15	improved	screen		/themes への導線	メニューなどからテーマを探しに行く
+user-site-17	same	screen		/about	管理者が書いた説明文を読む
+user-site-18	same	screen		/howto	使い方を読む、2 つのボタンで節へ飛ぶ、「トップページへ」で移る
+user-site-20	same	screen		/mypage	表示名を変える
+user-site-21	same	screen		/mypage	プロフィール画像を変える
+user-site-25	same	screen		/	サイトの根元の URL からトップへ移る
+user-theme-1	same	screen		テーマのページ	題・説明のカードと案内文、パンくず
+user-theme-2	improved	screen		テーマのページ	テーマのカードのタグ
+user-theme-3	same	screen		テーマのページ	重要論点の件数と一覧（見出し・問い・タグ・気になる/課題点/解決策の数）、押すと論点のページへ移る
+user-theme-5	same	screen		テーマのページ	寄せられた意見（課題点・解決策のタブと件数）
+user-theme-6	improved	screen		テーマのページ	開いたままで新しい意見が一覧に加わる
+user-theme-7	same	screen		テーマのページ・論点のページ（PC の幅）	右側に固定されたチャット欄
+user-theme-8	improved	screen		テーマのページ（中くらいの幅）	本文の幅
+user-theme-9	same	screen		チャット	発言の送信と AI の返事（Enter、送信ボタン、Shift+Enter の改行、送信中の停止）
+user-theme-10	improved	code_only		チャット	日本語の変換を確定する Enter では送らない
+user-theme-12	same	screen		チャット	「対話を終わる」ボタン
+user-theme-14	same	screen		チャット	再読み込み後の履歴（テーマ・論点それぞれ）
+user-theme-15	improved	screen		テーマのチャット	「〜がチャット対象になりました」の通知
+user-theme-16	improved	screen		チャット	課題・解決策が抽出されたときの通知
+user-theme-17	same	screen		チャット	送信に失敗したときの文
+user-theme-18	same	screen		チャット（携帯の幅）	「AIと対話を開始する」で下からシートを開く、未読の赤い点、送信、外側に触れて閉じる
+user-theme-19	same	screen		新規コメント無効のテーマ	入力欄の代わりに「このテーマではコメントが無効化されています」を出す。過去の会話は PC で読める
+user-theme-20	improved	screen		新規コメント無効のテーマ	止まっていることの案内と、サーバー側の受け付け停止
+user-theme-21	improved	screen		無効なテーマ（URL の直打ち）	参加者に見せないテーマの扱い
+user-theme-22	improved	screen		論点のページ	パンくず
+user-theme-23	same	screen		論点のページ	対話参加人数・対話数と、その説明の吹き出し
+user-theme-25	same	screen		論点のページ	「ほかの人の意見」（課題・対策の数、4 枚だけ表示、もっと見る／折りたたむ）
+user-theme-26	improved	screen		論点のページ	開いたままで「ほかの人の意見」が増える
+user-theme-27	same	screen		論点のページ	論点まとめ（対立軸・合意点・対立点）
+user-theme-28	same	screen		論点のページ	意見まとめ（市民意見レポート）
+user-theme-29	same	screen		論点のページ	イラスト要約
+user-theme-30	improved	screen		論点のページ	レポートのダウンロードと共有
+user-theme-31	improved	screen		論点のページ	論点への「気になる」
+user-theme-33	same	screen		コメント一覧（/comments）	関連する課題点・解決策の一覧、件数、タブ、関連度、「質問ページに戻る」
+user-theme-35	same	screen		テーマ・論点のページ	存在しない ID を開いたときのエラー
+user-theme-36	same	screen		テーマ・論点・コメント一覧（携帯の幅）	携帯の幅での表示
+admin-basic-1	same	screen		ログイン /login	メールアドレスとパスワードでログインする。空欄と誤りにはメッセージが出る
+admin-basic-2	same	screen		全画面（ログインの保護）	未ログインで開くと /login に移る。ログインは再読込しても残る。ログイン中に /login を開くとトップに移る
+admin-basic-3	same	screen		ヘッダー	題を押すとダッシュボードに戻る。「ログアウト」で /login に戻り、トークンが消える
+admin-basic-4	improved	screen		サイドバー	ダッシュボード・テーマ管理・サイト設定への移動
+admin-basic-5	same	screen		ダッシュボード /	案内文を表示する
+admin-basic-6	improved	screen		（v1.0.0 には画面なし）最初の管理者の作成	最初の管理者を作る
+admin-basic-7	same	screen		テーマ一覧 /themes	タイトル・ステータス・作成日時・「編集」を一覧で見る
+admin-basic-12	same	screen		テーマ編集 /themes/:id	タイトル・説明の編集、空のタイトルの検査、更新、キャンセル
+admin-basic-20	improved	screen		テーマ一覧「削除」	確認の窓を経てテーマを削除する（ALLOW_DELETE_THEME=true のとき）
+admin-basic-24	same	screen		サイト設定 /siteConfig/edit	サイト名とサイト説明の編集、空のサイト名の検査、更新
+admin-content-4	improved	screen		テーマ編集「重要論点生成」	生成できなかったときの知らせ
+admin-content-5	improved	screen		テーマ編集「重要論点一覧」	論点の一覧（見出し・論点の文・タグ・作成日時・件数・行の選択）
+admin-content-8	same	screen		テーマ編集「重要論点一覧」	イラストまとめを生成・更新する
+admin-content-9	same	screen		テーマ編集「重要論点一覧」	論点まとめ（議論分析）を生成・更新する
+admin-content-10	same	screen		テーマ編集「重要論点一覧」	市民意見レポートを生成・更新する
+admin-content-11	improved	screen		テーマ編集「重要論点一覧」	「更新する」をキーボードの Enter で押す
+admin-content-12	same	screen		テーマ編集	受付を終えたテーマ（v1 は新規コメント無効、main は終了）で論点の生成とレポートの更新をする
+admin-content-14	improved	screen		埋め込み生成	課題・解決策の埋め込みを作る（すべて・問題のみ・解決策のみ）
+admin-content-16	same	screen		ベクトル検索	文で課題・解決策を探す（種類・件数を指定）
+admin-content-18	same	screen		クラスタリング	K-means で分け、5 件を超える分を「残り N 件を表示」で開閉する
+admin-content-19	same	screen		クラスタリング	階層的クラスタリングを入れ子で見る
+admin-content-22	same	code_only		画面なし（API だけ）	外部の文を 1 件ずつテーマに取り込む（POST /import/generic）
+post-fork-1	same	code_only		PR 525（Node.js 24）	backend と web のビルドが Node 24 で動く
+post-fork-2	same	screen		PR 526・528（本番の compose・nginx・web.Dockerfile）	deploy/vision の構成で、利用者画面・管理画面・API・画像・Socket.IO が 1 つの compose で動く
+post-fork-3	same	code_only		PR 527（管理用 API の認証）	テーマの作成・変更・削除、論点やレポートの生成、取り込み、埋め込み・検索・クラスタリングは管理者だけが使える
+post-fork-4	same	screen		PR 529（参加者のチャットの読み書き）	会話と抽出結果は本人だけが読み書きできる。課題・解決策の応答に会話の ID を出さない
+post-fork-5	improved	code_only		PR 530（最初の管理者の作成）	ADMIN_BOOTSTRAP_TOKEN が無いと最初の管理者を作れない
+post-fork-6	same	code_only		PR 531（プロフィール画像）	画像を中身で判定し、/uploads を安全に配信する
+post-fork-7	same	code_only		PR 532（python-service の鍵）	python-service は共有の鍵が無いと使えず、外からも届かない
+post-fork-9	same	code_only		PR 534（チャットの回数制限）	1 人 10 回/分、1 IP 600 回/分、1 日の上限は既定で無し
+post-fork-10	same	screen		PR 534（上限に当たったときのチャットの画面）	「メッセージの送信が多すぎます。しばらく待ってから送ってください。」と出る
+post-fork-15	improved	code_only		PR 537（同じ題のテーマ）	同じ題のテーマを作ると、500 ではなく入力の誤りとして返る
+post-fork-18	improved	screen		PR 542（テーマのページのフッター）	意見の少ないテーマでも、フッターがチャットの入力欄に重ならない
+post-fork-19	same	code_only		PR 543・526（文書: 本番の手順、サポートの対象）	本番の手順書、更新・バックアップ・困ったとき、脆弱性の報告先
+post-fork-20	same	screen		PR 544（変換を確定する Enter）	Mac の Safari で、変換を確定する Enter ではチャットが送信されない
+post-fork-21	same	screen		PR 544（管理画面のイラストまとめ）	押した行の論点に対してイラストまとめが生成される
+post-fork-22	improved	screen		PR 544（処理の無いダウンロードのボタン）	押しても何も起きないボタンを出さない
+post-fork-26	same	code_only		全ルートの突き合わせ	v1.0.0 の backend のルートが main にもある
+post-fork-29	improved	code_only		GET /api/themes・/themes/:id・/detail・/questions・/problems・/solutions	テーマと意見を読む
+post-fork-30	improved	code_only		POST /api/themes/:themeId/chat/messages（終わったテーマ）	新規コメントを止めたテーマには書き込めない
+post-fork-33	improved	code_only		POST /api/themes/:themeId/import/generic	外の意見を取り込む
+user-site-5	v1_broken	screen	no	共通フッター	利用規約・免責のボタン（携帯の表示は「利用規約（未！）」「免責（未！）」）
+user-site-13	changed	code_only	decide	/top の意見抽出数・抽出意見数	論点ごとの意見の数を見る
+user-site-16	v1_broken	screen	no	/themes のチャット欄	一覧の画面で AI チャットに入力する（PC は右の欄、携帯は「AIと対話を開始する」）
+user-site-19	changed	code_only	no	/howto の説明文	お題の選び方とレポートの保存の案内
+user-site-22	v1_broken	screen	no	/legacy	古い画面でのチャット、抽出結果の表示、論点とインサイトの閲覧、政策ドラフトとダイジェストの生成
+user-site-23	v1_broken	screen	no	/legacy/data と /legacy 以下の知らない URL	論点・課題・解決策・政策ドラフトの一覧と、重要論点の生成
+user-site-24	v1_broken	screen	no	知らない URL（/nazo、/old）	案内を見て戻る
+user-theme-4	changed	screen	no	テーマのページ	論点と意見の並び順
+user-theme-11	changed	screen	no	チャット	「お題を変える」ボタン
+user-theme-13	v1_broken	screen	no	チャット	新しい会話を始める操作（履歴を分ける・消す）
+user-theme-24	changed	code_only	decide	論点のページ・テーマのページ	論点に結び付いた課題・解決策の件数と一覧に入る基準
+user-theme-32	broken	screen	no	論点のページ（募集を終了したテーマ）	「気になる」のボタン
+user-theme-34	missing	screen	no	コメント一覧（/comments）	課題・解決策への「気になる」と、その数
+user-theme-37	changed	screen	no	テーマのページ	管理者が論点を作った後、参加者に見えるまで
+admin-basic-8	v1_broken	screen	no	テーマ一覧 /themes	非アクティブのテーマも一覧に出し、編集して戻せる
+admin-basic-9	missing	screen	no	テーマ一覧・作成・編集	スラッグの表示・入力・形式と重複の検査
+admin-basic-10	changed	screen	no	テーマ作成 /themes/new	テーマを新しく作る
+admin-basic-11	changed	screen	no	テーマ作成 /themes/new	作ったテーマがすぐ参加者に見える（「アクティブ」が初期値で on）
+admin-basic-13	changed	screen	decide	テーマ編集「アクティブ」	公開中のテーマを一時的に参加者から隠し、また公開に戻す
+admin-basic-14	moved	screen	no	テーマ編集「新規コメントを無効化」	新規コメントを止める
+admin-basic-15	missing	screen	yes	テーマ編集「新規コメントを無効化」	止めた新規コメントを再開する（チェックを外す）
+admin-basic-16	moved	screen	no	テーマ編集「AI プロンプト」	テーマごとのチャットのプロンプトを編集する
+admin-basic-17	changed	screen	decide	テーマ編集「AI プロンプト」	公開中のテーマのプロンプトを、いつでもそのまま書き換える
+admin-basic-18	broken	screen	yes	テーマ編集「AI プロンプト」	v1.0.0 で設定した「AI プロンプト」を、管理画面で見て直す
+admin-basic-19	changed	code_only	yes	（main の起動時）テーマの状態の引き継ぎ	公開していたテーマが、main に移しても公開のまま残る
+admin-basic-21	v1_broken	screen	no	テーマ一覧「削除」	本番用の構成（deploy/vision/compose.yml）で削除ボタンを使う
+admin-basic-22	moved	screen	no	テーマ編集の下部「埋め込み機能」	埋め込み生成・ベクトル検索・クラスタリングの画面へ移る
+admin-basic-23	moved	screen	no	テーマ編集の下部「このテーマに紐づく重要論点」	重要論点の生成と一覧の入口
+admin-basic-25	v1_broken	screen	no	サイト設定 /siteConfig/edit	更新・キャンセルの後にダッシュボードへ戻る
+admin-content-1	moved	screen	no	テーマ一覧→編集	テーマの中身（論点・埋め込み等）の画面へ行く
+admin-content-2	changed	screen	no	テーマ編集「重要論点生成」	課題から重要論点を生成する
+admin-content-3	changed	screen	decide	テーマ編集「さらに生成する」	論点がある状態でもう一度生成し、論点を足す
+admin-content-6	v1_broken	screen	no	テーマ編集「重要論点一覧」の「関連するproblem」列	論点に関連する課題を見る
+admin-content-7	v1_broken	screen	no	テーマ編集「重要論点一覧」の「表示」ボタン	論点ごとに表示・非表示を切り替える
+admin-content-13	changed	code_only	no	テーマ編集の生成ボタン全般	生成を続けて何度も実行する
+admin-content-15	changed	code_only	no	埋め込み生成（v1 から移したデータ）	v1 で作った埋め込みを使い続ける
+admin-content-17	v1_broken	screen	no	ベクトル検索の「類似度」	検索結果の近さを読む
+admin-content-20	v1_broken	screen	no	利用者画面の /legacy（URL の直打ち）	政策ドラフト・ダイジェストを生成して見る
+admin-content-21	v1_broken	screen	no	利用者画面の /legacy/data（URL の直打ち）	課題・解決策・論点・政策ドラフトをテーマ全体の一覧で見る
+admin-content-23	broken	screen	no	v1 には無い（main のテーマ一覧「エクスポート」）	テーマのデータを JSON で書き出す
+admin-content-24	broken	screen	no	v1 には無い（main の「チャットスレッド一覧」）	参加者の会話の中身を管理者が読む
+post-fork-8	changed	code_only	no	PR 533・537（結合テスト、npm run test:mutation）	開発者が DB と Express を通す結合テストを動かせる
+post-fork-11	changed	code_only	no	PR 534（ログインの回数制限）	1 つの IP からのログインの失敗は 15 分に 10 回まで
+post-fork-12	v1_broken	screen	no	PR 534（管理画面のログインで上限に当たったとき）	上限に当たったことが管理画面で分かる
+post-fork-13	changed	code_only	decide	PR 534・526（TRUST_PROXY と RATE_LIMIT_* の値の読み方）	プロキシの段数と回数制限の値を .env で決める
+post-fork-14	moved	screen	no	PR 535（LLM と埋め込みの送り先）	OpenRouter 以外の OpenAI 互換の API に送れる
+post-fork-16	changed	code_only	no	PR 541（既定の LLM のモデル）	提供が終わったモデルを既定にしない。モデルを選べる
+post-fork-17	moved	code_only	no	PR 541・544 の policy/ の部分	いどばた政策のモデルの環境変数など
+post-fork-23	changed	screen	no	PR 544（QuestionLink の linkedItemTypeModel）	使われていない DB の項目を消す
+post-fork-24	v1_broken	screen	no	テーマのページの抽出の通知（Socket.IO）	話した内容が課題・解決策として登録されると、チャットに出る
+post-fork-25	changed	screen	no	Socket.IO の接続の方式	リアルタイムの更新
+post-fork-27	changed	code_only	no	POST /api/themes	テーマを作る
+post-fork-28	changed	code_only	no	PUT /api/themes/:themeId	公開中のテーマの AI への指示（customPrompt）を変える
+post-fork-31	changed	code_only	no	POST /api/themes/:themeId/generate-questions	論点を生成する
+post-fork-32	v1_broken	code_only	no	POST …/generate-policy・generate-digest、GET policy-drafts・digest-drafts	政策ドラフトとダイジェスト
+post-fork-34	changed	code_only	no	DELETE /api/themes/:themeId	テーマを消す（ALLOW_DELETE_THEME=true のときだけ）
+post-fork-35	changed	code_only	no	リクエストの本文の形式	フォーム形式（urlencoded）の本文を受け取る
+post-fork-36	moved	code_only	no	環境変数: LLM_*・OPENROUTER_API_KEY・OPENAI_*・EMBEDDING_MODEL	.env で LLM と埋め込みを決める
+post-fork-37	changed	code_only	no	環境変数: SYSTEM_CONFIG_ENCRYPTION_KEY（新しく必須）・ANONYMIZE_AUTHOR_NAMES（任意）	main で増えた設定

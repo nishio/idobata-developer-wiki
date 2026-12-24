@@ -1,7 +1,7 @@
 ---
 title: "会を開く人に効く、いどばたビジョンの挙動（v1.0 と main の違い）"
 type: analysis
-summary: "主催者向けの手引きを書くために v1.0 と main のコードを読んで分かったこと。抜き出された意見は会の途中から見え、トップページでは表示名も付く。v1.0 は重要論点が作るとすぐ公開され、テーマを消しても会話と意見が残る。main の「終了」は「公開中」に戻せない。手引きは 2026-12-24 に本家へ PR 575 で出した"
+summary: "主催者向けの手引きを書くために v1.0 と main のコードを読んで分かったこと。抜き出された意見は会の途中から見え、トップページでは表示名も付く。v1.0 は重要論点が作るとすぐ公開され、テーマを消しても会話と意見が残る。main の「終了」は「公開中」に戻せない。手引きは 2026-12-24 に本家の docs に入った（PR 575）"
 sources:
   - https://github.com/digitaldemocracy2030/idobata/issues/566
   - idobata-vision-code-2026-12-21.md
@@ -52,7 +52,7 @@ sources:
 
 ## 手引きの状態
 
-[Issue 566](https://github.com/digitaldemocracy2030/idobata/issues/566) の手引きを、2026-12-24 に [PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) で出した。`main` の作業がひと段落したので、上の挙動を `dac8160` のコードで確かめ直してから出した。画面では動かしていない。
+[Issue 566](https://github.com/digitaldemocracy2030/idobata/issues/566) の手引きを、2026-12-24 に [PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) で出し、同じ日に merge した。本文は本家の[手引き](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/hosting-a-session.md)。`main` の作業がひと段落したので、上の挙動を `dac8160` のコードで確かめ直してから出した。画面では動かしていない。
 
 ## Open Questions
 

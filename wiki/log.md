@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:29] work | 会を開く人向けの手引きが本家に入った
+
+- nishio「CIが通ったらPR 575をmergeして」。[PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) を merge し、Issue 566 が閉じた。入口から手引きへ案内した
+- 更新: [[vision-behavior-for-organizers-2026-12-24]]、index
+
 ## [2026-12-24 18:28] work | Issue 511 を close し、275 に残りを書いた
 
 - nishio「Issue 511と275への書き込みもやって」「511は確認できたらcloseして」。`dac8160` で確かめ直し、`cde3eef` と同じ結果だった。[511](https://github.com/digitaldemocracy2030/idobata/issues/511) は close、[275](https://github.com/digitaldemocracy2030/idobata/issues/275) は並べ替えと「私もそう思う」の件数が残っている

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:24] work | 会を開く人向けの手引きを本家に PR で出した
+
+- nishio「mtaneの作業はひと段落したっぽいよ」。`main`（`dac8160`）のコードで挙動を確かめ直し、[PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) を出した
+- 更新: [[vision-behavior-for-organizers-2026-12-24]]
+
 ## [2026-12-24 18:24] update | 移行で古いテーマが「下書き」になる不具合を本家の Issue にした
 
 - nishio「はい、Issueを立てて」。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576)

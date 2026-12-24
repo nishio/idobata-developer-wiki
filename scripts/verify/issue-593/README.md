@@ -4,7 +4,7 @@
 
 ```sh
 scripts/verify/issue-593/run.sh          # 確かめた commit（8b9742a、2026-12-25）で
-scripts/verify/issue-593/run.sh main     # 今の main で（Issue 593 の PR が入った後）
+scripts/verify/issue-593/run.sh main     # 今の main で（PR 595 は 2026-12-25 に merge 済み）
 ```
 
 要るもの・ポート・作業場所・後片付けは [issue-511-275](../issue-511-275/README.md) と同じ（作業場所は `work/verify-593/run`）。NG が 1 つでもあれば終了コードは 1。`8b9742a` では 12 項目すべて OK だった。

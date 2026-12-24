@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 00:53] update | 運営が重要論点を選ぶことの考え方と、残った課題を書いた
+
+- 恣意的に選ばれる心配に、禁止ではなく見えるようにすることで応える、という変更（[Issue 593](https://github.com/digitaldemocracy2030/idobata/issues/593)、[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595)）の経緯を足した。取り下げた論点の文だけを伏せる操作は [Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596) に分けた
+- 更新: [[important-points]]、[[vision-behavior-for-organizers-2026-12-24]]、[[v1-main-screen-parity-2026-12-24]]
+
 ## [2026-12-25 00:51] update | TRUST_PROXY=true の直し方が、v1.0 からの移行の手順に入った
 
 - [PR 594](https://github.com/digitaldemocracy2030/idobata/pull/594)。`v1.0.0` と `main` の、値を読む関数に同じ 5 つの値を渡して比べ、違うのは `true` だけだった

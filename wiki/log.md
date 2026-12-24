@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 00:51] update | 変更履歴の表示を直す PR が main に入った
+
+- [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597)。更新: [[idobata-review-candidates-2026-12-24]]
+
 ## [2026-12-25 00:36] update | 自動テストだけで merge した PR の画面をブラウザで確かめた
 
 - [PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589)・[PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591)・[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) の 21 項目が OK。見つかった表示の問題 2 つは [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597) で直す

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 18:16	analysis	広聴AI の「広聴AI2027」を idobata-bot に載せた
 2026-12-24 18:13	ingest	本家への取り込みの報告書を取り込んだ
 2026-12-24 18:00	analysis	移行の区切りの知らせを取り込み、見直す候補 5 つをコードと照らした
 2026-12-24 12:54	update	過去の動作確認と fork 調査のスクリプトを repo に置いた

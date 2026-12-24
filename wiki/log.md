@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:16] analysis | 広聴AI の「広聴AI2027」を idobata-bot に載せた
+
+- 広聴AI の 2027 年の進め方の意見と、Kami の憲章の全文を 1 つの文書にして登録した。箇条書きと表は丸ごと 1 単位になるので、長い箇条書きは段落に分けた。[[idobata-bot]] に記録
+
 ## [2026-12-24 18:13] ingest | 本家への取り込みの報告書を取り込んだ
 
 - nishio が貼った報告書の本文を要約し、残った不具合 5 件を `main` の `dac8160` のコードで確かめた。見直す候補のページの、モデルの選択と重要論点の案を直した

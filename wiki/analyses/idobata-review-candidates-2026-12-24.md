@@ -131,7 +131,7 @@ sources:
 
 移行が区切れたので、待っていた作業も始められる。主催者向けの手引き（[Issue 566](https://github.com/digitaldemocracy2030/idobata/issues/566)）、[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) の確認の結果の書き込み（[[idobata-main-changes-2026-12-23]]）、v1.0 の画面の導線の突き合わせ（[[wiki-review-2026-12-23]]）。手引きは、2 と 4 で画面が変わると書き直しになる所がある。
 
-## 残りの作業（2026-12-24 の夜の時点）
+## 残りの作業（2026-12-25 の時点）
 
 判断なしで進められる小さな修正は、ほぼ終わった。残りは、先に決めることがある。
 
@@ -142,11 +142,30 @@ sources:
 | 資料の全文を渡す上限（10 万字）と、抽出に渡す会話の範囲 | [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログで、処理ごとの実際の量を見てから決める |
 | パイプラインの編集をどこまで残すか（2 の案） | メンテナの判断。履歴の抜けは [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) で直すので、編集の範囲だけを決めればよい |
 
-まだ確かめていないこと:
+まだ確かめていないこと（2026-12-25 の時点。画面はブラウザで確かめ終えた）:
 
-- [PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589)・[PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) の画面は、自動テストだけで、ブラウザでは見ていない
-- [PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583) の類似度の表示は、本物の ChromaDB では見ていない
-- [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログは、本物の LLM の応答では見ていない。キャッシュの分のトークン数を返すかは、接続先による
+- 本物の LLM と本物の埋め込みでの動き。[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログで、キャッシュの分のトークン数を返すかは、接続先による
+- Azure OpenAI での通しの動き
+
+### 本物の LLM での確認の進め方
+
+1. OpenRouter で、この確認だけに使うキーを作り、上限を 10 ドルにする
+2. `scripts/verify/pr-582-591-screens/up.sh origin/main` で手元に立てる（偽の LLM も一緒に立つが、接続先を替えれば使わない）
+3. 管理画面のシステム設定で、プロバイダーを OpenRouter にしてキーを保存する
+4. 会話 1 本だけを流し、`[LLM usage]` のログで実際の量を見て、下の見積もりを直してから残りを流す
+5. 同じ機会に、重要論点のプロンプト（「6 個」と kasseika の PR 309）の出力を比べる
+
+費用の見積もり（2026-12-24 の OpenRouter の単価。会話 10 本、発言は計 50 回、意見 40 件、論点 6 個。トークン数は仮の値で、実測ではない）:
+
+| 処理 | 既定のモデル | 100 万トークンの単価（入力 / 出力） | 見込み |
+|---|---|---|---|
+| チャット 50 回 | gemini-3.1-flash-lite | $0.25 / $1.50 | 約 $0.1 |
+| 参考資料を全文（10 万字）付けたチャット 10 回 | 同上 | 同上 | 約 $0.3 |
+| 意見の抽出 50 回 | gpt-6-luna | $0.10 / $0.50 | 約 $0.1 |
+| 意見と論点の結び付け 約 500 回 | 同上 | 同上 | 約 $0.2 |
+| 論点・レポート・図表の生成 約 30 回 | gemini-3.8-flash | $0.83 / $4.13 | 約 $0.8 |
+
+合計は約 1.5 ドル。生成のときにモデルが考える分も出力として課金されるので、2〜3 倍にぶれうる。埋め込みと Azure OpenAI の費用は含まない。
 
 [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) の動きで知っておくこと: 接続先の種類を切り替えると用途ごとのモデルが空になる。切り替えとモデルの登録を分けて保存すると、履歴には「前のモデル → モデル未設定」と「モデル未設定 → 新しいモデル」の 2 件が残る。
 
@@ -166,3 +185,4 @@ sources:
 - 2026-12-24: 「残りの作業」の節を足した
 - 2026-12-25: 「まだ確かめていないこと」の画面を、本番用の compose と偽の LLM でブラウザから確かめた（`scripts/verify/pr-582-591-screens/`）。[PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589)・[PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) はどれも意図どおりに動いた。[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583) の類似度は本物の ChromaDB で、[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログは処理名が付くことを見た。変更履歴が長くなりすぎる点と、緊急修正に内部の ID が出る点が見つかり、[PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597) で直した（同じ日に `main` に入った）。残るのは本物の LLM での確認
 - 2026-12-25: 本物の LLM での通しの確認の費用を見積もった。既定のモデルと OpenRouter のこの日の単価で、会話 10 本・意見 40 件・論点 6 個のテーマ 1 つを通して約 1.5 ドル、やり直しを含めて 5 ドル前後。トークン数は仮の値で、実測ではない
+- 2026-12-25: 「残りの作業」を今の状態に直し、本物の LLM での確認の進め方と費用の内訳を足した

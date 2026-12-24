@@ -31,6 +31,10 @@ sources:
 
 `overrides` を足して `npm install` しても、lockfile にある版は残る。エントリを消して入れ直すと効くが、子の依存が lockfile から黙って欠けることがある（`npm install` も `npm audit` も成功する）。lockfile の各エントリの依存が解決できるかを確かめ、欠けたら親のエントリも消して入れ直す。
 
+## fork を取り込むと、直した依存の版と `overrides` が戻ることがある
+
+fork が古い lockfile を持っていると、取り込みで lockfile が前の版に戻る。[PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) で上げた推移依存の一部と `vision/frontend/package.json` の `overrides` が、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで戻った。テストは通るので気づきにくい。取り込みの PR では、`package.json` の `overrides` が残っているかと、`npm audit` が root と `vision/frontend` の両方で 0 件かを見る。[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585) で入れ直す。
+
 ## 開発者 wiki の `work/` に clone すると、wiki の `node_modules` で依存の欠けが隠れる
 
 この wiki の root には Quartz 用の `node_modules` がある。`work/idobata` で動かすと、lockfile から欠けた依存が wiki 側から読まれて動いてしまう。最終確認は `work/` の外のまっさらな clone と、CI と同じ版の node のコンテナで行う（[PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) の merge 後は node 24）。

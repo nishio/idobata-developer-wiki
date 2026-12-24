@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 20:00] analysis | 残りの Dependabot alert を直す PR 585 を出した
+
+[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585)。取り込みで戻った `overrides` と依存の版を入れ直した。fork の取り込みで戻ることがある点を [[gotchas]] に足した。
+
 ## [2026-12-24 19:56] update | 政策ドラフトとダイジェストの API を外す PR を出した
 
 - [Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577) は「外す」に決まった（nishio）。[PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584) で、生成・取得の API と worker を外す。保存済みのドラフトと、テーマのエクスポート・インポート・削除での扱いは残す

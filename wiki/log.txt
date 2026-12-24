@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-24 18:17	update	v1.0 からの移行でテーマが「下書き」になる場合を、移行する人が見るページに足した
 2026-12-24 18:16	analysis	広聴AI の「広聴AI2027」を idobata-bot に載せた
 2026-12-24 18:13	ingest	本家への取り込みの報告書を取り込んだ
 2026-12-24 18:00	analysis	移行の区切りの知らせを取り込み、見直す候補 5 つをコードと照らした

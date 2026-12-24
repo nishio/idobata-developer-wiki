@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:17] update | v1.0 からの移行でテーマが「下書き」になる場合を、移行する人が見るページに足した
+
+- nishio「まず、wikiにfile back」。報告書の要約にだけ書いていた落とし穴を、つまずきやすい点の一覧と、使っている人への影響の節に足した。再現の確認はまだしていない
+- 更新: [[gotchas]]、[[idobata-main-changes-2026-12-23]]、[[idobata-review-candidates-2026-12-24]]
+
 ## [2026-12-24 18:16] analysis | 広聴AI の「広聴AI2027」を idobata-bot に載せた
 
 - 広聴AI の 2027 年の進め方の意見と、Kami の憲章の全文を 1 つの文書にして登録した。箇条書きと表は丸ごと 1 単位になるので、長い箇条書きは段落に分けた。[[idobata-bot]] に記録

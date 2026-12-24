@@ -1,13 +1,14 @@
 ---
 title: "いどばたの開発でつまずきやすい点"
 type: analysis
-summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、backend の NODE_ENV=production の経路が動いたことがなかったこと、vision/frontend の自前の lockfile、古い PR が今の main に当たるかの確かめ方。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
+summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、backend の NODE_ENV=production の経路が動いたことがなかったこと、vision/frontend の自前の lockfile、古い PR が今の main に当たるかの確かめ方、v1.0 から main に移すとテーマが下書きになる場合。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
 sources:
   - idobata-dependabot-fix-2026-12-20.md
   - slack-idobata-2025-03-to-2026-10.md
   - idobata-dev-meeting-minutes.md
   - local-trial-2026-12-21.md
   - maintenance-status-2026-12-21.md
+  - idobata-merge-report-2026-12-24.md
 ---
 
 # いどばたの開発でつまずきやすい点
@@ -66,6 +67,15 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 ## 2026-06-30 より前の版から更新すると、プロフィール画像が表示されなくなる
 
 [PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501) で `idea-discussion/` が `vision/idea-discussion/` に移った。開発用の compose は backend のディレクトリをそのままマウントしていて、プロフィール画像は git に入らない `idea-discussion/backend/uploads/` に置かれている。データベースの `users.profileImagePath` にはコンテナの中の絶対パス（`/app/idea-discussion/backend/uploads/...`）が入り、URL は今のディレクトリからの相対パスで作る。そのため更新すると、画像のファイルは古い場所に取り残され、URL は `../../../idea-discussion/...` の形に壊れる。MongoDB のボリューム（`mongo_data`）とコンテナ名は変わらないので、ほかのデータはそのまま使える。直すには、画像を `vision/idea-discussion/backend/uploads/` に移し（コンテナが root で作ったので sudo が要る）、`profileImagePath` の `/app/idea-discussion/` を `/app/vision/idea-discussion/` に書き換える。2026-06-23 の版（`7be7549`）で画像を上げてから main に更新して、壊れることと、この手順で直ることを確かめた（2026-12-22）。開発用の compose で backend の `node_modules` を覆う名前の無いボリュームは、依存が root の `node_modules` に入るので、更新しても古い依存は残らない（同じ日に確かめた）
+
+## v1.0 から `main` に移すと、テーマが「下書き」になって参加者から見えなくなることがある
+
+`main` は起動時に、v1.0 の `isActive` と `disableNewComment` からテーマの状態を 1 回だけ決める（`vision/idea-discussion/backend/server.ts`）。次のテーマは「下書き」になる。
+
+- v1.0 で無効にしていたテーマ（取り込みの報告書が、動かして確かめている）
+- 有効でも、`disableNewComment` の欄が DB に無いテーマ。この欄は 2025-05-22 の `20157f1` で足されたので、それより前に作り、その後に保存し直していないものが当てはまりうる（コードを読んだだけで、動かしていない）
+
+下書きは参加者に見えない。移した後に管理画面でテーマの状態を確かめ、公開していたものは「公開中」に戻す。詳しくは [[idobata-merge-report-2026-12-24]]。
 
 ## 利用者画面はチャットの送信も自動でやり直す
 
@@ -189,3 +199,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-23: repo を分けるときの commit メッセージの番号のことを足した
 - 2026-12-23: 2 つの lockfile がそれぞれどこで使われるかと、Dependabot の PR の見方を足した
 - 2026-12-24: mongoose 9 の更新パイプラインと、200 でも画面が真っ白になる場合を足した。`main` が TypeScript 版になったことに合わせて 2 か所を直した（[[idobata-main-changes-2026-12-23]]）
+- 2026-12-24: v1.0 から `main` に移すとテーマが「下書き」になる場合を足した

@@ -31,6 +31,7 @@ idobata-developer-wiki/
     ├── refresh_logs.py
     ├── check_pages_links.py      # 公開サイトの内部リンク検査（CI）
     ├── check_public_boundary.py  # 公開境界の検査（push 前）
+    ├── verify/                   # 本家の動きを確かめたスクリプト（1 件 1 フォルダ、README に対象の commit と動かし方）
     └── hooks/pre-push            # `git config core.hooksPath scripts/hooks` で有効化
 ```
 

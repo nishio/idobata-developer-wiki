@@ -127,7 +127,7 @@ sources:
 2. **小さく直せる**: 2 の履歴の抜け、5 のトークン数の記録、4 のプロンプト（kasseika の PR 309 を入れ、「6 個」を見直す）、報告書に残った不具合 5 件（[[idobata-merge-report-2026-12-24]]）
 3. **比べてから決める**: 4 の既定の方式、5 の抽出に渡す会話の範囲
 4. **別の Issue で進める**: 3 の本人の識別（Issue 20）
-5. **v2.0 の前に確かめる**: 本物の LLM での通しの確認。取り込みの確認は、すべて偽のサーバーで行われた。あわせて、v1.0 から移すと公開中の古いテーマが「下書き」になる不具合（再現済み。[[gotchas]]）を、起動時の処理で直す
+5. **v2.0 の前に確かめる**: 本物の LLM での通しの確認。取り込みの確認は、すべて偽のサーバーで行われた。あわせて、v1.0 から移すと公開中の古いテーマが「下書き」になる不具合（再現済み。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576)、[[gotchas]]）を、起動時の処理で直す
 
 移行が区切れたので、待っていた作業も始められる。主催者向けの手引き（[Issue 566](https://github.com/digitaldemocracy2030/idobata/issues/566)）、[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) の確認の結果の書き込み（[[idobata-main-changes-2026-12-23]]）、v1.0 の画面の導線の突き合わせ（[[wiki-review-2026-12-23]]）。手引きは、2 と 4 で画面が変わると書き直しになる所がある。
 

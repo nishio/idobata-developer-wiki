@@ -359,3 +359,4 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
 - 2026-12-23: 「非同期では集まらない」に、「いどばた2027」の結果を足した
 - 2026-12-24: TypeScript 版への置き換えと積み直しが済んだことを「今の状態」と「v1.0 から v2.0 までの予定」に反映した（[[idobata-main-changes-2026-12-23]]）
 - 2026-12-24: 移行の区切りを「今の状態」に反映した（[[idobata-review-candidates-2026-12-24]]）
+- 2026-12-24: v1.0.0 の前の確認に使ったブラウザ操作のスクリプトを repo に置いた（[画面を通した確認](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v1.0-walkthrough-2026-12-22)、[PR 542](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-542-footer)、[PR 544](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-544-ime-and-buttons)）。古い画面 `/legacy` は開いた時点でエラーになり、PR 544 の `ChatInput.tsx` の修正はブラウザでは確かめられていない

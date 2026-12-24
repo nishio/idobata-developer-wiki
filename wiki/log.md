@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-24 18:18] update | v1.0 の前の確認に使ったブラウザ操作のスクリプト 14 個を repo に置いた
+
+- `scripts/verify/` に、画面を通した確認・PR 542・PR 544 の 3 つに分けて置いた。当時の結果と、失敗した 2 個の理由を README に書いた。動かし直してはいない
+- 更新: [[maintenance-status-2026-12-21]]
+
 ## [2026-12-24 18:17] update | v1.0 からの移行でテーマが「下書き」になる場合を、移行する人が見るページに足した
 
 - nishio「まず、wikiにfile back」。報告書の要約にだけ書いていた落とし穴を、つまずきやすい点の一覧と、使っている人への影響の節に足した。再現の確認はまだしていない

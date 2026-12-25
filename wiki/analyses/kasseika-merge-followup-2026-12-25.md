@@ -131,3 +131,9 @@ sources:
   - HTTPS でないページでは `navigator.clipboard` が使えないので、別の方法でコピーする
   - イラスト要約は PDF のまま。Issue 217 の要望のうち、意見一覧の書き出しは入っていない
   - Chromium で、貼り付けた中身・保存したファイル・印刷を確かめた。Safari・Firefox・スマホの実機では確かめていない。スクリプトは [scripts/verify/report-markdown](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/report-markdown)
+- 2026-12-25: 本物の LLM で確かめた（`main` の `95baeaa`、各処理の既定のモデル、架空の市のデータ。`scripts/verify/llm-check-2026-12-25/`）
+  - 論点まとめの重複（[Issue 221](https://github.com/digitaldemocracy2030/idobata/issues/221)・[PR 608](https://github.com/digitaldemocracy2030/idobata/pull/608)）: 減った。4 つの論点で 3 回ずつ作ると、「対立点」は前のプロンプトの計 47 件から 10 件になった。前は対立軸の言い換えが目立ち、今は見当たらない（軸に関連する論点は 3 件ほど残る）。12 件のうち 4 件は「対立点」が空。その代わり、財源や採算のような、対立軸に無かった論点も出にくくなった
+  - 名前の呼びかけ（[Issue 262](https://github.com/digitaldemocracy2030/idobata/issues/262)・[PR 607](https://github.com/digitaldemocracy2030/idobata/pull/607)）: 今の既定のモデルでは、指示を外しても誤った名前で呼ぶことは無かった（73 回中 0 回）。指示を入れても 0 回。問題を再現できていないので、指示の効果は示せていない。名乗った人は、どちらでもその名前で呼ぶ
+  - 指示を入れると、参加者が話に出したほかの人（「近所の山本さん」）も名前で呼ばず「その方」と言うようになった（5 回中 5 回。外すと 5 回とも「山本さん」）
+  - 会話の始め方のボタン（[PR 606](https://github.com/digitaldemocracy2030/idobata/pull/606)）: 3 つのボタンを 5 回ずつ試し、意見が誤って抽出されることは無かった
+  - 変えたプロンプト（[PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610)）: 論点分析・レポート・ビジュアルレポートの 3 つとも、足した指示どおりの目印が出力に入った（1 回ずつ）

@@ -4,6 +4,7 @@ wiki や PR に書いた結果の裏付け。1 件 1 フォルダ。
 
 | フォルダ | 何を確かめたか | そのまま動くか |
 |---|---|---|
+| [llm-check-2026-12-25](llm-check-2026-12-25/) | 本物の LLM で、論点まとめの重複・名前の呼びかけ・ボタンからの誤抽出・変えたプロンプト | 動く（OpenRouter のキーと 1Password が要る） |
 | [pr-612-1password](pr-612-1password/) | 1Password から渡した秘密の値で起動できるか | 動く（1Password が要る） |
 | [issues-204-221-275](issues-204-221-275/) | 会話の始め方の案内、論点まとめの節の順番、意見への反応の件数 | 動く（`run.sh`） |
 | [report-markdown](report-markdown/) | 論点まとめ・意見まとめの Markdown のコピーと保存（PR 613） | 動く（`run.sh`） |

@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 20:09] update | 取り下げた論点のコメント一覧の、反応のボタンを直す PR を出した
+
+- [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620)（レビュー待ち）。更新: [[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 19:47] update | 重要論点の個数の変更を、本物の LLM で前後で比べた
 
 - [PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617)。話題が少ないと論点が減り、結び付けの精度はほぼ変わらなかった。更新: [[kasseika-merge-followup-2026-12-25]]

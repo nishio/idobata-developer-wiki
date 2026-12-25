@@ -119,3 +119,6 @@ sources:
   - サイト設定が 2 件できている環境では、管理画面が保存する設定と、公開を決めるときに読む設定が食い違うことがあった。同じ 1 件を読むようにした
   - 公開中のプロンプトの変更に理由の入力を求め続けるかは、保留のまま。OFF にすると、理由は参加者に出ない
   - 本番用の構成とブラウザで切り替えを確かめた。スクリプトは [scripts/verify/transparency-toggle](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/transparency-toggle)
+- 2026-12-25: 秘密の値を `.env` に書かず、1Password から渡す手順書の [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) を出した（レビュー待ち）。方針は、1Password を必須にせず、使っている人には手軽にすること
+  - `.env` に `JWT_SECRET=${JWT_SECRET}` と書けば、docker compose が起動時の環境変数の値を入れるので、compose の変更は要らない
+  - 本番用の compose の `environment` に、値なしで `JWT_SECRET:` と足す案は採らなかった。環境変数が無いとき、`env_file` で読んだ値まで消えることを `docker compose config` で確かめたため（Docker Compose 2.40.3）

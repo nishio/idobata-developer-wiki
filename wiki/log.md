@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 14:25] update | 秘密の値を 1Password から渡す手順書の PR を出した
+
+- [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612)。1Password は任意のまま。本物の 1Password とはまだつないでいない
+- 更新: [[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 14:22] update | リリースノートの下書きと、プロンプトの公開を切り替える PR
 
 - v2.0 のリリースノートを下書きし、v1.0 から移すとプロンプトとモデル名が参加者に表示され、止める手段が無いことを見つけた。サイト設定で切り替えられるようにする [PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611) を出した

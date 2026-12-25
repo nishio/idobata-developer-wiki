@@ -263,9 +263,9 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
   - ~~[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514) QuestionLink の `pre("save")`。結合テストが今の誤った振る舞いを期待値にしているので、直すときはテストも直す~~ → [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23）
   - ~~[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（ビジョン）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（政策）: Mac の Safari で、日本語の確定の Enter で送信される。両方の入力欄をまとめて直せる~~ → [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23）
   - ~~[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518) イラストまとめの更新ボタン~~ → [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23）
-  - [Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19) ビジョンの OGP、[Issue 339](https://github.com/digitaldemocracy2030/idobata/issues/339) のうち `index.html` の `lang="en"` を `ja` にする
+  - ~~[Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19) ビジョンの OGP、[Issue 339](https://github.com/digitaldemocracy2030/idobata/issues/339) のうち `index.html` の `lang="en"` を `ja` にする~~ → [PR 614](https://github.com/digitaldemocracy2030/idobata/pull/614) と [PR 599](https://github.com/digitaldemocracy2030/idobata/pull/599) で入れた（2026-12-25）
   - root の `nginx.conf`: 開発サーバ（5173・5175）を前提にし、`/api/idea/` を剥がして渡す書き方が backend の `/api/...` と合っていない。本番の形は `deploy/vision/` に移ったので、消すか直すかを決める
-  - 生成された重要論点の文が崩れることがある（「〜状態になるの望ましいだろうか」）。プロンプトの見直し
+  - ~~生成された重要論点の文が崩れることがある（「〜状態になるの望ましいだろうか」）。プロンプトの見直し~~ → [PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617) で、この型の問いを作らなくした（2026-12-25）
 - **確かめること**
   - Azure OpenAI の v1 API に `LLM_BASE_URL` で送れるか（PR 535 は OpenAI 互換の受け口と OpenRouter でしか試していない）。python-service の埋め込みを `OPENAI_BASE_URL`・`EMBEDDING_MODEL` で別の送り先に向けられるか（構文しか確かめていない）
   - ALB の OIDC と各 IdP の組み合わせで、`x-amzn-oidc-data` にグループや雇用区分が入るか（[[organization-internal-use-design]] の Open Questions）

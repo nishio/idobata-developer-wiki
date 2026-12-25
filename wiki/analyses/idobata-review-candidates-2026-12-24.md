@@ -138,7 +138,7 @@ sources:
 | 残り | 先に決めること |
 |---|---|
 | 本物の LLM での通しの確認（v2.0 の前） | 使う API キーと費用の上限 |
-| `llm` のプロンプトの見直し（4 の「6 個」と、kasseika の PR 309） | 上の確認のときに、出力を比べて決める |
+| `llm` のプロンプトの見直し（4 の「6 個」と、kasseika の PR 309） | 済み（[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617)）。1〜6 個にし、形をそろえた |
 | 資料の全文を渡す上限（10 万字）と、抽出に渡す会話の範囲 | [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログで、処理ごとの実際の量を見てから決める |
 | パイプラインの編集をどこまで残すか（2 の案） | 保留（2026-12-25、nishio）。決めるまでは今の動きのまま。履歴の抜けは [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) で直したので、編集の範囲だけを決めればよい |
 
@@ -186,3 +186,4 @@ sources:
 - 2026-12-25: 「まだ確かめていないこと」の画面を、本番用の compose と偽の LLM でブラウザから確かめた（`scripts/verify/pr-582-591-screens/`）。[PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589)・[PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591) はどれも意図どおりに動いた。[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583) の類似度は本物の ChromaDB で、[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログは処理名が付くことを見た。変更履歴が長くなりすぎる点と、緊急修正に内部の ID が出る点が見つかり、[PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597) で直した（同じ日に `main` に入った）。残るのは本物の LLM での確認
 - 2026-12-25: 本物の LLM での通しの確認の費用を見積もった。既定のモデルと OpenRouter のこの日の単価で、会話 10 本・意見 40 件・論点 6 個のテーマ 1 つを通して約 1.5 ドル、やり直しを含めて 5 ドル前後。トークン数は仮の値で、実測ではない
 - 2026-12-25: 「残りの作業」を今の状態に直し、本物の LLM での確認の進め方と費用の内訳を足した
+- 2026-12-25: 4 の `llm` のプロンプトは [PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617) で直し、本物の LLM で前後を比べた。残るのは、クラスタリングの方式と比べて既定を決めること。結果は [[important-points]]

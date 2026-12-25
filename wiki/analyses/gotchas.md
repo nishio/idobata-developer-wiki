@@ -72,6 +72,13 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 「動いた」だけでなく、更新前と同じ振る舞いかを見る。比べることで、見つけた不具合が今回の変更によるものか、前からあるものかも切り分けられる（[Issue 514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515) はどちらも main で同じ結果だった）。
 
+### 比べる台本では、両側が動いたことを確かめる
+
+LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動いていないのに「失敗 0」と出た。両側が同じ題名のテーマを作り、題名は一意なので、片方がエラーになっていた。エラーは結果のファイルに入るだけで、画面には出なかった。偽の LLM での試しでも同じ失敗が起きていたのに、呼び出しの数を見ていなかった（2026-12-25、[scripts/verify/llm-question-count](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/llm-question-count)）。
+
+- 呼び出しの数を先に計算し（論点 × 意見 × 回数など）、合わなければ止める
+- 片側の失敗を結果に書いて続けず、全体を失敗にする
+
 ## backend の `NODE_ENV=production` の経路は動いたことがなかった
 
 いどばたビジョンの backend（`vision/idea-discussion/backend`）は、compose でも各地の運用でも `NODE_ENV=development` で動いてきた。`production` で動かすと、`server.js` の静的配信の分岐にある `app.get("*")` が Express 5（2025-04 の最初から 5 系）の書き方ではないので、起動の時点で `PathError` で落ちる。この分岐がフロントの dist として指す `../frontend/dist` も、[PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501) の前も後も実在しない場所だった。Dockerfile の `production` ステージの `npm start` も、作られない `build/server.js` を指していた（[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)、[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直した）。
@@ -85,6 +92,12 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 ## API の検査を厳しくしたら、画面が何を送っているかも見る
 
 [PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) で、論点の会話を返す API が、URL のテーマに論点が属するかを確かめるようになった。画面は以前から、テーマ ID の代わりに `any` を送っていたので、404 になり、論点のページを開き直すと前の会話が出なくなった（[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616) で修正）。backend のテストは正しいテーマ ID を送り、frontend のテストは API を丸ごと差し替えていたので、どちらも通っていた。API が断る条件を増やすときは、`vision/frontend` と `vision/admin` の `apiClient.ts` でその URL を探し、画面と本物の backend をつないで 1 回動かす。
+
+## 重要論点を参加者に返す処理を足すときは、伏せた論点かを確かめる
+
+取り下げた論点の文は、伏せても DB に残っている（[PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)）。`SharpQuestion` を読んで参加者に返す API を足すと、確かめない限り、伏せた文がそのまま出る。`constants/questionStatuses.ts` の `isQuestionRedacted` で判定する。論点まとめなどの `questionText` の写しや、論点での会話にも同じ文が入る。`tests/integration/questionRedaction.test.ts` が主な API の応答を見ているので、足した API もそこに加える。
+
+取り下げた論点を読むだけにする判定は、画面ごとに書かれている。論点のページにはあったが、コメント一覧には無く、押しても会話が始まらないボタンが出ていた（[PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620)）。
 
 ## 2026-06-30 より前の版から更新すると、プロフィール画像が表示されなくなる
 
@@ -241,3 +254,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-24: テーマが「下書き」になる件を動かして再現し、表と避け方を書いた
 - 2026-12-25: mongoose 9 の `returnDocument` と、fork の取り込みで前に直した書き方も戻ることを足した（PR 618）
 - 2026-12-25: API の検査を厳しくしたときに、画面が送る値も見ることを足した（PR 616）
+- 2026-12-25: 伏せた論点の扱い（PR 615・620）と、前後を比べる台本で両側が動いたことを確かめることを足した

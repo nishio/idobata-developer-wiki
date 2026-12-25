@@ -140,7 +140,7 @@ sources:
   - 会話の始め方のボタン（[PR 606](https://github.com/digitaldemocracy2030/idobata/pull/606)）: 3 つのボタンを 5 回ずつ試し、意見が誤って抽出されることは無かった
   - 変えたプロンプト（[PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610)）: 論点分析・レポート・ビジュアルレポートの 3 つとも、足した指示どおりの目印が出力に入った（1 回ずつ）
 - 2026-12-25: [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) が `main` に入った。本物の LLM での結果をコメントして、[Issue 221](https://github.com/digitaldemocracy2030/idobata/issues/221) と [Issue 262](https://github.com/digitaldemocracy2030/idobata/issues/262) を閉じた
-- 2026-12-25: 過去の Issue から 2 本の PR を出した（どちらもレビュー待ち）
+- 2026-12-25: 過去の Issue から 2 本の PR を出した（どちらも同じ日に `main` に入った）
   - SNS で共有したときの題名・説明・画像を入れる [PR 614](https://github.com/digitaldemocracy2030/idobata/pull/614)（[Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19)）。画像の絶対 URL は、本番の nginx が、開かれたホスト名から組み立てる。サイト共通のもので、テーマごとの表示と「サイト設定」の名前の反映は含まない。実際の SNS での表示は確かめていない
   - 取り下げた重要論点の文を伏せられるようにする [PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)（[Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596)）。文は DB に残し、管理者だけが見られ、戻せる。論点から作ったレポートとその論点での会話も、参加者向けの API が返さない。書き出したファイルには元の文が入るので、この機能より前の版に取り込むと文が見える
 - 2026-12-25: [Issue 41](https://github.com/digitaldemocracy2030/idobata/issues/41)（「M個の提案」という表示）と [Issue 276](https://github.com/digitaldemocracy2030/idobata/issues/276)（ロシア語の混入）を、理由をコメントして閉じた
@@ -148,7 +148,7 @@ sources:
   - 個数: 前は課題が 1 件でも毎回 6 個だった。後は、課題 1 件で 2 個、話題 1 つの 3 件で 3 個、話題 2 つの 8 件で 2 個、評価用データの課題すべてで 5〜6 個。課題が 1 件のときは、後でも似た論点が 2 個できる
   - 「〜は望ましいだろうか？」の形は、毎回 6 個中 3 個から 0 個になった
   - 意見との結び付け（判定のプロンプトの例文を替えた影響）: 適合率は前が 69〜73%、後が 70〜76% で、回ごとの揺れの範囲。再現率は 84% から 81% で、差は正解 32 組のうちの 1 組。回数が少なく、データも 1 種類なので、小さな差の有無までは言えない
-- 2026-12-25: 取り下げた論点のコメント一覧で、反応のボタンが押せるのに会話が始まらない不具合を直す [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620) を出した（レビュー待ち）。論点のページと同じく、ボタンを出さない。画面で再現と修正を確かめた（`scripts/verify/withdrawn-comments-reactions/`）
+- 2026-12-25: 取り下げた論点のコメント一覧で、反応のボタンが押せるのに会話が始まらない不具合を直す [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620) を出した。論点のページと同じく、ボタンを出さない。画面で再現と修正を確かめた（`scripts/verify/withdrawn-comments-reactions/`）
 - 2026-12-25: 各セッションが持っていた v2.0 向けの変更を合わせて確かめ、[PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611)・[PR 613](https://github.com/digitaldemocracy2030/idobata/pull/613)・[PR 614](https://github.com/digitaldemocracy2030/idobata/pull/614)・[PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)・[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616)・[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617) が `main` に入った
   - 611・613・614・615 と下の 616 を 1 つにして、本番用の compose とブラウザで動かした（[scripts/verify/v2-combined-prs](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v2-combined-prs)）。伏せた論点の文が、画面・API の応答・印刷に出ず、Markdown のボタンも押せないことを見た。PR を 1 本ずつ見るだけでは確かめられない組み合わせである
   - 見つけた不具合: 論点のページを開き直すと、前の会話が表示されなかった。[PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) で、サーバーが論点とテーマの一致を確かめるようになったのに、画面がテーマ ID の代わりに `any` を送っていた。[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616) で直した。会話のデータは消えておらず、v1.0.1 には影響しない（[[gotchas]]）

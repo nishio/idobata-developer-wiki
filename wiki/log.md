@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 20:43] update | 重要論点の数と形、文を伏せる機能の考え方と、つまずいた点を書いた
+
+- 更新: [[important-points]]（1〜6 件にした理由と比較の結果、伏せるものと伏せきれないもの）、[[gotchas]]（伏せた論点を参加者に返さない確かめ方、比べる台本で両側が動いたことの確かめ方）
+- 済んだものを反映: [[idobata-review-candidates-2026-12-24]]・[[maintenance-status-2026-12-21]]・[[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 20:13] update | v2.0 向けの変更を合わせて確かめ、merge した
 
 - [PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611)・[PR 613](https://github.com/digitaldemocracy2030/idobata/pull/613)〜[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617) が `main` に入った。合わせて動かし、論点のページで前の会話が出ない不具合を見つけて直した（616）

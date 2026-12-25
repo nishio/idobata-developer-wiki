@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 17:50] update | OGP と、取り下げた論点の文を伏せる PR を出した
+
+- [PR 614](https://github.com/digitaldemocracy2030/idobata/pull/614) と [PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)（レビュー待ち）。Issue 41・276 は閉じた。更新: [[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 17:42] ingest | いどばたの公開の利用例を確かめ直し、dd2030.org に載せる PR を出した
 
 - 8 件を載せる [website PR 242](https://github.com/digitaldemocracy2030/website/pull/242)（未 merge、[website 207](https://github.com/digitaldemocracy2030/website/issues/207)）。更新: [[idobata-public-practices-2026-06-30]]

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 20:13] update | v2.0 向けの変更を合わせて確かめ、merge した
+
+- [PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611)・[PR 613](https://github.com/digitaldemocracy2030/idobata/pull/613)〜[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617) が `main` に入った。合わせて動かし、論点のページで前の会話が出ない不具合を見つけて直した（616）
+- 決定: v1.0 への修正は v2.0 で終え、`v2.0` ブランチを作る。文書の [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619) はリリースの直前に merge する
+- 新規: `scripts/verify/v2-combined-prs/`、`scripts/verify/v2-llm-walkthrough/`（本物の LLM ではまだ動かしていない）。更新: [[kasseika-merge-followup-2026-12-25]]、[[gotchas]]、[[idobata]]
+
 ## [2026-12-25 20:09] update | 取り下げた論点のコメント一覧の、反応のボタンを直す PR を出した
 
 - [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620)（レビュー待ち）。更新: [[kasseika-merge-followup-2026-12-25]]

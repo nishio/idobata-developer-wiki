@@ -82,6 +82,10 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 いどばたビジョンの backend は、ルートごとに `protect, admin` を付ける作り（router 全体には掛けない。埋め込みのルーターは他のルーターと同じパスに mount されているので、`router.use` で掛けると無関係のリクエストまで 401 になる）。付け忘れが 2025-04 から約 1 年 8 か月残っていた（[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527)、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)）。今は `vision/idea-discussion/backend/routes/routeAuth.test.js` が全ルートを走査するので、付け忘れると `npm run check` が落ちる。参加者が使う書き込みなら、同じテストの `publicWrites` に足す
 
+## API の検査を厳しくしたら、画面が何を送っているかも見る
+
+[PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) で、論点の会話を返す API が、URL のテーマに論点が属するかを確かめるようになった。画面は以前から、テーマ ID の代わりに `any` を送っていたので、404 になり、論点のページを開き直すと前の会話が出なくなった（[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616) で修正）。backend のテストは正しいテーマ ID を送り、frontend のテストは API を丸ごと差し替えていたので、どちらも通っていた。API が断る条件を増やすときは、`vision/frontend` と `vision/admin` の `apiClient.ts` でその URL を探し、画面と本物の backend をつないで 1 回動かす。
+
 ## 2026-06-30 より前の版から更新すると、プロフィール画像が表示されなくなる
 
 [PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501) で `idea-discussion/` が `vision/idea-discussion/` に移った。開発用の compose は backend のディレクトリをそのままマウントしていて、プロフィール画像は git に入らない `idea-discussion/backend/uploads/` に置かれている。データベースの `users.profileImagePath` にはコンテナの中の絶対パス（`/app/idea-discussion/backend/uploads/...`）が入り、URL は今のディレクトリからの相対パスで作る。そのため更新すると、画像のファイルは古い場所に取り残され、URL は `../../../idea-discussion/...` の形に壊れる。MongoDB のボリューム（`mongo_data`）とコンテナ名は変わらないので、ほかのデータはそのまま使える。直すには、画像を `vision/idea-discussion/backend/uploads/` に移し（コンテナが root で作ったので sudo が要る）、`profileImagePath` の `/app/idea-discussion/` を `/app/vision/idea-discussion/` に書き換える。2026-06-23 の版（`7be7549`）で画像を上げてから main に更新して、壊れることと、この手順で直ることを確かめた（2026-12-22）。開発用の compose で backend の `node_modules` を覆う名前の無いボリュームは、依存が root の `node_modules` に入るので、更新しても古い依存は残らない（同じ日に確かめた）
@@ -236,3 +240,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-24: v1.0 から `main` に移すとテーマが「下書き」になる場合を足した
 - 2026-12-24: テーマが「下書き」になる件を動かして再現し、表と避け方を書いた
 - 2026-12-25: mongoose 9 の `returnDocument` と、fork の取り込みで前に直した書き方も戻ることを足した（PR 618）
+- 2026-12-25: API の検査を厳しくしたときに、画面が送る値も見ることを足した（PR 616）

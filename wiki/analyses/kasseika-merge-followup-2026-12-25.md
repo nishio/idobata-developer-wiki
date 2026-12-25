@@ -67,6 +67,8 @@ sources:
 | 重要論点を選べるか | 1 件ずつ選べるようにする。恣意的に選ばれる心配には、禁止ではなく、取り下げを見せることで応える（[[important-points]]） |
 | 論点に結び付ける意見の基準 | 関連度 0.8 のまま。ただし、LLM が適切に採点できるかには疑いがある |
 | 政策ドラフトとダイジェスト | 外す |
+| v2.0 を出した後の版の扱い | v1.0 への修正は v2.0 で終える。`v2.0` ブランチを作り、次の版が出るまで重大な不具合と脆弱性だけを直す（2026-12-25） |
+| 重要論点の数と形 | 必ず 6 個をやめ、話題の数に合わせて 1〜6 個にする。形は「どうすれば〜できるだろうか？」にそろえる（[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617)、2026-12-25） |
 | 公開中のプロンプトの変更に、理由の入力と公開を求め続けるか | **保留**（2026-12-25）。決めるまでは今の動き（理由は必須で、透明性の表示が ON なら参加者にも見える）のまま |
 
 ## どう確かめたか
@@ -80,15 +82,15 @@ sources:
 
 **v2.0 の前**（この後にかけた検査と、その修正は [[release-check-2026-12-25]]）
 
-1. 本物の LLM での通しの確認。手順と費用の見積もり（1 回 約 1.5 ドル、仮の値）は [[idobata-review-candidates-2026-12-24]] にある。関連度の採点と、重要論点の「6 個」のプロンプトも、このときに見られる
-2. リリースノート。下書きはできた。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
-3. プロンプトとモデルを参加者に見せるかの切り替え（[PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611)）
-4. 論点まとめと意見まとめの Markdown での書き出し（[PR 613](https://github.com/digitaldemocracy2030/idobata/pull/613)）
-5. 文書を v2.0 に合わせる。本番の手順、会を開く人向けの手引き、`SECURITY.md` は、まだ v1.0 を安定版として案内している
+1. 本物の LLM での通しの確認。会話からレポートまでを 1 回で通す台本（[scripts/verify/v2-llm-walkthrough](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v2-llm-walkthrough)）を作り、偽の LLM では最後まで通った。修正ごとの確認（下の Updates）は済んでいる
+2. 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619)。`v2.0` ブランチから clone するよう案内するので、リリースの直前に merge する
+3. `v2.0` ブランチと `v2.0.0` タグ、リリースノート（下書きはできた）。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
+4. `v1.0` ブランチの文書に、修正が終わったことと v2.0 への案内を書く
 
 **急がないもの**
 
-- 取り下げた論点の文だけを伏せる操作（[Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596)）
+- 取り下げた論点の文だけを伏せる操作（[Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596)）→ [PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615) で済んだ
+- 本番用の構成では、`ALLOW_DELETE_THEME=true` にしても、管理画面にテーマの削除ボタンが出ない。画面のビルドに設定が渡らないため（`main` の `aa5bc59` の `web.Dockerfile` で確かめた）
 - 「気になる」の並べ替えと、「私もそう思う」の件数の表示（[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) の残り）→ [PR 609](https://github.com/digitaldemocracy2030/idobata/pull/609) で済んだ
 - 参考資料の全文を渡す上限と、抽出に渡す会話の範囲。[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログで実際の量を見てから決める
 - 参加者の識別（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)、[[participant-identification]]）
@@ -147,3 +149,7 @@ sources:
   - 「〜は望ましいだろうか？」の形は、毎回 6 個中 3 個から 0 個になった
   - 意見との結び付け（判定のプロンプトの例文を替えた影響）: 適合率は前が 69〜73%、後が 70〜76% で、回ごとの揺れの範囲。再現率は 84% から 81% で、差は正解 32 組のうちの 1 組。回数が少なく、データも 1 種類なので、小さな差の有無までは言えない
 - 2026-12-25: 取り下げた論点のコメント一覧で、反応のボタンが押せるのに会話が始まらない不具合を直す [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620) を出した（レビュー待ち）。論点のページと同じく、ボタンを出さない。画面で再現と修正を確かめた（`scripts/verify/withdrawn-comments-reactions/`）
+- 2026-12-25: 各セッションが持っていた v2.0 向けの変更を合わせて確かめ、[PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611)・[PR 613](https://github.com/digitaldemocracy2030/idobata/pull/613)・[PR 614](https://github.com/digitaldemocracy2030/idobata/pull/614)・[PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)・[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616)・[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617) が `main` に入った
+  - 611・613・614・615 と下の 616 を 1 つにして、本番用の compose とブラウザで動かした（[scripts/verify/v2-combined-prs](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v2-combined-prs)）。伏せた論点の文が、画面・API の応答・印刷に出ず、Markdown のボタンも押せないことを見た。PR を 1 本ずつ見るだけでは確かめられない組み合わせである
+  - 見つけた不具合: 論点のページを開き直すと、前の会話が表示されなかった。[PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) で、サーバーが論点とテーマの一致を確かめるようになったのに、画面がテーマ ID の代わりに `any` を送っていた。[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616) で直した。会話のデータは消えておらず、v1.0.1 には影響しない（[[gotchas]]）
+- 2026-12-25: 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619) を出した（リリースの直前に merge する）。会を開く人向けの手引きは v2.0 の操作だけにし、v1.0 との違いは前の版へのリンクで残した

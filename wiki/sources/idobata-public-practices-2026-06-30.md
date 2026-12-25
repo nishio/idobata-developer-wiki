@@ -39,7 +39,7 @@ sources:
 
 ## Updates
 
-- 2026-12-25: 公開ページを確かめ直し、8 件を dd2030.org の[いどばたの活用事例](https://dd2030.org/idobata/case)に載せる [website PR 242](https://github.com/digitaldemocracy2030/website/pull/242) を出した（未 merge）。上の表に無いものは次のとおり
+- 2026-12-25: 公開ページを確かめ直し、8 件を dd2030.org の[いどばたの活用事例](https://dd2030.org/idobata/case)に載せる [website PR 242](https://github.com/digitaldemocracy2030/website/pull/242) を merge し、日英の公開ページで 8 件の表示を確かめた。上の表に無いものは次のとおり
   - **Wakayama Talk**: [紀伊民報](https://www.agara.co.jp/article/640272)（2026-05-28）が、いどばたを県民向けに改良したものと書いている。約 1 か月の試験運用で 533 人、課題 439 件、対策案 431 件（[[wakayama-talk]]）
   - **都議選 2025 のいでい良輔**: 中野駅前の再開発のアンケートを広聴AIといどばたビジョンの両方で整理し、いどばたビジョンは「ソリューション目線で構造的」で次の議論を進めやすいと書いている（[報告](https://ideiryosuke-nakano.com/activities/3707/)）
   - **東京都AI戦略いどばた会議の数字**: 47 件の提案のうち 32 件を採用（2025-05-06 時点、[サイト](https://2025ai.takahiroanno.com/)）

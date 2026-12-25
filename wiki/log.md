@@ -9,7 +9,7 @@
 
 ## [2026-12-25 17:42] ingest | いどばたの公開の利用例を確かめ直し、dd2030.org に載せる PR を出した
 
-- 8 件を載せる [website PR 242](https://github.com/digitaldemocracy2030/website/pull/242)（未 merge、[website 207](https://github.com/digitaldemocracy2030/website/issues/207)）。更新: [[idobata-public-practices-2026-06-30]]
+- 8 件を載せる [website PR 242](https://github.com/digitaldemocracy2030/website/pull/242)（merge 済み、[website 207](https://github.com/digitaldemocracy2030/website/issues/207) は close）。更新: [[idobata-public-practices-2026-06-30]]
 - 次は、太田市の「いどばたマニュフェスト」がいどばた政策をもとにしたものかを確かめる
 
 ## [2026-12-25 17:12] update | dd2030.org のいどばたの活用事例ページを直した

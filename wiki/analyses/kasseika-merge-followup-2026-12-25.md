@@ -102,3 +102,10 @@ sources:
   - [Issue 336](https://github.com/digitaldemocracy2030/idobata/issues/336)（論点ページのパンくず）と [Issue 477](https://github.com/digitaldemocracy2030/idobata/issues/477)（終了したテーマの「話題を変える」）は、`main` の `250a36e` で直っていることを画面で確かめて close した。[Issue 217](https://github.com/digitaldemocracy2030/idobata/issues/217)（書き出し）は、ブラウザの印刷画面から PDF にできる。テキストと Markdown での書き出しは無い
   - 見つけた不具合: 参考資料を引用した AI の発言で、引用のラベル（`[資料1-段落2]`）が `main` ではボタンにならない。`ChatProvider` の `addMessage` が引用のデータを受け取らず、途中で落ちている。[PR 602](https://github.com/digitaldemocracy2030/idobata/pull/602) で直した（同じ日に `main` に入った）
 - 2026-12-25: v2.0 の前の検査（mutation test と脆弱性の検査）をかけ、見つかったものを直して [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を出した。[[release-check-2026-12-25]]
+- 2026-12-25: 過去の Issue から、さらに 4 本の PR を出した（レビュー待ち）
+  - [PR 606](https://github.com/digitaldemocracy2030/idobata/pull/606): 会話を始める前に、案内と 3 つのボタンを出す（[Issue 204](https://github.com/digitaldemocracy2030/idobata/issues/204)）
+  - [PR 607](https://github.com/digitaldemocracy2030/idobata/pull/607): AI が参加者を知らない名前で呼ばないよう、すべてのチャットで指示する（[Issue 262](https://github.com/digitaldemocracy2030/idobata/issues/262)）
+  - [PR 608](https://github.com/digitaldemocracy2030/idobata/pull/608): 論点まとめの「対立軸」と「対立点」の重複を減らす（[Issue 221](https://github.com/digitaldemocracy2030/idobata/issues/221)）
+  - [PR 609](https://github.com/digitaldemocracy2030/idobata/pull/609): 「私もそう思う」などの件数を管理画面に出し、重要論点を「気になる」の多い順に並べ替えられるようにする（[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275)）。参加者には見せない。見せると多数派に流れやすくなると考えたため
+  - 本物の LLM での確認のときに見るもの: 607 で誤った名前の呼びかけが減るか、608 で重複が減るか、606 のボタンの文から意見が誤って抽出されないか
+  - 見つけた不具合: 管理画面でテーマごとに変えたプロンプトが、論点分析・意見まとめ・イラスト要約の 3 つでは生成に使われない（`debateAnalysisGenerator.ts`・`reportGenerator.ts`・`questionVisualReportGenerator.ts` は、設定からモデルだけを読む）。`main` の `97cefbb` のコードで確かめた

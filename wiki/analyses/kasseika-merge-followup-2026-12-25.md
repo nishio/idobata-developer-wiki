@@ -81,7 +81,9 @@ sources:
 **v2.0 の前**（この後にかけた検査と、その修正は [[release-check-2026-12-25]]）
 
 1. 本物の LLM での通しの確認。手順と費用の見積もり（1 回 約 1.5 ドル、仮の値）は [[idobata-review-candidates-2026-12-24]] にある。関連度の採点と、重要論点の「6 個」のプロンプトも、このときに見られる
-2. リリースノート。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
+2. リリースノート。下書きはできた。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
+3. プロンプトとモデルを参加者に見せるかの切り替え（[PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611)）
+4. 文書を v2.0 に合わせる。本番の手順、会を開く人向けの手引き、`SECURITY.md` は、まだ v1.0 を安定版として案内している
 
 **急がないもの**
 
@@ -112,3 +114,8 @@ sources:
 - 2026-12-25: [PR 606](https://github.com/digitaldemocracy2030/idobata/pull/606)・[PR 607](https://github.com/digitaldemocracy2030/idobata/pull/607)・[PR 608](https://github.com/digitaldemocracy2030/idobata/pull/608)・[PR 609](https://github.com/digitaldemocracy2030/idobata/pull/609) が `main` に入った。Issue 204 と 275 は閉じ、221 と 262 は本物の LLM で効果を確かめるまで開けておく
 - 2026-12-25: 管理画面で変えたプロンプトが 3 つの処理で使われない不具合を直す [PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610) を出した（レビュー待ち）。既定のプロンプトは、これまで実際に使っていたものにそろえた。すでにこの 3 つのプロンプトを変えて保存しているテーマでは、merge 後の生成からその内容が効き始める
 - 2026-12-25: [PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610) が `main` に入った（`95baeaa`）。本物の LLM での確認では、論点まとめ・意見まとめ・イラスト要約で、変えたプロンプトが効くことも見る
+- 2026-12-25: リリースノートの下書きを作り、その途中で見つけたことを直す [PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611) を出した（レビュー待ち）
+  - `main` では、AI のプロンプトとモデル、変更の履歴と理由が、既定で参加者に表示される。隠すための値（`showTransparency`）はあったが、管理画面にも API にも変える手段が無かった。サイト設定にチェックを足した。既定は ON のまま
+  - サイト設定が 2 件できている環境では、管理画面が保存する設定と、公開を決めるときに読む設定が食い違うことがあった。同じ 1 件を読むようにした
+  - 公開中のプロンプトの変更に理由の入力を求め続けるかは、保留のまま。OFF にすると、理由は参加者に出ない
+  - 本番用の構成とブラウザで切り替えを確かめた。スクリプトは [scripts/verify/transparency-toggle](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/transparency-toggle)

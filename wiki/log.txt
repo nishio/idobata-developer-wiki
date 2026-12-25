@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 14:22	update	リリースノートの下書きと、プロンプトの公開を切り替える PR
 2026-12-25 13:38	update	PR 610 が main に入った
 2026-12-25 13:35	update	PR 606〜609 の merge と、変えたプロンプトが使われない不具合の PR
 2026-12-25 13:21	update	過去の Issue 204・221・262・275 の PR を出した

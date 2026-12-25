@@ -27,7 +27,7 @@ sources:
 | [PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) | 準備中・アーカイブのテーマの題名と説明、「透明性」を非公開にしたテーマのプロンプトを、参加者が API から読めた |
 | [PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) | LLM の応答の形が崩れていると、処理が長く固まることがあった。意見の更新では、LLM の応答のうち文だけを使うようにした |
 | [PR 601](https://github.com/digitaldemocracy2030/idobata/pull/601) | nginx を 1.30、Python を 3.13 に上げた。前の版（1.27 と 3.10）はサポートが終わっていた |
-| [PR 605](https://github.com/digitaldemocracy2030/idobata/pull/605) | テストの追加（下の節。2026-12-25 13 時の時点で未 merge） |
+| [PR 605](https://github.com/digitaldemocracy2030/idobata/pull/605) | テストの追加（下の節） |
 
 `main` の API では、テーマの応答の `pipelineConfig` と `customPrompt` が、管理者以外には返らなくなった。本家の利用者画面は使っていないが、API を直接読む道具を作っている人は注意が要る。
 
@@ -69,3 +69,4 @@ mutation test は、コードをわざと 1 か所ずつ壊し、テストが落
 ## Updates
 
 - 2026-12-25: 初回作成
+- 2026-12-25: [PR 605](https://github.com/digitaldemocracy2030/idobata/pull/605) が `main` に入った

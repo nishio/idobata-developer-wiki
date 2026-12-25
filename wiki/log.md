@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 14:22] update | リリースノートの下書きと、プロンプトの公開を切り替える PR
+
+- v2.0 のリリースノートを下書きし、v1.0 から移すとプロンプトとモデル名が参加者に表示され、止める手段が無いことを見つけた。サイト設定で切り替えられるようにする [PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611) を出した
+- [PR 605](https://github.com/digitaldemocracy2030/idobata/pull/605)（テスト）は merge 済み
+- 新規: `scripts/verify/transparency-toggle/`。更新: [[v1-main-screen-parity-2026-12-24]]、[[kasseika-merge-followup-2026-12-25]]、[[release-check-2026-12-25]]、[[idobata-review-candidates-2026-12-24]]
+
 ## [2026-12-25 13:38] update | PR 610 が main に入った
 
 - 管理画面で変えたプロンプトを 3 つの処理で使うようにする [PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610)

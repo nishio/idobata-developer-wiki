@@ -54,6 +54,7 @@ sources:
   - Issue を棚卸しした。`vision` の開いている Issue は 69 件から 39 件になり、残りには優先度のラベル（`priority: high`・`medium`・`low`）を付けた。閉じた多くは 2025-04〜05 の体験会のフィードバックで、2025 年夏の新しい UI で解消していた（[[maintenance-status-2026-12-21]] の「vision の Issue の棚卸し」）
   - いどばたビジョンのセキュリティの問題を直し（PR 527・529〜532）、5 件の Security Advisory を公開した。対応は [[maintenance-status-2026-12-21]] の「セキュリティの修正と Security Advisory」
 - 2026-12-23 に最初のリリース [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を出した。`main` ではこの後、互換性の無い大きな変更をするので、安定した版を使う人は `v1.0` ブランチを使う。次の版が出るまで、重大な不具合と脆弱性の修正だけを入れる
+- 2026-12-25 に、backend を止められる不具合を直した [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を出した（[[release-check-2026-12-25]]）
 - 同じ日に、`main` のビジョンを [[kasseika-idobata]] の TypeScript 版に置き換え、v1.0 の修正を積み直した。取り込んだのは kasseika の作者の種延（mtane0412）で、本家のメンテナに加わった。次は v2.0 のリリース（[[idobata-main-changes-2026-12-23]]）
 - 公開 fork は 52 件あり、kasseika と samboofficeota-hue が本格的に枝分かれしている。どの fork も本家に PR を出していない（[[idobata-forks-observation-2026-12-20]]）
 

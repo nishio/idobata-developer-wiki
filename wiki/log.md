@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 13:09] analysis | v2.0 の前の検査をかけ、見つかったものを直して v1.0.1 を出した
+
+- nishio の依頼で、backend に mutation test と脆弱性の検査をかけた。[PR 601](https://github.com/digitaldemocracy2030/idobata/pull/601)・[PR 603](https://github.com/digitaldemocracy2030/idobata/pull/603)・[PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) は merge 済み、[PR 605](https://github.com/digitaldemocracy2030/idobata/pull/605)（テスト）は未 merge
+- 最も影響の大きいものもサービスが止まるだけなので、公開の PR で直すと nishio が判断した
+- 新規: [[release-check-2026-12-25]]。更新: [[kasseika-merge-followup-2026-12-25]]、[[maintenance-status-2026-12-21]]、[[idobata]]、index
+
 ## [2026-12-25 12:49] update | 引用のボタンを直す PR が main に入った
 
 - [PR 602](https://github.com/digitaldemocracy2030/idobata/pull/602)。更新: [[kasseika-merge-followup-2026-12-25]]

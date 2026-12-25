@@ -78,7 +78,7 @@ sources:
 
 ## 残っていること
 
-**v2.0 の前**
+**v2.0 の前**（この後にかけた検査と、その修正は [[release-check-2026-12-25]]）
 
 1. 本物の LLM での通しの確認。手順と費用の見積もり（1 回 約 1.5 ドル、仮の値）は [[idobata-review-candidates-2026-12-24]] にある。関連度の採点と、重要論点の「6 個」のプロンプトも、このときに見られる
 2. リリースノート。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
@@ -101,3 +101,4 @@ sources:
   - [PR 600](https://github.com/digitaldemocracy2030/idobata/pull/600): 古い計画のままの `project_status.md` を廃止する（[Issue 567](https://github.com/digitaldemocracy2030/idobata/issues/567) の一部）
   - [Issue 336](https://github.com/digitaldemocracy2030/idobata/issues/336)（論点ページのパンくず）と [Issue 477](https://github.com/digitaldemocracy2030/idobata/issues/477)（終了したテーマの「話題を変える」）は、`main` の `250a36e` で直っていることを画面で確かめて close した。[Issue 217](https://github.com/digitaldemocracy2030/idobata/issues/217)（書き出し）は、ブラウザの印刷画面から PDF にできる。テキストと Markdown での書き出しは無い
   - 見つけた不具合: 参考資料を引用した AI の発言で、引用のラベル（`[資料1-段落2]`）が `main` ではボタンにならない。`ChatProvider` の `addMessage` が引用のデータを受け取らず、途中で落ちている。[PR 602](https://github.com/digitaldemocracy2030/idobata/pull/602) で直した（同じ日に `main` に入った）
+- 2026-12-25: v2.0 の前の検査（mutation test と脆弱性の検査）をかけ、見つかったものを直して [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を出した。[[release-check-2026-12-25]]

@@ -10,4 +10,4 @@ VITE_API_BASE_URL="http://localhost:$PORT" node "$repo/node_modules/vite/bin/vit
 vite=$!
 trap 'kill $vite' EXIT
 until curl -sf -o /dev/null "localhost:$PORT"; do kill -0 $vite; sleep 0.3; done
-OUT=$out timeout 90 node "$here/check.cjs"
+OUT=$out timeout 90 node "$here/${CHECK:-check.cjs}"

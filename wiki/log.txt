@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 12:43	update	過去の Issue からの PR 3 本が main に入り、引用のボタンを直す PR を出した
 2026-12-25 12:29	update	過去の Issue から、v2.0 の前に入れられるものの PR を 3 本出した
 2026-12-25 00:58	analysis	kasseika 版の取り込みから今までの作業をまとめた
 2026-12-25 00:53	update	本物の LLM での確認の進め方と、費用の内訳を書いた

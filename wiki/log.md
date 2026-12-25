@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 12:43] update | 過去の Issue からの PR 3 本が main に入り、引用のボタンを直す PR を出した
+
+- [PR 598](https://github.com/digitaldemocracy2030/idobata/pull/598)・[PR 599](https://github.com/digitaldemocracy2030/idobata/pull/599)・[PR 600](https://github.com/digitaldemocracy2030/idobata/pull/600) は merge 済み。[Issue 203](https://github.com/digitaldemocracy2030/idobata/issues/203)・[Issue 336](https://github.com/digitaldemocracy2030/idobata/issues/336)・[Issue 477](https://github.com/digitaldemocracy2030/idobata/issues/477) は close
+- [PR 602](https://github.com/digitaldemocracy2030/idobata/pull/602): AI の発言の引用のラベルを、押せるボタンにする
+- 更新: [[kasseika-merge-followup-2026-12-25]]、`scripts/verify/issue-203-339/`
+
 ## [2026-12-25 12:29] update | 過去の Issue から、v2.0 の前に入れられるものの PR を 3 本出した
 
 - [PR 598](https://github.com/digitaldemocracy2030/idobata/pull/598)（チャットの Markdown）、[PR 599](https://github.com/digitaldemocracy2030/idobata/pull/599)（アクセシビリティ）、[PR 600](https://github.com/digitaldemocracy2030/idobata/pull/600)（古い計画の文書の廃止）

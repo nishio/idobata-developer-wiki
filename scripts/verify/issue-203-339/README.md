@@ -11,4 +11,6 @@ NODE_PATH=<playwright のある node_modules> scripts/verify/issue-203-339/run.s
 - 2026-12-25 の結果: 203 と 339 の変更を合わせたもので 22 項目すべて OK。変更前の `main`（`250a36e`）では、203 と 339 の 10 項目が NG、ほかの 12 項目は OK
 - `*-before-after.png` は、左が変更前の `main`、右が 2 つの変更を合わせたもの
 
+引用のラベルのボタンは、`CHECK=check-citations.cjs` を付けて同じように動かす。テーマと重要論点のページで 6 項目。[PR 602](https://github.com/digitaldemocracy2030/idobata/pull/602) の変更で、すべて OK（2026-12-25）。
+
 確かめていないこと: 本物の LLM の返事、Safari と Firefox、スクリーンリーダーでの読み上げ。

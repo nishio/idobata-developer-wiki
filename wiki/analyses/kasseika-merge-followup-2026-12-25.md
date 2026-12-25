@@ -95,9 +95,9 @@ sources:
 ## Updates
 
 - 2026-12-25: 初回作成
-- 2026-12-25: 過去の Issue を見直し、v2.0 の前に入れられる小さなものの PR を 3 本出した（レビュー待ち）
+- 2026-12-25: 過去の Issue を見直し、v2.0 の前に入れられる小さなものの PR を 3 本出した（同じ日に `main` に入った）
   - [PR 598](https://github.com/digitaldemocracy2030/idobata/pull/598): チャットで AI の Markdown を整形して表示する（[Issue 203](https://github.com/digitaldemocracy2030/idobata/issues/203)）。AI が書いた URL は、リンクにも画像にもしない
   - [PR 599](https://github.com/digitaldemocracy2030/idobata/pull/599): 利用者画面の言語、拡大の禁止、入力欄とボタンの名前（[Issue 339](https://github.com/digitaldemocracy2030/idobata/issues/339) の一部）
   - [PR 600](https://github.com/digitaldemocracy2030/idobata/pull/600): 古い計画のままの `project_status.md` を廃止する（[Issue 567](https://github.com/digitaldemocracy2030/idobata/issues/567) の一部）
-  - [Issue 336](https://github.com/digitaldemocracy2030/idobata/issues/336)（論点ページのパンくず）と [Issue 477](https://github.com/digitaldemocracy2030/idobata/issues/477)（終了したテーマの「話題を変える」）は、`main` の `250a36e` で直っていることを画面で確かめた。[Issue 217](https://github.com/digitaldemocracy2030/idobata/issues/217)（書き出し）は、ブラウザの印刷画面から PDF にできる。テキストと Markdown での書き出しは無い
-  - 見つけた不具合: 参考資料を引用した AI の発言で、引用のラベル（`[資料1-段落2]`）が `main` ではボタンにならない。`ChatProvider` の `addMessage` が引用のデータを受け取らず、途中で落ちている
+  - [Issue 336](https://github.com/digitaldemocracy2030/idobata/issues/336)（論点ページのパンくず）と [Issue 477](https://github.com/digitaldemocracy2030/idobata/issues/477)（終了したテーマの「話題を変える」）は、`main` の `250a36e` で直っていることを画面で確かめて close した。[Issue 217](https://github.com/digitaldemocracy2030/idobata/issues/217)（書き出し）は、ブラウザの印刷画面から PDF にできる。テキストと Markdown での書き出しは無い
+  - 見つけた不具合: 参考資料を引用した AI の発言で、引用のラベル（`[資料1-段落2]`）が `main` ではボタンにならない。`ChatProvider` の `addMessage` が引用のデータを受け取らず、途中で落ちている。[PR 602](https://github.com/digitaldemocracy2030/idobata/pull/602) で直す（レビュー待ち）

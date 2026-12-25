@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 13:38] update | PR 610 が main に入った
+
+- 管理画面で変えたプロンプトを 3 つの処理で使うようにする [PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610)
+- 更新: [[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 13:35] update | PR 606〜609 の merge と、変えたプロンプトが使われない不具合の PR
 
 - [PR 606](https://github.com/digitaldemocracy2030/idobata/pull/606)〜[PR 609](https://github.com/digitaldemocracy2030/idobata/pull/609) が `main` に入った

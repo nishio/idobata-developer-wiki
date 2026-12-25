@@ -111,3 +111,4 @@ sources:
   - 見つけた不具合: 管理画面でテーマごとに変えたプロンプトが、論点分析・意見まとめ・イラスト要約の 3 つでは生成に使われない（`debateAnalysisGenerator.ts`・`reportGenerator.ts`・`questionVisualReportGenerator.ts` は、設定からモデルだけを読む）。`main` の `97cefbb` のコードで確かめた
 - 2026-12-25: [PR 606](https://github.com/digitaldemocracy2030/idobata/pull/606)・[PR 607](https://github.com/digitaldemocracy2030/idobata/pull/607)・[PR 608](https://github.com/digitaldemocracy2030/idobata/pull/608)・[PR 609](https://github.com/digitaldemocracy2030/idobata/pull/609) が `main` に入った。Issue 204 と 275 は閉じ、221 と 262 は本物の LLM で効果を確かめるまで開けておく
 - 2026-12-25: 管理画面で変えたプロンプトが 3 つの処理で使われない不具合を直す [PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610) を出した（レビュー待ち）。既定のプロンプトは、これまで実際に使っていたものにそろえた。すでにこの 3 つのプロンプトを変えて保存しているテーマでは、merge 後の生成からその内容が効き始める
+- 2026-12-25: [PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610) が `main` に入った（`95baeaa`）。本物の LLM での確認では、論点まとめ・意見まとめ・イラスト要約で、変えたプロンプトが効くことも見る

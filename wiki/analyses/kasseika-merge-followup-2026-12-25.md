@@ -153,3 +153,4 @@ sources:
   - 611・613・614・615 と下の 616 を 1 つにして、本番用の compose とブラウザで動かした（[scripts/verify/v2-combined-prs](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v2-combined-prs)）。伏せた論点の文が、画面・API の応答・印刷に出ず、Markdown のボタンも押せないことを見た。PR を 1 本ずつ見るだけでは確かめられない組み合わせである
   - 見つけた不具合: 論点のページを開き直すと、前の会話が表示されなかった。[PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) で、サーバーが論点とテーマの一致を確かめるようになったのに、画面がテーマ ID の代わりに `any` を送っていた。[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616) で直した。会話のデータは消えておらず、v1.0.1 には影響しない（[[gotchas]]）
 - 2026-12-25: 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619) を出した（リリースの直前に merge する）。会を開く人向けの手引きは v2.0 の操作だけにし、v1.0 との違いは前の版へのリンクで残した
+- 2026-12-25: [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620) が `main` に入った

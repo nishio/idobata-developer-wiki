@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 23:37] analysis | 本家に残っている古いブランチ 9 本の中身を調べた
+
+- 今の `main` に取り込むものは無い。nishio と Dependabot の merge 済みのブランチ 54 本は消した
+- 新規: [[old-branches-2026-12-25]]。訂正: [[policy-editor-issues-lessons]]（Issue 341 のラベル付けは本家に入っていない）
+
 ## [2026-12-25 22:03] update | v2.0.0 を出した
 
 - 新規: [[v2-release-2026-12-25]]（本物の LLM での通しの結果と、リリースの前の確認）、`scripts/verify/docs-clone/`、`scripts/verify/footer-illustration/`

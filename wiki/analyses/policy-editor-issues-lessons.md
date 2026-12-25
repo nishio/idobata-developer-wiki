@@ -114,7 +114,7 @@ PR を受ける側から最初に出た不満は差分の大きさだった。
 
 | 困りごと | 出た案 | その後 |
 |---|---|---|
-| 担当の PR が見つからない | トピックのラベルを自動で付ける（[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)） | nishio が作り、close |
+| 担当の PR が見つからない | トピックのラベルを自動で付ける（[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)） | チームみらいの側の repo に入り（[team-mirai/random の PR 36](https://github.com/team-mirai/random/pull/36)）、close。本家には入っていない（[[old-branches-2026-12-25]]） |
 | README への PR が多すぎる | 内容から対象のファイルを選ぶ（[Issue 342](https://github.com/digitaldemocracy2030/idobata/issues/342)） | 設計書だけ merge（[PR 354](https://github.com/digitaldemocracy2030/idobata/pull/354)、[PR 359](https://github.com/digitaldemocracy2030/idobata/pull/359)）。Devin の実装の PR は close |
 | 提案の妥当性を確かめるのが大変 | `/research` のコメントでファクトチェック（コンテキストリサーチ）を走らせる（[Issue 343](https://github.com/digitaldemocracy2030/idobata/issues/343)、[Issue 17](https://github.com/digitaldemocracy2030/idobata/issues/17)） | 設計書だけ merge（[PR 334](https://github.com/digitaldemocracy2030/idobata/pull/334)、[PR 357](https://github.com/digitaldemocracy2030/idobata/pull/357)）。masatosasano2 が手法ごとの精度を比べる実験の repo を作った |
 | 似た PR が乱立し、同じレビューを繰り返す | 過去の PR を RAG にして、似た PR を出す（[Issue 346](https://github.com/digitaldemocracy2030/idobata/issues/346)、[Issue 349](https://github.com/digitaldemocracy2030/idobata/issues/349)） | 手つかず |
@@ -134,7 +134,7 @@ Issue 350 が求めた「軽い表現の修正」「文言の追加」「大規�
 - **AI はどれだけ反論するか**。安野の発案で「確信度レバー」が起票された（[Issue 57](https://github.com/digitaldemocracy2030/idobata/issues/57)）。運営の確信度が低いうちは提案を広く集め、高くなったら AI に強めに反論させる。議論の中で、これは「棄却」ではなく「聞き続ける」と「提案を作る」の確率の配分だと整理された。配分を変えることの恣意性、事実と意見は切り分けられず AI も運営が入れた現時点の案という立場に乗っている（完全に無色にはなれない）こと、炎上の可能性が論点として残った
 - **優先順位付けと本人確認**（[Issue 405](https://github.com/digitaldemocracy2030/idobata/issues/405)）。erichfi は、X のいいね（多くが 2〜5）で優先順位を付けようとしていた状況を見て提案した。tkgshn が識別子を何にするかを問い、erichfi は、多様な支持を測る方式なら偽アカウントは一つの立場を強めるだけで点数は上がりにくい、関係する人の範囲を緩く区切るなら台湾の Join のような SMS 認証、と答えた。nishio は、チームみらいの側で PR 全体を LLM に読ませて分析する仕組みができつつあり、福祉のカテゴリを足したいという依頼に $10 でレポートが作れたと書いた（[team-mirai-volunteer/policy-pr-hub](https://github.com/team-mirai-volunteer/policy-pr-hub) の実験）
 
-知見: これらの案はどれも「GitHub の PR の上に後から機能を足す」形で、[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341) のラベル付け以外は本家に入らなかった。kuboon は 2025-10 に「AI が PR を参照するのは GitHub API の設計上現実的でない、だから要望を保存する DB を用意する」と書いている（[[slack-idobata-2025-03-to-2026-10]]より）。受け手の側の機能（似た提案をまとめる、優先順位を付ける、却下の経緯を残す）は、提案を自前の DB に持っている方が作りやすい（[Issue 346](https://github.com/digitaldemocracy2030/idobata/issues/346)、[Issue 349](https://github.com/digitaldemocracy2030/idobata/issues/349)、[Issue 18](https://github.com/digitaldemocracy2030/idobata/issues/18)、[Issue 405](https://github.com/digitaldemocracy2030/idobata/issues/405)）。
+知見: これらの案はどれも「GitHub の PR の上に後から機能を足す」形で、本家には入らなかった。[Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341) のラベル付けは、チームみらいの側の repo で作られた。kuboon は 2025-10 に「AI が PR を参照するのは GitHub API の設計上現実的でない、だから要望を保存する DB を用意する」と書いている（[[slack-idobata-2025-03-to-2026-10]]より）。受け手の側の機能（似た提案をまとめる、優先順位を付ける、却下の経緯を残す）は、提案を自前の DB に持っている方が作りやすい（[Issue 346](https://github.com/digitaldemocracy2030/idobata/issues/346)、[Issue 349](https://github.com/digitaldemocracy2030/idobata/issues/349)、[Issue 18](https://github.com/digitaldemocracy2030/idobata/issues/18)、[Issue 405](https://github.com/digitaldemocracy2030/idobata/issues/405)）。
 
 ### 6. 文面を直したいのではなく、意見を言いたいだけの人がいる
 
@@ -260,3 +260,4 @@ Issue 350 が求めた「軽い表現の修正」「文言の追加」「大規�
 - 2026-12-21: 冒頭に「要点」を足し、要点・各節の知見・「後継を作る人へ」から出元の Issue へリンクした
 - 2026-12-21: 初回作成。55 件の本文とコメントを全部読み、関連 PR は GitHub の cross-reference と 2025-04〜08 の policy に触れる PR の一覧から拾った
 - 2026-12-21: 431 と同じ判定がいどばたビジョンにもあるので、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（vision）として立て直し、431 にリンクをコメントした。431 は政策の Issue として残した。Open Questions の「立て直すかは決めていない」を消した
+- 2026-12-25: Issue 341 のラベル付けが入ったのは本家ではなく team-mirai/random だったので、2 か所を直した（[[old-branches-2026-12-25]]）

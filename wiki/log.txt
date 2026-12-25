@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 23:37	analysis	本家に残っている古いブランチ 9 本の中身を調べた
 2026-12-25 22:03	update	v2.0.0 を出した
 2026-12-25 20:43	update	重要論点の数と形、文を伏せる機能の考え方と、つまずいた点を書いた
 2026-12-25 20:13	update	v2.0 向けの変更を合わせて確かめ、merge した

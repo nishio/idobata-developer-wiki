@@ -86,7 +86,7 @@ sources:
 **急がないもの**
 
 - 取り下げた論点の文だけを伏せる操作（[Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596)）
-- 「気になる」の並べ替えと、「私もそう思う」の件数の表示（[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) の残り）
+- 「気になる」の並べ替えと、「私もそう思う」の件数の表示（[Issue 275](https://github.com/digitaldemocracy2030/idobata/issues/275) の残り）→ [PR 609](https://github.com/digitaldemocracy2030/idobata/pull/609) で済んだ
 - 参考資料の全文を渡す上限と、抽出に渡す会話の範囲。[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) のログで実際の量を見てから決める
 - 参加者の識別（[Issue 20](https://github.com/digitaldemocracy2030/idobata/issues/20)、[[participant-identification]]）
 

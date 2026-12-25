@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 19:47] update | 重要論点の個数の変更を、本物の LLM で前後で比べた
+
+- [PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617)。話題が少ないと論点が減り、結び付けの精度はほぼ変わらなかった。更新: [[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 19:45] update | mongoose の非推奨の書き方を直す PR 618 を merge した
 
 - [PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618)。PR 513 で直したものが、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで戻っていた。更新: [[gotchas]]、[[idobata-dependabot-fix-2026-12-20]]

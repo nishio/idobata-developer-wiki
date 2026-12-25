@@ -142,3 +142,7 @@ sources:
   - SNS で共有したときの題名・説明・画像を入れる [PR 614](https://github.com/digitaldemocracy2030/idobata/pull/614)（[Issue 19](https://github.com/digitaldemocracy2030/idobata/issues/19)）。画像の絶対 URL は、本番の nginx が、開かれたホスト名から組み立てる。サイト共通のもので、テーマごとの表示と「サイト設定」の名前の反映は含まない。実際の SNS での表示は確かめていない
   - 取り下げた重要論点の文を伏せられるようにする [PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)（[Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596)）。文は DB に残し、管理者だけが見られ、戻せる。論点から作ったレポートとその論点での会話も、参加者向けの API が返さない。書き出したファイルには元の文が入るので、この機能より前の版に取り込むと文が見える
 - 2026-12-25: [Issue 41](https://github.com/digitaldemocracy2030/idobata/issues/41)（「M個の提案」という表示）と [Issue 276](https://github.com/digitaldemocracy2030/idobata/issues/276)（ロシア語の混入）を、理由をコメントして閉じた
+- 2026-12-25: 重要論点を 1〜6 個にし、すべて「どうすれば〜できるだろうか？」と問う [PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617) を、本物の LLM で変更の前後を比べた（`scripts/verify/llm-question-count/`、各処理の既定のモデル、架空の市のデータ）
+  - 個数: 前は課題が 1 件でも毎回 6 個だった。後は、課題 1 件で 2 個、話題 1 つの 3 件で 3 個、話題 2 つの 8 件で 2 個、評価用データの課題すべてで 5〜6 個。課題が 1 件のときは、後でも似た論点が 2 個できる
+  - 「〜は望ましいだろうか？」の形は、毎回 6 個中 3 個から 0 個になった
+  - 意見との結び付け（判定のプロンプトの例文を替えた影響）: 適合率は前が 69〜73%、後が 70〜76% で、回ごとの揺れの範囲。再現率は 84% から 81% で、差は正解 32 組のうちの 1 組。回数が少なく、データも 1 種類なので、小さな差の有無までは言えない

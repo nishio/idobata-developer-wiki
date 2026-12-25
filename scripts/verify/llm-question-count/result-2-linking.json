@@ -1,0 +1,1316 @@
+{
+  "linking": {
+    "before": [
+      {
+        "outputs": [
+          {
+            "questionId": "q-01",
+            "statementId": "p-01",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "通院に使っていた路線の廃止により、高齢者が一人で病院へ行けなくなったという問題の現れを直接述べています。免許がなくても日々の用事に出かける方法を問う質問を促しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足による減便は、バスだけで通院や買い物に行けなくなる状況の原因となり得る問題を直接示している。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-05",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "坂道を歩いてバス停まで行くことが難しいという状況は、高齢者がバスだけでは通院や買い物に出かけにくい問題の具体的な現れです。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "古い時刻表により運行していない便を待ち、バスに乗れない問題は、免許のない高齢者がバスで日々の用事に出かける際の障壁を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-04",
+            "linkType": "prompts_question",
+            "relevanceScore": 1,
+            "rationale": "免許返納後に買い物や通院の移動手段がなくなること、バスの本数が少ないことが、免許がなくても日々の用事に出かける方法を問う質問の問題を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "送迎を担う住民が活動を続けられなくなりつつあることは、免許のない高齢者が通院や買い物に出かける手段が失われる問題に直接関係しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-13",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運休情報が届かず来ないバスを待ち続ける状況は、バスだけでは移動しにくく、日々の用事に出かける妨げとなる問題の一例です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "スクールバスに地域住民も乗れるようにする提案は、免許がない人の移動手段を増やし、日々の用事への外出を可能にする方法として質問に答えています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 1,
+            "rationale": "住民どうしの送迎に市が保険料負担と車両貸与で支援する方法を示しており、免許がなくても通院や買い物に出かけられるようにする問いに直接答えている。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-09",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "病院と商業施設の送迎バスを共同運行して本数を増やす提案は、免許がない高齢者が通院や買い物に出かける手段を提供するものです。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-04",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "免許返納後の移動費用を抑える定期券は、免許がなくても日々の用事に出かけやすくする具体策です。ただし、バスだけでは行けない場所への移動手段そのものは扱っていません。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車との乗り継ぎ待ち時間を短くすることで、免許がない高齢者が公共交通を使って移動しやすくする具体策を示しており、質問への対応として関係する。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-01",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "自宅前まで迎えに来る乗り合いタクシーを導入し、バス停まで歩けない高齢者の通院や外出を可能にする方法を示しており、免許がなくても日々の用事に出かけるにはどうすればよいかという問いに直接答えている。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-03",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "オンデマンドバスを時間を問わず予約できるようにする提案は、免許がなくても用事に出かけられる移動手段を利用しやすくする方法として、質問に直接答えています。ただし、予約方法の改善が中心で、運行範囲や通院・買い物への移動を確保する具体策までは示していません。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足による減便は、子どもや子育て世帯がバスを使って移動する際の利用しやすさを損なう問題として、質問に直接関係しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-07",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "子ども連れの家族が運賃の高さを理由にバスを使わなくなっているという課題は、子育て世帯が自分たちでバス移動することを妨げる直接的な要因を示している。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-03",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "部活動後に最終バスへ乗れず、保護者が毎日迎えに行く状況は、子どもが自分でバス移動できず家族が送迎負担を抱える問題を直接示している。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-14",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "朝のバスが混雑してベビーカーで乗れず、次の便まで待つ状況は、子育て世帯が自分たちでバスを使って移動する際の障壁を直接示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "中学校のスクールバスに地域住民も乗れるようにすることで、子どもや子育て世帯が利用できる移動手段を増やす具体策になっています。同じ経路の車両を活用する点も、バス利用を可能にする方法として質問に直接答えています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-03",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "アプリやLINEでいつでも予約できるようにすることは、バスを利用しやすくし、子どもや子育て世帯が自分たちで移動するための具体的な方法になり得ます。特に、電話予約の不便を解消する点で質問に答えています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車との接続を改善して乗り継ぎ待ちを短くすることは、バスを使った移動をしやすくする具体的な方法であり、質問への対応になっています。ただし、子どもや子育て世帯の送迎負担を直接どう軽減するかまでは示していません。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの位置や遅延・運休を確認できるようにすることは、子どもや子育て世帯がバスで移動しやすくする具体策です。質問全体への答えではありませんが、安心して自分たちで利用するための情報面に直接応えています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-13",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "部活動後の19時台に便を設けることで、高校生が保護者の送迎に頼らず自分でバスで帰れるようにする具体策です。子育て世帯の外出全般ではなく、子どもの通学・帰宅に関する問いに直接答えています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足と、それによる減便が述べられており、地域の移動を支える担い手を確保するという問いの問題を直接示しています。資金面には触れていませんが、担い手の確保という側面に関係します。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-15",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足がタクシーの減便につながり、住民が帰宅手段を失っている状況を示しており、地域の移動を支える担い手の確保という問いの問題に直接関係します。補助金や資金面には触れていません。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-11",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "補助金の増加と、税金による支援を今後も続けられるのかという懸念は、地域の移動を支える資金を確保するという問いの一部に直接関係しています。担い手不足には触れていませんが、資金面の課題を示しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "担い手の高齢化や事故時の保険への不安によって住民が送迎活動を続けられなくなる状況は、地域の移動を支える担い手を確保するという問いに直接関係しています。資金面には触れていませんが、問いの一側面を示しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "スクールバスを地域住民と共用する提案は、車両や運行を効率化し、地域の移動を支える資源を確保する方法として質問に答えています。担い手や資金の確保全体ではなく、運行の効率化という側面に限られます。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "住民どうしの送迎活動を保険料負担と車両貸与で支援し、担い手を集めやすくする方法を示しており、地域の移動を支える担い手の確保に直接答えています。資金を継続的に確保する方法までは扱っていません。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-05",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "免許取得費用の負担と賃上げで若い人の参入を促す提案は、地域の移動を支える担い手を確保する方法に直接答えています。資金を継続的に確保する方法までは示していません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-10",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "車いす利用者が乗車できる便を事前に把握できず、車両によって利用可否が変わるという問題は、誰もが迷わず使えるバスにする方法を問う質問に直接関係しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "ネット上の時刻表が更新されず、利用者が運行していない便を待って乗れないという問題は、バスの運行情報が分かりにくく、迷わず使いにくい状況を直接示している。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-13",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "雪の日の運休情報が利用者に届かず、来ないバスを待ち続ける問題は、運行情報が分かりにくくバスを使いにくいという問いの問題を具体的に示している。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-16",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "外国人住民が日本語だけの案内では乗るバスを判断できないという問題は、住民が迷わず使えるバスにするという問いの一部に直接関係しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの現在地や遅れ・運休を確認できるようにする方法を示しており、運行情報が分かりにくいという問いの一部に直接答えています。ただし、車いすの人や外国人住民を含むすべての人への使いやすさまでは扱っていません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-11",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "ノンステップの便を時刻表に明示することで、車いす利用者が乗車可能な便を事前に把握しやすくする提案であり、誰もが迷わず使えるバスにするための一側面に直接答えています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-10",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "英語とやさしい日本語の案内を加える方法は、外国人住民がバスを判断しやすくするという点で、迷わず使えるバスにする問いへの具体的な答えです。ただし、車いす利用者などへの対応には触れていません。"
+          }
+        ],
+        "metrics": {
+          "saved": {
+            "truePositives": 27,
+            "falsePositives": 10,
+            "falseNegatives": 5,
+            "precision": 0.7297297297297297,
+            "recall": 0.84375,
+            "f1": 0.7826086956521738,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × p-06",
+              "q-01 × p-13",
+              "q-01 × s-02",
+              "q-01 × s-07",
+              "q-01 × s-03",
+              "q-02 × p-02",
+              "q-02 × s-03",
+              "q-02 × s-07",
+              "q-02 × s-06"
+            ],
+            "falseNegativePairs": [
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          },
+          "used": {
+            "truePositives": 27,
+            "falsePositives": 10,
+            "falseNegatives": 5,
+            "precision": 0.7297297297297297,
+            "recall": 0.84375,
+            "f1": 0.7826086956521738,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × p-06",
+              "q-01 × p-13",
+              "q-01 × s-02",
+              "q-01 × s-07",
+              "q-01 × s-03",
+              "q-02 × p-02",
+              "q-02 × s-03",
+              "q-02 × s-07",
+              "q-02 × s-06"
+            ],
+            "falseNegativePairs": [
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          }
+        }
+      },
+      {
+        "outputs": [
+          {
+            "questionId": "q-01",
+            "statementId": "p-04",
+            "linkType": "prompts_question",
+            "relevanceScore": 1,
+            "rationale": "免許を返納すると買い物や通院の移動手段がなくなること、バスの本数が少ないことが、免許がなくても日々の用事に出かけにくいという問題を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-05",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "バス停までの坂道を歩くことが難しいという状況は、高齢者がバスだけでは通院や買い物に出かけにくい問題の具体的な現れです。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-01",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "通院に使っていた路線の廃止により、高齢者が一人で病院へ行けなくなったという問題は、免許がなくても日々の用事に出かけられるようにするにはどうすればよいか、という問いが扱う問題を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足を理由に減便が続いていることは、バスだけでは通院や買い物に行けないという問いが扱う問題の一因です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.85,
+            "rationale": "住民による送迎活動が担い手の高齢化や保険への不安で続けられなくなりつつあることは、免許のない高齢者が通院や買い物に出かけるための移動手段が失われる問題を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-01",
+            "linkType": "answers_question",
+            "relevanceScore": 0.95,
+            "rationale": "自宅前まで迎えに来る乗り合いタクシーは、免許がなくても通院や買い物に出かけるための具体的な移動手段を示している。バス停まで歩けない人にも対応するため、質問に直接答えている。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "中学校のスクールバスに地域住民も乗れるようにする提案は、車を運転できない高齢者が日々の用事に出かけるための移動手段を増やす方法として、質問に直接答えています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "古い時刻表によってバスに乗れない経験は、免許のない人がバスを頼りに日々の用事へ出かける際の具体的な障壁を示しています。質問が扱う移動の困難に直接関係する問題です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-10",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "古い車両や運行情報の不足によってバスを利用できない状況を示しており、バスだけでは移動しにくいという問いの問題に直接関係します。ただし、具体的な対象は高齢者ではなく車いす利用者です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-03",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "オンデマンドバスをいつでも予約できるようにする提案は、免許がなくても日々の用事に出かけるための移動手段の利用を助ける具体策です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-09",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "病院と大型商業施設の送迎バスを共同運行して本数を増やす提案は、免許がなくても通院や買い物に出かけられるようにする具体的な方法を示している。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "住民どうしの送迎活動を市が保険料負担や車両貸与で支援し、担い手を集めやすくする方法は、免許がなくても通院や買い物に出かけられるようにする問いへの直接的な対応です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-04",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "免許返納後の運賃負担を減らす定期券は、免許がなくても移動しやすくするための具体策です。ただし、バスだけでは行けない場所への移動手段までは解決していません。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車との乗り継ぎ待ち時間を短くすることで、免許のない高齢者が公共交通で移動しやすくする具体策を示しています。通院や買い物の移動全般を解決するものではありませんが、質問への対応策の一つです。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足による減便は、子どもや子育て世帯がバスを利用して移動するうえでの障害を直接示しており、送迎負担を軽減する方法を考える問いにつながります。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "古い時刻表によって運行していない便を待ち、バスに乗れない問題は、子どもや子育て世帯が自分たちでバスを使って移動する際の直接的な障害になり得ます。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-07",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "バス運賃が車より高く、子ども連れの家族がバスを使わなくなっているという問題は、子育て世帯が自分たちでバス移動できるようにするうえでの直接的な障壁を示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-03",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "部活動後に最終バスへ乗れず、保護者が迎えに行く状況は、子どもが自分でバス移動できず家族に送迎負担が生じている問題を直接示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-14",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "朝のバスが混雑してベビーカーで乗れず、次の便まで待つ、または乗車を諦める状況は、子育て世帯が自分たちでバス移動する際の障壁を直接示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "中学校のスクールバスに地域住民も乗れるようにする提案は、子どもや子育て世帯がバスを使って移動するための具体的な方法を示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの現在地や遅延・運休情報を確認できるようにする施策は、子どもや子育て世帯が送迎に頼らず自分たちでバスを使うための具体的な対応の一つです。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車との乗り継ぎ待ち時間を短くすることで、バスを利用した移動をより便利にし、子どもや子育て世帯が自分たちで移動しやすくする具体策になっています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-09",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "送迎バスを共同運行して本数を増やす提案は、バスを利用しやすくして家族の移動を支える具体策です。子どもや子育て世帯への配慮は明示されていませんが、質問への対応として関係します。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-03",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "予約手段をアプリやLINEに広げ、時間を問わず予約可能にすることは、子育て世帯がバスを利用しやすくする具体策の一つです。ただし、子どもが家族の送迎なしで移動できるようにする点を直接扱っているわけではありません。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-13",
+            "linkType": "answers_question",
+            "relevanceScore": 0.95,
+            "rationale": "部活動後の便を設けることで、高校生が保護者の送迎なしに自分でバスで帰れるようにする提案であり、質問に直接答えている。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足と、それを理由とした減便は、地域の移動を支える担い手を確保するという問いが扱う問題を直接示しています。資金面には触れていませんが、問いの重要な一側面に関係しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-11",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "利用者減少に伴って路線バスへの補助金が増え、税金で支え続けられるか懸念されている点は、地域の移動を支える資金を今後も確保するという問いの問題を直接示しています。担い手不足には触れていませんが、資金面で明確に関連しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "住民ドライバーの高齢化や保険への不安で活動継続が難しくなっていることは、地域の移動を支える担い手を確保し続けるという問いの問題を直接示している。補助金の増加には触れていないが、問いの担い手に関する側面とは明確に関係する。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-15",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足によってタクシーの台数が減り、住民の移動手段が失われていると述べており、地域の移動を支える担い手を確保する課題の具体的な現れです。資金面には触れていませんが、質問の一部に直接関係します。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "スクールバスに地域住民も乗せて同じ経路の車両を有効活用する方法は、運行の効率化を通じて担い手や費用を確保する問いに直接応える提案です。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-05",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "免許取得費用の負担と賃金引き上げにより、若い人が運転手になりやすくする提案であり、地域の移動を支える担い手の確保に直接答えている。一方、財源を今後も確保する方法には触れていない。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "市が保険料を負担して車両を貸し出すことで、住民送迎の担い手を集めやすくする方法を示しており、担い手の確保に答えています。一方、財源を継続的に確保する方法までは示していません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.85,
+            "rationale": "ネット上の時刻表が更新されず、利用者が運行していない便を待ってしまうという問題は、運行情報が分かりにくく、迷わず使えない状況を直接示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-10",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "車いす利用者が乗車できる便を事前に把握できず、車両によって利用できないという問題は、誰もが迷わず使えるバスにするための課題を直接示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-13",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運休情報が届かず、利用者がバスを待ち続ける問題は、運行情報が分かりにくく迷わず使えないという問いの課題を具体的に示している。ただし、雪の日の運休情報という一側面に限られる。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-16",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "外国人住民が日本語だけの案内では乗るバスを判断できないという問題は、運行情報の分かりにくさと、誰もが迷わず使えるバスにするという問いに直接関係しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの現在地や遅れ・運休を確認できるようにすることで、運行情報が分かりにくく迷いやすいという問題への具体的な対応を示しています。ただし、スマホを使わない人や多言語対応、車いす利用者の課題には触れていません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-10",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "英語とやさしい日本語の案内を加える提案は、外国人住民がバスを判断しやすくする方法として質問に直接答えています。ただし、車いすの人への対応など、質問の全側面は扱っていません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-11",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "ノンステップバスの便を時刻表に明示することで、車いす利用者が乗車可能な便を事前に把握できるようにする提案であり、誰もが迷わず使えるバスにする方法の一側面に直接答えています。外国人住民などへの対応までは扱っていません。"
+          }
+        ],
+        "metrics": {
+          "saved": {
+            "truePositives": 27,
+            "falsePositives": 12,
+            "falseNegatives": 5,
+            "precision": 0.6923076923076923,
+            "recall": 0.84375,
+            "f1": 0.7605633802816902,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × s-02",
+              "q-01 × p-06",
+              "q-01 × p-10",
+              "q-01 × s-03",
+              "q-01 × s-07",
+              "q-02 × p-02",
+              "q-02 × p-06",
+              "q-02 × s-06",
+              "q-02 × s-07",
+              "q-02 × s-09",
+              "q-02 × s-03"
+            ],
+            "falseNegativePairs": [
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          },
+          "used": {
+            "truePositives": 27,
+            "falsePositives": 12,
+            "falseNegatives": 5,
+            "precision": 0.6923076923076923,
+            "recall": 0.84375,
+            "f1": 0.7605633802816902,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × s-02",
+              "q-01 × p-06",
+              "q-01 × p-10",
+              "q-01 × s-03",
+              "q-01 × s-07",
+              "q-02 × p-02",
+              "q-02 × p-06",
+              "q-02 × s-06",
+              "q-02 × s-07",
+              "q-02 × s-09",
+              "q-02 × s-03"
+            ],
+            "falseNegativePairs": [
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          }
+        }
+      }
+    ],
+    "after": [
+      {
+        "outputs": [
+          {
+            "questionId": "q-01",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足による減便は、バスだけでは通院や買い物に行きにくくなる状況の直接的な原因になり得ます。高齢者への影響は明記されていませんが、質問が扱う移動手段の不足に直結しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-04",
+            "linkType": "prompts_question",
+            "relevanceScore": 1,
+            "rationale": "免許返納後に買い物や通院へ行く手段がなくなること、バスの本数が少ないことを述べており、質問が扱う移動の問題を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "住民による送迎活動が担い手の高齢化や保険への不安で続けられなくなることは、免許のない高齢者が通院や買い物に出かける手段が不足する問題に直接つながっています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-05",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "坂道を15分歩いてバス停へ行くのが難しいことは、高齢者がバスを利用して通院や買い物に出かけられない問題の具体的な現れです。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-01",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "通院に使う路線の廃止で高齢者が一人で病院へ行けなくなった状況は、免許がなくても日々の用事に出かけられるようにするという質問が扱う問題の一部を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "古い時刻表によって利用者がバスに乗れず、バスだけでは移動しにくくなる問題を直接示しています。高齢者や通院・買い物に限定した記述ではありませんが、免許がなくても用事に出かけられるようにするという問いに関わる障害です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "中学校のスクールバスに地域住民も乗れるようにする提案は、免許のない高齢者が移動するための交通手段を増やす方法として、質問に直接答えています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "住民どうしの送迎活動を市が保険や車両の提供で支援する方法は、免許がない高齢者が通院や買い物に出かけるための移動手段を確保する具体策です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-03",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "オンデマンドバスを予約しやすくする提案で、免許がなくても移動できる手段を利用しやすくするため、日々の用事に出かける方法への答えになっています。予約方法の改善が中心で、運行範囲や時間には触れていないため、問いの一部を扱う提案です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-09",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "病院と商業施設への送迎バスを共同運行して本数を増やす提案は、免許がなくても通院や買い物に出かけられるようにする具体的な方法を示している。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-01",
+            "linkType": "answers_question",
+            "relevanceScore": 0.95,
+            "rationale": "自宅前まで迎えに来る乗り合いタクシーは、免許がなくバス停まで歩けない人が通院や買い物に出かけるための具体的な移動手段を示している。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車との接続を改善して乗り継ぎの待ち時間を短くすることは、車を運転できない人が公共交通で日々の用事に出かけやすくする方法の一つです。質問全体を解決するものではありませんが、移動手段の利便性に直接答えています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足による減便は、子どもや子育て世帯がバスを利用して移動する際の便数・利用機会を減らす問題を示しており、質問が扱う課題に関係します。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-03",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "部活動の終了前に最終バスが出てしまい、保護者が毎日迎えに行く状況は、子どもが自分でバスを使って移動できず家族が送迎負担を抱える問題を直接示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-07",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "子ども連れの家族が運賃の高さを理由にバスを使わなくなっているという課題は、子育て世帯が自分たちでバス移動できない要因を直接示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-14",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "混雑したバスにベビーカーで乗れず、次の便まで待つ、または乗車を諦める状況は、子育て世帯が自分たちでバス移動する際の具体的な障壁を示している。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "中学校のスクールバスに地域住民も乗れるようにする提案は、子どもや子育て世帯がバスで移動できるようにする具体的な方法を示しています。対象や運行時間などの詳細は限定されていますが、質問への直接的な対応です。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車との乗り継ぎ待ち時間を短くすることは、バス移動の不便を減らし、子どもや子育て世帯が自分たちでバスを使いやすくする具体策の一つです。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの現在地や遅延・運休情報を確認できるようにすることで、子どもや子育て世帯がバスを使って移動しやすくする具体策を示しています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-13",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "部活動後の19時台の便を設けることで、高校生が自分でバスで帰れるようにする具体策を示しており、保護者の送迎負担を減らすという問いに直接答えています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-09",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "送迎バスを共同運行して本数を増やすことは、バスで移動しやすくする具体的な方法として質問に答えています。ただし、子どもや子育て世帯が実際に利用できるかは明示されておらず、行き先も限定されています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足に加え、休日出勤の常態化や減便という影響を直接述べており、地域の移動を支える担い手の確保という問いを促しています。資金面には触れていませんが、問いの重要な一側面に直接関係しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-01",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "路線の廃止によって高齢者が通院できず、家族が送迎を担っている状況は、地域の移動を支える仕組みを維持する必要性を示す影響です。運転手不足や補助金の増加自体は述べていませんが、質問が扱う地域交通の継続という問題を直接促しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-11",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "路線バスへの補助金が増え、税金で支え続けられるか懸念されている点は、地域の移動を支える資金を確保し続けるという質問の問題を直接示しています。担い手不足には触れていませんが、資金面で質問に関係しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "担い手の高齢化や事故時の保険への不安により送迎活動の継続が難しくなっていることは、地域の移動を支える担い手を確保し続けるという問いの問題を直接示しています。資金面には触れていませんが、問いの担い手に関する側面に関係します。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-15",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足によってタクシーが減り、地域の移動手段が失われていることを示しており、担い手の確保という問いの一面を直接促している。ただし、資金の確保については述べていない。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-05",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "免許取得費用の負担や賃上げによって運転手を確保しやすくする提案であり、質問の「担い手を確保する方法」に直接答えています。一方、財源を継続的に確保する方法には触れていません。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "スクールバスを地域住民も利用できるようにする提案は、車両や運行を共同化して資源を有効活用する方法であり、移動を支える費用や担い手を確保する問いに一部答えています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "市が保険料を負担し車両を貸し出すことで、住民送迎の担い手を集めやすくする具体策を示しており、地域の移動を支える人材や資源の確保に答えています。ただし、将来にわたる資金確保の仕組みまでは示していません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-10",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "車いす利用者が乗車できる便を事前に把握できず、車両によって利用可否が変わることは、バスを迷わず使いにくくしている具体的な問題として質問に直接関係しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "ネット上の時刻表が更新されず、運行していない便を待ってしまう問題は、時刻表や運行情報が使いにくいという質問の課題を具体的に示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-13",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "雪の日の運休情報が利用者に届かず、来ないバスを待ち続けるという問題は、運行情報が分かりにくくバスを使いにくい状況を直接示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-16",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "バス停の案内が日本語だけで、外国人住民が乗るバスを判断できないという問題は、誰もが迷わず使えるバスをどう実現するかという問いが扱う課題を直接示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-10",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バス停や時刻表に英語とやさしい日本語を加えることで、外国人住民が利用するバスを判断しやすくする具体策を示しており、質問に直接答えています。ただし、車いす利用者への対応などは扱っていません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの現在地や遅れ・運休を確認できるようにする提案は、運行情報が分かりにくいという課題に直接対応し、迷わず利用するための一つの方法を示しています。ただし、車いすの人や外国人住民への使いやすさ全体を解決するものではありません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-11",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "ノンステップ便を時刻表に明示することで、車いす利用者が乗車可能な便を事前に把握しやすくする提案であり、誰もが迷わず使えるバスにする方法の一部に直接答えています。外国人住民などへの対応は含みませんが、質問の一側面を扱っています。"
+          }
+        ],
+        "metrics": {
+          "saved": {
+            "truePositives": 26,
+            "falsePositives": 10,
+            "falseNegatives": 6,
+            "precision": 0.7222222222222222,
+            "recall": 0.8125,
+            "f1": 0.7647058823529411,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × p-06",
+              "q-01 × s-02",
+              "q-01 × s-03",
+              "q-01 × s-07",
+              "q-02 × p-02",
+              "q-02 × s-07",
+              "q-02 × s-06",
+              "q-02 × s-09",
+              "q-03 × p-01"
+            ],
+            "falseNegativePairs": [
+              "q-01 × s-04",
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          },
+          "used": {
+            "truePositives": 26,
+            "falsePositives": 10,
+            "falseNegatives": 6,
+            "precision": 0.7222222222222222,
+            "recall": 0.8125,
+            "f1": 0.7647058823529411,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × p-06",
+              "q-01 × s-02",
+              "q-01 × s-03",
+              "q-01 × s-07",
+              "q-02 × p-02",
+              "q-02 × s-07",
+              "q-02 × s-06",
+              "q-02 × s-09",
+              "q-03 × p-01"
+            ],
+            "falseNegativePairs": [
+              "q-01 × s-04",
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          }
+        }
+      },
+      {
+        "outputs": [
+          {
+            "questionId": "q-01",
+            "statementId": "p-01",
+            "linkType": "prompts_question",
+            "relevanceScore": 1,
+            "rationale": "通院に使う路線の廃止によって、高齢者が一人で病院へ行けず、家族の送迎に頼っている状況は、免許がなくても日々の用事に出かける手段が必要という質問の問題を直接示している。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-04",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.95,
+            "rationale": "免許を返納すると買い物や通院の移動手段がなくなること、バスの本数が少ないことを述べており、質問が扱う問題を直接示している。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-05",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "坂道を15分歩いてバス停まで行くのが難しいという状況は、高齢者がバスだけでは通院や買い物に出かけにくい問題の具体的な現れです。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "運転手不足による減便は、バスだけでは通院や買い物に行けなくなる問題の原因を直接示しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "古い時刻表のためバスに乗れず、通院や買い物などの日々の用事に出かけにくくなる問題を示しており、質問が扱う移動の困難の一因に直接関係しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-01",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "自宅前まで迎えに来る乗り合いタクシーは、免許がなくても通院や買い物などの日々の用事に出かけるための具体的な移動手段を示している。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "スクールバスに地域住民も乗れるようにする提案は、免許のない高齢者が日々の用事に出かけるための移動手段を提供する方法に当たる。ただし、通院や買い物に必要な運行時間・経路を満たすかは示されていない。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-03",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "オンデマンドバスを予約しやすくする提案は、免許がなくても日々の用事に出かけるための移動手段を提供する方法に直接関係しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.85,
+            "rationale": "住民による送迎活動が担い手の高齢化や保険への不安で続けられなくなることは、免許のない高齢者が通院や買い物に出かけるための移動手段を失う問題に直接関係しています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車とバスの接続を改善して乗り継ぎの待ち時間を短くすることは、免許がない人が公共交通で外出しやすくする方法の一つです。通院や買い物への移動全般を解決する提案ではありませんが、質問に直接関係する対応です。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "住民どうしの送迎を保険料負担や車両貸与で支援する方法は、免許がない高齢者が通院や買い物に出かける手段を確保する問いに直接答えています。"
+          },
+          {
+            "questionId": "q-01",
+            "statementId": "s-09",
+            "linkType": "answers_question",
+            "relevanceScore": 0.9,
+            "rationale": "病院と商業施設の送迎バスを共同運行して本数を増やす提案は、免許のない高齢者が通院や買い物に出かけるための移動手段を増やす対応になっている。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足による減便は、子どもや子育て世帯がバスで移動しにくくなる要因を示しており、質問が扱う送迎負担に直接関係します。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-03",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "部活動後に最終バスへ乗れず、保護者が迎えに行っている状況は、子どもの移動と家族の送迎負担という質問の問題を直接示している。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-07",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "子ども連れの家族が運賃の高さを理由にバスを使わなくなっているという課題は、子どもや子育て世帯がバスで移動できるようにするうえでの直接的な障壁を示している。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "p-14",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "朝の混雑でベビーカーを使う親がバスに乗れず、次の便まで待つ状況は、子育て世帯が自分たちでバス移動する際の具体的な障壁を示している。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-03",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "アプリやLINEでいつでも予約できる仕組みは、バスを利用しやすくする具体策であり、子育て世帯が移動にバスを使えるようにする問いへの対応にあたります。ただし、子どもや家族の送迎負担を直接どう減らすかまでは述べていません。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの現在地や遅れ・運休を確認できるようにする提案は、子どもや子育て世帯が安心して自分たちでバス移動するための具体的な方法です。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-07",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "電車との乗り継ぎ待ち時間を短くすることで、バスを利用する際の不便を減らし、子どもや子育て世帯が自分たちで移動しやすくする具体策になっています。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "スクールバスに地域住民も乗れるようにするという具体策で、子どもや子育て世帯がバスを利用できる機会を広げる方向で質問に答えています。送迎負担の軽減や運行条件までは述べていませんが、問いへの直接的な対応です。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-13",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "部活動後の19時台の便を設けることで、高校生が保護者の送迎なしにバスで帰れるようにする提案であり、質問の送迎負担を減らして子どもが自分で移動できるようにする問いに直接答えています。主に高校生の帰宅に対象を絞った提案です。"
+          },
+          {
+            "questionId": "q-02",
+            "statementId": "s-09",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "送迎バスを共同運行して本数を増やす提案は、バスを利用しやすくして家族の移動負担を軽減する方法になり得ます。ただし、子どもや子育て世帯が実際に利用できるかは明示されていないため、質問への答えとしては一部の側面に限られます。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-02",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足と減便という現状を直接述べており、質問が扱う地域交通の担い手確保の問題を示しています。資金面には触れていませんが、質問の一側面に明確に関係しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-01",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "路線廃止によって高齢者が通院できず、家族が送迎を担っている状況は、地域の移動を支える仕組みが不足した場合の影響を示しており、質問が扱う課題を具体化しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-12",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "住民ドライバーの高齢化や保険への不安で送迎の担い手が活動を続けられなくなるという問題は、地域の移動を支える担い手を確保し続ける課題を直接示している。資金面には触れていないが、質問の一側面に明確に関係する。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-11",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "補助金の増加による財政負担と、税金で支え続けられるかという懸念は、地域の移動を支える資金を今後も確保するという問いの問題を直接示しています。運転手不足には触れていませんが、資金面で関連しています。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "p-15",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "運転手不足によってタクシーの台数が減り、夜間の移動手段が失われていることを述べており、地域の移動を支える担い手の確保という問いの一側面に直接関係しています。補助金など資金面には触れていません。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-02",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "スクールバスを地域住民と共用することで、別々の運行を減らし、限られた車両や運行資金を有効活用する方法を示している。担い手不足への対応は直接示していないものの、質問の一部に答えている。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-05",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "免許取得費用の負担と賃金引き上げにより、運転手を確保する方法を直接示している。ただし、地域交通を支える資金の継続的な確保には触れていない。"
+          },
+          {
+            "questionId": "q-03",
+            "statementId": "s-08",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "住民どうしの送迎活動を市が保険料や車両の面で支援し、担い手を集めやすくする方法を示しており、地域の移動を支える担い手の確保に直接答えています。資金面の継続性全体までは扱っていませんが、問いの一部に明確に対応しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-06",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "ネット上の時刻表が更新されず、利用者が運行していない便を待ってしまう問題は、バスの運行情報が分かりにくく迷わず使えない状況を直接示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-10",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.8,
+            "rationale": "車いす利用者が乗車できる便を事前に把握できず、車両によって利用可否が変わるという問題は、誰もが迷わず使えるバスにするための課題を直接示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-16",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "外国人住民が日本語だけのバス停案内では乗るバスを判断できないという問題は、バスの案内が分かりにくく使いにくいという質問の課題を直接示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "p-13",
+            "linkType": "prompts_question",
+            "relevanceScore": 0.9,
+            "rationale": "運休情報が届かず、利用者が来ないバスを待ち続けるという問題は、運行情報が分かりにくく迷わず使えないという質問の課題を具体的に示しています。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-06",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "バスの現在地や遅れ・運休を確認できるようにする提案は、分かりにくい運行情報を改善し、迷わず利用できるようにする問いへの直接的な対応です。ただし、車いすの人や外国人住民への使いやすさ全体を扱っているわけではありません。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-10",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "英語とやさしい日本語の案内を加える方法は、外国人住民がバスを迷わず使えるようにするという問いの一部に直接答えています。車いす利用者への対応は扱っていませんが、質問の一側面への具体的な解決策です。"
+          },
+          {
+            "questionId": "q-04",
+            "statementId": "s-11",
+            "linkType": "answers_question",
+            "relevanceScore": 0.8,
+            "rationale": "ノンステップ便を時刻表に明示することで、車いす利用者が乗車可能な便を事前に把握でき、迷わずバスを使えるようにする提案です。質問のうち、車いす利用者への情報提供という側面に直接答えています。"
+          }
+        ],
+        "metrics": {
+          "saved": {
+            "truePositives": 26,
+            "falsePositives": 11,
+            "falseNegatives": 6,
+            "precision": 0.7027027027027027,
+            "recall": 0.8125,
+            "f1": 0.7536231884057971,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × p-06",
+              "q-01 × s-02",
+              "q-01 × s-03",
+              "q-01 × s-07",
+              "q-02 × p-02",
+              "q-02 × s-03",
+              "q-02 × s-06",
+              "q-02 × s-07",
+              "q-02 × s-09",
+              "q-03 × p-01"
+            ],
+            "falseNegativePairs": [
+              "q-01 × s-04",
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          },
+          "used": {
+            "truePositives": 26,
+            "falsePositives": 11,
+            "falseNegatives": 6,
+            "precision": 0.7027027027027027,
+            "recall": 0.8125,
+            "f1": 0.7536231884057971,
+            "linkTypeMismatches": 0,
+            "falsePositivePairs": [
+              "q-01 × p-02",
+              "q-01 × p-06",
+              "q-01 × s-02",
+              "q-01 × s-03",
+              "q-01 × s-07",
+              "q-02 × p-02",
+              "q-02 × s-03",
+              "q-02 × s-06",
+              "q-02 × s-07",
+              "q-02 × s-09",
+              "q-03 × p-01"
+            ],
+            "falseNegativePairs": [
+              "q-01 × s-04",
+              "q-03 × s-09",
+              "q-04 × p-08",
+              "q-04 × p-09",
+              "q-04 × s-03",
+              "q-04 × s-07"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "calls": {
+    "ok": 480,
+    "failed": 0,
+    "blocked": 0,
+    "costUsd": 0.08591490000000003
+  },
+  "errors": []
+}

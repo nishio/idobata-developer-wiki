@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 17:12] update | dd2030.org のいどばたの活用事例ページを直した
+
+- リンク切れと古くなった記述を直し、運用が中止になった立憲民主党の項目を外した（[website PR #238](https://github.com/digitaldemocracy2030/website/pull/238)、merge 済み）。中止の記録は [[slack-idobata-2025-03-to-2026-10]]。更新: [[team-mirai]]
+- 残り: Slack の利用事例の一覧にあるほかの事例を載せる（[website 207](https://github.com/digitaldemocracy2030/website/issues/207)）。公開資料で確かめてから足す
+
 ## [2026-12-25 16:38] update | PR 612 の merge と、Issue 221・262 の close
 
 - 1Password の手順書の [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) が `main` に入った

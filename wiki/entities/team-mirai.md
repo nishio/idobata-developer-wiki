@@ -51,14 +51,15 @@ sources:
 - 2026-10-28 のいどばた戦略会議では、大木が「チームみらいのコードベースを fork した方が早いのでは」と尋ね、kuboon は今の規模なら自分で作れると答えた（[[idobata-strategy-meeting-2026-10-28]]）
 - 2026-11 には、チームみらいの note（対立から始めて意見を集める試み）をめぐる議論が dd2030 の Slack であった（[[slack-idobata-2026-10-to-12]]）
 - team-mirai には広聴AIの fork（[team-mirai/kouchou-ai](https://github.com/team-mirai/kouchou-ai)、2025-05-27 作成）もある（[[kouchou-ai]]）
+- 2026-12-25 に確かめると、「みらいいどばた会議」のサイトと、いどばた政策の閲覧ページは 404 だった。政策集のサイトは 2026 年版に変わっている。dd2030.org の[いどばたの活用事例](https://dd2030.org/idobata/case)は、チームみらいの事例を過去形に直し、リンク先を当時のマニフェストの repo（[team-mirai/policy](https://github.com/team-mirai/policy)）にした（[website PR #238](https://github.com/digitaldemocracy2030/website/pull/238)）
 
 ## Open Questions
 
 - 「254 件が政策に取り込まれた」と、GitHub の上で merge された 194 件の関係（merge 以外の取り込み方があったか）
 - 大木が戦略会議で言った「チームみらいのコードベース」がどの repo を指すか
-- チームみらいのサブドメインのいどばたが、今も動いているか、どの commit か
 
 ## Updates
 
+- 2026-12-25: サイトの今の状態を「その後」に書き、Open Questions の「今も動いているか」を外した
 - 2026-12-21: 初回作成。Slack・議事録・policy-editor の Issue のページの記述を集め、チームみらいの公式サイト（党首、参院選で生まれたこと）、team-mirai/policy の README と PR の数（gh）、PR 430 の中身で確かめた
 - 2026-12-21: Issue 341〜353 は jujunjun110 の依頼で Devin が起票したものなので、書き方を直した（検証）

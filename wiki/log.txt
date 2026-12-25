@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 17:42	ingest	いどばたの公開の利用例を確かめ直し、dd2030.org に載せる PR を出した
 2026-12-25 17:12	update	dd2030.org のいどばたの活用事例ページを直した
 2026-12-25 16:38	update	PR 612 の merge と、Issue 221・262 の close
 2026-12-25 16:37	analysis	本物の LLM で、論点まとめの重複などを確かめた

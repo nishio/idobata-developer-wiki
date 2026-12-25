@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-25 19:45	update	mongoose の非推奨の書き方を直す PR 618 を merge した
 2026-12-25 17:50	update	OGP と、取り下げた論点の文を伏せる PR を出した
 2026-12-25 17:42	ingest	いどばたの公開の利用例を確かめ直し、dd2030.org に載せる PR を出した
 2026-12-25 17:12	update	dd2030.org のいどばたの活用事例ページを直した

@@ -93,3 +93,4 @@ lockfile の検査だけでは、この配置は分からない。Dockerfile が
 - 2026-12-20: 初回作成
 - 2026-12-21: 広聴AI 開発者Wiki から idobata-developer-wiki に移した
 - 2026-12-23: security updates の問いを閉じた
+- 2026-12-25: `returnDocument` への置き換えは [PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで元に戻っていたので、[PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618) で入れ直した（[[gotchas]]）

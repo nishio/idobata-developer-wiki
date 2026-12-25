@@ -3,6 +3,10 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 19:45] update | mongoose の非推奨の書き方を直す PR 618 を merge した
+
+- [PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618)。PR 513 で直したものが、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで戻っていた。更新: [[gotchas]]、[[idobata-dependabot-fix-2026-12-20]]
+
 ## [2026-12-25 17:50] update | OGP と、取り下げた論点の文を伏せる PR を出した
 
 - [PR 614](https://github.com/digitaldemocracy2030/idobata/pull/614) と [PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)（レビュー待ち）。Issue 41・276 は閉じた。更新: [[kasseika-merge-followup-2026-12-25]]

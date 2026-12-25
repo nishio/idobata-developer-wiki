@@ -23,6 +23,10 @@ sources:
 
 `findByIdAndUpdate(id, [{ $set: ... }])` のように配列を渡すと、`Cannot pass an array to query updates` で落ちる。options に `{ updatePipeline: true }` を渡す。model を mock にした単体テストでは捕まらないので、本物の MongoDB を通す結合テストで確かめる（[Issue 556](https://github.com/digitaldemocracy2030/idobata/issues/556)、[PR 561](https://github.com/digitaldemocracy2030/idobata/pull/561)）。
 
+## mongoose 9 では、`findOneAndUpdate` に `new: true` ではなく `returnDocument: "after"` を渡す
+
+`new: true` でも動作は同じだが、実行時に「the `new` option ... is deprecated」という警告が出る。`findByIdAndUpdate` も同じ。lint・型検査・テストは落ちないので、`new: true` が新しく書かれても CI では気づかない。`main` に残っていた 9 か所は [PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618) で置き換えた。
+
 ## 画面が 200 を返しても、表示されているとは限らない
 
 `deploy/vision` の nginx は、無いパスにも `index.html` を 200 で返す。vite の `base` と配信するパスが食い違うと、JavaScript の代わりに `index.html` が返り、画面は真っ白なのに、どのリクエストも 200 になる。ビルドや配信の設定を変えたら、ブラウザで開いて確かめる（[Issue 557](https://github.com/digitaldemocracy2030/idobata/issues/557)、[PR 562](https://github.com/digitaldemocracy2030/idobata/pull/562)）。
@@ -34,6 +38,8 @@ sources:
 ## fork を取り込むと、直した依存の版と `overrides` が戻ることがある
 
 fork が古い lockfile を持っていると、取り込みで lockfile が前の版に戻る。[PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) で上げた推移依存の一部と `vision/frontend/package.json` の `overrides` が、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで戻った。テストは通るので気づきにくい。取り込みの PR では、`package.json` の `overrides` が残っているかと、`npm audit` が root と `vision/frontend` の両方で 0 件かを見る。[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585) で入れ直した。
+
+戻るのは依存だけではない。PR 513 で直した mongoose の書き方（`new: true` の置き換え）も、同じ PR 549 で元に戻っていた。警告が出るだけで落ちなかったため、2026-12-25 に [PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618) で直すまで残っていた。取り込みの後は、本家で前に直した書き方が戻っていないかも grep で見る。
 
 ## 開発者 wiki の `work/` に clone すると、wiki の `node_modules` で依存の欠けが隠れる
 
@@ -229,3 +235,4 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - 2026-12-24: mongoose 9 の更新パイプラインと、200 でも画面が真っ白になる場合を足した。`main` が TypeScript 版になったことに合わせて 2 か所を直した（[[idobata-main-changes-2026-12-23]]）
 - 2026-12-24: v1.0 から `main` に移すとテーマが「下書き」になる場合を足した
 - 2026-12-24: テーマが「下書き」になる件を動かして再現し、表と避け方を書いた
+- 2026-12-25: mongoose 9 の `returnDocument` と、fork の取り込みで前に直した書き方も戻ることを足した（PR 618）

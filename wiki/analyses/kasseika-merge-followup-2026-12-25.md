@@ -137,3 +137,4 @@ sources:
   - 指示を入れると、参加者が話に出したほかの人（「近所の山本さん」）も名前で呼ばず「その方」と言うようになった（5 回中 5 回。外すと 5 回とも「山本さん」）
   - 会話の始め方のボタン（[PR 606](https://github.com/digitaldemocracy2030/idobata/pull/606)）: 3 つのボタンを 5 回ずつ試し、意見が誤って抽出されることは無かった
   - 変えたプロンプト（[PR 610](https://github.com/digitaldemocracy2030/idobata/pull/610)）: 論点分析・レポート・ビジュアルレポートの 3 つとも、足した指示どおりの目印が出力に入った（1 回ずつ）
+- 2026-12-25: [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) が `main` に入った。本物の LLM での結果をコメントして、[Issue 221](https://github.com/digitaldemocracy2030/idobata/issues/221) と [Issue 262](https://github.com/digitaldemocracy2030/idobata/issues/262) を閉じた

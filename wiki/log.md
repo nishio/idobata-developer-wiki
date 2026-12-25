@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 16:38] update | PR 612 の merge と、Issue 221・262 の close
+
+- 1Password の手順書の [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) が `main` に入った
+- 更新: [[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 16:37] analysis | 本物の LLM で、論点まとめの重複などを確かめた
 
 - 論点まとめの重複は減った。名前の呼びかけは、直す前でも再現しなかった。ボタンからの誤抽出は無く、変えたプロンプトは 3 つの処理で効いた

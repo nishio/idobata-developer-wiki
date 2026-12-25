@@ -6,6 +6,7 @@ wiki や PR に書いた結果の裏付け。1 件 1 フォルダ。
 |---|---|---|
 | [pr-612-1password](pr-612-1password/) | 1Password から渡した秘密の値で起動できるか | 動く（1Password が要る） |
 | [issues-204-221-275](issues-204-221-275/) | 会話の始め方の案内、論点まとめの節の順番、意見への反応の件数 | 動く（`run.sh`） |
+| [report-markdown](report-markdown/) | 論点まとめ・意見まとめの Markdown のコピーと保存（PR 613） | 動く（`run.sh`） |
 | [transparency-toggle](transparency-toggle/) | プロンプトとモデルを参加者に見せるかの切り替え（PR 611） | 動く（`up.sh` と `check.js`） |
 | [issue-203-339](issue-203-339/) | チャットの Markdown の表示と、利用者画面のアクセシビリティ。Issue 336・477・217 が main で直っていること | 動く（`run.sh`） |
 | [issue-511-275](issue-511-275/) | Issue 511・275 の画面の動き | 動く（`run.sh`） |

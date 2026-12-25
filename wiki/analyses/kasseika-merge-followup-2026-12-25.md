@@ -83,7 +83,8 @@ sources:
 1. 本物の LLM での通しの確認。手順と費用の見積もり（1 回 約 1.5 ドル、仮の値）は [[idobata-review-candidates-2026-12-24]] にある。関連度の採点と、重要論点の「6 個」のプロンプトも、このときに見られる
 2. リリースノート。下書きはできた。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
 3. プロンプトとモデルを参加者に見せるかの切り替え（[PR 611](https://github.com/digitaldemocracy2030/idobata/pull/611)）
-4. 文書を v2.0 に合わせる。本番の手順、会を開く人向けの手引き、`SECURITY.md` は、まだ v1.0 を安定版として案内している
+4. 論点まとめと意見まとめの Markdown での書き出し（[PR 613](https://github.com/digitaldemocracy2030/idobata/pull/613)）
+5. 文書を v2.0 に合わせる。本番の手順、会を開く人向けの手引き、`SECURITY.md` は、まだ v1.0 を安定版として案内している
 
 **急がないもの**
 
@@ -123,3 +124,10 @@ sources:
   - `.env` に `JWT_SECRET=${JWT_SECRET}` と書けば、docker compose が起動時の環境変数の値を入れるので、compose の変更は要らない
   - 本番用の compose の `environment` に、値なしで `JWT_SECRET:` と足す案は採らなかった。環境変数が無いとき、`env_file` で読んだ値まで消えることを `docker compose config` で確かめたため（Docker Compose 2.40.3）
 - 2026-12-25: [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) の手順を、本物の 1Password で確かめた。Linux のサーバーで、読み取りだけのサービスアカウントを使い、本番用の compose を起動できた（`scripts/verify/pr-612-1password/`）。初めて使う人がつまずいたのは、サービスアカウントの作り方と、`op://保管庫/項目/欄の名前` の欄の名前だったので、手順書に足した
+- 2026-12-25: 論点まとめと意見まとめを Markdown でコピー・保存できるようにする [PR 613](https://github.com/digitaldemocracy2030/idobata/pull/613) を出した（レビュー待ち、[Issue 217](https://github.com/digitaldemocracy2030/idobata/issues/217)）
+  - それまで無かった理由を Issue と PR で探したが、付けないと決めた記録は見つからなかった
+  - 冒頭に設問・テーマ名・元のページの URL を入れる。取り下げた論点は、取り下げの日付と理由も必ず入れる。画面と同じく、取り下げが見えるようにするため
+  - AI の文に含まれる Markdown の記号はエスケープする。貼り付けた先で、文中の画像やリンクが有効にならないようにするため
+  - HTTPS でないページでは `navigator.clipboard` が使えないので、別の方法でコピーする
+  - イラスト要約は PDF のまま。Issue 217 の要望のうち、意見一覧の書き出しは入っていない
+  - Chromium で、貼り付けた中身・保存したファイル・印刷を確かめた。Safari・Firefox・スマホの実機では確かめていない。スクリプトは [scripts/verify/report-markdown](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/report-markdown)

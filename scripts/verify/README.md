@@ -5,6 +5,8 @@ wiki や PR に書いた結果の裏付け。1 件 1 フォルダ。
 | フォルダ | 何を確かめたか | そのまま動くか |
 |---|---|---|
 | [llm-check-2026-12-25](llm-check-2026-12-25/) | 本物の LLM で、論点まとめの重複・名前の呼びかけ・ボタンからの誤抽出・変えたプロンプト | 動く（OpenRouter のキーと 1Password が要る） |
+| [v2-llm-walkthrough](v2-llm-walkthrough/) | v2.0 の前に、会話からレポートまでを本物の LLM で通す | 動く（1Password が要る。`FAKE=1` なら要らない） |
+| [v2-combined-prs](v2-combined-prs/) | PR 611・613〜616 を合わせた状態で、本番用の構成が動くか | 動く（`check.cjs`） |
 | [pr-612-1password](pr-612-1password/) | 1Password から渡した秘密の値で起動できるか | 動く（1Password が要る） |
 | [issues-204-221-275](issues-204-221-275/) | 会話の始め方の案内、論点まとめの節の順番、意見への反応の件数 | 動く（`run.sh`） |
 | [report-markdown](report-markdown/) | 論点まとめ・意見まとめの Markdown のコピーと保存（PR 613） | 動く（`run.sh`） |
@@ -14,6 +16,7 @@ wiki や PR に書いた結果の裏付け。1 件 1 フォルダ。
 | [theme-status-migration](theme-status-migration/) | v1.0 から `main` に移すと、古いテーマが下書きになること | 動く（`run.sh`） |
 | [local-trial-2026-12-21](local-trial-2026-12-21/) | いどばたビジョンと idobata-bot の手元での試用 | 当時の記録。環境と ID を合わせる必要がある |
 | [llm-question-count](llm-question-count/) | 本物の LLM で、重要論点の個数と形、意見との結び付けを、変更の前後で比べる（PR 617） | LLM のキーが要る。費用は 1 回 $0.3 ほど |
+| [withdrawn-comments-reactions](withdrawn-comments-reactions/) | 取り下げた論点のコメント一覧で、反応のボタンが出ないこと | README のとおり動く |
 | [issue-596-redact](issue-596-redact/) | 取り下げた論点の文を伏せたときの、参加者の画面と管理画面 | README のとおり動く |
 | [issue-19-ogp](issue-19-ogp/) | SNS で共有したときの画像の作り方と、nginx の設定の確認 | 同上 |
 | [pr-525-node24](pr-525-node24/) | node 24 で参加者 3 人の流れが通ること | 当時の記録。同上 |

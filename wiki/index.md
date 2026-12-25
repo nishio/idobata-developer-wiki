@@ -14,12 +14,12 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **なぜ今の形になったかを知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
 - **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（頭の「今の状態」と「v1.0 から v2.0 までの予定」）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
 - **2026-12-23 に `main` で何が変わったかを知る**　[v1.0.0 の公開と TypeScript 版への置き換え](analyses/idobata-main-changes-2026-12-23.md)（使っている人への影響と、v2.0 の前に残っていること）
-- **その後 v2.0 に向けて何が進んだかを知る**　[取り込みから 2026-12-25 までの作業のまとめ](analyses/kasseika-merge-followup-2026-12-25.md)
+- **v2.0.0 について知る**　[リリースまでに確かめたことと、AI のまとめで見つかった弱点](analyses/v2-release-2026-12-25.md)。そこまでの経緯は[取り込みから 2026-12-25 までの作業のまとめ](analyses/kasseika-merge-followup-2026-12-25.md)
 - **2027 年の進め方に意見を言う**　[いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26)（nishio の案。2026-12-31 の終わりまで反論を募集中。[要約と、付いた意見](analyses/maintenance-status-2026-12-21.md)）
 - **コードの全体像をつかむ**　[全体構成](concepts/idobata-architecture.md)（ビジョンと政策はコードもデータも共有しない 2 つのアプリ。今は別の repo）から、[ビジョンのコード](sources/idobata-vision-code-2026-12-21.md)（v1.0 まで。`main` は TypeScript 版に変わった）・[政策のコード](sources/idobata-policy-code-2026-12-21.md)へ
 - **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。その後に変わった手順も書いてある）
-- **自分の組織でホスティングする**　本家の [`docs/production-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/v1.0/docs/production-setup.md)（いどばたビジョンを docker compose と nginx で本番の形で動かす手順）。`main` は 2026-12-23 に大きく変わったので、安定した版の [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を使う。確かめた経緯は[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)
-- **すでに動かしている環境を更新する**　v1.0.0 なら [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) に上げる（[直したこと](analyses/release-check-2026-12-25.md)）。2026-12-22 にセキュリティの穴を 5 件直した（[一覧と Security Advisory](analyses/maintenance-status-2026-12-21.md)）。動かしている版ごとの更新の手順、`.env` に足す変数、被害の確かめ方は [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)
+- **自分の組織でホスティングする**　本家の [`docs/production-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/v2.0/docs/production-setup.md)（いどばたビジョンを docker compose と nginx で本番の形で動かす手順）。安定した版の [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を使う。確かめた経緯は[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)
+- **すでに動かしている環境を更新する**　v1.0 への修正は終わったので、[v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) に移る（[手順](https://github.com/digitaldemocracy2030/idobata/blob/v2.0/docs/production-setup.md#v10-から移すとき)。`git pull` だけでは移れない）。2026-12-22 にセキュリティの穴を 5 件直した（[一覧と Security Advisory](analyses/maintenance-status-2026-12-21.md)）。動かしている版ごとの更新の手順、`.env` に足す変数、被害の確かめ方は [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)
 - **開発に参加する**　[本家の文書と PR を出すまでの流れ](sources/idobata-repo-docs-2026-12-21.md)（CLA・CI）と[つまずきやすい点](analyses/gotchas.md)を読んでから（AI のエージェントで開発するなら、本家の `AGENTS.md` も）、本家の [Issue](https://github.com/digitaldemocracy2030/idobata/issues) へ。プロダクトのラベル（`vision`・`policy-editor`・`repo-wide`）と優先度のラベル（`priority: high`・`medium`・`low`）で絞れる。まずは[いどばたビジョンの優先度の高いもの](https://github.com/digitaldemocracy2030/idobata/issues?q=is%3Aopen+label%3Avision+label%3A%22priority%3A+high%22)
 - **fork や派生を知る**　[系譜の樹形図](sources/idobata-lineage-2026-12-20.md)と、[公開 fork の観測](sources/idobata-forks-observation-2026-12-20.md)
 
@@ -77,7 +77,8 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 
 - [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
 - [idobata-main-changes-2026-12-23](analyses/idobata-main-changes-2026-12-23.md) — 2026-12-23 の本家の更新のまとめ
-- [kasseika-merge-followup-2026-12-25](analyses/kasseika-merge-followup-2026-12-25.md) — kasseika 版の取り込みから 2026-12-25 までの作業のまとめ。入った PR、決めたこと、v2.0 の前に残っていること
+- [kasseika-merge-followup-2026-12-25](analyses/kasseika-merge-followup-2026-12-25.md) — kasseika 版の取り込みから 2026-12-25 までの作業のまとめ。入った PR、決めたこと
+- [v2-release-2026-12-25](analyses/v2-release-2026-12-25.md) — v2.0.0 のリリースと、本物の LLM での通しの確認。AI のまとめに、誰も言っていないことが混ざった例
 - [release-check-2026-12-25](analyses/release-check-2026-12-25.md) — v2.0 の前の mutation test と脆弱性の検査、直したこと、v1.0.1 のリリース
 - [idobata-review-candidates-2026-12-24](analyses/idobata-review-candidates-2026-12-24.md) — TypeScript 版の移行の区切りと、v2.0 までに見直す候補 5 つ
 - [v1-main-screen-parity-2026-12-24](analyses/v1-main-screen-parity-2026-12-24.md) — v1.0.0 と main の画面の機能の突き合わせ。v2.0 の前に直すもの 3 つ（修正済み）と、決めること 4 つ（うち 1 つが残る）。関連度 0.8 の基準の意味

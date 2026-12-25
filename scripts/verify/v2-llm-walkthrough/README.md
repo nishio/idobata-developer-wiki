@@ -8,8 +8,8 @@ FAKE=1 scripts/verify/v2-llm-walkthrough/run.sh     # LLM を呼ばずに、台�
 ```
 
 - 要るもの: Docker、1Password CLI（保管庫 `idobata` の `openrouter-eval` か `dev` に OpenRouter のキー）、空いているポート 18480・18481
-- 時間: 起動に 1〜2 分。その後は、偽の LLM で約 50 秒。本物ではまだ測っていない
-- 費用: 前の見積もりで約 1.5 ドル。段階の区切りごとに使った額を見て、3 ドル（`MAX_COST_USD` で変えられる）を超えていたら止める。額は OpenRouter のキー全体の利用額の差なので、同じキーをほかで使っていると混ざる
+- 時間: 起動に 1〜2 分。その後は、偽の LLM で約 50 秒。本物の LLM で約 4 分
+- 費用: 約 0.18 ドル（2026-12-25 の実測）。段階の区切りごとに使った額を見て、3 ドル（`MAX_COST_USD` で変えられる）を超えていたら止める。額は OpenRouter のキー全体の利用額の差なので、同じキーをほかで使っていると混ざる
 - 終わると（失敗しても）、コンテナとデータベースを消す。キーは結果にもログにも残さない
 - 結果: `work/verify-v2-llm/data/` の `result.md`（読む用）・`result.json`・画面の画像・`visual-*.html`・`backend.log`。もう一度走らせるときは、先に `work/verify-v2-llm` を退避するか消す
 
@@ -29,3 +29,5 @@ FAKE=1 scripts/verify/v2-llm-walkthrough/run.sh     # LLM を呼ばずに、台�
 6. イラスト要約（`visual-*.html` と `question.png`）: 崩れていないか
 
 確かめないこと: 埋め込みとクラスタリング、Azure OpenAI、Safari と Firefox。
+
+結果（2026-12-25、`bc14684`）: NG は「関係ない質問（天気）が意見にならない」の 1 件。人が読んで見つけたことは wiki の `wiki/analyses/v2-release-2026-12-25.md` に書いた。

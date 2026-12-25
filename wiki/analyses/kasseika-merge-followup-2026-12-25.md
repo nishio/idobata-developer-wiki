@@ -1,7 +1,7 @@
 ---
 title: "kasseika 版の取り込みから 2026-12-25 までの作業のまとめ"
 type: analysis
-summary: "いどばたビジョンを kasseika の TypeScript 版に置き換えた PR 549（2026-12-23）から、2026-12-25 0:51 までに main に入った 36 本の PR のまとめ。何を直し、何を決め、v2.0 の前に何が残っているか。v1.0 との差で先に直すとした 3 つは済んだ。残る大きなものは、本物の LLM での通しの確認"
+summary: "いどばたビジョンを kasseika の TypeScript 版に置き換えた PR 549（2026-12-23）から、2026-12-25 0:51 までに main に入った 36 本の PR のまとめ。何を直し、何を決めたか。v1.0 との差で先に直すとした 3 つも、本物の LLM での通しの確認も済み、2026-12-25 に v2.0.0 を出した"
 sources:
   - idobata-main-changes-2026-12-23.md
   - idobata-merge-report-2026-12-24.md
@@ -19,7 +19,7 @@ sources:
 - 本家の `main` のいどばたビジョンは、[[kasseika-idobata]] の TypeScript 版になった。取り込みは種延（mtane0412）、その後の修正は主に nishio の側で進めた
 - この間に `main` に入った PR は 36 本。取り込みとその手直しが 17 本、取り込み後の修正・改善・文書が 16 本、Dependabot の更新が 3 本
 - v1.0.0 と画面を突き合わせ、v2.0 の前に直すとした 3 つは直した
-- **v2.0 はまだ出ていない。** 残る大きなものは、本物の LLM での通しの確認
+- その後、本物の LLM で通しの確認をし、2026-12-25 に [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を出した（[[v2-release-2026-12-25]]）
 
 ## 流れ
 
@@ -74,18 +74,18 @@ sources:
 ## どう確かめたか
 
 - 突き合わせ、テーマの状態の移行、管理画面の修正、論点を 1 件ずつ選ぶ機能は、本番用の構成などで実際に起動して確かめた。スクリプトは [scripts/verify](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify) にある
-- **この間の動作の確認は、すべて偽の LLM で行った。** AI の返事や論点の質は確かめていない
+- **この間（12-25 0:51 まで）の動作の確認は、すべて偽の LLM で行った。** 本物の LLM では、その後に確かめた（[[v2-release-2026-12-25]]）
 
 置き換えで分かったこと: 本家で直したものが、fork の版に戻ると静かに消える。コードの修正（[PR 553](https://github.com/digitaldemocracy2030/idobata/pull/553) で積み直し、[PR 586](https://github.com/digitaldemocracy2030/idobata/pull/586) で漏れを補った）も、依存の版（[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585)）もそうだった。消えると落ちるテストがあれば気づける（[[gotchas]]）。
 
 ## 残っていること
 
-**v2.0 の前**（この後にかけた検査と、その修正は [[release-check-2026-12-25]]）
+**v2.0 の前** → どれも済み、または PR を出した（[[v2-release-2026-12-25]]）。この後にかけた検査と、その修正は [[release-check-2026-12-25]]
 
-1. 本物の LLM での通しの確認。会話からレポートまでを 1 回で通す台本（[scripts/verify/v2-llm-walkthrough](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v2-llm-walkthrough)）を作り、偽の LLM では最後まで通った。修正ごとの確認（下の Updates）は済んでいる
-2. 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619)。`v2.0` ブランチから clone するよう案内するので、リリースの直前に merge する
-3. `v2.0` ブランチと `v2.0.0` タグ、リリースノート（下書きはできた）。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
-4. `v1.0` ブランチの文書に、修正が終わったことと v2.0 への案内を書く
+1. 本物の LLM での通しの確認。会話からレポートまでを 1 回で通す台本（[scripts/verify/v2-llm-walkthrough](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v2-llm-walkthrough)）で確かめた → 済み
+2. 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619)。リリースの直前に merge した → 済み
+3. `v2.0` ブランチと `v2.0.0` タグ、リリースノート → 済み。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
+4. `v1.0` ブランチの文書に、修正が終わったことと v2.0 への案内を書く → [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622)（レビュー待ち）
 
 **急がないもの**
 
@@ -154,3 +154,4 @@ sources:
   - 見つけた不具合: 論点のページを開き直すと、前の会話が表示されなかった。[PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) で、サーバーが論点とテーマの一致を確かめるようになったのに、画面がテーマ ID の代わりに `any` を送っていた。[PR 616](https://github.com/digitaldemocracy2030/idobata/pull/616) で直した。会話のデータは消えておらず、v1.0.1 には影響しない（[[gotchas]]）
 - 2026-12-25: 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619) を出した（リリースの直前に merge する）。会を開く人向けの手引きは v2.0 の操作だけにし、v1.0 との違いは前の版へのリンクで残した
 - 2026-12-25: [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620) が `main` に入った
+- 2026-12-25: [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619) と [PR 621](https://github.com/digitaldemocracy2030/idobata/pull/621) が `main` に入り、[v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を出した。本物の LLM での結果と、リリースの前の確認は [[v2-release-2026-12-25]]

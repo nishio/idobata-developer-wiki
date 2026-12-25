@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 22:03] update | v2.0.0 を出した
+
+- 新規: [[v2-release-2026-12-25]]（本物の LLM での通しの結果と、リリースの前の確認）、`scripts/verify/docs-clone/`、`scripts/verify/footer-illustration/`
+- `v1.0` ブランチに案内を書く [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622) を出した（レビュー待ち）
+- 更新: [[kasseika-merge-followup-2026-12-25]]、[[idobata]]、[[maintenance-status-2026-12-21]]、[[idobata-review-candidates-2026-12-24]]、index
+
 ## [2026-12-25 20:43] update | 重要論点の数と形、文を伏せる機能の考え方と、つまずいた点を書いた
 
 - 更新: [[important-points]]（1〜6 件にした理由と比較の結果、伏せるものと伏せきれないもの）、[[gotchas]]（伏せた論点を参加者に返さない確かめ方、比べる台本で両側が動いたことの確かめ方）

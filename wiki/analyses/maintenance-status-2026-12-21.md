@@ -16,8 +16,9 @@ sources:
 下の節は、その日付の時点の記録。食い違うときはこの節を見る。
 
 - **担当**: 本家の保守は nishio と種延（mtane0412）。後継の試作 [[idobata-bot]] は [[kuboon]]
-- **順番**: v1.0 を出す（済み）→ kasseika の TypeScript 版を本家に入れる（済み）→ 本家だけの変更を積み直す（済み）→ v2.0（まだ）。取り込みの後に入ったものと、v2.0 の前に残っていることは [[kasseika-merge-followup-2026-12-25]]
-- **v1.0**: 2026-12-23 に [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を公開した。2026-12-25 に、backend を止められる不具合を直した [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を出した（[[release-check-2026-12-25]]）。修正版は `v1.0` ブランチに入れる。安定した版を使う人は `main` ではなくこちらを使う
+- **順番**: v1.0 を出す（済み）→ kasseika の TypeScript 版を本家に入れる（済み）→ 本家だけの変更を積み直す（済み）→ v2.0 を出す（済み）。取り込みの後に入ったものは [[kasseika-merge-followup-2026-12-25]]
+- **v2.0**: 2026-12-25 に [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を公開した。安定した版を使う人は `v2.0` ブランチを使う。確かめたことと残っていることは [[v2-release-2026-12-25]]
+- **v1.0**: 2026-12-23 に [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を公開した。2026-12-25 に、backend を止められる不具合を直した [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を出した（[[release-check-2026-12-25]]）。v1.0 への修正は、v2.0.0 で終わった
 - **メンテナ**: 種延（mtane0412）が `maintain` の権限で加わった（2026-12-23）。kasseika 版の取り込みは、2026-12-24 に本人が区切りを知らせた。見直す候補は [[idobata-review-candidates-2026-12-24]]。取り込みの後に残った作業は nishio の側で進める
 - **LLM の設定**: `main` では、接続先・キー・モデルを管理画面で登録する（[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）。v1.0 は `.env` のまま
 - **既定の LLM モデル（v1.0）**: [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) は close）。いどばた政策のモデルも `POLICY_LLM_MODEL` で替えられる
@@ -211,7 +212,7 @@ nishio が、2027 年の進め方についての自分の意見を [いどばた
 2. 大きく変える間、新しく使いたい人には v1.0 を案内するよう、文書を直す → 済み（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）
 3. tanenobu にメンテナの権限を付け、kasseika から本家に移してよいコードを push してもらう。このとき、本家の既存のコードは残さなくてよく、テストも通さなくてよい → 済み（2026-12-23、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)）
 4. その後でテストを通し、v1.0 にあって TypeScript 版に無い機能を移す（nishio がやってもよい） → 積み直しは済み（2026-12-23、[PR 553](https://github.com/digitaldemocracy2030/idobata/pull/553)・[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）。画面の導線の突き合わせも済み（2026-12-24、[[v1-main-screen-parity-2026-12-24]]）
-5. v1.0 の上位互換になったら v2.0 としてリリースする
+5. v1.0 の上位互換になったら v2.0 としてリリースする → 済み（2026-12-25、[v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0)）
 
 既存のコードを残さないのは、分かれた後の変更の量が kasseika の方が明らかに多く、kasseika を入れてから本家の修正を積み直す方が安いから。v1.0 に入れるのは重大な不具合と脆弱性の修正だけで、期間は次の版が出るまで（[PR 543](https://github.com/digitaldemocracy2030/idobata/pull/543)）。
 
@@ -360,3 +361,4 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
 - 2026-12-24: TypeScript 版への置き換えと積み直しが済んだことを「今の状態」と「v1.0 から v2.0 までの予定」に反映した（[[idobata-main-changes-2026-12-23]]）
 - 2026-12-24: 移行の区切りを「今の状態」に反映した（[[idobata-review-candidates-2026-12-24]]）
 - 2026-12-24: v1.0.0 の前の確認に使ったブラウザ操作のスクリプトを repo に置いた（[画面を通した確認](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v1.0-walkthrough-2026-12-22)、[PR 542](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-542-footer)、[PR 544](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-544-ime-and-buttons)）。古い画面 `/legacy` は開いた時点でエラーになり、PR 544 の `ChatInput.tsx` の修正はブラウザでは確かめられていない
+- 2026-12-25: v2.0.0 の公開と、v1.0 への修正の終了を「今の状態」に反映した（[[v2-release-2026-12-25]]）

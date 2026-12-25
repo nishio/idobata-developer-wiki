@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 15:21] update | PR 612 の手順を本物の 1Password で確かめた
+
+- [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) に、サーバーでの使い方と、欄の名前の確かめ方を足した
+- 新規: `scripts/verify/pr-612-1password/`。更新: [[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 14:25] update | 秘密の値を 1Password から渡す手順書の PR を出した
 
 - [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612)。1Password は任意のまま。本物の 1Password とはまだつないでいない

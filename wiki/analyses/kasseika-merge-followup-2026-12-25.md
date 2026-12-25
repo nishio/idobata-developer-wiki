@@ -122,3 +122,4 @@ sources:
 - 2026-12-25: 秘密の値を `.env` に書かず、1Password から渡す手順書の [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) を出した（レビュー待ち）。方針は、1Password を必須にせず、使っている人には手軽にすること
   - `.env` に `JWT_SECRET=${JWT_SECRET}` と書けば、docker compose が起動時の環境変数の値を入れるので、compose の変更は要らない
   - 本番用の compose の `environment` に、値なしで `JWT_SECRET:` と足す案は採らなかった。環境変数が無いとき、`env_file` で読んだ値まで消えることを `docker compose config` で確かめたため（Docker Compose 2.40.3）
+- 2026-12-25: [PR 612](https://github.com/digitaldemocracy2030/idobata/pull/612) の手順を、本物の 1Password で確かめた。Linux のサーバーで、読み取りだけのサービスアカウントを使い、本番用の compose を起動できた（`scripts/verify/pr-612-1password/`）。初めて使う人がつまずいたのは、サービスアカウントの作り方と、`op://保管庫/項目/欄の名前` の欄の名前だったので、手順書に足した

@@ -80,12 +80,12 @@ sources:
 
 ## 残っていること
 
-**v2.0 の前** → どれも済み、または PR を出した（[[v2-release-2026-12-25]]）。この後にかけた検査と、その修正は [[release-check-2026-12-25]]
+**v2.0 の前** → どれも済み（[[v2-release-2026-12-25]]）。この後にかけた検査と、その修正は [[release-check-2026-12-25]]
 
 1. 本物の LLM での通しの確認。会話からレポートまでを 1 回で通す台本（[scripts/verify/v2-llm-walkthrough](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v2-llm-walkthrough)）で確かめた → 済み
 2. 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619)。リリースの直前に merge した → 済み
 3. `v2.0` ブランチと `v2.0.0` タグ、リリースノート → 済み。移る人に知らせる変化は [[v1-main-screen-parity-2026-12-24]] に並べてある
-4. `v1.0` ブランチの文書に、修正が終わったことと v2.0 への案内を書く → [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622)（レビュー待ち）
+4. `v1.0` ブランチの文書に、修正が終わったことと v2.0 への案内を書く → [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622) → 済み
 
 **急がないもの**
 
@@ -155,3 +155,4 @@ sources:
 - 2026-12-25: 文書を v2.0 に合わせる [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619) を出した（リリースの直前に merge する）。会を開く人向けの手引きは v2.0 の操作だけにし、v1.0 との違いは前の版へのリンクで残した
 - 2026-12-25: [PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620) が `main` に入った
 - 2026-12-25: [PR 619](https://github.com/digitaldemocracy2030/idobata/pull/619) と [PR 621](https://github.com/digitaldemocracy2030/idobata/pull/621) が `main` に入り、[v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を出した。本物の LLM での結果と、リリースの前の確認は [[v2-release-2026-12-25]]
+- 2026-12-25: [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622) が `v1.0` ブランチに入った（`87b1563`）。v1.0 の README と本番の手順の冒頭に、修正が終わったことと v2.0 への行き先が出る

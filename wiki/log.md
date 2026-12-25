@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-25 23:54] update | v1.0 の文書に、修正の終了と v2.0 への案内が入った
+
+- [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622) が `v1.0` ブランチに入った。v2.0 のリリースの作業はこれで終わり
+- 更新: [[v2-release-2026-12-25]]、[[kasseika-merge-followup-2026-12-25]]
+
 ## [2026-12-25 23:37] analysis | 本家に残っている古いブランチ 9 本の中身を調べた
 
 - 今の `main` に取り込むものは無い。nishio と Dependabot の merge 済みのブランチ 54 本は消した

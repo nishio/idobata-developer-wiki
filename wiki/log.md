@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-26 13:54] analysis | AI のまとめに、意見に無いことを書かせないようにして、前後を比べた
+
+- [PR 623](https://github.com/digitaldemocracy2030/idobata/pull/623) が `main` に入った（v2.0.0 には入っていない）。意見に無い項目や文は大きく減り、論点まとめは空になることが増える
+- 新規: [[grounded-summaries-2026-12-26]]、`scripts/verify/grounded-summaries/`。更新: [[v2-release-2026-12-25]]、index
+
 ## [2026-12-25 23:54] update | v1.0 の文書に、修正の終了と v2.0 への案内が入った
 
 - [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622) が `v1.0` ブランチに入った。v2.0 のリリースの作業はこれで終わり

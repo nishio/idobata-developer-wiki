@@ -37,7 +37,7 @@ sources:
 
 | Issue | 決めること |
 |---|---|
-| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 意見を 1 件ずつ非公開にする機能を先に作るか。非公開の意見を、まとめや対話の AI に渡す分など、どこから外すか |
+| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | [設計案](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8127059467)の 3 つ。非公開にしたことを参加者に見せるか、作成済みのまとめをどうするか、元の文を DB に残すか |
 | [20](https://github.com/digitaldemocracy2030/idobata/issues/20)（優先度 高） | 署名付きの匿名トークンと組織の SSO のどちらから作るか（[[participant-identification]]） |
 | [516](https://github.com/digitaldemocracy2030/idobata/issues/516) | アバターを他の利用者にも見せるか。今の画面では、プロフィール画像は本人のマイページにしか出ない |
 | [263](https://github.com/digitaldemocracy2030/idobata/issues/263) | 表示名を外部の LLM に送ってよいか |
@@ -61,3 +61,4 @@ sources:
 
 - 2026-12-28: 初回作成
 - 2026-12-28: 終わりの条件が無い 7 件に、期限を決めて条件を募集した
+- 2026-12-28: 512 に、公開済みの意見を 1 件ずつ非公開にすることから始める[設計案](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8127059467)を書いた。抽出済みの一覧から非公開の意見を外すと、同じ内容がまた抜き出されて公開されうる点に注意が要る

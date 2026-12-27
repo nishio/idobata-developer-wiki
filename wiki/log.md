@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 03:10] update | 意見を公開前に確かめる Issue 512 に、3 段階の設計案を書いた
+
+- [設計案](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8127059467)。まず、公開済みの意見を 1 件ずつ非公開にする機能から作る。決めることが 3 つあり、まだ実装していない
+- 更新: [[issue-triage-2026-12-28]]
+
 ## [2026-12-28 03:09] update | 終わりの条件が無い Issue 7 件に、2027-01-31 を期限に条件を募集した
 
 - 決定: 期限までに進展が無ければ、いったん閉じる（nishio）。対象は [185](https://github.com/digitaldemocracy2030/idobata/issues/185)・[206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[208](https://github.com/digitaldemocracy2030/idobata/issues/208)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210)・[332](https://github.com/digitaldemocracy2030/idobata/issues/332)・[339](https://github.com/digitaldemocracy2030/idobata/issues/339)・[397](https://github.com/digitaldemocracy2030/idobata/issues/397)

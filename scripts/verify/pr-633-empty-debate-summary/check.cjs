@@ -1,0 +1,30 @@
+const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
+const T='650000000000000000000001', q=(n,t,x,s)=>({_id:'65000000000000000000001'+n,themeId:T,tagLine:t,questionText:x,status:s,createdAt:'2026-12-27T09:00:00.000Z',updatedAt:'2026-12-27T09:00:00.000Z'});
+const qs=[q(1,'バスの本数','どうすればバスを使いやすくできるだろうか？','published'),q(2,'運賃の負担','どうすれば運賃の負担を分かち合えるだろうか？','published'),q(3,'夜の移動','どうすれば夜も安心して移動できるだろうか？','draft')];
+let summaries={[qs[0]._id]:{isEmpty:false,opinionCount:18,createdAt:'2026-12-27T10:00:00.000Z'}};
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CH||undefined}); const p=await b.newPage({viewport:{width:1500,height:1100}});
+ p.on('pageerror',e=>console.log('PAGEERROR',e.message));
+ await p.addInitScript(()=>localStorage.setItem('auth_token','x'));
+ await p.route('**/api/**',r=>{const u=new URL(r.request().url()).pathname; if(!u.startsWith('/api/'))return r.continue();
+  const j=(b,s=200)=>r.fulfill({status:s,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:JSON.stringify(b)});
+  if(r.request().method()==='OPTIONS')return j({});
+  if(u.endsWith('/auth/me'))return j({user:{_id:'1',name:'管理者',email:'a@example.com',role:'admin'}});
+  if(u.endsWith('/setup-status'))return j({needsSetup:false,initialized:true});
+  if(u.endsWith('/debate-analysis-summaries'))return j({summaries});
+  if(u.endsWith('/like-counts'))return j({likeCounts:{}});
+  if(u.endsWith('/generate-debate-analysis')){summaries={...summaries,[qs[1]._id]:{isEmpty:true,opinionCount:3,createdAt:'2026-12-27T17:50:00.000Z'}};return j({message:'ok'},202)}
+  if(u.endsWith('/questions'))return j(qs);
+  if(u===`/api/themes/${T}`)return j({_id:T,title:'地域の交通',description:'',status:'active'});
+  return j({message:'not mocked'},404)});
+ await p.goto(`${process.env.BASE}/themes/${T}?tab=questions`); 
+ await p.getByText('作成済み').waitFor({timeout:8000}).catch(async e=>{console.log(p.url(),(await p.locator('body').innerText()).slice(0,600));throw e});
+ const row=p.locator('tr',{hasText:'運賃の負担'});
+ console.log('before:',(await row.innerText()).includes('まだありません'));
+ await p.getByRole('button',{name:'「運賃の負担」の論点まとめを更新する'}).click();
+ await p.getByText('論点まとめの生成を開始しました').waitFor();
+ await p.getByRole('button',{name:'論点まとめの結果を再読み込み'}).click();
+ await row.getByText('空（合意点・対立点なし）').waitFor();
+ console.log((await row.innerText()).replace(/\s+/g,' '));
+ await p.screenshot({path:process.env.OUT||'out.png',fullPage:true}); await b.close();
+})().catch(e=>{console.error(e.message);process.exit(1)});

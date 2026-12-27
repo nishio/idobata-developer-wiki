@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 05:04] update | 本番の構成でいつもの手順を画面から通す E2E と、python-service のテストを CI に足す PR を出した
+
+- [PR 634](https://github.com/digitaldemocracy2030/idobata/pull/634)（ドラフト）。CI は緑。わざと 3 通りに壊して赤になることを確かめた。必須のチェックにする設定はまだ
+- 更新: [[test-ci-plan-2026-12-22]]
+
 ## [2026-12-28 03:10] update | 意見を公開前に確かめる Issue 512 に、3 段階の設計案を書いた
 
 - [設計案](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8127059467)。まず、公開済みの意見を 1 件ずつ非公開にする機能から作る。決めることが 3 つあり、まだ実装していない

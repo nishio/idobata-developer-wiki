@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 02:34	update	関係のない発言の抽出、無い対立の答えなど、4 つの修正が `main` に入った
 2026-12-28 00:32	update	idobata-bot を「後継の試作」ではなく「経験をもとにした新しいプロジェクト」と書くことにした
 2026-12-28 00:30	update	日本語以外の言語で使うときのノウハウを集める Issue を立てた
 2026-12-28 00:28	update	dd2030.org のいどばたのページが、v2.0.0 が公開済みという今の状態になった

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 02:34] update | 関係のない発言の抽出、無い対立の答えなど、4 つの修正が `main` に入った
+
+- [PR 624](https://github.com/digitaldemocracy2030/idobata/pull/624)（テーマと関係のない発言を抽出しない）、[PR 625](https://github.com/digitaldemocracy2030/idobata/pull/625)（論点のページの会話で、無い対立を答えない）、[PR 626](https://github.com/digitaldemocracy2030/idobata/pull/626)（論点まとめの返事の形が崩れたとき、前の版を残す）、[PR 627](https://github.com/digitaldemocracy2030/idobata/pull/627)（論点のクラスタ分けを同時に動かしても壊れない）。v2.0.0 には入っていない
+- 決定: テーマの外の困りごと（別の施設や道路の話など）は、意見として拾わない（nishio）
+- 更新: [[grounded-summaries-2026-12-26]]、[[v2-release-2026-12-25]]
+
 ## [2026-12-28 00:32] update | idobata-bot を「後継の試作」ではなく「経験をもとにした新しいプロジェクト」と書くことにした
 
 - いどばたビジョンが終わるように読めるため。[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) の案も同じ書き方に直した（ドラフトのまま）

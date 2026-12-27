@@ -92,7 +92,7 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 | 段階 | 見つけたこと | 対応 |
 |---|---|---|
 | GitHub | description と topics が空で、README は日本語だけ | description と topics を入れ、英語の [README.en.md](https://github.com/digitaldemocracy2030/idobata/blob/main/README.en.md) を足した（[PR 628](https://github.com/digitaldemocracy2030/idobata/pull/628)、2026-12-28 に merge） |
-| dd2030.org/en/idobata | 「仕様を固めている段階」とあり、使えるものがあると分からない（日本語版も同じ） | [website PR 252](https://github.com/digitaldemocracy2030/website/pull/252)（2026-12-28 の時点でレビュー待ち） |
+| dd2030.org/en/idobata | 「仕様を固めている段階」とあり、使えるものがあると分からない（日本語版も同じ） | [website PR 252](https://github.com/digitaldemocracy2030/website/pull/252)で、v2.0.0 が公開済みと書いた（2026-12-28 に merge、公開ページで確認） |
 | 動かす | 画面は日本語の直書き。抽出などのプロンプトは、出力を日本語にする指示がコードに書かれている | まだ。プロンプトを英語にすれば英語で動く見込みだが、試していない |
 
 - README.en.md は全訳にせず、短い紹介にした。日本語の README が変わるたびに訳し直さなくて済む
@@ -112,3 +112,4 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 - 2026-12-24: 初回作成
 - 2026-12-24: 主催者向けの手引き（Issue 566）の下書きを書いた。PR は `main` の作業が落ち着いてから。書きながら分かった挙動は [[vision-behavior-for-organizers-2026-12-24]]
 - 2026-12-28: 「日本語を読まない人の入口」を足した
+- 2026-12-28: website PR 252 の merge を反映した。目的別の案内にする [website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) は v2.0 に合わせて直し、ドラフトのまま

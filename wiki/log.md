@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 00:30] update | 日本語以外の言語で使うときのノウハウを集める Issue を立てた
+
+- [Issue 629](https://github.com/digitaldemocracy2030/idobata/issues/629)（英語と日本語の併記。出力を日本語に固定しているコードの場所の一覧つき）
+- 更新: [[docs-entry-and-reader-guide-2026-12-24]]
+
 ## [2026-12-28 00:28] update | dd2030.org のいどばたのページが、v2.0.0 が公開済みという今の状態になった
 
 - [website PR 252](https://github.com/digitaldemocracy2030/website/pull/252) を merge し、日英の公開ページで確かめた。目的別の案内にする [website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) は v2.0 に合わせて直した（ドラフトのまま）

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 02:58] analysis | 開いている Issue 77 件を v2.0 の後のコードと照らし、20 件にコメントして PR を 3 本出した
+
+- [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[PR 631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[PR 632](https://github.com/digitaldemocracy2030/idobata/pull/632)（ドラフト、レビュー待ち）。閉じた Issue は無い
+- 新規: [[issue-triage-2026-12-28]]、`scripts/verify/issues-215-217-339/`。更新: [[maintenance-status-2026-12-21]]、index
+
 ## [2026-12-28 02:42] analysis | 架空の参加者の会で測った結果と、4 つの修正から分かったことを書いた
 
 - 新規: [[mock-sessions-2026-12-27]]（関係のない発言の抽出、無い対立の答え、論点まとめが空になる割合、論点の作り方の 2 方式の比較）

@@ -362,3 +362,4 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
 - 2026-12-24: 移行の区切りを「今の状態」に反映した（[[idobata-review-candidates-2026-12-24]]）
 - 2026-12-24: v1.0.0 の前の確認に使ったブラウザ操作のスクリプトを repo に置いた（[画面を通した確認](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v1.0-walkthrough-2026-12-22)、[PR 542](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-542-footer)、[PR 544](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-544-ime-and-buttons)）。古い画面 `/legacy` は開いた時点でエラーになり、PR 544 の `ChatInput.tsx` の修正はブラウザでは確かめられていない
 - 2026-12-25: v2.0.0 の公開と、v1.0 への修正の終了を「今の状態」に反映した（[[v2-release-2026-12-25]]）
+- 2026-12-28: 開いている Issue を v2.0 の後のコードと照らし直した（[[issue-triage-2026-12-28]]）

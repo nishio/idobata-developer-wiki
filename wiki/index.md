@@ -81,6 +81,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [v2-release-2026-12-25](analyses/v2-release-2026-12-25.md) — v2.0.0 のリリースと、本物の LLM での通しの確認。AI のまとめに、誰も言っていないことが混ざった例
 - [grounded-summaries-2026-12-26](analyses/grounded-summaries-2026-12-26.md) — AI のまとめに、意見に無いことを書かせないようにした変更（PR 623）と、本物の LLM での前後の比較
 - [mock-sessions-2026-12-27](analyses/mock-sessions-2026-12-27.md) — 架空の参加者の会で、関係のない発言の抽出・無い対立の答え・空の論点まとめを測って直した結果（PR 624〜627）と、論点の作り方の 2 方式の比較
+- [issue-triage-2026-12-28](analyses/issue-triage-2026-12-28.md) — 開いている Issue 77 件を v2.0 の後の `main` と照らした結果と、先に決めることがある Issue の一覧
 - [release-check-2026-12-25](analyses/release-check-2026-12-25.md) — v2.0 の前の mutation test と脆弱性の検査、直したこと、v1.0.1 のリリース
 - [idobata-review-candidates-2026-12-24](analyses/idobata-review-candidates-2026-12-24.md) — TypeScript 版の移行の区切りと、v2.0 までに見直す候補 5 つ
 - [v1-main-screen-parity-2026-12-24](analyses/v1-main-screen-parity-2026-12-24.md) — v1.0.0 と main の画面の機能の突き合わせ。v2.0 の前に直すもの 3 つ（修正済み）と、決めること 4 つ（うち 1 つが残る）。関連度 0.8 の基準の意味

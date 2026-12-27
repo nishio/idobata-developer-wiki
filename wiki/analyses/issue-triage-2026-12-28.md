@@ -1,0 +1,54 @@
+---
+title: "開いている Issue 77 件を、v2.0 の後の main と照らした記録（2026-12-28）"
+type: analysis
+summary: "v2.0.0 の後に、開いている Issue 77 件を今のコードと照らした。20 件に済んだことと残りをコメントし、3 件からドラフトの PR を出した。すぐ閉じられるものは無かった。先に決めることがある Issue の一覧を残す"
+sources:
+  - maintenance-status-2026-12-21.md
+  - kasseika-merge-followup-2026-12-25.md
+  - mock-sessions-2026-12-27.md
+  - https://github.com/digitaldemocracy2030/idobata/issues
+---
+
+# 開いている Issue 77 件を、v2.0 の後の main と照らした記録
+
+想定読者: いどばたビジョンの Issue から、次に取り組むものを選ぶ開発者。
+
+2026-12-22 の棚卸し（[[maintenance-status-2026-12-21]]）は v1.0 のコードが相手だった。その後に TypeScript 版への置き換えと v2.0.0 があったので、照らし直した。コードを読んで確かめたもので、下の PR の分のほかは動かしていない。
+
+## 結果
+
+- **閉じたもの**: 無い。要望の全部が入っている Issue は無かった
+- **済んだことと残りをコメントしたもの（ビジョン 16 件）**: [20](https://github.com/digitaldemocracy2030/idobata/issues/20)・[50](https://github.com/digitaldemocracy2030/idobata/issues/50)・[185](https://github.com/digitaldemocracy2030/idobata/issues/185)・[206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210)・[216](https://github.com/digitaldemocracy2030/idobata/issues/216)・[218](https://github.com/digitaldemocracy2030/idobata/issues/218)・[219](https://github.com/digitaldemocracy2030/idobata/issues/219)・[220](https://github.com/digitaldemocracy2030/idobata/issues/220)・[263](https://github.com/digitaldemocracy2030/idobata/issues/263)・[268](https://github.com/digitaldemocracy2030/idobata/issues/268)・[270](https://github.com/digitaldemocracy2030/idobata/issues/270)・[332](https://github.com/digitaldemocracy2030/idobata/issues/332)・[397](https://github.com/digitaldemocracy2030/idobata/issues/397)・[512](https://github.com/digitaldemocracy2030/idobata/issues/512)・[516](https://github.com/digitaldemocracy2030/idobata/issues/516)
+- **同じく政策（4 件）**: [283](https://github.com/digitaldemocracy2030/idobata/issues/283)・[284](https://github.com/digitaldemocracy2030/idobata/issues/284)・[316](https://github.com/digitaldemocracy2030/idobata/issues/316)・[352](https://github.com/digitaldemocracy2030/idobata/issues/352)。283 と 352 には、コードから見つけた不具合の見込みを書いた。政策の扱いが決まっていないので、直してはいない
+- **本文を直したもの**: [567](https://github.com/digitaldemocracy2030/idobata/issues/567)。残りは、メンテナーの一覧を本人に確かめて直すことだけ
+- **PR を出したもの（レビュー待ち）**: 下の 3 件
+
+| PR | 内容 | Issue |
+|---|---|---|
+| [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630) | 論点のページの意見一覧を、Markdown でコピー・保存する | [217](https://github.com/digitaldemocracy2030/idobata/issues/217)（merge すると閉じる） |
+| [PR 631](https://github.com/digitaldemocracy2030/idobata/pull/631) | 3 つのレポートに、最後に作った日時を出す | [215](https://github.com/digitaldemocracy2030/idobata/issues/215) の一部 |
+| [PR 632](https://github.com/digitaldemocracy2030/idobata/pull/632) | ボタンと開く画面に、読み上げソフト向けの名前を付ける | [339](https://github.com/digitaldemocracy2030/idobata/issues/339) の一部 |
+
+3 つを `main` の `98b2cc0` に合わせ、テストと Chromium で確かめた（[scripts/verify/issues-215-217-339](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/issues-215-217-339)）。631 では、ウィンドウの幅が 1366px と 1400px のときに、レポートの PDF のボタンが 2 段目に折り返すようになる。
+
+## 先に決めることがある Issue
+
+コードを書く前に、製品としての判断が要るもの。
+
+| Issue | 決めること |
+|---|---|
+| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 意見を 1 件ずつ非公開にする機能を先に作るか。非公開の意見を、まとめや対話の AI に渡す分など、どこから外すか |
+| [20](https://github.com/digitaldemocracy2030/idobata/issues/20)（優先度 高） | 署名付きの匿名トークンと組織の SSO のどちらから作るか（[[participant-identification]]） |
+| [516](https://github.com/digitaldemocracy2030/idobata/issues/516) | アバターを他の利用者にも見せるか。今の画面では、プロフィール画像は本人のマイページにしか出ない |
+| [263](https://github.com/digitaldemocracy2030/idobata/issues/263) | 表示名を外部の LLM に送ってよいか |
+| [268](https://github.com/digitaldemocracy2030/idobata/issues/268) | 重要論点のタグを、押せない見た目にするか、絞り込みに使うか、出さないか |
+| [206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210) | 会話の AI から、食い違う意見を紹介するか、解決策の具体化を求めるか。誘導や負担にならないかを比べてから |
+| [397](https://github.com/digitaldemocracy2030/idobata/issues/397) | 1 人の長文や多数の投稿が件数で有利になる点を、どう抑えるか。論点の作り方の既定をどちらにするか（[[mock-sessions-2026-12-27]]） |
+
+## Open Questions
+
+- 幅 1400px のウィンドウから直接作った PDF で、本文が用紙の左側に縮むことがあった。`main` でも同じ。自動操作で PDF を作ったときの結果で、本物の印刷画面で起きるかは確かめていない
+
+## Updates
+
+- 2026-12-28: 初回作成

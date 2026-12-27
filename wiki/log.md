@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 02:42] analysis | 架空の参加者の会で測った結果と、4 つの修正から分かったことを書いた
+
+- 新規: [[mock-sessions-2026-12-27]]（関係のない発言の抽出、無い対立の答え、論点まとめが空になる割合、論点の作り方の 2 方式の比較）
+- [[gotchas]] に、UMAP を同時に動かさないこと、「書かない」指示の副作用、時々落ちるテスト、`gh pr edit` の失敗を足した
+- 更新: [[grounded-summaries-2026-12-26]]、[[v2-release-2026-12-25]]、[[idobata-review-candidates-2026-12-24]]、[[important-points]]、index
+
 ## [2026-12-28 02:34] update | 関係のない発言の抽出、無い対立の答えなど、4 つの修正が `main` に入った
 
 - [PR 624](https://github.com/digitaldemocracy2030/idobata/pull/624)（テーマと関係のない発言を抽出しない）、[PR 625](https://github.com/digitaldemocracy2030/idobata/pull/625)（論点のページの会話で、無い対立を答えない）、[PR 626](https://github.com/digitaldemocracy2030/idobata/pull/626)（論点まとめの返事の形が崩れたとき、前の版を残す）、[PR 627](https://github.com/digitaldemocracy2030/idobata/pull/627)（論点のクラスタ分けを同時に動かしても壊れない）。v2.0.0 には入っていない

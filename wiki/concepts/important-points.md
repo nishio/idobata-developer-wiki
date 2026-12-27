@@ -110,7 +110,7 @@ sources:
 ## 関連
 
 - 同じ創始者の [[cartographer]] と [[baisoku-kaigi]] は、課題と解決策を抜き出す代わりに、AI が作った断定文に 5 段階で答えてもらう。問いを先に作って聞く点で、いどばたビジョンと順番が逆
-- kasseika の fork は、重要論点を LLM に一度に作らせる代わりに、課題を埋め込んでクラスタに分け、クラスタごとに論点を作る方式を足した（[[idobata-forks-observation-2026-12-20]]）
+- kasseika の fork は、重要論点を LLM に一度に作らせる代わりに、課題を埋め込んでクラスタに分け、クラスタごとに論点を作る方式を足した（[[idobata-forks-observation-2026-12-20]]）。今は本家にも入っていて、2 つの方式を比べた結果は [[mock-sessions-2026-12-27]]
 
 ## Open Questions
 
@@ -124,3 +124,4 @@ sources:
 - 2026-12-21: 抽出の prompt とチャットの prompt の定義が「同じ文」ではなく「ほぼ同じ文」であることに直した（検証）
 - 2026-12-25: 運営が論点を 1 件ずつ選べるようになったこと（[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595)）と、その考え方を足した
 - 2026-12-25: 個数と問いの型の変更（[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617)）と、取り下げた論点の文を伏せる機能（[PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)）を足した。Open Questions の「元の文を DB に残すか」は、残すと決まったので閉じた
+- 2026-12-28: 論点の作り方の 2 方式を比べた結果につないだ

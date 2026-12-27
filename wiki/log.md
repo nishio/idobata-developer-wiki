@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 03:09] update | 終わりの条件が無い Issue 7 件に、2027-01-31 を期限に条件を募集した
+
+- 決定: 期限までに進展が無ければ、いったん閉じる（nishio）。対象は [185](https://github.com/digitaldemocracy2030/idobata/issues/185)・[206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[208](https://github.com/digitaldemocracy2030/idobata/issues/208)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210)・[332](https://github.com/digitaldemocracy2030/idobata/issues/332)・[339](https://github.com/digitaldemocracy2030/idobata/issues/339)・[397](https://github.com/digitaldemocracy2030/idobata/issues/397)
+- 更新: [[issue-triage-2026-12-28]]
+
 ## [2026-12-28 02:58] analysis | 開いている Issue 77 件を v2.0 の後のコードと照らし、20 件にコメントして PR を 3 本出した
 
 - [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[PR 631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[PR 632](https://github.com/digitaldemocracy2030/idobata/pull/632)（ドラフト、レビュー待ち）。閉じた Issue は無い

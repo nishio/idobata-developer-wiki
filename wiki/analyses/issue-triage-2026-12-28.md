@@ -45,6 +45,14 @@ sources:
 | [206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210) | 会話の AI から、食い違う意見を紹介するか、解決策の具体化を求めるか。誘導や負担にならないかを比べてから |
 | [397](https://github.com/digitaldemocracy2030/idobata/issues/397) | 1 人の長文や多数の投稿が件数で有利になる点を、どう抑えるか。論点の作り方の既定をどちらにするか（[[mock-sessions-2026-12-27]]） |
 
+## 終わりの条件を募集している Issue
+
+何ができたら解決かが決まっていない要望は、期限を決めて条件を募り、進展が無ければいったん閉じることにした（nishio、2026-12-28）。必要とする人が現れたら、いつでも開き直せる。
+
+- 期限は 2027-01-31。対象は [185](https://github.com/digitaldemocracy2030/idobata/issues/185)・[206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[208](https://github.com/digitaldemocracy2030/idobata/issues/208)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210)・[332](https://github.com/digitaldemocracy2030/idobata/issues/332)・[339](https://github.com/digitaldemocracy2030/idobata/issues/339)・[397](https://github.com/digitaldemocracy2030/idobata/issues/397)
+- 条件の案でなくても、「今も困っている」「取り組みたい」という一言があれば、進展とみなす
+- 要望が複数並んでいても、一つひとつの終わりが分かるもの（216・218・219 など）は対象にしていない。いどばた政策の Issue も、扱いが決まっていないので外した
+
 ## Open Questions
 
 - 幅 1400px のウィンドウから直接作った PDF で、本文が用紙の左側に縮むことがあった。`main` でも同じ。自動操作で PDF を作ったときの結果で、本物の印刷画面で起きるかは確かめていない
@@ -52,3 +60,4 @@ sources:
 ## Updates
 
 - 2026-12-28: 初回作成
+- 2026-12-28: 終わりの条件が無い 7 件に、期限を決めて条件を募集した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 00:32] update | idobata-bot を「後継の試作」ではなく「経験をもとにした新しいプロジェクト」と書くことにした
+
+- いどばたビジョンが終わるように読めるため。[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) の案も同じ書き方に直した（ドラフトのまま）
+- 更新: [[idobata-bot]]、[[idobata]]、[[kuboon]]、[[maintenance-status-2026-12-21]]、[[early-design-decisions]]、[[idobata-policy-code-2026-12-21]]、[[policy-editor-issues-lessons]]、[[docs-entry-and-reader-guide-2026-12-24]]、index
+
 ## [2026-12-28 00:30] update | 日本語以外の言語で使うときのノウハウを集める Issue を立てた
 
 - [Issue 629](https://github.com/digitaldemocracy2030/idobata/issues/629)（英語と日本語の併記。出力を日本語に固定しているコードの場所の一覧つき）

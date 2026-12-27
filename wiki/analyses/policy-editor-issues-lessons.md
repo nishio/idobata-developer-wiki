@@ -30,7 +30,7 @@ sources:
 
 本家 [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) の Issue のうち、[policy-editor ラベル](https://github.com/digitaldemocracy2030/idobata/issues?q=label%3Apolicy-editor)が付いた 57 件を、2026-12-21 に本文とコメントまで全部読んだ（55 件を読んだ後、開いている Issue をプロダクトごとに仕分けた際に 2 件にラベルが付いた。[[maintenance-status-2026-12-21]]）。これらが前提にしているいどばた政策のコード（GitHub に PR を作る形）は、この先メンテしない可能性が高い。ただし、それだけを理由には close しない（nishio、2026-12-22）。このページは、書いた人たちの観察を「いどばた政策の実験で分かったこと」として残すためのもの。
 
-想定読者は、いどばた政策の後継（[[idobata-bot]] や「いどばた政策 v2」）を作る人と、AI との対話で文書への提案を集める仕組みを作る人。
+想定読者は、いどばた政策の後継（「いどばた政策 v2」など）を作る人と、[[idobata-bot]] のように、AI との対話で文書への意見や提案を集める仕組みを新しく作る人。
 
 ### 数字
 
@@ -245,7 +245,7 @@ Issue 350 が求めた「軽い表現の修正」「文言の追加」「大規�
 
 ## Open Questions
 
-- 後継（[[idobata-bot]] など）に Issue として引き継ぐものがあるか。上の「後継を作る人へ」の 7 項目は、後継の repo で確かめる方がよい
+- 後継や、[[idobata-bot]] のような新しいプロジェクトに、Issue として引き継ぐものがあるか。上の「後継を作る人へ」の 7 項目は、それぞれの repo で確かめる方がよい
 - [Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)・[Issue 301](https://github.com/digitaldemocracy2030/idobata/issues/301)・[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) がまだ起きるかは、コードを読んで判断しただけ。ブラウザで（431 は Mac の Safari で）動かして確かめてはいない → 431 は 2026-12-23 に Mac の Safari の実機で確かめ、[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直った。374 と 301 は確かめていないまま
 - masatosasano2 が何をもって [Issue 350](https://github.com/digitaldemocracy2030/idobata/issues/350) を「解決済み」とみたかは分からない。[PR 25](https://github.com/team-mirai/random/pull/25) には性質の分類が無いので、節ごとにまとまれば優先度を決められると考えたのかもしれない（推測）。team-mirai/random のほかのスクリプトや [team-mirai-volunteer/policy-pr-hub](https://github.com/team-mirai-volunteer/policy-pr-hub) に性質の分類があるかは確かめていない
 

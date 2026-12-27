@@ -70,7 +70,7 @@ sources:
 - **利用者**: ログインは無い。ブラウザが UUID を作って `localStorage` に置き、それを送るだけ（いどばたビジョン）。いどばた政策は名前を聞くだけ（[[idobata-policy-code-2026-12-21]]）。Devin を中心にした開発でも認証は苦手で、「ほぼ書き直し」になった（[[slack-idobata-2025-03-to-2026-10]] の 3 節）
 - 政策の PostgreSQL には、Auth.js のアダプタに似た `users`・`accounts`・`sessions`・`verification_tokens` のテーブルが作られているが、どのコードからも使われていない（[[idobata-policy-code-2026-12-21]] の 2 節）
 
-**その後**: ログインが無いことは、いどばた政策で「提案した人が自分の提案の行方を追えない」原因になった（[[idobata-dev-meeting-minutes]]、[[policy-editor-issues-lessons]] の 4 節）。画面の「参加人数」も、人ではなく端末の数になる（[[idobata-dev-meeting-minutes]]）。一方、企業の研修では「全員のログイン環境が要らない」ことが受ける理由になっている（[[slack-idobata-2026-10-to-12]] の 4 節）。後継の [[idobata-bot]] は kuboon の自前の IdP を使い、戦略会議ではマイナンバーカードによる認証も話に出た（[[idobata-strategy-meeting-2026-10-28]]）。外部の SaaS に頼らない線は続いている。
+**その後**: ログインが無いことは、いどばた政策で「提案した人が自分の提案の行方を追えない」原因になった（[[idobata-dev-meeting-minutes]]、[[policy-editor-issues-lessons]] の 4 節）。画面の「参加人数」も、人ではなく端末の数になる（[[idobata-dev-meeting-minutes]]）。一方、企業の研修では「全員のログイン環境が要らない」ことが受ける理由になっている（[[slack-idobata-2026-10-to-12]] の 4 節）。その後に新しく作られた [[idobata-bot]] は kuboon の自前の IdP を使い、戦略会議ではマイナンバーカードによる認証も話に出た（[[idobata-strategy-meeting-2026-10-28]]）。外部の SaaS に頼らない線は続いている。
 
 ## 4. Devin を中心に、セルフマージを認めて速さを優先する
 

@@ -3,6 +3,7 @@ title: "いどばたの文書の入口と読者別の案内（2026-12-24 の考�
 type: analysis
 summary: "いろいろな目的の人が自分の見るべき場所を選べるように、いどばた全体の案内を dd2030.org/idobata に置き、製品名ではなく目的で分ける案。本家の docs は開発者とサーバーを動かす人向けだけで、主催者・導入を検討する人・参加者に向けた文書が無い。更新計画は idobata の Issue 566・567 と website の Issue 236 にした"
 sources:
+  - audrey-tang-interview-2026-11-21.md
   - idobata-repo-docs-2026-12-21.md
   - slack-idobata-2026-10-to-12.md
   - use-cases.md
@@ -84,8 +85,24 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 - 並行して進められる。手引きができるまで、案内のその行は「準備中」にする
 - 画面の操作手順は、v1.0 と `main` で大きく違うので、次の版が出てから書く
 
+## 日本語を読まない人の入口（2026-12-28）
+
+オードリー・タンのインタビュー（[[audrey-tang-interview-2026-11-21]]）などでいどばたを知った、日本語を読まない人が、どこで止まるかを 2026-12-27 に見た。
+
+| 段階 | 見つけたこと | 対応 |
+|---|---|---|
+| GitHub | description と topics が空で、README は日本語だけ | description と topics を入れ、英語の [README.en.md](https://github.com/digitaldemocracy2030/idobata/blob/main/README.en.md) を足した（[PR 628](https://github.com/digitaldemocracy2030/idobata/pull/628)、2026-12-28 に merge） |
+| dd2030.org/en/idobata | 「仕様を固めている段階」とあり、使えるものがあると分からない（日本語版も同じ） | [website PR 252](https://github.com/digitaldemocracy2030/website/pull/252)（2026-12-28 の時点でレビュー待ち） |
+| 動かす | 画面は日本語の直書き。抽出などのプロンプトは、出力を日本語にする指示がコードに書かれている | まだ。プロンプトを英語にすれば英語で動く見込みだが、試していない |
+
+- README.en.md は全訳にせず、短い紹介にした。日本語の README が変わるたびに訳し直さなくて済む
+- 英語の Issue を歓迎すると書いた。どの言語で、どんな場に使いたいかを聞く
+- 画面の多言語化は、使いたい人が現れてから考える
+- 異なる言語の人が同じ議論に加われるようにすることは、将来の可能性で、予定ではない
+
 ## Open Questions
 
+- プロンプトを英語にしたとき、抽出からまとめまで英語で通るか
 - `idobata` を改名するか
 - idobata-bot を案内にどう載せるか（kuboon の個人 repo なので本人に確かめる）
 - 常設のデモを用意するか（[website 66](https://github.com/digitaldemocracy2030/website/issues/66)）
@@ -94,3 +111,4 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 
 - 2026-12-24: 初回作成
 - 2026-12-24: 主催者向けの手引き（Issue 566）の下書きを書いた。PR は `main` の作業が落ち着いてから。書きながら分かった挙動は [[vision-behavior-for-organizers-2026-12-24]]
+- 2026-12-28: 「日本語を読まない人の入口」を足した

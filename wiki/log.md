@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 05:07] update | 公開済みの意見を 1 件ずつ非公開にする PR 635 を出した（Issue 512 の第 1 段階）
+
+- [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)（ドラフト）。本番用の compose と偽の LLM、Chromium で通した。本物の LLM では確かめていない。PR 630・631・633 とは衝突するので、merge の順に直す
+- 更新: [[issue-triage-2026-12-28]]
+
 ## [2026-12-28 05:04] update | 本番の構成でいつもの手順を画面から通す E2E と、python-service のテストを CI に足す PR を出した
 
 - [PR 634](https://github.com/digitaldemocracy2030/idobata/pull/634)（ドラフト）。CI は緑。わざと 3 通りに壊して赤になることを確かめた。必須のチェックにする設定はまだ

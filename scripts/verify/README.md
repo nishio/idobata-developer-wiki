@@ -5,6 +5,7 @@ wiki や PR に書いた結果の裏付け。1 件 1 フォルダ。
 | フォルダ | 何を確かめたか | そのまま動くか |
 |---|---|---|
 | [llm-check-2026-12-25](llm-check-2026-12-25/) | 本物の LLM で、論点まとめの重複・名前の呼びかけ・ボタンからの誤抽出・変えたプロンプト | 動く（OpenRouter のキーと 1Password が要る） |
+| [issue-512-hide-opinion](issue-512-hide-opinion/) | 非公開にした意見が、参加者の画面・公開の API・AI への入力に残らないこと（PR 635） | 動く（`up.sh` と `check.cjs`。playwright が要る） |
 | [pr-633-empty-debate-summary](pr-633-empty-debate-summary/) | 論点まとめが空になったことが、管理画面に出るか（PR 633） | README のとおり動く（playwright が要る。backend は要らない） |
 | [v2-llm-walkthrough](v2-llm-walkthrough/) | v2.0 の前に、会話からレポートまでを本物の LLM で通す | 動く（1Password が要る。`FAKE=1` なら要らない） |
 | [docs-clone](docs-clone/) | 本番の手順どおりに clone して起動し、管理者を作れるか | 動く（`run.sh`） |

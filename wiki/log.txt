@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 05:07	update	公開済みの意見を 1 件ずつ非公開にする PR 635 を出した（Issue 512 の第 1 段階）
 2026-12-28 05:04	update	本番の構成でいつもの手順を画面から通す E2E と、python-service のテストを CI に足す PR を出した
 2026-12-28 03:10	update	意見を公開前に確かめる Issue 512 に、3 段階の設計案を書いた
 2026-12-28 03:09	update	終わりの条件が無い Issue 7 件に、2027-01-31 を期限に条件を募集した

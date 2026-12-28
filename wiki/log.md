@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:06] update | merge queue が実際に動いたことを書いた
+
+- 2026-12-28 に 6 本の PR が queue の検査に通って `main` に入った。「次にやること」の branch protection を済みにした
+- 更新: [[test-ci-plan-2026-12-22]]
+
 ## [2026-12-29 00:05] update | `gh pr merge` が断られるのは、ドラフトの解除の直後だけではなかった
 
 - [PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640) では、約 8 分待っても同じだった。merge 後の `main` の CI は緑

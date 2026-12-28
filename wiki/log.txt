@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 00:06	update	merge queue が実際に動いたことを書いた
 2026-12-29 00:05	update	`gh pr merge` が断られるのは、ドラフトの解除の直後だけではなかった
 2026-12-29 00:05	update	監査の PR を merge するまでに分かった、作業上の注意を書いた
 2026-12-28 18:40	update	意見の非公開のテストを足す PR 639 が `main` に入った

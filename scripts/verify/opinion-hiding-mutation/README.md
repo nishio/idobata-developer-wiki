@@ -1,7 +1,7 @@
 # 意見の非公開（PR 635）に mutation test を当てる
 
 対象: 本家の `8ae5aa7`（PR 635 の merge。2026-12-28）と、`f3762f1`（2026-12-25）から変わった行。
-足したテスト（PBT の `opinionHiding.property.test.ts` を含む）は、まだ本家に無い。PR 636 が `main` に入ってから PR にする。それまで、PBT の手順と `results.tsv` の右の列は再現できない。
+足したテスト（PBT の `opinionHiding.property.test.ts` を含む）は、[PR 639](https://github.com/digitaldemocracy2030/idobata/pull/639) にある。PBT の手順は、そのブランチで動かす。`results.tsv` の右の列は、並びを固定する前の PBT で測った。
 
 DB のテストは一時フォルダに書くので、容量の足りる `TMPDIR` を必ず付ける。足りないと mongod が落ち、テストの失敗を「変異に気づいた」と誤って数える。
 

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 17:05] update | 意見の非公開のテストを足す PR 639 を出した
+
+- [PR 639](https://github.com/digitaldemocracy2030/idobata/pull/639)（ドラフト）。反応から抽出した意見を管理者に必ず知らせる、という性質も足した。PBT の並びは固定した
+- 更新: [[opinion-hiding-mutation-pbt-2026-12-28]]、`scripts/verify/opinion-hiding-mutation/`
+
 ## [2026-12-28 16:52] update | 取り込んだ意見の出所の情報を参加者への応答から除く PR 637 が入った
 
 - [PR 637](https://github.com/digitaldemocracy2030/idobata/pull/637)
@@ -856,26 +861,3 @@
 - nishio「有効にしよう」「push protectionもOK」
 - 本家の repo で Dependabot の security updates、secret scanning、secret scanning の push protection を有効にした（非公開の脆弱性報告は 16:55 の entry で有効にした）。secret scanning の初回の alert は nishio の判断で処理した（中身は公開境界により書かない）
 - 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-21 16:55] analysis | repo-wide の Issue 9 件を見直し、Issue 399・507 に PR を出した
-
-- nishio「9件を詳細にみよう」「go」「file backと399, 507をやって」
-- repo-wide の 9 件を、本文・コメント・関連 PR と今の main のコードで確かめた。16・313・356 を close、20 を「参加者を識別し、意見や貢献を本人に紐づけられるようにする（ログインの方式を決める）」に書き直して 19・339 と一緒に vision へ、83 を「本番で動かす手順を docs に書く」に改題。DB に触れるテストを Issue 519 に立てた
-- 本家の repo で GitHub の非公開の脆弱性報告を有効にした。Issue 399 に PR 520（`AGENTS.md` と `CLAUDE.md`）、Issue 507 に PR 521（`SECURITY.md`）を出した。どちらも未 merge で、PR テンプレートの CLA のチェックは nishio が付ける
-- 件数は policy-editor 58・vision 70・repo-wide 3
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-21 16:55] analysis | 手元で試した環境を止めて残し、再開のしかたを書いた
-
-- nishio「止めて」「file back」
-- いどばたビジョンの 4 コンテナは `docker compose stop` で止め、データは残した。idobata-bot の開発サーバーも止めた
-- ポートを 3100 に逃がす上書き用の compose ファイルを `work/idobata-compose.port.yml` に置いた
-- 更新: [[local-trial-2026-12-21]] に「再開するとき」の節
-
-## [2026-12-21 16:54] fix | 「急がない」の意味を直した
-
-- nishio「『急がない』の意味は『他人のアクションが必要なものより一人で完結することを優先して片付ける』ということ」。直前の entry では「後でよい」として書いていた。[[maintenance-status-2026-12-21]] の fork の取り込みの行を、「作者に意向を聞くのは後ろに回し、本家の中だけで完結することを先に片付ける」に直した
-
-## [2026-12-21 16:52] decision | fork の取り込みは急がない
-
-- nishio「いそがない、wiki に file back しといて」。fork の作者（kasseika、samboofficeota-hue）に意向を聞くのが次の一手だが、急がないと決めた。[[maintenance-status-2026-12-21]] の「次にやること」に書いた。Issue 517 の修正も保留のまま

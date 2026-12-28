@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:24] analysis | 論点の作り方の 2 方式を、数百件の意見で比べる案を書いた
+
+- 課題 100 件と 300 件で 40 回作る。費用の見込みは 1.4〜3.0 ドル。決め方の案も、結果を見る前に書いた。まだ測っていない
+- 新規: [[question-methods-at-scale-plan-2026-12-28]]。更新: [[mock-sessions-2026-12-27]]、index
+
 ## [2026-12-28 18:24] update | dd2030.org のいどばたのページが、目的から行き先を選べる案内になった
 
 - [website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) を merge し、日英の公開ページで確かめた。idobata-bot は「いどばた政策の後継として開発中」と紹介している

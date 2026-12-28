@@ -83,6 +83,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [v2-release-2026-12-25](analyses/v2-release-2026-12-25.md) — v2.0.0 のリリースと、本物の LLM での通しの確認。AI のまとめに、誰も言っていないことが混ざった例
 - [grounded-summaries-2026-12-26](analyses/grounded-summaries-2026-12-26.md) — AI のまとめに、意見に無いことを書かせないようにした変更（PR 623）と、本物の LLM での前後の比較
 - [mock-sessions-2026-12-27](analyses/mock-sessions-2026-12-27.md) — 架空の参加者の会で、関係のない発言の抽出・無い対立の答え・空の論点まとめを測って直した結果（PR 624〜627）と、論点の作り方の 2 方式の比較
+- [question-methods-at-scale-plan-2026-12-28](analyses/question-methods-at-scale-plan-2026-12-28.md) — 論点の作り方の 2 方式を、数百件の意見で比べる測定の案（まだ測っていない）
 - [issue-triage-2026-12-28](analyses/issue-triage-2026-12-28.md) — 開いている Issue 77 件を v2.0 の後の `main` と照らした結果と、先に決めることがある Issue の一覧
 - [repair-after-merge-for-idobata-2026-12-28](analyses/repair-after-merge-for-idobata-2026-12-28.md) — 「merge の後に修復する」という記事の考え方をいどばたに当てはめた考察。merge の後の監査と、欠陥の種類ごと塞ぐ直し方
 - [post-merge-audit-2026-12-28](analyses/post-merge-audit-2026-12-28.md) — v2.0.0 から `main` までの差分をまとめて監査した記録。意見を非公開にしても同じ内容が残る場合を 3 つ見つけた（PR 636）

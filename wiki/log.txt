@@ -3,7 +3,6 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
-2026-12-28 16:50	analysis	裏で走る処理の順序を Quint で全探索し、順序しだいで起きる不具合を 3 件見つけて再現した
 2026-12-28 16:49	update	意見を非公開にしても同じ内容が残る場合を直す PR 636 が `main` に入った
 2026-12-28 16:35	analysis	意見の非公開（PR 635）に mutation test と PBT を当て、テストの穴を見つけた
 2026-12-28 16:32	update	主催者の返事を手で試すやり方を、Issue 638 に合わせた

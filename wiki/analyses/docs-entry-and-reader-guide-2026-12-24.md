@@ -104,7 +104,7 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 
 - プロンプトを英語にしたとき、抽出からまとめまで英語で通るか（[Issue 629](https://github.com/digitaldemocracy2030/idobata/issues/629)）
 - `idobata` を改名するか
-- idobata-bot を案内にどう載せるか（kuboon の個人 repo なので本人に確かめる）
+- idobata-bot を案内にどう載せるか → 2026-12-28 に kuboon に確かめ、「いどばた政策の後継として開発中、フィードバック歓迎」とした
 - 常設のデモを用意するか（[website 66](https://github.com/digitaldemocracy2030/website/issues/66)）
 
 ## Updates

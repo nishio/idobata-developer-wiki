@@ -1,7 +1,7 @@
 ---
 title: "いどばた本家の保守の現状 2026-12-21"
 type: analysis
-summary: "2026-12-21 時点で誰が何を持っているか（本家の保守は nishio、新しい試作 idobata-bot は kuboon）、本家で開いている Issue とラベルでの仕分け（policy-editor・vision・repo-wide）、repo-wide の見直し、PR の棚卸し（open 0 件にした）、fork から本家に戻す価値が高そうな改良、次にやること"
+summary: "2026-12-21 時点で誰が何を持っているか（本家の保守は nishio、いどばた政策の後継の試作 idobata-bot は kuboon）、本家で開いている Issue とラベルでの仕分け（policy-editor・vision・repo-wide）、repo-wide の見直し、PR の棚卸し（open 0 件にした）、fork から本家に戻す価値が高そうな改良、次にやること"
 sources:
   - slack-idobata-2026-10-to-12.md
   - idobata-dependabot-fix-2026-12-20.md
@@ -15,7 +15,7 @@ sources:
 
 下の節は、その日付の時点の記録。食い違うときはこの節を見る。
 
-- **担当**: 本家の保守は nishio と種延（mtane0412）。新しい試作 [[idobata-bot]] は [[kuboon]]
+- **担当**: 本家の保守は nishio と種延（mtane0412）。いどばた政策の後継の試作 [[idobata-bot]] は [[kuboon]]
 - **順番**: v1.0 を出す（済み）→ kasseika の TypeScript 版を本家に入れる（済み）→ 本家だけの変更を積み直す（済み）→ v2.0 を出す（済み）。取り込みの後に入ったものは [[kasseika-merge-followup-2026-12-25]]
 - **v2.0**: 2026-12-25 に [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を公開した。安定した版を使う人は `v2.0` ブランチを使う。確かめたことと残っていることは [[v2-release-2026-12-25]]
 - **v1.0**: 2026-12-23 に [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を公開した。2026-12-25 に、backend を止められる不具合を直した [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を出した（[[release-check-2026-12-25]]）。v1.0 への修正は、v2.0.0 で終わった
@@ -30,7 +30,7 @@ sources:
 | 対象 | 持っている人 | 状態 |
 |---|---|---|
 | 本家 [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) の保守 | nishio | 2026-12-20 に Dependabot の alert を解消（[[idobata-dependabot-fix-2026-12-20]]）。保守を進めることを kuboon と確認した |
-| 新しい試作 [[idobata-bot]] | [[kuboon]]（PO） | 2026-10-31 に公開。仕様書を載せて意見を募ったときは、ほとんど集まらなかった。2026-12-22 に載せた「いどばた2027」には 12 件付いた（下の節） |
+| いどばた政策の後継の試作 [[idobata-bot]] | [[kuboon]]（PO） | 2026-10-31 に公開。仕様書を載せて意見を募ったときは、ほとんど集まらなかった。2026-12-22 に載せた「いどばた2027」には 12 件付いた（下の節） |
 
 本家の機能の変更は 2026-07-03 で止まっていた。2026 年の本家の commit は、nishio の前に 19 件（kuboon 10、Devin 6、大木 3）で、7-03 の後は 12-19 まで無かった（[[idobata-lineage-2026-12-20]]、[[kuboon]]）。
 

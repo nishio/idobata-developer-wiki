@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:28] update | idobata-bot の呼び方を、残っていたページでも「いどばた政策の後継」に揃えた
+
+- kuboon に確かめた紹介（2026-12-28）に合わせた。「経験をもとにした新しい試作」という言い換えが残っていた
+- 更新: [[maintenance-status-2026-12-21]]、[[early-design-decisions]]、[[idobata-policy-code-2026-12-21]]、[[policy-editor-issues-lessons]]、[[docs-entry-and-reader-guide-2026-12-24]]（Open Questions）
+
 ## [2026-12-29 00:27] update | 意見を読む処理を足すときの注意と、主催者向けの比較に非公開の機能を足した
 
 - [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) を作って分かった、非公開の意見が漏れやすい箇所と、除いてはいけない例外（意見の抽出）

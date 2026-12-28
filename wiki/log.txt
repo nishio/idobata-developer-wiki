@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 00:12	update	dd2030.org のいどばたの案内を書き直す Issue（website 236）を閉じた
 2026-12-29 00:11	update	PR 641 が `main` に入り、結び付けの 2 件目を直す PR 645 を出した
 2026-12-29 00:06	update	merge queue が実際に動いたことを書いた
 2026-12-29 00:05	update	`gh pr merge` が断られるのは、ドラフトの解除の直後だけではなかった

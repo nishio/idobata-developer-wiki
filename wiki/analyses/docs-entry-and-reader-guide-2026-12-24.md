@@ -76,11 +76,11 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 
 ## 更新計画（2026-12-24 に Issue にした）
 
-| Issue | 内容 |
-|---|---|
-| [idobata 566](https://github.com/digitaldemocracy2030/idobata/issues/566) | 主催者向けの手引きを `docs/` に書く。導入の検討と、参加者に伝えることのひな形も含む |
-| [website 236](https://github.com/digitaldemocracy2030/website/issues/236) | dd2030.org/idobata を目的別の案内に書き換え、各 repo の README からリンクする |
-| [idobata 567](https://github.com/digitaldemocracy2030/idobata/issues/567) | `project_status.md` を廃止し、メンテナーの一覧を更新する |
+| Issue | 内容 | 状態（2026-12-29） |
+|---|---|---|
+| [idobata 566](https://github.com/digitaldemocracy2030/idobata/issues/566) | 主催者向けの手引きを `docs/` に書く。導入の検討と、参加者に伝えることのひな形も含む | 2026-12-24 に close |
+| [website 236](https://github.com/digitaldemocracy2030/website/issues/236) | dd2030.org/idobata を目的別の案内に書き換え、各 repo の README からリンクする | 2026-12-28 に close |
+| [idobata 567](https://github.com/digitaldemocracy2030/idobata/issues/567) | `project_status.md` を廃止し、メンテナーの一覧を更新する | 進行中 |
 
 - 並行して進められる。手引きができるまで、案内のその行は「準備中」にする
 - 画面の操作手順は、v1.0 と `main` で大きく違うので、次の版が出てから書く
@@ -118,3 +118,4 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 - 2026-12-28: idobata-bot の載せ方を kuboon に確かめ、[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) の案を「いどばた政策の後継として開発中、フィードバック歓迎」に直した。ドラフトのまま。残りは「いどばた2027」の意見募集（2026-12-31 まで）の結果と食い違わないかの確認
 - 2026-12-28: [website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) を merge し、日英の公開ページで確かめた。残りは、idobata と idobata-policy の README から dd2030.org/idobata へのリンクと、「いどばた2027」の募集（2026-12-31 まで）が終わった後の書き方の確認
 - 2026-12-28: [idobata PR 643](https://github.com/digitaldemocracy2030/idobata/pull/643) と [idobata-policy PR 1](https://github.com/digitaldemocracy2030/idobata-policy/pull/1) が merge され、2 つの repo の README から dd2030.org/idobata へリンクした。残りは「いどばた2027」の募集が終わった後の書き方の確認
+- 2026-12-29: [website 236](https://github.com/digitaldemocracy2030/website/issues/236) の作業がすべて終わり、2026-12-28 に閉じたことを書き、更新計画の表に状態の列を足した。「いどばた2027」の募集が終わった後の書き方の確認は、この Issue の外に残っている

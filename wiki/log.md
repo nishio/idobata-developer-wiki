@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:12] update | dd2030.org のいどばたの案内を書き直す Issue（website 236）を閉じた
+
+- [website 236](https://github.com/digitaldemocracy2030/website/issues/236)。目的別の案内と、各 repo の README からのリンクが揃った。残りは「いどばた2027」の募集（2026-12-31 まで）が終わった後に、idobata-bot といどばた政策の書き方が結果と食い違わないかを確かめること
+- 更新: [[docs-entry-and-reader-guide-2026-12-24]]（更新計画に状態の列）
+
 ## [2026-12-29 00:11] update | PR 641 が `main` に入り、結び付けの 2 件目を直す PR 645 を出した
 
 - [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)、`69bac46`。[PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645)（ドラフト）は、意見の文を直した後に、直す前の文での論点との結び付きが残らないようにする。処理が重ならなくても残ることが分かり、一緒に直した

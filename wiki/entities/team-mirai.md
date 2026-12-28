@@ -39,7 +39,7 @@ sources:
 
 - **PR が多すぎてさばけない**: ラベル付け、似た PR の検出、同じ箇所を触る PR の比較が要った。jujunjun110 が Devin に [Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)〜[Issue 353](https://github.com/digitaldemocracy2030/idobata/issues/353) を起票させた。チームみらいの側でも、同じ節を変える PR をまとめるスクリプト（[team-mirai/random の PR 25](https://github.com/team-mirai/random/pull/25)）や、PR 全体を LLM に読ませる実験（[team-mirai-volunteer/policy-pr-hub](https://github.com/team-mirai-volunteer/policy-pr-hub)）があった（[[policy-editor-issues-lessons]]）
 - **GitHub に依存する構造**: rate limit が頻発し、GitHub 側の 504 で一定数の提案が消えた。差分が大きいと 502 になった（[[gotchas]]）。データの本体が GitHub にあるので分析しにくく、提案した人に何も返らない。振り返りの結論は、自前の DB を持たない構造は「プロトタイプの段階では見つけられなかった問題」だった（[[idobata-dev-meeting-minutes]]）
-- **ビジョンの出口**: ぶるーもは、チームみらいでのビジョンのアウトプットが政策立案に使われなかったと振り返り、「運営者がヒアリングしたいこと・検証したい仮説から出発してテーマとプロンプトを決めるべき」と書いた（[[idobata-dev-meeting-minutes]]、[[blu3mo]]）
+- **ビジョンの出口**: ぶるーもは、イベントで試したビジョンのアウトプットが政策立案に活用されなかったと振り返り、「政策チームとしてヒアリングしたいこと、検証したい仮説」から出発して運用するべきか、と書いた（[[idobata-dev-meeting-minutes]]、[[blu3mo]]）
 
 2025-10 の方向の再整理では、いどばた政策は「政策決定に影響を与えるデジタル民主主義を最も実現できた」ものとされ、ただしチームみらい専用になっているので汎用にする、という案が出た（[[slack-idobata-2025-03-to-2026-10]]）。
 
@@ -48,6 +48,7 @@ sources:
 - 2025-12 の kuboon の整理では、dd2030 の管理下で公開しているインスタンスは無く、チームみらいのサブドメインにビジョンと政策が 1 つずつあり、ビジョンは古い commit のまま使われていた（[[slack-idobata-2025-03-to-2026-10]]）。2026-03 に大木が Slack に貼った利用事例の一覧にも、チームみらいの「みらいいどばた会議」がいどばたビジョンの例として載っている（Slack の公開ログ）
 - 2025-10 には、新 UI で情報の階層を 1 段にしたことへの反動として、チームみらいと和歌山から「テーマの機能が欲しい」という声が出た（[[idobata-dev-meeting-minutes]]）。和歌山では 2026 年に、県議会議員がいどばたを元にした [[wakayama-talk]] を公開している
 - 2026-11 には、チームみらいの note（対立から始めて意見を集める試み）をめぐる議論が dd2030 の Slack であった（[[slack-idobata-2026-10-to-12]]）
+- 国会の議案を紹介するサイト「みらい議会」（[team-mirai/mirai-gikai](https://github.com/team-mirai/mirai-gikai)、AGPL-3.0）に、議案ごとの AI インタビューがある。いどばたビジョンとの比べは [[mirai-gikai-interview-and-idobata-2026-12-29]]
 - team-mirai には広聴AIの fork（[team-mirai/kouchou-ai](https://github.com/team-mirai/kouchou-ai)、2025-05-27 作成）もある（[[kouchou-ai]]）
 - 2026-12-25 に確かめると、「みらいいどばた会議」のサイトと、いどばた政策の閲覧ページは 404 だった。政策集のサイトは 2026 年版に変わっている。dd2030.org の[いどばたの活用事例](https://dd2030.org/idobata/case)は、チームみらいの事例を過去形に直し、リンク先を当時のマニフェストの repo（[team-mirai/policy](https://github.com/team-mirai/policy)）にした（[website PR 238](https://github.com/digitaldemocracy2030/website/pull/238)）
 
@@ -61,3 +62,4 @@ sources:
 - 2026-12-25: サイトの今の状態を「その後」に書き、Open Questions の「今も動いているか」を外した
 - 2026-12-21: 初回作成。Slack・議事録・policy-editor の Issue のページの記述を集め、チームみらいの公式サイト（党首、参院選で生まれたこと）、team-mirai/policy の README と PR の数（gh）、PR 430 の中身で確かめた
 - 2026-12-21: Issue 341〜353 は jujunjun110 の依頼で Devin が起票したものなので、書き方を直した（検証）
+- 2026-12-29: 2025-07-23 のぶるーものメモの引用を、議事録の原文に合わせた（「運営者が」は「政策チームとして」、言い切りは疑問符付きの案だった）

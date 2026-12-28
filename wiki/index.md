@@ -91,6 +91,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [opinion-order-quint-2026-12-28](analyses/opinion-order-quint-2026-12-28.md) — 裏で走る抽出・結び付け・論点の作り直しの順序を Quint で全探索し、順序しだいで起きる不具合を 3 件見つけた記録
 - [opinion-hiding-mutation-pbt-2026-12-28](analyses/opinion-hiding-mutation-pbt-2026-12-28.md) — 意見の非公開（PR 635）に mutation test と、操作の順番をランダムに変えるテストを当てた記録。見つかったテストの穴と、この方法で見つからないもの
 - [idobata-in-civic-ai-2026-12-28](analyses/idobata-in-civic-ai-2026-12-28.md) — civic.ai の 6 つの原則にいどばたを当てはめた考察。聴く量を増やすより、主催者の返事と、自分の声の使われ方を確かめる道筋を先に作る案
+- [mirai-gikai-interview-and-idobata-2026-12-29](analyses/mirai-gikai-interview-and-idobata-2026-12-29.md) — みらい議会の AI インタビューといどばたビジョンの比べ。2025-07 にぶるーもが書いた「ヒアリングボットとしての価値に全振り？」から、誰が問いを決め、誰が使うかの違いを読む
 - [release-check-2026-12-25](analyses/release-check-2026-12-25.md) — v2.0 の前の mutation test と脆弱性の検査、直したこと、v1.0.1 のリリース
 - [idobata-review-candidates-2026-12-24](analyses/idobata-review-candidates-2026-12-24.md) — TypeScript 版の移行の区切りと、v2.0 までに見直す候補 5 つ
 - [v1-main-screen-parity-2026-12-24](analyses/v1-main-screen-parity-2026-12-24.md) — v1.0.0 と main の画面の機能の突き合わせ。v2.0 の前に直すもの 3 つ（修正済み）と、決めること 4 つ（うち 1 つが残る）。関連度 0.8 の基準の意味

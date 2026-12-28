@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:12] file-back | みらい議会の AI インタビューといどばたビジョンを、公開されているコードと文書で比べた
+
+- 2025-07-23 のぶるーものメモを議事録の原文で読み直した。これまでの引用は「政策チームとして」を「運営者が」とし、疑問符を落として言い切りにしていたので、4 ページを直した
+- 更新: [[mirai-gikai-interview-and-idobata-2026-12-29]]（新規）、[[deepening-dialogue]]、[[idobata-dev-meeting-minutes]]、[[blu3mo]]、[[team-mirai]]
+
 ## [2026-12-29 02:07] update | 本家の本番の手順にあった、トップに出るものの古い説明を直した
 
 - [PR 649](https://github.com/digitaldemocracy2030/idobata/pull/649)（`main`、`20b7e155`）と [PR 650](https://github.com/digitaldemocracy2030/idobata/pull/650)（`v2.0`、`9c19e862`）を merge した。wiki の整合性を調べて見つけたもの。コードを読んで確かめ、画面は動かしていない。作業のブランチは消した
@@ -725,41 +730,3 @@
 - [[participant-identification]] に「管理者・主催者と認可」の節: 入口・人・役割の 3 つの層、本家・kasseika・KKA-KBS・Cartographer・倍速会議 OSS・idobata-bot の管理者の入り方と役割の決め方（全体の役割・作った人だけ・秘密の URL、テナント）、組織の中で使う観点の比べ、id.kbn.one が持つもの（パスキーと Google の `sub` の対応だけ）。Open Questions の仮名の切り離しに、鍵付き HMAC と、idobata-bot の API が `author.id`・`owner.id` を誰にでも返すことを追記
 - [[organization-internal-use-design]] の設計の案 5 に、仮名の ID を鍵付き HMAC にする手を追記
 - [[local-trial-2026-12-21]] の Open Questions に、OpenAI 互換の API（Ollama の qwen3:4b-instruct）でツールの呼び出しが回るかを試した結果を足した（`get_selection`・`select_segments`・`search_opinions` は回った、`draft_opinion` は呼ばなかった、`reasoning_effort` は受け付けた）
-
-## [2026-12-22 02:20] update | テストと CI の計画の残りと、Issue 519 が閉じたことを書いた
-
-- nishio「file back」。[[test-ci-plan-2026-12-22]] に「次にやること」（後回しにした branch protection・`--passWithNoTests`・`checkJs`、Stryker の残り、案の 4〜6、Issue 514）を書き、案の 2 の `mockLlmService` の記述を直した。[[maintenance-status-2026-12-21]] に Issue 519 が PR 533 で閉じたことと、PR 537 で入ったものを書いた
-
-## [2026-12-22 02:19] cleanup | PR 537 が merge されたので、作業ブランチを消した
-
-- nishio「削除して」。PR 537 は merge 済みだった。本家の test/db-integration・test/mutation・fix/land-536 の中身がすべて main に入っていることを確かめてから、GitHub と手元の両方で消した。[[test-ci-plan-2026-12-22]] と [[gotchas]] の「merge 待ち」を直した
-
-## [2026-12-22 02:18] analysis | 次にやるとよいことを並べ直した
-
-- nishio「次にやると良いこととして file back」
-- [[maintenance-status-2026-12-21]] の「次にやること」の頭に、2026-12-22 時点の整理を足した。急ぐものは無し、設計の順番に沿うもの（署名付きの匿名トークン → 信頼できるプロキシ → テーマごとの区分 → 監査ログ）、しばらくたってから直す小さなもの（Issue 514・524/431・518・19・root の nginx.conf・重要論点の文の崩れ）、確かめること（Azure の v1 API、埋め込みの送り先、ALB の属性）、決めること（Issue 517、定期の依存更新、政策の Issue の close）、返事待ち（fork の作者）
-
-## [2026-12-22 02:17] analysis | 入口と保守の現状から、セキュリティの更新の案内へ辿れるようにした
-
-- nishio「file back」。別のセッションが足した「セキュリティの修正と Security Advisory」の節（一覧）と、経緯を書いた「管理用の書き込み API に認証が無かった」の節をつないだ。index に「すでに動かしている環境を更新する」を足し、一覧と更新の案内の Gist へリンクした
-- 更新: [[maintenance-status-2026-12-21]]、index
-
-## [2026-12-22 02:16] analysis | PR 535（LLM と埋め込みの送り先の設定）が merge された
-
-- main とぶつかった（PR 534 の回数制限と、`docs/production-setup.md` の変数の表の同じ所）ので、main を PR のブランチに merge して両方の行を残した。費用の上限の説明に、OpenRouter 以外に送るときの一文を足した。nishio が merge した
-- これで [[organization-internal-use-design]] の入れる順番の 1 が済んだ
-
-## [2026-12-22 02:16] fix | PR 536 の merge が main に入っていなかったので、PR 537 で出し直した
-
-- nishio「まちがえたかも」。PR 533 は 16:18 に main に merge されていたのに、その後に PR 536 の base を PR 533 のブランチ（test/db-integration）にして出したので、PR 536 の merge は main ではなくそのブランチに入っていた。私の確認漏れ
-- 同じ中身を main 向けの [PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537) で出し直した。main に入っていた回数制限（PR 534）に結合テストのログインの失敗が当たって 429 になったので、結合テストでは回数制限を外す変更を足した。CI は通っている。PR 536 には PR 537 へ移ったことをコメントした
-- [[gotchas]] に「PR を積むとき」の節と、結合テストで回数制限を外すことを書いた。[[test-ci-plan-2026-12-22]] の PR 番号を直した
-
-## [2026-12-22 02:13] analysis | 細かいものは、しばらく間を置いてから進めることにした
-
-- nishio「今日は大きなものを色々追加して、コミュニティがそれを受け止める心の状態が必要だから、細かいものはしばらくたってからでいいよ。緊急ではないってことだよね」。外から悪用できる既知の穴は直して知らせ済みで、残り（チャットの失敗時の振る舞い、helmet、socket の購読の本人確認、Issue 517・518・524、Project の自動化の workflow）は緊急ではない。PR 534 の merge も nishio の都合でよい
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 02:07] fix | 同じ title のテーマで 500 になる不具合を PR 536 で直した
-
-- nishio「簡単に直るなら直しといて」。作成と更新で、MongoDB の重複エラー（code 11000）を 400 として返すようにし、テストの期待値を 500 から 400 に変えた。更新の API でも同じ不具合があった。修正だけを戻すとテスト 2 件が落ちることを確かめ、[PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536) に足した。[[test-ci-plan-2026-12-22]]・[[gotchas]] を直した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:08] update | E2E が `main` に入り、CI の 3 つのジョブが必須のチェックになった
+
+- [PR 634](https://github.com/digitaldemocracy2030/idobata/pull/634) を merge した。`check`・`python`・`e2e` が赤のままでは merge できず、merge queue が最新の `main` と合わせた形で検査する
+- 更新: [[test-ci-plan-2026-12-22]]
+
 ## [2026-12-28 05:07] update | 公開済みの意見を 1 件ずつ非公開にする PR 635 を出した（Issue 512 の第 1 段階）
 
 - [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)（ドラフト）。本番用の compose と偽の LLM、Chromium で通した。本物の LLM では確かめていない。PR 630・631・633 とは衝突するので、merge の順に直す

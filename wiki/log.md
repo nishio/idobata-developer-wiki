@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 02:07] update | 本家の本番の手順にあった、トップに出るものの古い説明を直した
+
+- [PR 649](https://github.com/digitaldemocracy2030/idobata/pull/649)（`main`、`20b7e155`）と [PR 650](https://github.com/digitaldemocracy2030/idobata/pull/650)（`v2.0`、`9c19e862`）を merge した。wiki の整合性を調べて見つけたもの。コードを読んで確かめ、画面は動かしていない。作業のブランチは消した
+- 更新: [[gotchas]]
+
 ## [2026-12-29 01:56] update | Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを書いた
 
 - [PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644)・[PR 647](https://github.com/digitaldemocracy2030/idobata/pull/647) が `main` に、[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) が `v2.0` に入った。`v2.0` への変更は PR が必須で、`v` で始まるタグは打った後に動かせない
@@ -758,30 +763,3 @@
 ## [2026-12-22 02:07] fix | 同じ title のテーマで 500 になる不具合を PR 536 で直した
 
 - nishio「簡単に直るなら直しといて」。作成と更新で、MongoDB の重複エラー（code 11000）を 400 として返すようにし、テストの期待値を 500 から 400 に変えた。更新の API でも同じ不具合があった。修正だけを戻すとテスト 2 件が落ちることを確かめ、[PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536) に足した。[[test-ci-plan-2026-12-22]]・[[gotchas]] を直した
-
-## [2026-12-22 02:05] analysis | 回数制限は費用の上限にならないことを PR 534 の手順書に書いた
-
-- nishio「回数制限は今の状況でいいの？」。事故（1 人のループ）と総当たりは防げ、300 人規模の研修は止まらない。ただ費用の上限にはならない: 1 回の送信で LLM はチャット 1 回・抽出 1 回・抽出した意見ごとに全部の重要論点と結び付けの判定（`linkingWorker.js`）で呼ばれ、論点 6 つ・抽出 2 件なら約 14 回。IP を変えれば逃れられ、`TRUST_PROXY` を設定しない前段のプロキシの後ろでは IP ごとの上限がサイト全体の上限になる
-- 費用の上限は OpenRouter の API キーの Credit limit（日・週・月ごとのリセット付き）で付ける、と手順書の「研修や授業で使うとき」に足した。nishio「go」
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 02:01] analysis | LLM と埋め込みの送り先を設定できるようにする PR 535 を出した
-
-- nishio「go」（[[organization-internal-use-design]] の入れる順番の 1）
-- PR 535: backend の LLM の送り先を `LLM_BASE_URL`、キーを `LLM_API_KEY` で替えられるようにした（未設定なら OpenRouter と `OPENROUTER_API_KEY`）。python-service の埋め込みのモデル名を `EMBEDDING_MODEL` で替えられるようにした。`docs/production-setup.md` に「外部への送り先」の節
-- 確かめたこと: node 24 で `npm run check`（backend 113 件）。手作りの OpenAI 互換の受け口にパス・キー・モデル名が届くこと。本物の OpenRouter に明示の設定で 2 回呼べること。CI 通過、未 merge
-- 途中で、arm64 のホストで `npm ci` の結果に 0 バイトの `package.json` が残り、Biome が起動しなかった。`node_modules` を消して入れ直すと通った（ディスクが一杯だった時の名残とみられる）
-- 更新: [[organization-internal-use-design]]
-
-## [2026-12-22 02:00] work | Stryker を当て、守れていなかった所にテストを足す PR 536 を出した
-
-- nishio「stryker go」。本家のビジョンの backend に Stryker を当てた（1 回目 14 分、2 回目 20 分）。PR 533 の結合テストでも、NoSQL インジェクション対策・テーマ一覧の絞り込み・別のテーマのスレッド・本人の 2 通目・抽出結果の付け先・管理者だけのルートの多くは、壊してもどのテストも落ちなかった。テストを足して [PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536)（PR 533 の上に積んだ）を出した
-- テストを足す途中で、同じ title のテーマを作ると 500 になる不具合と、一意のインデックスが非同期で作られるために結果がタイミングで変わるテストを見つけた
-- [[test-ci-plan-2026-12-22]] の「進み具合」と [[gotchas]] に書いた
-
-## [2026-12-22 01:58] analysis | チャットの送信に失敗したときの振る舞いを検討した
-
-- 前の entry の「本体が 500 を返すと同じメッセージが最大 4 回送られる」は不正確だった。nishio「500で帰ってきたのはトークンを消費してないのでは？」のとおりで、チャットの処理は LLM の返事を得てから初めて保存するので、500（ほぼ LLM の呼び出しの失敗）ではトークンは使われず、データも残らない。二重になるのは、回線が途中で切れてやり直したときと、LLM の成功後の保存の失敗のときだけ（[[gotchas]]）
-- nishio「なにがどうなるべき？」。失敗したら利用者が送り直せる（今は入力欄が先に空になり、送れたように履歴に残る）、チャットの送信は自動でやり直さない、失敗の理由を分けて見せる（429・AI が答えられない・回線）、の 3 つを [[maintenance-status-2026-12-21]] の「次にやること」に書いた。まだ手を付けていない
-- 作業の途中でディスクが一杯になり、scratchpad の自分の clone（push 済み）を消した
-- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]

@@ -169,7 +169,7 @@ git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1
 
 ## v1.0 までは、利用者画面のトップに出るのはテーマではなく重要論点
 
-v2.0 からは、公開中のテーマと終了したテーマもトップに出る。プルダウンに出るのは、今も重要論点だけ。下は v1.0 までの話。
+v2.0 からは、公開中のテーマと終了したテーマもトップに出る。プルダウンに出るのは、今も重要論点だけ。作った重要論点は下書きになり、公開するまでトップにも出ない。本家の `docs/production-setup.md` にも v1.0 の頃の説明が残っていたので、[PR 649](https://github.com/digitaldemocracy2030/idobata/pull/649)（`main`）と [PR 650](https://github.com/digitaldemocracy2030/idobata/pull/650)（`v2.0`）で直した。下は v1.0 までの話。
 
 テーマを作ってアクティブにしても、利用者画面のトップのプルダウンと「お題リスト」には何も出ない。出るのは重要論点だけなので、管理画面で「重要論点生成」を押すまでは、テーマには `/themes` からしか辿れない（[[local-trial-2026-12-21]]）。
 
@@ -307,6 +307,7 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 2026-12-28 に、本家のルール（ruleset）を足した。例外の権限を持つ人はいない。[ルールの一覧](https://github.com/digitaldemocracy2030/idobata/rules)で見られる。
 
 - **`v2.0` には直接 push できない。** PR を出し、`check` が通ってから merge する。`main` と違って merge queue は無く、`python` と `e2e` のジョブも無い。[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) では、`check` が終わるまで merge できず、通った後に `gh pr merge` で入った
+- **文書の誤りは、`main` と `v2.0` の両方を直す。** 安定した版を使う人が読むのは `v2.0` ブランチの文書で、`main` を直しても届かない。`v2.0` のコードでも同じ動きかを確かめてから、`main` 向けの commit を cherry-pick して、別の PR を出す（[PR 649](https://github.com/digitaldemocracy2030/idobata/pull/649)・[PR 650](https://github.com/digitaldemocracy2030/idobata/pull/650)）
 - **`main` と同じ必須のチェックを `v2.0` に付けない。** `v2.0` の workflow に無いジョブは、いつまでも待ったままになり、merge できなくなる
 - **`v` で始まるタグは、打った後に動かすことも消すこともできない。** 間違えたら、次の番号で出し直す。打つ前に、指す commit を確かめる（断られるかを実際に試してはいない）
 
@@ -368,3 +369,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: 中身が固まっている PR は、最初から通常の PR で出すことを足した
 - 2026-12-29: CodeRabbit が上限でレビューしなかったときの見分け方を足した（PR 630〜633・648 の merge から）
 - 2026-12-29: Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを足した。`gh pr merge` が断られるのは、ドラフトでない PR でも起きることを足した（PR 644・646・647）
+- 2026-12-29: 文書の誤りは `main` と `v2.0` の両方を直すことと、トップに出るものの説明を本家の文書でも直したことを足した（PR 649・650）

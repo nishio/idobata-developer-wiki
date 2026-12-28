@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:50] analysis | 裏で走る処理の順序を Quint で全探索し、順序しだいで起きる不具合を 3 件見つけて再現した
+
+- いちばん重いのは、続けて発言すると同じ意見が 2 つでき、片方を非公開にしてももう片方が公開のまま残ること。まだ直していない
+- 新規: [[opinion-order-quint-2026-12-28]]、`scripts/verify/quint-order/`。更新: [[test-ci-plan-2026-12-22]]、[[opinion-hiding-mutation-pbt-2026-12-28]]、index
+
 ## [2026-12-28 16:49] update | 意見を非公開にしても同じ内容が残る場合を直す PR 636 が `main` に入った
 
 - [PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)、`794b993`。更新: [[post-merge-audit-2026-12-28]]、[[issue-triage-2026-12-28]]

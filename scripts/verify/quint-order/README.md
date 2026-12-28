@@ -1,0 +1,11 @@
+# 裏で走る処理の順序を Quint で調べる
+
+対象: 本家の `8ae5aa7`（PR 635 の merge。2026-12-28）。再現は `794b993`（PR 636 の merge）でも通る。結果の説明は wiki の `opinion-order-quint-2026-12-28`。
+
+- **モデルの全探索**（約 1 分。Java 17 以上が要る）: `./check.sh`。12 行すべてが `PASS` なら、記録と同じ結果。`ng` は、反例が出るのが正しいもの。反例は `out/` に出る
+  - `extraction.qnt`: 同じ会話の抽出が重なる場合と、非公開
+  - `linking.qnt`: 意見を直す・非公開・元に戻すと、結び付け
+  - `drafts.qnt`: 論点の下書きの作り直し・公開。途中で止まる場合と、ロックの期限が切れる場合
+- **実コードでの再現**: `order.repro.test.ts` を backend の `tests/integration/` に写し、`npx vitest run tests/integration/order.repro.test.ts`。直す前の動きを確かめるテストなので、直すと落ちる
+
+`quint run`（乱数での実行）は、`linking.qnt` の反例を 3 万回でも見つけられなかった。結論には `quint verify` を使う。

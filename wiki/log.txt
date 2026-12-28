@@ -3,6 +3,8 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 18:40	update	意見の非公開のテストを足す PR 639 が `main` に入った
+2026-12-28 18:40	update	前の版のデータからの更新テスト（PR 640）が `main` に入った
 2026-12-28 18:37	update	idobata と idobata-policy の README から、dd2030.org のいどばたの案内ページへリンクした
 2026-12-28 18:34	update	PR 641 を直し、抽出の読み違えを直した
 2026-12-28 18:31	update	PR 636 への軽微な指摘 2 件を直す PR 642 が `main` に入った

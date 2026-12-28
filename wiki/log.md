@@ -3,6 +3,16 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:40] update | 意見の非公開のテストを足す PR 639 が `main` に入った
+
+- [PR 639](https://github.com/digitaldemocracy2030/idobata/pull/639)
+- 更新: [[opinion-hiding-mutation-pbt-2026-12-28]]、`scripts/verify/opinion-hiding-mutation/`
+
+## [2026-12-28 18:40] update | 前の版のデータからの更新テスト（PR 640）が `main` に入った
+
+- [PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)、`287f575`。必須のチェック `e2e` の中で走るので、v1.0.1 と v2.0.0 のデータで壊れる変更は、テストの見る範囲では merge の前に止まる
+- 更新: [[test-ci-plan-2026-12-22]]
+
 ## [2026-12-28 18:37] update | idobata と idobata-policy の README から、dd2030.org のいどばたの案内ページへリンクした
 
 - [idobata PR 643](https://github.com/digitaldemocracy2030/idobata/pull/643) と [idobata-policy PR 1](https://github.com/digitaldemocracy2030/idobata-policy/pull/1) を merge した。idobata の英語の README からは英語版のページへリンクしている

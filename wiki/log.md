@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:24] update | dd2030.org のいどばたのページが、目的から行き先を選べる案内になった
+
+- [website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) を merge し、日英の公開ページで確かめた。idobata-bot は「いどばた政策の後継として開発中」と紹介している
+- 更新: [[docs-entry-and-reader-guide-2026-12-24]]
+
 ## [2026-12-28 18:21] update | idobata-bot を「いどばた政策の後継として開発中、フィードバック歓迎」と紹介することにした
 
 - kuboon に確かめた。[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) の案を日英とも直した（ドラフトのまま）

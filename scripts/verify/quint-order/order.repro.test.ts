@@ -80,11 +80,13 @@ beforeEach(async () => {
 
 const STATEMENT = "駅前の田中さんの店の前は、自転車で歩けない。";
 
-/** 本物の AI の代わり。「抽出済み」として渡された意見は、もう一度抽出しない */
+/** 本物の AI の代わり。「最新の発言」の欄だけを見る。「抽出済み」として渡された意見は、もう一度抽出しない */
 const extractOnce = (content: string) => ({
-  additions: content.includes(STATEMENT)
-    ? []
-    : [{ type: "problem", statement: STATEMENT }],
+  additions:
+    content.includes(STATEMENT) ||
+    !content.split("Latest User Message:")[1].split("---")[1].includes("歩けない")
+      ? []
+      : [{ type: "problem", statement: STATEMENT }],
   updates: [],
 });
 
@@ -107,7 +109,7 @@ const say = async (message: string) => {
 
 it.each([
   ["1 回目の抽出が終わってから次の発言をすると、意見は 1 つ", false, 1],
-  ["1 回目の抽出の途中で次の発言をすると、同じ意見が 2 つできる", true, 2],
+  ["1 回目の抽出の途中で言い直すと、同じ意見が 2 つできる", true, 2],
 ])("%s", async (_name, overlapping, expected) => {
   await say("田中さんの店の前、自転車で歩けないんです");
   const [first] = await waitFor("extraction_chat");
@@ -121,7 +123,7 @@ it.each([
     );
   };
   if (!overlapping) await finishFirst();
-  await say("そうなんですよ");
+  await say("本当に歩けないんですよ");
   const second = (
     await waitFor("extraction_chat", overlapping ? 2 : 1)
   ).at(-1);

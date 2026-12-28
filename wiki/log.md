@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:34] update | PR 641 を直し、抽出の読み違えを直した
+
+- [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)（ドラフト）の最初の版は、続けて発言したとき、間の発言の意見が抜ける作りだった。CodeRabbit の指摘で見つけ、`main` に入る前に直した
+- 更新: [[opinion-order-quint-2026-12-28]]、`scripts/verify/quint-order/`
+
 ## [2026-12-28 18:31] update | PR 636 への軽微な指摘 2 件を直す PR 642 が `main` に入った
 
 - [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642)、`3f1912f`。一覧の読み直し中に、非公開にした意見が案内に戻るのを直し、以前の開発版で書き出したファイルは書き出し直しが要ることを手引きに足した

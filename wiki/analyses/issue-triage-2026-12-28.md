@@ -64,4 +64,4 @@ sources:
 - 2026-12-28: 512 に、公開済みの意見を 1 件ずつ非公開にすることから始める[設計案](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8127059467)を書いた。抽出済みの一覧から非公開の意見を外すと、同じ内容がまた抜き出されて公開されうる点に注意が要る
 - 2026-12-28: 512 の第 1 段階を [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)（ドラフト）にした。設計案の 3 つは推奨のとおりに決まった（nishio）。参加者には件数と理由の区分だけを見せる。その意見から作ったまとめは、作り直すまで見せない。文は DB に残し、元に戻せる。確かめた台本は `scripts/verify/issue-512-hide-opinion/`
 - 2026-12-28: PR 635 を merge した。衝突した PR 630・631・633 は、main に合わせ直した
-- 2026-12-28: 512 の第 1 段階に、同じ内容が別の形で残る場合が 3 つあり、[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)（ドラフト）で直した（[[post-merge-audit-2026-12-28]]）
+- 2026-12-28: 512 の第 1 段階に、同じ内容が別の形で残る場合が 3 つあり、[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) で直した（[[post-merge-audit-2026-12-28]]）

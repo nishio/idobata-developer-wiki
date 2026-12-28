@@ -1,7 +1,7 @@
 ---
 title: "v2.0.0 から main までの差分をまとめて監査した記録 2026-12-28"
 type: analysis
-summary: "merge の後の監査を 1 回試した記録。意見を非公開にする機能（PR 635）で、同じ内容が別の形で残る場合を 3 つ見つけ、PR 636（ドラフト）で直した。どれも、意見そのものではなく、意見から派生したものを追い切れていなかった"
+summary: "merge の後の監査を 1 回試した記録。意見を非公開にする機能（PR 635）で、同じ内容が別の形で残る場合を 3 つ見つけ、PR 636 で直した。どれも、意見そのものではなく、意見から派生したものを追い切れていなかった"
 sources:
   - repair-after-merge-for-idobata-2026-12-28.md
   - issue-triage-2026-12-28.md
@@ -19,7 +19,7 @@ sources:
 
 - 見つかったのは 3 件。すべて[意見を 1 件ずつ非公開にする機能](https://github.com/digitaldemocracy2030/idobata/pull/635)にあり、v2.0.0 の利用者には関係ない
 - 共通点は、**意見そのものは隠せていたが、意見から派生したものを追い切れていなかった**こと
-- [PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)（ドラフト）で直した。まだ `main` には入っていない
+- [PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)で直し、`main` に入った
 
 ## 見つけたもの
 
@@ -57,3 +57,4 @@ sources:
 ## Updates
 
 - 2026-12-28: 初回作成
+- 2026-12-28: PR 636 が `main` に入った（`794b993`）

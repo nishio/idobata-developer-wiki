@@ -3,6 +3,15 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:50] analysis | 裏で走る処理の順序を Quint で全探索し、順序しだいで起きる不具合を 3 件見つけて再現した
+
+- いちばん重いのは、続けて発言すると同じ意見が 2 つでき、片方を非公開にしてももう片方が公開のまま残ること。まだ直していない
+- 新規: [[opinion-order-quint-2026-12-28]]、`scripts/verify/quint-order/`。更新: [[test-ci-plan-2026-12-22]]、[[opinion-hiding-mutation-pbt-2026-12-28]]、index
+
+## [2026-12-28 16:49] update | 意見を非公開にしても同じ内容が残る場合を直す PR 636 が `main` に入った
+
+- [PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)、`794b993`。更新: [[post-merge-audit-2026-12-28]]、[[issue-triage-2026-12-28]]
+
 ## [2026-12-28 16:35] analysis | 意見の非公開（PR 635）に mutation test と PBT を当て、テストの穴を見つけた
 
 - 試した範囲で漏れは無かった。足したテストは、PR 636 が `main` に入ってから本家に PR を出す
@@ -865,14 +874,3 @@
 ## [2026-12-21 16:52] decision | fork の取り込みは急がない
 
 - nishio「いそがない、wiki に file back しといて」。fork の作者（kasseika、samboofficeota-hue）に意向を聞くのが次の一手だが、急がないと決めた。[[maintenance-status-2026-12-21]] の「次にやること」に書いた。Issue 517 の修正も保留のまま
-
-## [2026-12-21 16:47] analysis | kasseika 以外の fork の改良も、本家に戻す候補として調べた
-
-- nishio「kasseika 以外の fork は検討した？」。前回は kasseika しか詳しく見ていなかった
-- 本家より先に進んだブランチを持つ 8 つの fork を GitHub の compare で調べ、[[fork-backport-options-2026-12-21]] に「kasseika 以外の fork」の節を足した。2026-07-03 の後に分かれた fork（KKA-KBS、tahashika0712、MORI-cloud-ux）は本家と同じ構成で JavaScript のまま。samboofficeota-hue の監査対応は JavaScript なので、認可の修正の元として kasseika より向いている。トップをテーマ単位で出す変更は 3 つの fork が別々に実装している
-
-## [2026-12-21 16:35] analysis | fork の改良を本家に戻す方法を検討した。MCP の廃止を反映した
-
-- nishio「file back、1（Issue 517）は一旦保留。3（fork の改良を本家に戻す）を検討」
-- 新しく書いたページ: [[fork-backport-options-2026-12-21]]。kasseika と本家を work/ に clone して比べた。kasseika は backend を TypeScript に移していて cherry-pick できない。分かれた後に本家のビジョンに入った変更は実質 5 件だけで、kasseika は本家の Issue 515・517・518・511・275 にあたるものをすでに解いている。見立ては「作者の同意を得て、kasseika のビジョンを本家に PR で入れてもらう」。認可の修正だけは先に入れる価値がある（中身は書かない）
-- 更新: [[maintenance-status-2026-12-21]] に検討へのリンクと Issue 517 の保留。[[slack-idobata-2025-03-to-2026-10]]・[[idobata-dev-meeting-minutes]]・[[kuboon]] に、いどばた政策の MCP が 2026-06-30 の PR 502 で廃止済みだったことを書いた

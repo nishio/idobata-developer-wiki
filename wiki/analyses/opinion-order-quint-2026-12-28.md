@@ -17,7 +17,7 @@ sources:
 
 ## 見つけたもの
 
-3 件とも、AI の返事だけを偽物にして、`main` の API と MongoDB で再現した。1 件目は [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641) で直り、`main` に入った（`69bac46`）。2 件目を直す [PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645) を出した（ドラフト）。3 件目はまだ直していない。
+3 件とも、AI の返事だけを偽物にして、`main` の API と MongoDB で再現した。1 件目は [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641) で直り、`main` に入った（`69bac46`）。2 件目も [PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645) で直り、`main` に入った（`dba4be4`）。3 件目はまだ直していない。
 
 | 起きること | 起きる順序 | 直し方の案 |
 |---|---|---|
@@ -59,3 +59,4 @@ sources:
 - 2026-12-28: 1 件目を直す [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641) を出した
 - 2026-12-28: 「抽出は会話の全体から意見を探す」という読み違えを直した。探すのは最新の発言だけで、同じ意見が 2 つできるのは、言い直しや続きの発言のとき。PR 641 も直した
 - 2026-12-29: PR 641 が `main` に入った。2 件目を直す [PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645) を出し、重ならなくても古い結び付きが残ることと、モデルの不足を書いた。「関係のない発言なら 2 つにはならない」に、AI が指示どおりに動けば、という条件を付けた
+- 2026-12-29: PR 645 が `main` に入った

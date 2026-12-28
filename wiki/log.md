@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:50] update | 結び付けの 2 件目を直す PR 645 が `main` に入った
+
+- [PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645)、`dba4be4`
+- 更新: [[opinion-order-quint-2026-12-28]]、`scripts/verify/quint-order/`
+
 ## [2026-12-29 00:28] update | idobata-bot の呼び方を、残っていたページでも「いどばた政策の後継」に揃えた
 
 - kuboon に確かめた紹介（2026-12-28）に合わせた。「経験をもとにした新しい試作」という言い換えが残っていた
@@ -814,27 +819,3 @@
 
 - nishio が merge した。これで本家の Dockerfile と CI はすべて node 24 になった。作業ブランチは消した
 - 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 00:43] fix | Node の版の記述を最新の情報に直した
-
-- nishio「Node は 20 ではないよね、最新の情報を見て」。Node の公式のリリーススケジュール（nodejs/Release の schedule.json）を確かめた。20 は 2026-04-30 に EOL、24 は 2026-10-20 から Maintenance LTS、26 が 2026-10-28 から Active LTS。本家は別のエージェントの [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525) で Node 24 に揃っていた。[[test-ci-plan-2026-12-22]] の「Node を 20 に固定する」と [[fork-backport-options-2026-12-21]] の Node の版を直した
-
-## [2026-12-22 00:42] analysis | 管理用の書き込み API に認証を付ける PR 527 を merge し、Advisory を公表した
-
-- 前の turn で、いどばたビジョンの管理用の書き込み API に認証が無いことを手元で見つけた（公表前なので wiki には書かず、会話の中でだけ報告した）。nishio「Security Advisory」で非公開の下書きと一時的な fork を作り、そこで直した
-- nishio「fork先で修正されている長期的に既知の問題と思う、正しい？ならばさっさと治した方がいい」。確かめると samboofficeota-hue（2026-09-10）と kasseika（Issue 143、2026-11-09）が公開の repo で直していた。非公開の fork をやめ、CI の走る公開の [PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527) で出した。nishio が CLA にチェックして merge（`342976d`）、「Advisory go」で [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr) を公表した。公表には非公開の fork の PR を閉じる必要があった
-- 更新: [[maintenance-status-2026-12-21]]（経緯と残り 2 件）、[[idobata-vision-code-2026-12-21]]、[[fork-backport-options-2026-12-21]]、[[gotchas]]
-
-## [2026-12-22 00:39] analysis | 本番の形（deploy/vision）で、本物の OpenRouter のキーを使って最後まで通した
-
-- nishio「merged. OpenRouterのkeyを使って最後までテストしていいよ、費用が高くなりすぎないように気をつけてね。Nodeは24になりました。」
-- PR 526 が merge され Issue 83 が close。PR 525（node 24）と行き違い `deploy/vision/web.Dockerfile` だけ node 20 だったので、24 にして [PR 528](https://github.com/digitaldemocracy2030/idobata/pull/528) を出した
-- その版をまっさらな clone で起動し、`.env` のモデル（flash・3.1 pro・sonnet 5.5）で通した: 3 人がブラウザから 2 回ずつ発言 → AI の応答と課題 3・解決策 3 の抽出 → 管理画面の「重要論点生成」で 40 秒後に 6 件 → 1 件について市民意見レポート例・論点まとめ・イラストまとめが 40 秒以内にでき、利用者画面に表示。ブラウザの JS エラーは無し
-- 費用: 先にキーの使用額と上限、モデルの単価を確かめ、+1 ドルで止める目安にした。実際は約 0.25 ドル
-- 気づいたこと: 生成された重要論点の文に「〜状態になるの望ましいだろうか」のような崩れがある（プロンプトかモデルの問題。配信の形とは無関係）
-- 試したコンテナ・イメージと、キーの入った `.env` を置いた clone は消した
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 00:35] analysis | テストと CI の計画を、etude-verification の枠組みで直した
-
-- nishio「まともなテストがない状況と言えるな」と etude-verification の「自分のプロジェクトで何から始めるか」を勧められ、リンク先 4 ページと合わせて読んだ。いどばたのビジョンは「テストが核に届いていない」状況。[[test-ci-plan-2026-12-22]] に、今の CI が「通った」が空になっていること、壊れたら困るものの一覧、過去の不具合の形（ほとんど値の扱いと 1 回の操作の検査漏れ）を書き、順番の案を「通った」が空の解消 → 拒否の側を含む核に届く土台 → 変異を当てる、に直した

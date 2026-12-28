@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 17:22] update | 前の版のデータからの更新テストを CI に足す PR 640 を出した
+
+- [PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)（ドラフト）。v1.0.1 と v2.0.0 を動かして作ったデータを、今の版で開いて確かめる。CI は緑。わざと 6 通りに壊して赤になることを確かめた
+- 更新: [[test-ci-plan-2026-12-22]]
+
 ## [2026-12-28 17:05] update | 意見の非公開のテストを足す PR 639 を出した
 
 - [PR 639](https://github.com/digitaldemocracy2030/idobata/pull/639)（ドラフト）。反応から抽出した意見を管理者に必ず知らせる、という性質も足した。PBT の並びは固定した
@@ -843,21 +848,3 @@
 - slack-logs のいどばた関連 6 チャンネルのうち、#2_開発_cartographer と #2_いどばたp1_opt2_パブコメミラー を読んでいなかった。Cartographer は発言 30 件（2025-10-23〜11-24）、パブコメミラーは参加の通知だけ。#8_開発_いどばた_github は GitHub の通知なので読まなかった
 - Cartographer を定例で 3 回試したこと（10-16 いどばた、10-22 広聴AI、11-15）、深掘り質問を足したことが参加者に伝わらない問題、生成のタイムアウト、yes / no で答えられないときの選択肢と自由記述（11-24）を書いた。nishio の公開 Scrapbox の初見の感想も出典にした
 - 作成: [[slack-cartographer-2025-10-to-11]]。更新: [[idobata]]、[[idobata-lineage-2026-12-20]]、[[slack-idobata-2025-03-to-2026-10]]、index
-
-## [2026-12-21 17:11] analysis | PR 520（AGENTS.md）と PR 521（SECURITY.md）が merge された
-
-- nishio が CLA のチェックを付けて merge した（PR 521 は 17:05、PR 520 は 17:06）。Issue 399・507 は自動で close し、開いている repo-wide は Issue 83 だけになった
-- 本家に `AGENTS.md`・`CLAUDE.md`・`SECURITY.md` が入った。作業ブランチは消した
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-21 17:10] analysis | idobata-bot の開発サーバーが止まりきっていなかったので止め、止め方を書いた
-
-- nishio「何が走ってる？」「file back」
-- 16:55 の entry で「止めた」と書いた idobata-bot の開発サーバーは、ポート 8000 は閉じていたが、`deno serve --watch` と親の `deno task dev` が残っていた。起動したタスクごと止め、`deno` のプロセスが無いことを確かめた
-- 更新: [[local-trial-2026-12-21]] の「再開するとき」に止め方
-
-## [2026-12-21 17:09] analysis | 本家の repo のセキュリティの設定を有効にした
-
-- nishio「有効にしよう」「push protectionもOK」
-- 本家の repo で Dependabot の security updates、secret scanning、secret scanning の push protection を有効にした（非公開の脆弱性報告は 16:55 の entry で有効にした）。secret scanning の初回の alert は nishio の判断で処理した（中身は公開境界により書かない）
-- 更新: [[maintenance-status-2026-12-21]]

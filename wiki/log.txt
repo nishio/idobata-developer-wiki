@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 17:22	update	前の版のデータからの更新テストを CI に足す PR 640 を出した
 2026-12-28 17:05	update	意見の非公開のテストを足す PR 639 を出した
 2026-12-28 16:52	update	取り込んだ意見の出所の情報を参加者への応答から除く PR 637 が入った
 2026-12-28 16:50	analysis	裏で走る処理の順序を Quint で全探索し、順序しだいで起きる不具合を 3 件見つけて再現した

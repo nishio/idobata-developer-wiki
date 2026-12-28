@@ -94,7 +94,7 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - **3（変異を当てる）の先取り**: 手で 3 つの変異を入れ、どれも結合テストが落ちることを確かめた（スレッドの持ち主の確認を常に真にする → 3 件、テーマ作成から `admin` を外す → 1 件、抽出した課題を保存しない → 通しの流れ）
 - **3（変異を当てる）**: [PR 536](https://github.com/digitaldemocracy2030/idobata/pull/536)（2026-12-22）。PR 533 が先に main に merge されていたのに base を PR 533 のブランチにしたので、merge が main に入らなかった。同じ中身を [PR 537](https://github.com/digitaldemocracy2030/idobata/pull/537) で main 向けに出し直した（2026-12-22 merge）。Stryker を、壊れたら困るものに関わるファイル（`chatController`・`authController`・`themeController`・`authMiddleware`・`rejectMongoOperators`・`routes/*.js`・`extractionWorker`）に当てた。PR 533 の時点では、次を壊してもどのテストも落ちなかった: NoSQL インジェクション対策のミドルウェアをまるごと外す、テーマ一覧の `isActive` の絞り込みを外す、スレッドがそのテーマのものかの確認を外す、持ち主の確認を常に拒否にする（本人の 2 通目のテストが無い）、抽出結果をスレッドに付ける条件を空にする（スレッドが 1 本のテストでは気づけない）、テーマの入力の検証、管理者だけのルートの多く。これらにテストを足し、狙った 9 か所のうち 8 か所の生き残りが無くなった（残りの変異は等価）。テストが届く所でのスコアは 53.9% → 58.4%。`npm run test:mutation`（約 20 分、CI には入れない）を置いた
 - **3 の続き（まだ叩いていなかった API の認可。PR はまだ出していない）**: 重要論点ごとのチャット（`thread-by-question`）と、管理者のアカウント（`/api/auth/me`・`/api/auth/users`）に結合テストを 10 件書いた（2026-12-22）。他の参加者には自分用の空のスレッドが返り、別の重要論点やテーマ全体のチャットに会話は混ざらない。`/me` はパスワードのハッシュを返さず、`role` を省いて作ったアカウントは editor になる。認可の穴は見つからなかった。この範囲に絞った Stryker で生き残った変異は、主にエラーの文言と必須項目の検証で、他人の会話が読める・権限が上がるものは無かった
-- **PBT**: fast-check で 1 つ書いた（同じ変更に入れる。中身は PR を出すときに書く）
+- **PBT**: fast-check で 1 つ書いた（同じ変更に入れる。中身は PR を出すときに書く）。本家に最初に入った PBT は、これとは別の、意見の非公開のもの（[PR 639](https://github.com/digitaldemocracy2030/idobata/pull/639)、2026-12-28。[[opinion-hiding-mutation-pbt-2026-12-28]]）
 - **見つけて直した不具合**: 同じ title のテーマを作る・別のテーマと同じ title に変えると 500 になっていた（`title` に一意のインデックスがあるのに、作成の API は slug の重複しか確かめず、更新の API は title を確かめていない）。PR 536（main には PR 537 で入れ直し）で、作成と更新の MongoDB の重複エラー（code 11000）を 400 として返すように直した（nishio「簡単に直るなら直しといて」）
 - 認可の修正そのものは、別のセッションの [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)〜[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532) で先に入っていた。PR 533 の拒否の側のテストは、その修正が守られていることを外から確かめる
 
@@ -174,3 +174,4 @@ E2E はいつも空のデータベースから始めるので、項目を必須�
 - 2026-12-28: 「前の版のデータからの更新テスト」の節を足した（PR 640）
 - 2026-12-28: PR 640 が `main` に入ったので、更新テストの節を直した
 - 2026-12-29: merge queue が実際に動いたことを足し、「次にやること」の branch protection を済みにした
+- 2026-12-29: 「進み具合」の PBT に、意見の非公開の PBT が PR 639 で入ったことを足した

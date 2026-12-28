@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:59] update | 並びを固定した PBT の注意と、別の並びの試し方を書いた
+
+- 固定した並びが大事な場面を通らないことがある。足した性質ごとに、コードを壊して落ちるかを確かめる
+- 更新: [[opinion-hiding-mutation-pbt-2026-12-28]]、[[test-ci-plan-2026-12-22]]
+
 ## [2026-12-29 00:56] update | 下書きの作り直しの 3 件目を直す PR 648 を出した
 
 - [PR 648](https://github.com/digitaldemocracy2030/idobata/pull/648)（ドラフト）。削除が途中で失敗した後に作り直した論点を、公開できるようにする。遅れて動いた削除が、公開した論点を消さないようにもした
@@ -813,9 +818,3 @@
 - nishio「file back」
 - [[idobata]] の「本家の状態」に、Issue のラベル、AGENTS.md・SECURITY.md、repo のセキュリティの設定、本番で動かす手順と設定、node 24 を足した。「機能の変更は 2026-07-03 が最後」を「2026-12-19 まで止まっていた」に直した
 - index.md の「目的から選ぶ」に「自分の組織でホスティングする」を足し、「開発に参加する」に AGENTS.md を添えた
-
-## [2026-12-22 00:57] analysis | fork の監査で見つかった穴を本家に当てはめ、PR 529〜532 を出した
-
-- nishio「file backしてから続きの脆弱性も修正して」。samboofficeota-hue の fork の監査の 9 件と kasseika の Issue 135 を手がかりに本家を確かめ、当てはまった 4 件を公開の PR で直した（既知の問題なので、memory の「既知の脆弱性は公開 PR で早く直す」に従った）
-- 一番重いのは、参加者のチャットを誰でも読めたこと（課題の一覧のスレッド ID → スレッドのメッセージ）。これは自分で直し（[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)）、管理者の初期化（[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)）、プロフィール画像（[PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531)）、python-service（[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532)）は 3 つのサブエージェントに別々の clone で用意させ、差分を読んでから出した。どれも docker compose で攻撃の手順を再現して止まることを確かめ、4 本を合わせた `npm run check` と CI も通った
-- 更新: [[maintenance-status-2026-12-21]]（穴ごとの表）

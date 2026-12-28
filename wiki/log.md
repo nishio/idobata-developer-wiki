@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:31] update | PR 636 への軽微な指摘 2 件を直す PR 642 が `main` に入った
+
+- [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642)、`3f1912f`。一覧の読み直し中に、非公開にした意見が案内に戻るのを直し、以前の開発版で書き出したファイルは書き出し直しが要ることを手引きに足した
+- 更新: [[post-merge-audit-2026-12-28]]
+
 ## [2026-12-28 18:24] analysis | 論点の作り方の 2 方式を、数百件の意見で比べる案を書いた
 
 - 課題 100 件と 300 件で 40 回作る。費用の見込みは 1.4〜3.0 ドル。決め方の案も、結果を見る前に書いた。まだ測っていない
@@ -806,15 +811,3 @@
 ## [2026-12-22 00:07] decision | 本家の backend を将来は TypeScript にしたい
 
 - nishio「将来的には TypeScript にしたいな。idobata-bot も kasseika も TypeScript だし」。[[fork-backport-options-2026-12-21]] の「見立て」と [[maintenance-status-2026-12-21]] に書いた。kasseika のビジョンを本家に入れる案（B）が通れば一度で TypeScript になる。本家で独自に移すと別の TypeScript のコードができて B が難しくなるので、独自の TypeScript 化は B の行方が見えてからにする
-
-## [2026-12-21 18:28] analysis | PR 522（`.clinerules` の削除）と PR 523（Issue 515 の修正）が merge された
-
-- nishio が merge した（どちらも 18:27）。Issue 515 は自動で close した。作業ブランチは消した
-- これで Issue 83（本番で動かす手順を docs に書く）の前提が整った
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-21 18:27] analysis | Issue 431 をいどばたビジョンの Issue 524 として立て直した
-
-- nishio「431建て直し」。いどばたビジョンの入力欄 2 か所（`ChatInput.tsx`・`ChatSheet.tsx`）が政策と同じく `isComposing` だけで判定しているので、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（bug・vision）を立て、431 にリンクをコメントした。431 は政策の Issue として残した（close は急がない方針のまま）
-- nishio「node 20, EOLは？」。node 20 は 2026-04-30 に EOL。CI は版の指定が無く node 24 で動き、Dockerfile と compose は node 20。[[idobata-repo-docs-2026-12-21]] の Open Questions に書いた
-- 更新: [[policy-editor-issues-lessons]]、[[maintenance-status-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]

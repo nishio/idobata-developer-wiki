@@ -7,6 +7,7 @@ sources:
   - issue-triage-2026-12-28.md
   - https://github.com/digitaldemocracy2030/idobata/pull/635
   - https://github.com/digitaldemocracy2030/idobata/pull/636
+  - https://github.com/digitaldemocracy2030/idobata/pull/642
 ---
 
 # v2.0.0 から main までの差分をまとめて監査した記録 2026-12-28
@@ -58,3 +59,4 @@ sources:
 
 - 2026-12-28: 初回作成
 - 2026-12-28: PR 636 が `main` に入った（`794b993`）
+- 2026-12-28: PR 636 のレビューで CodeRabbit から受けた軽微な指摘 2 件を [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642) で直し、`main` に入った（`3f1912f`）。1 つは、管理画面で一覧を読み直している間と失敗したときに、非公開にした意見が「内容を確かめてほしい意見」の案内に戻ること。もう 1 つは手引きの不足で、PR 636 より前の開発版で書き出したファイルは v2.0.0 に取り込めてしまうので、書き出し直しが要ると書いた。CodeRabbit のレビューは、ドラフトを解除したときに走った

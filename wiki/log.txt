@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 18:31	update	PR 636 への軽微な指摘 2 件を直す PR 642 が `main` に入った
 2026-12-28 18:24	analysis	論点の作り方の 2 方式を、数百件の意見で比べる案を書いた
 2026-12-28 18:24	update	dd2030.org のいどばたのページが、目的から行き先を選べる案内になった
 2026-12-28 18:21	update	idobata-bot を「いどばた政策の後継として開発中、フィードバック歓迎」と紹介することにした

@@ -37,7 +37,7 @@ sources:
 
 | Issue | 決めること |
 |---|---|
-| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 第 1 段階（1 件ずつ非公開にする）は決まり、[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) が入った。残りは、確認してから公開する設定と、疑わしい意見を AI が知らせること |
+| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 第 1 段階（1 件ずつ非公開にする）は決まり、[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) が入った（v2.0.0 には無い）。残りは、確認してから公開する設定と、疑わしい意見を AI が知らせること。本物の LLM が、非公開にした意見を重ねて抽出しないかも確かめていない |
 | [20](https://github.com/digitaldemocracy2030/idobata/issues/20)（優先度 高） | 署名付きの匿名トークンと組織の SSO のどちらから作るか（[[participant-identification]]） |
 | [516](https://github.com/digitaldemocracy2030/idobata/issues/516) | アバターを他の利用者にも見せるか。今の画面では、プロフィール画像は本人のマイページにしか出ない |
 | [263](https://github.com/digitaldemocracy2030/idobata/issues/263) | 表示名を外部の LLM に送ってよいか |
@@ -65,3 +65,4 @@ sources:
 - 2026-12-28: 512 の第 1 段階を [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)（ドラフト）にした。設計案の 3 つは推奨のとおりに決まった（nishio）。参加者には件数と理由の区分だけを見せる。その意見から作ったまとめは、作り直すまで見せない。文は DB に残し、元に戻せる。確かめた台本は `scripts/verify/issue-512-hide-opinion/`
 - 2026-12-28: PR 635 を merge した。衝突した PR 630・631・633 は、main に合わせ直した
 - 2026-12-28: 512 の第 1 段階に、同じ内容が別の形で残る場合が 3 つあり、[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) で直した（[[post-merge-audit-2026-12-28]]）
+- 2026-12-29: [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[632](https://github.com/digitaldemocracy2030/idobata/pull/632) は、CI が通り、`main` との衝突も無く、merge の判断を待っている。512 の第 1 段階には、その後 [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)・[642](https://github.com/digitaldemocracy2030/idobata/pull/642) の直しも入った。終わりの条件を募集した 7 件には、まだ返事が無い

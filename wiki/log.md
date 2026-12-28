@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:33] update | Issue の棚卸しに、いまの状態と 512 の残りを書いた
+
+- [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)〜[632](https://github.com/digitaldemocracy2030/idobata/pull/632) は merge の判断待ち。512 で残っているのは、第 2・第 3 段階と、本物の LLM での確認
+- 更新: [[issue-triage-2026-12-28]]
+
 ## [2026-12-29 01:18] decision | 中身が固まっている PR は、ドラフトにせず最初から通常の PR で出す
 
 - nishio「その使い分けでよい」。CodeRabbit がドラフトを見ないので、PR 636 では指摘の直しが PR 642 に分かれた。ドラフトは、相談したいものと作りかけのものだけにする
@@ -786,16 +791,3 @@
 - nishio「参加者の識別の方法について、いろいろなfork/derivedではどのようにしているのか」「ユーザのハードルを下げたいケースと、ユーザが社員などであることを保証したい(SSOなど)のケースとがある、ユーザからの見え方も考慮して」
 - 本家・kasseika・samboofficeota-hue・KKA-KBS・倍速会議 OSS のコードを読んだ。3 系統（端末の ID をそのまま信じる、サーバーが署名した匿名トークン、外部の IdP）と、kasseika の「入口だけログイン」に分かれる。samboofficeota-hue と倍速会議は、監査の指摘から独立にほぼ同じ HMAC の署名付きトークンに行き着いていた
 - 新規: [[participant-identification]]。2 つの場面、各実装、参加者からの見え方、向き不向き、本家への示唆（既定は署名付きトークン、任意で入口のログインと SSO）
-
-## [2026-12-22 01:27] analysis | 更新の案内を Slack でアナウンスした
-
-- nishio「Slackでアナウンスした」。運用している人向けの [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4) のリンクを `#2_開発_いどばた` に貼った
-- あわせて、手順書の `docker compose exec` に `-T` を足す PR は出さなかった。Docker Compose v2 は出力をファイルに流すと端末を割り当てず、`-T` の有無で書き出しは同じだった（データが壊れるのは v1 の話）
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 01:22] analysis | 運用している人向けの更新の案内を Gist にまとめた
-
-- nishio「稼働した時期ごとに何が必要かをGistにまとめて、リンクをSlackに書くイメージ」。穴は 5 件とも 2025-04〜05 に入っていて、修正前の版すべてに当てはまるので、時期ごとに変わるのは更新のしかただった。境目は 2026-06-30 のディレクトリの再編
-- 2 つを実際に試した。名前の無いボリュームが古い `node_modules` を残す心配は外れた。再編より前の版から更新するとプロフィール画像が壊れることは当たっていて、直す手順も確かめた（[[gotchas]]）
-- [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)（シークレット）: 版の見分け方、共通の手順（書き出し、更新、`.env` の `LLM_MODEL` 3 つ・`PYTHON_SERVICE_API_KEY`・`ADMIN_BOOTSTRAP_TOKEN`、作り直し）、再編より前の版の画像の直し方、被害の確かめ方、fork の人へ、更新できないときの回避策
-- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]

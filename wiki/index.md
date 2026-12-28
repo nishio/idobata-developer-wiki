@@ -87,6 +87,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [repair-after-merge-for-idobata-2026-12-28](analyses/repair-after-merge-for-idobata-2026-12-28.md) — 「merge の後に修復する」という記事の考え方をいどばたに当てはめた考察。merge の後の監査と、欠陥の種類ごと塞ぐ直し方
 - [post-merge-audit-2026-12-28](analyses/post-merge-audit-2026-12-28.md) — v2.0.0 から `main` までの差分をまとめて監査した記録。意見を非公開にしても同じ内容が残る場合を 3 つ見つけた（PR 636）
 - [exposure-audit-2026-12-28](analyses/exposure-audit-2026-12-28.md) — 見せない値に目印を入れ、API の応答とチャットの AI への入力に出ないかを総当たりで調べた記録（PR 637）
+- [opinion-hiding-mutation-pbt-2026-12-28](analyses/opinion-hiding-mutation-pbt-2026-12-28.md) — 意見の非公開（PR 635）に mutation test と、操作の順番をランダムに変えるテストを当てた記録。見つかったテストの穴と、この方法で見つからないもの
 - [idobata-in-civic-ai-2026-12-28](analyses/idobata-in-civic-ai-2026-12-28.md) — civic.ai の 6 つの原則にいどばたを当てはめた考察。聴く量を増やすより、主催者の返事と、自分の声の使われ方を確かめる道筋を先に作る案
 - [release-check-2026-12-25](analyses/release-check-2026-12-25.md) — v2.0 の前の mutation test と脆弱性の検査、直したこと、v1.0.1 のリリース
 - [idobata-review-candidates-2026-12-24](analyses/idobata-review-candidates-2026-12-24.md) — TypeScript 版の移行の区切りと、v2.0 までに見直す候補 5 つ

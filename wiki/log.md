@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:35] analysis | 意見の非公開（PR 635）に mutation test と PBT を当て、テストの穴を見つけた
+
+- 試した範囲で漏れは無かった。足したテストは、PR 636 が `main` に入ってから本家に PR を出す
+- 新規: [[opinion-hiding-mutation-pbt-2026-12-28]]、`scripts/verify/opinion-hiding-mutation/`。更新: index
+
 ## [2026-12-28 16:32] update | 主催者の返事を手で試すやり方を、Issue 638 に合わせた
 
 - 返事もテーマの「説明」に書く。説明は対話の AI にも渡るので、「終了」にしてから書く
@@ -871,15 +876,3 @@
 - nishio「file back、1（Issue 517）は一旦保留。3（fork の改良を本家に戻す）を検討」
 - 新しく書いたページ: [[fork-backport-options-2026-12-21]]。kasseika と本家を work/ に clone して比べた。kasseika は backend を TypeScript に移していて cherry-pick できない。分かれた後に本家のビジョンに入った変更は実質 5 件だけで、kasseika は本家の Issue 515・517・518・511・275 にあたるものをすでに解いている。見立ては「作者の同意を得て、kasseika のビジョンを本家に PR で入れてもらう」。認可の修正だけは先に入れる価値がある（中身は書かない）
 - 更新: [[maintenance-status-2026-12-21]] に検討へのリンクと Issue 517 の保留。[[slack-idobata-2025-03-to-2026-10]]・[[idobata-dev-meeting-minutes]]・[[kuboon]] に、いどばた政策の MCP が 2026-06-30 の PR 502 で廃止済みだったことを書いた
-
-## [2026-12-21 16:33] analysis | 古い PR が今の main に当たるかの確かめ方を gotchas に足した
-
-- nishio「file back」。PR の棚卸しで分かったことのうち、まだ wiki に無かったものを [[gotchas]] に足した
-- 2026-06-30 の PR 501 より前の PR は、パスが今の main と違う（`frontend/`・`idea-discussion/`・`policy-edit/` が `vision/`・`policy/` の下へ移った。`policy-edit/mcp/` は PR 502 で無くなった）
-- 古い PR が当たるかは、GitHub の mergeable ではなく `git merge-tree --write-tree` で確かめる。GitHub は PR 465 を CONFLICTING と出したが、手元ではリネームを追って当たった
-
-## [2026-12-21 16:32] analysis | いどばた政策の Issue の close は急がないことにし、後からラベルが付いた 2 件も読んだ
-
-- nishio「close はいそがない」。[[policy-editor-issues-lessons]] と [[maintenance-status-2026-12-21]] に書いた
-- 開いている Issue をプロダクトごとに仕分けた際に [Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語の確定の Enter で送信される）に policy-editor ラベルが付き、57 件になった。2 件を読んでページの要点・7 節・一覧に足した
-- Issue 431 は PR を作る形に依らない。今の main のいどばたビジョンのチャット入力も `isComposing` だけで判定しているので、ビジョンでも起きる可能性がある（未確認）。Open Questions に入れた

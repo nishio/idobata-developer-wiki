@@ -1,0 +1,54 @@
+場所	壊した所	普通のテスト	PBT（10 通り）
+controllers/adminController.ts:52	shownOpinionCondition	killed	killed
+controllers/chatController.ts:324	await findOpinionIdsNotShown([themeId])	killed	killed
+controllers/embeddingController.ts:59	...shownOpinionCondition	killed	survived
+controllers/embeddingController.ts:254	...shownOpinionCondition,	killed	survived
+controllers/embeddingController.ts:278	...shownOpinionCondition,	killed	survived
+controllers/likeController.ts:101	await includesOpinionNotShown([new mongoose.Types.ObjectId(targetId)])	killed	killed
+controllers/questionController.ts:120	...shownOpinionCondition,	killed	killed
+controllers/questionController.ts:124	...shownOpinionCondition,	killed	killed
+controllers/questionController.ts:186	...shownOpinionCondition,	killed	survived
+controllers/questionController.ts:194	...shownOpinionCondition,	killed	survived
+controllers/questionController.ts:166	await withholdOutput	killed	killed
+controllers/questionController.ts:169	await withholdOutput	killed	killed
+controllers/questionController.ts:172	await withholdOutput	killed	killed
+controllers/questionController.ts:390	await withholdOutput	killed	killed
+controllers/themeController.ts:498	...shownOpinionCondition	killed	killed
+controllers/themeController.ts:505	...shownOpinionCondition	killed	killed
+controllers/themeController.ts:494	await findOpinionIdsNotShown([themeId])	killed	killed
+controllers/topPageController.ts:68	...shownOpinionCondition,	killed	killed
+controllers/topPageController.ts:76	...shownOpinionCondition,	killed	killed
+controllers/topPageController.ts:185	await findOpinionIdsNotShown(opinionThemeIds)	killed	survived
+middleware/themeParticipationGuard.ts:87	...shownOpinionCondition	killed	killed
+middleware/themeParticipationGuard.ts:91	...shownOpinionCondition	killed	killed
+models/Problem.ts:75	, toJSON: hideInternalOpinionFieldsInJson	killed	killed
+models/Solution.ts:75	, toJSON: hideInternalOpinionFieldsInJson	killed	killed
+services/debateAnalysisGenerator.ts:171	...shownOpinionCondition,	killed	killed
+services/debateAnalysisGenerator.ts:175	...shownOpinionCondition,	killed	killed
+services/opinionHidingService.ts:120	...condition	killed	killed
+services/opinionHidingService.ts:125	...condition	killed	killed
+services/opinionHidingService.ts:138	emitOpinionsChanged(themeId);	killed	survived
+services/opinionHidingService.ts:192	setTimeout(() => linkItemToQuestions(opinionId, type), 0);	killed	killed
+services/opinionOrigin.ts:110	!isOpinionShownToParticipants(opinion)	killed	killed
+services/opinionOrigin.ts:138	await includesOpinionNotShown(group.problemIds)	killed	killed
+services/opinionOutputs.ts:71	await includesOpinionNotShown(await findSourceIds(output))	killed	killed
+services/opinionVisibilityService.ts:26	...notShownOpinionCondition	killed	killed
+services/opinionVisibilityService.ts:65	...notShownOpinionCondition,	killed	killed
+services/ownOpinions.ts:51	...omitInternalOpinionFields	killed	killed
+services/questionVisualReportGenerator.ts:82	...shownOpinionCondition,	killed	killed
+services/questionVisualReportGenerator.ts:86	...shownOpinionCondition,	killed	killed
+services/themeExportService.ts:86	resolveOpinionVisibility(visibility)	killed	killed
+services/themeImportService.ts:146	resolveOpinionVisibility(visibility)	killed	killed
+workers/extractionWorker.ts:352	...notShownOpinionCondition,	survived	survived
+workers/linkingWorker.ts:139	...shownOpinionCondition	killed	killed
+workers/linkingWorker.ts:460	...shownOpinionCondition	survived	survived
+workers/linkingWorker.ts:254	!isOpinionShownToParticipants(item)	survived	survived
+workers/linkingWorker.ts:372	!isOpinionShownToParticipants(item)	survived	survived
+workers/linkingWorker.ts:176	await isItemStillShown(item._id, itemType)	killed	survived
+workers/linkingWorker.ts:310	await isItemStillShown(item._id, itemType)	killed	survived
+workers/otherOpinionsGenerator.ts:106	...shownOpinionCondition	killed	killed
+workers/questionGenerator.ts:211	...shownOpinionCondition	killed	killed
+workers/questionGenerator.ts:305	...shownOpinionCondition	killed	survived
+workers/questionGenerator.ts:309	...shownOpinionCondition	killed	survived
+workers/reportGenerator.ts:69	...shownOpinionCondition,	killed	killed
+workers/reportGenerator.ts:73	...shownOpinionCondition,	killed	killed

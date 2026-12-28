@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:27] update | 意見を読む処理を足すときの注意と、主催者向けの比較に非公開の機能を足した
+
+- [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) を作って分かった、非公開の意見が漏れやすい箇所と、除いてはいけない例外（意見の抽出）
+- 更新: [[gotchas]]、[[vision-behavior-for-organizers-2026-12-24]]
+
 ## [2026-12-29 00:12] update | dd2030.org のいどばたの案内を書き直す Issue（website 236）を閉じた
 
 - [website 236](https://github.com/digitaldemocracy2030/website/issues/236)。目的別の案内と、各 repo の README からのリンクが揃った。残りは「いどばた2027」の募集（2026-12-31 まで）が終わった後に、idobata-bot といどばた政策の書き方が結果と食い違わないかを確かめること
@@ -828,27 +833,3 @@
 ## [2026-12-22 00:35] analysis | テストと CI の計画を、etude-verification の枠組みで直した
 
 - nishio「まともなテストがない状況と言えるな」と etude-verification の「自分のプロジェクトで何から始めるか」を勧められ、リンク先 4 ページと合わせて読んだ。いどばたのビジョンは「テストが核に届いていない」状況。[[test-ci-plan-2026-12-22]] に、今の CI が「通った」が空になっていること、壊れたら困るものの一覧、過去の不具合の形（ほとんど値の扱いと 1 回の操作の検査漏れ）を書き、順番の案を「通った」が空の解消 → 拒否の側を含む核に届く土台 → 変異を当てる、に直した
-
-## [2026-12-22 00:17] analysis | いどばたビジョンを本番の形で動かして確かめ、Issue 83 に PR 526 を出した
-
-- nishio「go」（静的ビルドが nginx の後ろで動くかを確かめてから docs を書く）
-- まっさらな clone で、利用者画面と管理画面を静的にビルドして nginx で配信し、`/api`・`/uploads`・`/socket.io` を backend の `production` ステージに渡す形を試した。Playwright の Chromium で、管理画面のログイン、利用者画面の表示、socket.io の WebSocket 接続、チャットの送信が OpenRouter に届くところまで確かめた（キーはダミー）。python-service も起動を確かめた
-- PR 526: `docs/production-setup.md`（.env の変数、起動、公開前の最初の管理者、2 人目の管理者は API で、更新、バックアップ、トラブル時）と `deploy/vision/`（compose・web.Dockerfile・nginx.conf）。手順どおりに一から動かし直して確かめた。CI 通過、未 merge
-- 分かったこと: 2 人目の管理者を作る画面は無い。`API_BASE_URL` は `.env.template` に無いが、プロフィール画像の URL に要る。root の `nginx.conf` は開発サーバ前提で `/api/idea/` の書き換えが backend と合っていない
-- `web.Dockerfile` は今の main に合わせて node 20。node 24 にする PR 525 と、後から merge する方で揃える必要がある
-- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]
-
-## [2026-12-22 00:16] analysis | 本家の今のテストを読んで走らせた
-
-- nishio「現状のテストの状態を解説して」。本家 0a2758f のテストのファイルを読み、node 20 のコンテナで走らせた（47 件すべて通る）。ビジョンの本体（controllers・workers・画面）には 1 件も無く、backend の型検査は JavaScript を見ていない、使われていないテストの部品が 3 つある、と分かった。[[test-ci-plan-2026-12-22]] に「テストの中身」の節として書いた
-
-## [2026-12-22 00:14] analysis | node 20 が EOL なので、本家を node 24 に上げる PR 525 を出した
-
-- nishio「両方」（node 24 の PR と、管理用 API の認可の確認）。認可の確認の結果は公開境界により wiki に書かない
-- [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525): Dockerfile 3 本・compose・CI（`node-version: 24`）・root の lockfile（npm 11 の形式）・本家の AGENTS.md。まっさらな clone と node 24 のコンテナで、`npm ci`・`npm run check`、`npm install` の 2 回目で差分なし、ビジョンの 4 サービスの起動と保存・取得、2 つの backend の production の build と起動を確かめた。CI も通った
-- 途中でディスクが一杯（空き 505M）で node のイメージを展開できず、nishio に空けてもらった
-- 更新: [[gotchas]]（lockfile と最終確認の node の版）、[[maintenance-status-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]、AGENTS.md の作業の注意
-
-## [2026-12-22 00:12] analysis | 大きな変更の前にテストと CI を固める計画を書いた
-
-- nishio「大幅な変更をする前にテストや CI をしっかりさせたいね」。本家（0a2758f）の CI とテストを確かめ、[[test-ci-plan-2026-12-22]] に今の状態と順番の案を書いた。kasseika を入れても TypeScript に移しても捨てずに済むよう、API と画面を外から叩くテストを先に書く。[[maintenance-status-2026-12-21]] の「次にやること」からリンクした

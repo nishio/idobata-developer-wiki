@@ -99,6 +99,18 @@ LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動�
 
 取り下げた論点を読むだけにする判定は、画面ごとに書かれている。論点のページにはあったが、コメント一覧には無く、押しても会話が始まらないボタンが出ていた（[PR 620](https://github.com/digitaldemocracy2030/idobata/pull/620)）。
 
+## 意見（課題・解決策）を読む処理を足すときは、非公開の意見を除く
+
+管理者が非公開にした意見も、文は DB に残っている（[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)）。`Problem`・`Solution` を読んで参加者に返す、または AI に渡す処理を足すと、条件を付けない限り、その文が出る。
+
+- **条件は `constants/opinionVisibility.ts` の `shownOpinionCondition` か `isOpinionShownToParticipants` を使う。** 「hidden でない」とは書かない。状態を足したとき（公開前の確認待ちなど）に、見せる側に倒れるため
+- **例外は意見の抽出。** 抽出は会話の全体を毎回読み直すので、AI に渡す「抽出済みの意見」から非公開の意見を外すと、同じ文が新しい公開の意見になる。ここでは除かない
+- **ID や件数からも分かる。** `QuestionLink` のように意見の状態を持たないデータを数えるときも除く。参加者への応答に、材料にした意見の ID を入れない
+- **AI の順番を待つ間に、非公開になることがある。** まとめて読んで順に AI に渡す処理では、渡す直前に確かめ直す（`workers/linkingWorker.ts` の `isItemStillShown`）
+- **意見から何かを作って保存するなら、材料の意見の ID をすべて記録する。** 参加者に返すときは `services/opinionOutputs.ts` の `withholdOutput` に通す。記録が漏れると、意見を非公開にしても、言い換えた文が残る
+
+足した API は `tests/integration/opinionHiding.test.ts` にも加える。意見から派生したものの追い方は [[post-merge-audit-2026-12-28]]、テストで気づける範囲は [[opinion-hiding-mutation-pbt-2026-12-28]] にある。
+
 ## 2026-06-30 より前の版から更新すると、プロフィール画像が表示されなくなる
 
 [PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501) で `idea-discussion/` が `vision/idea-discussion/` に移った。開発用の compose は backend のディレクトリをそのままマウントしていて、プロフィール画像は git に入らない `idea-discussion/backend/uploads/` に置かれている。データベースの `users.profileImagePath` にはコンテナの中の絶対パス（`/app/idea-discussion/backend/uploads/...`）が入り、URL は今のディレクトリからの相対パスで作る。そのため更新すると、画像のファイルは古い場所に取り残され、URL は `../../../idea-discussion/...` の形に壊れる。MongoDB のボリューム（`mongo_data`）とコンテナ名は変わらないので、ほかのデータはそのまま使える。直すには、画像を `vision/idea-discussion/backend/uploads/` に移し（コンテナが root で作ったので sudo が要る）、`profileImagePath` の `/app/idea-discussion/` を `/app/vision/idea-discussion/` に書き換える。2026-06-23 の版（`7be7549`）で画像を上げてから main に更新して、壊れることと、この手順で直ることを確かめた（2026-12-22）。開発用の compose で backend の `node_modules` を覆う名前の無いボリュームは、依存が root の `node_modules` に入るので、更新しても古い依存は残らない（同じ日に確かめた）
@@ -305,3 +317,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-28: UMAP を同時に動かさないこと、「書かない」指示の副作用の測り方、時々落ちる管理画面のテスト、`gh pr edit` の失敗を足した
 - 2026-12-29: 負荷でテストが時間切れになること、ドラフトの PR を merge するときの注意、wiki を同時に編集するときの注意を足した（PR 636・642 の作業から）
 - 2026-12-29: `gh pr merge` が断られるのは、ドラフトの解除の直後だけではないことを足した（PR 640）
+- 2026-12-29: 意見を読む処理を足すときに、非公開の意見を除くことを足した（PR 635）

@@ -33,7 +33,8 @@ sources:
 | 場面 | v1.0 | `main` |
 |---|---|---|
 | 重要論点を作った直後 | すぐ参加者に見える | 下書きになり、公開するまで見えない。[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595) から、1 件ずつ公開・破棄でき、まとめて公開するときも公開中の論点を残せる。公開していない下書きは、生成し直すと置き換わる |
-| 公開した論点を引っ込める | 手段が無い | 理由を書いて取り下げる（[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595) から 1 件ずつできる）。取り下げた論点の文と理由は、必ず参加者に見える。文を隠すには、テーマをアーカイブするしかない（文だけを伏せる操作は [Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596)） |
+| 公開した論点を引っ込める | 手段が無い | 理由を書いて取り下げる（[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595) から 1 件ずつできる）。取り下げた論点の文と理由は、必ず参加者に見える。v2.0.0 からは、取り下げた後に文だけを伏せられる（[PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)） |
+| 1 件の意見を見えなくする | 手段が無い | 管理画面の「意見」タブで、理由の区分を選んで非公開にし、元にも戻せる（[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)。v2.0.0 には無い）。参加者には、件数と理由の区分だけが見える。その意見から作ったまとめは、作り直すまで出ない |
 | 「論点まとめ」を作れる時 | 論点を作った後 | 論点を公開した後 |
 | 受け付けを止める | 「新規コメントを無効化」。画面の側だけで止め、チャットの API は判定しない | ステータスを「終了」にする。[PR 587](https://github.com/digitaldemocracy2030/idobata/pull/587) から「公開中」に戻せる |
 | AI に渡るテーマの情報 | 題名と説明は渡らない。「AI プロンプト」に書くと、標準の指示文と丸ごと入れ替わる | 題名と説明が渡る |
@@ -43,7 +44,7 @@ sources:
 両方に共通すること:
 
 - まとめの生成は裏で進み、終わった知らせは出ない
-- 意見を 1 件だけ消す API は無い。「消してほしい」と言われたときの消し方を、先に決めておく必要がある
+- 意見を 1 件だけ消す API は無い。`main` で非公開にしても、文は DB に残る。「消してほしい」と言われたときの消し方を、先に決めておく必要がある
 
 ## 会の進め方への影響
 
@@ -66,3 +67,4 @@ sources:
 - 2026-12-24: `dac8160` で確かめ直し、論点をまとめて公開することと、「論点まとめ」は公開の後に作れることを足した。手引きの PR を出した
 - 2026-12-24: 「終了」から「公開中」に戻せるようになった（[PR 587](https://github.com/digitaldemocracy2030/idobata/pull/587)）ので、直した
 - 2026-12-25: 論点を 1 件ずつ選べるようになった（[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595)）ので、直した。考え方は [[important-points]] に書いた
+- 2026-12-29: 論点の文を伏せること（[PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)）と、意見を 1 件ずつ非公開にすること（[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)）を足した

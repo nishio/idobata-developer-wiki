@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 17:26] update | 続けて発言すると同じ意見が 2 つできるのを防ぐ PR 641 を出した
+
+- [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)（ドラフト）。同じ会話の抽出を、前のものが終わってから始める。すでに 2 つできている意見はそのまま
+- 更新: [[opinion-order-quint-2026-12-28]]
+
 ## [2026-12-28 17:22] update | 前の版のデータからの更新テストを CI に足す PR 640 を出した
 
 - [PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)（ドラフト）。v1.0.1 と v2.0.0 を動かして作ったデータを、今の版で開いて確かめる。CI は緑。わざと 6 通りに壊して赤になることを確かめた
@@ -841,10 +846,3 @@
 - 貼られていたのは #2_開発_いどばた ではなく #2_いどばたボット の告知スレッド
 - 分かったこと: 「コアループ」は Coreloop というプロジェクト。その要望を PRD にする作業をいどばたで行い、次に Coreloop の提言書で意見を募る 2 段。新しいものは kuboon がスクラッチで作り、既存のいどばたも当面 kuboon が保守する、という暫定の方針だった
 - 作成: [[idobata-strategy-meeting-2026-10-28]]。更新: [[slack-idobata-2026-10-to-12]]（Open Questions の 1 つを消した）、[[dd2030]]、[[kuboon]]、index
-
-## [2026-12-21 17:23] source | Slack の Cartographer とパブコメミラーのチャンネルを読んだ
-
-- nishio「SlackっていどばたボットとかCartographerのものも読んでる？」「go」
-- slack-logs のいどばた関連 6 チャンネルのうち、#2_開発_cartographer と #2_いどばたp1_opt2_パブコメミラー を読んでいなかった。Cartographer は発言 30 件（2025-10-23〜11-24）、パブコメミラーは参加の通知だけ。#8_開発_いどばた_github は GitHub の通知なので読まなかった
-- Cartographer を定例で 3 回試したこと（10-16 いどばた、10-22 広聴AI、11-15）、深掘り質問を足したことが参加者に伝わらない問題、生成のタイムアウト、yes / no で答えられないときの選択肢と自由記述（11-24）を書いた。nishio の公開 Scrapbox の初見の感想も出典にした
-- 作成: [[slack-cartographer-2025-10-to-11]]。更新: [[idobata]]、[[idobata-lineage-2026-12-20]]、[[slack-idobata-2025-03-to-2026-10]]、index

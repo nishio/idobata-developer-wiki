@@ -272,6 +272,7 @@ backend・frontend・admin の全テストと lint・型検査を同時に走ら
 `main` には merge queue があり（[[test-ci-plan-2026-12-22]]）、CodeRabbit はドラフトを見ない（[[idobata-repo-docs-2026-12-21]]）。この 2 つが重なる。
 
 - **ドラフトを解除した後に、レビューが付く。** 必須のチェックはすでに通っているので、レビューを待たずに merge できてしまう。[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) では、解除の約 5 分後に指摘が 2 件付き、軽微だったので merge の後に [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642) で直した。急がないなら、merge を頼む前にドラフトを解除し、レビューを読む
+- **中身が固まっている PR は、最初から通常の PR で出す。** nishio の PR では、2026-12-29 からこうする。CLA のチェックを待つ間にレビューが付き、指摘も同じ PR で直せる。ドラフトにするのは、方針を相談したいものと、作りかけのもの。レビューの回数には上限があるので、続けて何本も出すと付かないことがある
 - **`gh pr merge` が `Auto merge is not allowed for this repository` で断られることがある。** 解除の直後だけでなく、約 8 分待って、必須のチェックがすべて通った状態で実行し直しても出た（gh 2.46.0、[PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)）。gh が、本家の設定で許していない自動 merge の API を呼ぶため。PR はキューに入らず、開いたまま残る。しばらく待っても merge されないときは、キューに入っているかを見る。次のコマンドで直接キューに入れられた
 
 ```sh
@@ -336,3 +337,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: `gh pr merge` が断られるのは、ドラフトの解除の直後だけではないことを足した（PR 640）
 - 2026-12-29: 意見を読む処理を足すときに、非公開の意見を除くことを足した（PR 635）
 - 2026-12-29: AI の返事を待つ間にデータが変わることと、抽出が意見を探す範囲を足した。「非公開の意見を除く」の項の、抽出の説明と関数の名前を直した（PR 641・645・648 の作業から）
+- 2026-12-29: 中身が固まっている PR は、最初から通常の PR で出すことを足した

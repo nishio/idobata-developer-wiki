@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:18] decision | 中身が固まっている PR は、ドラフトにせず最初から通常の PR で出す
+
+- nishio「その使い分けでよい」。CodeRabbit がドラフトを見ないので、PR 636 では指摘の直しが PR 642 に分かれた。ドラフトは、相談したいものと作りかけのものだけにする
+- 更新: [[gotchas]]
+
 ## [2026-12-29 01:10] update | AI の返事を待つ間に起きる不具合の避け方を「つまずきやすい点」に書いた
 
 - 裏で走る処理を変えるときに見ることと、抽出が意見を探す範囲を足した。「抽出は会話の全体を毎回読み直す」という、読み違えやすい説明を直した
@@ -794,16 +799,3 @@
 - 2 つを実際に試した。名前の無いボリュームが古い `node_modules` を残す心配は外れた。再編より前の版から更新するとプロフィール画像が壊れることは当たっていて、直す手順も確かめた（[[gotchas]]）
 - [Gist](https://gist.github.com/nishio/894f6d13305b8272fc442850885d42d4)（シークレット）: 版の見分け方、共通の手順（書き出し、更新、`.env` の `LLM_MODEL` 3 つ・`PYTHON_SERVICE_API_KEY`・`ADMIN_BOOTSTRAP_TOKEN`、作り直し）、再編より前の版の画像の直し方、被害の確かめ方、fork の人へ、更新できないときの回避策
 - 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]
-
-## [2026-12-22 01:15] work | 本家に結合テストを足す PR 533 を出した
-
-- nishio「go」（案の 2）。本家に [PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533) を出した（merge は nishio の判断）。server.js から app.js を切り出し、本物の Express と MongoDB を通す結合テスト 20 件を足した。Issue 519 を閉じる。手で入れた 3 つの変異はどれも結合テストが落ちた。CI は通っている
-- 同じ時間に別のセッションが認可の修正（PR 529〜532）を出していたので、Issue 519 を持つことを伝えて重ならないようにした
-- [[test-ci-plan-2026-12-22]] に「進み具合」、[[gotchas]] に「結合テストを書くとき」（`it.fails` の空振り、MongoDB 7.0 の配布物、mongod の起動の競合、mongodb-memory-server の無印と -core）を書いた
-
-## [2026-12-22 01:14] analysis | セキュリティの修正の PR と、公開された Security Advisory の対応を書いた
-
-- nishio「前者OK、後者はSecurity Advisoryを出したよ」
-- 本家で公開された 5 件の Security Advisory と、修正の PR 527・529〜532 の対応を [[maintenance-status-2026-12-21]] に表で書いた。中身は advisory へのリンクに任せ、題名と重大度だけを書いた
-- Issue 431（政策のチャットで、Mac の Safari の日本語の確定の Enter で送信される）に、同じ判定のしかたがビジョンにもあることと Issue 524 へのリンクをコメントした（524 から 431 へのリンクは本文にある）
-- 更新: [[maintenance-status-2026-12-21]]、[[idobata]]

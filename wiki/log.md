@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:56] update | 下書きの作り直しの 3 件目を直す PR 648 を出した
+
+- [PR 648](https://github.com/digitaldemocracy2030/idobata/pull/648)（ドラフト）。削除が途中で失敗した後に作り直した論点を、公開できるようにする。遅れて動いた削除が、公開した論点を消さないようにもした
+- 更新: [[opinion-order-quint-2026-12-28]]、`scripts/verify/quint-order/`
+
 ## [2026-12-29 00:50] update | 結び付けの 2 件目を直す PR 645 が `main` に入った
 
 - [PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645)、`dba4be4`
@@ -814,8 +819,3 @@
 - nishio「file backしてから続きの脆弱性も修正して」。samboofficeota-hue の fork の監査の 9 件と kasseika の Issue 135 を手がかりに本家を確かめ、当てはまった 4 件を公開の PR で直した（既知の問題なので、memory の「既知の脆弱性は公開 PR で早く直す」に従った）
 - 一番重いのは、参加者のチャットを誰でも読めたこと（課題の一覧のスレッド ID → スレッドのメッセージ）。これは自分で直し（[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)）、管理者の初期化（[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)）、プロフィール画像（[PR 531](https://github.com/digitaldemocracy2030/idobata/pull/531)）、python-service（[PR 532](https://github.com/digitaldemocracy2030/idobata/pull/532)）は 3 つのサブエージェントに別々の clone で用意させ、差分を読んでから出した。どれも docker compose で攻撃の手順を再現して止まることを確かめ、4 本を合わせた `npm run check` と CI も通った
 - 更新: [[maintenance-status-2026-12-21]]（穴ごとの表）
-
-## [2026-12-22 00:53] analysis | PR 528（web.Dockerfile の node 24 化）が merge された
-
-- nishio が merge した。これで本家の Dockerfile と CI はすべて node 24 になった。作業ブランチは消した
-- 更新: [[maintenance-status-2026-12-21]]

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 00:56	update	下書きの作り直しの 3 件目を直す PR 648 を出した
 2026-12-29 00:50	update	結び付けの 2 件目を直す PR 645 が `main` に入った
 2026-12-29 00:28	update	idobata-bot の呼び方を、残っていたページでも「いどばた政策の後継」に揃えた
 2026-12-29 00:27	update	意見を読む処理を足すときの注意と、主催者向けの比較に非公開の機能を足した

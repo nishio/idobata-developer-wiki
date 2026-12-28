@@ -13,7 +13,7 @@ check() { # ポート ファイル モジュール 性質 期待
     --backend=tlc --server-endpoint="localhost:$1" >"$log" 2>&1
   grep -q '^\[ok\]' "$log" && got=ok
   grep -q '^\[violation\]' "$log" && got=ng
-  printf '%-4s %-18s %-18s %s (%s)\n' "$([ $got = "$5" ] && echo PASS || echo FAIL)" "$3" "$4" "$got" \
+  printf '%-4s %-19s %-18s %s (%s)\n' "$([ $got = "$5" ] && echo PASS || echo FAIL)" "$3" "$4" "$got" \
     "$(grep -oE '[0-9,]+ distinct states found' "$log" | tail -1)"
 }
 check 18831 extraction extraction_now    hiddenHasNoTwin    ng &
@@ -31,4 +31,9 @@ check 18839 drafts     drafts_fixed      savedPublishable   ok &
 check 18840 drafts     drafts_fixed      savedRemain        ok &
 check 18841 drafts     drafts_expire     savedRemain        ng &
 check 18842 drafts     drafts_expire     publishedNotMarked ok &
+wait
+check 18844 drafts     drafts_expire       publishedRemain    ok &
+check 18845 drafts     drafts_unmark       publishedRemain    ng &
+check 18846 drafts     drafts_fixed_expire publishedRemain    ok &
+check 18847 drafts     drafts_fixed_expire publishedNotMarked ok &
 wait

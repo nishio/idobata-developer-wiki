@@ -17,7 +17,7 @@ sources:
 
 ## 見つけたもの
 
-3 件とも、AI の返事だけを偽物にして、`main` の API と MongoDB で再現した。1 件目は [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641) で直り、`main` に入った（`69bac46`）。2 件目も [PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645) で直り、`main` に入った（`dba4be4`）。3 件目を直す [PR 648](https://github.com/digitaldemocracy2030/idobata/pull/648) を出した（ドラフト）。
+3 件とも、AI の返事だけを偽物にして、`main` の API と MongoDB で再現した。1 件目は [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641) で直り、`main` に入った（`69bac46`）。2 件目も [PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645) で直り、`main` に入った（`dba4be4`）。3 件目も [PR 648](https://github.com/digitaldemocracy2030/idobata/pull/648) で直り、`main` に入った（`ca37d75`）。
 
 | 起きること | 起きる順序 | 直し方の案 |
 |---|---|---|
@@ -65,3 +65,4 @@ sources:
 - 2026-12-29: PR 645 が `main` に入った
 - 2026-12-29: 3 件目を直す [PR 648](https://github.com/digitaldemocracy2030/idobata/pull/648) を出し、印を外すだけでは足りないことを書いた
 - 2026-12-29: 「分かったこと」に、直し方も疑うことを足した。コードを触る人向けの注意は [[gotchas]] に書いた
+- 2026-12-29: PR 648 が `main` に入った。見つけた 3 件は、すべて直った

@@ -287,7 +287,7 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
   -f id="$(gh pr view <番号> --json id --jq .id)" -f h=<確かめた commit>
 ```
 
-- **CLA の同意は、PR の本文のチェックを見て確かめる。** AI のエージェントは代わりに付けない（本家の `AGENTS.md`）
+- **CLA の同意は、PR の本文のチェックを見て確かめる。** AI のエージェントは代わりに付けない（本家の `AGENTS.md`）。前の PR の本文を写すと、付いたチェックも一緒に写る。AI に PR を作らせるときは、欄が空いていることを出す前に確かめ、本人が読んで付ける。本家の `AGENTS.md` は、別のフォルダで動かしているエージェントには自動では読み込まれないので、先に読ませる
 
 ## workflow の Action は、タグではなく SHA で書く
 
@@ -370,3 +370,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: CodeRabbit が上限でレビューしなかったときの見分け方を足した（PR 630〜633・648 の merge から）
 - 2026-12-29: Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを足した。`gh pr merge` が断られるのは、ドラフトでない PR でも起きることを足した（PR 644・646・647）
 - 2026-12-29: 文書の誤りは `main` と `v2.0` の両方を直すことと、トップに出るものの説明を本家の文書でも直したことを足した（PR 649・650）
+- 2026-12-29: CLA のチェックが、前の PR の本文を写すと一緒に付くことを足した（PR 644・646 で、AI のエージェントが代わりに付けていた。本人が後から同意を確かめた）

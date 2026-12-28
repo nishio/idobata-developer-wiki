@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 05:40	update	AI に PR を作らせるとき、CLA のチェックが写らないようにすることを書いた
 2026-12-29 05:12	file-back	みらい議会の AI インタビューといどばたビジョンを、公開されているコードと文書で比べた
 2026-12-29 02:07	update	本家の本番の手順にあった、トップに出るものの古い説明を直した
 2026-12-29 01:56	update	Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを書いた

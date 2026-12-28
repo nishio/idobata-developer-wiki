@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 05:40] update | AI に PR を作らせるとき、CLA のチェックが写らないようにすることを書いた
+
+- 前の PR の本文を写すと、付いたチェックも一緒に写る。[PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644)・[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) で起き、本人が後から同意を確かめた
+- 更新: [[gotchas]]
+
 ## [2026-12-29 05:12] file-back | みらい議会の AI インタビューといどばたビジョンを、公開されているコードと文書で比べた
 
 - 2025-07-23 のぶるーものメモを議事録の原文で読み直した。これまでの引用は「政策チームとして」を「運営者が」とし、疑問符を落として言い切りにしていたので、4 ページを直した

@@ -1,7 +1,7 @@
 ---
 title: "いどばたの初期の設計判断（2025-03〜05）と、今のコードに残る影響"
 type: concept
-summary: "立ち上げの 2025-03〜05 に決めた 4 つの判断（SaaS にせず OSS として配り使う側がホストする、2 つの試作を 1 つの repo にまとめるがバックエンドは統合しない、認証を外部の SaaS に頼らない、Devin を中心にセルフマージを認めて速さを優先する）を、理由と出典とともに並べ、それぞれが今の main（b53e05b）のどこに表れているかを示す。CONTRIBUTING.md のマージの決まりは、Slack で告知した原則と主従が逆になっている"
+summary: "立ち上げの 2025-03〜05 に決めた 4 つの判断（SaaS にせず OSS として配り使う側がホストする、2 つの試作を 1 つの repo にまとめるがバックエンドは統合しない、認証を外部の SaaS に頼らない、Devin を中心にセルフマージを認めて速さを優先する）を、理由と出典とともに並べ、それぞれが 2026-12-21 の main（b53e05b。TypeScript 版に置き換わる前）のどこに表れているかを示す。CONTRIBUTING.md のマージの決まりは、Slack で告知した原則と主従が逆になっている"
 sources:
   - slack-idobata-2025-03-to-2026-10.md
   - slack-idobata-2026-10-to-12.md
@@ -20,11 +20,13 @@ sources:
 
 想定読者: 本家のコードを読んで「なぜこうなっているのか」と思った開発者。とくに、2 つのアプリが同居している理由、利用者にログインが無い理由、テストが少なく TypeScript への移行が途中で止まっている理由を知りたい人。
 
-判断の一覧は [[slack-idobata-2025-03-to-2026-10]] の末尾の表にもある。このページは、そのうちコードの形に効いている 4 つを取り出し、今の main（`b53e05b`）のどこに表れているかまで辿る。意見のモデル（課題・解決策・重要論点）の判断は [[important-points]]、いどばた政策の提案を GitHub の PR にした判断とその見直しは [[prevent-duplicates-before-posting]] と [[policy-editor-issues-lessons]] にある。
+判断の一覧は [[slack-idobata-2025-03-to-2026-10]] の末尾の表にもある。このページは、そのうちコードの形に効いている 4 つを取り出し、2026-12-21 の main（`b53e05b`）のどこに表れているかまで辿る。意見のモデル（課題・解決策・重要論点）の判断は [[important-points]]、いどばた政策の提案を GitHub の PR にした判断とその見直しは [[prevent-duplicates-before-posting]] と [[policy-editor-issues-lessons]] にある。
+
+> **コードの記述は 2026-12-21 の版（`b53e05b`）のもの。** 2026-12-23 に、ビジョンは TypeScript 版に置き換わり（[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)）、政策は別の repo に分かれた（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。今の `main` では、LLM の設定は `.env` ではなく管理画面にあり、TypeScript への移行は終わり、テストも大きく増えた（[[idobata-main-changes-2026-12-23]]、[[test-ci-plan-2026-12-22]]）。
 
 ## 要点
 
-| 判断 | いつ | 理由 | 今のコードに表れているところ |
+| 判断 | いつ | 理由 | コードに表れているところ（`b53e05b`） |
 |---|---|---|---|
 | SaaS にせず OSS として配り、使う側がホストする | 2025-03 | 自治体・政党に対する規制、ホストする側の責任、認証の費用 | 設定はすべて `.env`、サイト名と配色も環境変数。マルチテナントの仕組みは無い |
 | 2 つの試作を 1 つの repo にまとめ、バックエンドは統合しない | 2025-04 | 締め切りの近い 2 つの運用を並行して進めるため。統合は手間に見合わない | `vision/` と `policy/` がコードもデータも共有しない（[[idobata-architecture]]）。そのため 2026-12-23 に、政策だけを別の repo に分けられた |
@@ -41,7 +43,7 @@ sources:
 
 - 設定は root の `.env` 1 つに集まり、compose がそのまま全サービスに渡す（[[idobata-repo-docs-2026-12-21]]）。サイト名・ロゴ・配色も環境変数で差し替える。発端は 2025-04-16 の「各政党が自分の色を使えるように」で、2025-06-03 に入った（[[idobata-dev-meeting-minutes]]。政策の側の変数は [[idobata-policy-code-2026-12-21]] の 5 節）
 - 1 つのデプロイが 1 つの組織を前提にしている。マルチテナントの仕組みは無く、fork の KKA-KBS がマルチテナントと ALB の OIDC を足している（[[idobata-lineage-2026-12-20]]）
-- 本番向けのデプロイの手順は本家に無い。compose の画面は Vite の開発サーバーのままで、ビジョンの backend の `production` ステージはビルドの行がコメントアウトされている（[[idobata-vision-code-2026-12-21]] の 5 節、[[gotchas]]）。fork はそれぞれ Cloud Run・Railway・AWS・VPS などに別々に合わせている（[[idobata-forks-observation-2026-12-20]]）
+- 本番向けのデプロイの手順は本家に無かった（→ [PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523)・[PR 526](https://github.com/digitaldemocracy2030/idobata/pull/526) で、`production` ステージを直し、`docs/production-setup.md` を足した）。compose の画面は Vite の開発サーバーのままで、ビジョンの backend の `production` ステージはビルドの行がコメントアウトされている（[[idobata-vision-code-2026-12-21]] の 5 節、[[gotchas]]）。fork はそれぞれ Cloud Run・Railway・AWS・VPS などに別々に合わせている（[[idobata-forks-observation-2026-12-20]]）
 
 **その後**: 「使う側がホストする」は、使いたい人が使えない原因にもなった。2026-10-28 の戦略会議で大木は、OSS とデモを公開するだけでは、自治体などが使い続けるときの導入・設定・保守・責任の空白が埋まらないと説明した（[[idobata-strategy-meeting-2026-10-28]]）。2026-12 に企業への導入を手伝う種延は、いどばたを自力で構築できる企業は無く、「国内の取引先が請求書で提供することが重要」と答えた（[[slack-idobata-2026-10-to-12]] の 4 節）。
 
@@ -106,3 +108,4 @@ sources:
 - 2026-12-21: 初回作成。既存の source の判断の表から 4 つを取り出し、Slack の公開ログ（2025-05-01〜03）と本家の git の履歴（`adb74fe`・`0e0b35c`・`c3361c9`・`ae2da2e`）で確かめた
 - 2026-12-21: PR 522 は 2026-12-21 の時点で open なので、「消した」を「消す PR を出した」に直した（検証）
 - 2026-12-23: PR 522 が merge 済みであることを反映した
+- 2026-12-29: コードの記述が、TypeScript 版に置き換わる前のものであることを書いた

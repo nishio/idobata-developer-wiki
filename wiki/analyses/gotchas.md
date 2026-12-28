@@ -1,7 +1,7 @@
 ---
 title: "いどばたの開発でつまずきやすい点"
 type: analysis
-summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、トップに出るのは重要論点だけ、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、backend の NODE_ENV=production の経路が動いたことがなかったこと、vision/frontend の自前の lockfile、古い PR が今の main に当たるかの確かめ方、v1.0 から main に移すとテーマが下書きになる場合。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
+summary: "いどばた本家の開発・依存更新・手元での起動で踏んだ、非自明な落とし穴の一覧。既定の LLM モデルの提供終了、v1.0 まではトップに重要論点しか出ないこと、イラストまとめのボタン、mongoose 9 の pre フック、npm の override と lockfile、親ディレクトリの node_modules、npm の版、Dockerfile が前提にする依存の配置、backend の NODE_ENV=production の経路が動いたことがなかったこと、vision/frontend の自前の lockfile、古い PR が今の main に当たるかの確かめ方、v1.0 から 2026-12-23〜24 の main に移すとテーマが下書きになった場合（v2.0.0 では直っている）。Slack で報告されてきたもの（ビジョンだけ使いたいのに政策の準備までしてしまう、ポート 3000 の衝突、instanceof によるメッセージの判定、テーマが一覧に出ない、vite の開発サーバでの運用、いどばた政策の GitHub 待ち、出力への他言語の混入）"
 sources:
   - idobata-dependabot-fix-2026-12-20.md
   - slack-idobata-2025-03-to-2026-10.md
@@ -13,11 +13,11 @@ sources:
 
 # いどばたの開発でつまずきやすい点
 
-前半は [[idobata-dependabot-fix-2026-12-20]] で踏んだもの（詳しい経緯はそちら）。後半の「Slack で報告されてきた落とし穴」は、2025〜2026 年に Slack で報告されたもの。
+前半は、依存更新（[[idobata-dependabot-fix-2026-12-20]]）と、その後の開発・起動で踏んだもの。後半の「Slack で報告されてきた落とし穴」は、2025〜2026 年に Slack で報告されたもの。
 
 ## mongoose 9 は pre フックに `next` を渡さない
 
-`function (next) { ...; next(); }` のままだと保存のたびに TypeError で落ちる。async 関数にしてエラーは throw する形に直す（mongoose 8 でも動く）。本家の単体テストは DB に触れないので、依存を上げただけでは `npm run check` が通ってしまう。
+`function (next) { ...; next(); }` のままだと保存のたびに TypeError で落ちる。async 関数にしてエラーは throw する形に直す（mongoose 8 でも動く）。[PR 533](https://github.com/digitaldemocracy2030/idobata/pull/533)（2026-12-22）より前は、本家のテストが DB に触れなかったので、依存を上げただけでは `npm run check` が通ってしまった。
 
 ## mongoose 9 は、配列で書く更新（更新パイプライン）を既定で拒否する
 
@@ -58,7 +58,7 @@ idea-discussion の backend の Dockerfile は root の `node_modules` だけを
 
 docker compose がこのディレクトリだけをマウントして `npm install` するため。依存を更新するときは root と `vision/frontend` の 2 つの lockfile の両方が対象になる。
 
-使われる場面が違う。本番のビルド（`deploy/vision/web.Dockerfile`）と CI は root の lockfile を、開発の compose は `vision/frontend` の lockfile を使う。Dependabot の PR は片方だけを直すことがあり、CI が通っても `vision/frontend` の lockfile を確かめたことにはならない。merge する前に、もう片方に入っている版を見る。例: [PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` だけを直したが、本番で使う root の側はもともと新しい版だったので、追加の作業は要らなかった。v1.0 の開発の compose には古い版が残るので、次に v1.0 を直すときに一緒に上げる。
+使われる場面が違う。本番のビルド（`deploy/vision/web.Dockerfile`）と CI は root の lockfile を、開発の compose は `vision/frontend` の lockfile を使う。Dependabot の PR は片方だけを直すことがあり、CI が通っても `vision/frontend` の lockfile を確かめたことにはならない。merge する前に、もう片方に入っている版を見る。例: [PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` だけを直したが、本番で使う root の側はもともと新しい版だったので、追加の作業は要らなかった。v1.0 の開発の compose には古い版が残るが、v1.0 への修正は終わった。v2.0.0 では上がっている。
 
 ## Dependabot の PR の lockfile の衝突は、main の版から作り直す
 
@@ -87,7 +87,7 @@ LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動�
 
 ## 書き込みのルートを足すときは認証を付ける
 
-いどばたビジョンの backend は、ルートごとに `protect, admin` を付ける作り（router 全体には掛けない。埋め込みのルーターは他のルーターと同じパスに mount されているので、`router.use` で掛けると無関係のリクエストまで 401 になる）。付け忘れが 2025-04 から約 1 年 8 か月残っていた（[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527)、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)）。今は `vision/idea-discussion/backend/routes/routeAuth.test.js` が全ルートを走査するので、付け忘れると `npm run check` が落ちる。参加者が使う書き込みなら、同じテストの `publicWrites` に足す
+いどばたビジョンの backend は、ルートごとに `protect, admin` を付ける作り（router 全体には掛けない。埋め込みのルーターは他のルーターと同じパスに mount されているので、`router.use` で掛けると無関係のリクエストまで 401 になる）。付け忘れが 2025-04 から約 1 年 8 か月残っていた（[PR 527](https://github.com/digitaldemocracy2030/idobata/pull/527)、Advisory [GHSA-fq6v-xg72-c3gr](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-fq6v-xg72-c3gr)）。今は `vision/idea-discussion/backend/tests/routeAuth.test.ts` が全ルートを走査するので、付け忘れると `npm run check` が落ちる。参加者が使う書き込みなら、同じテストの `PUBLIC_WRITES` に足す
 
 ## API の検査を厳しくしたら、画面が何を送っているかも見る
 
@@ -115,9 +115,11 @@ LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動�
 
 [PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501) で `idea-discussion/` が `vision/idea-discussion/` に移った。開発用の compose は backend のディレクトリをそのままマウントしていて、プロフィール画像は git に入らない `idea-discussion/backend/uploads/` に置かれている。データベースの `users.profileImagePath` にはコンテナの中の絶対パス（`/app/idea-discussion/backend/uploads/...`）が入り、URL は今のディレクトリからの相対パスで作る。そのため更新すると、画像のファイルは古い場所に取り残され、URL は `../../../idea-discussion/...` の形に壊れる。MongoDB のボリューム（`mongo_data`）とコンテナ名は変わらないので、ほかのデータはそのまま使える。直すには、画像を `vision/idea-discussion/backend/uploads/` に移し（コンテナが root で作ったので sudo が要る）、`profileImagePath` の `/app/idea-discussion/` を `/app/vision/idea-discussion/` に書き換える。2026-06-23 の版（`7be7549`）で画像を上げてから main に更新して、壊れることと、この手順で直ることを確かめた（2026-12-22）。開発用の compose で backend の `node_modules` を覆う名前の無いボリュームは、依存が root の `node_modules` に入るので、更新しても古い依存は残らない（同じ日に確かめた）
 
-## v1.0 から `main` に移すと、テーマが「下書き」になって参加者から見えなくなることがある
+## v1.0 から 2026-12-23〜24 の `main` に移すと、テーマが「下書き」になって参加者から見えなくなることがあった
 
-`main` は起動時に、v1.0 の `isActive` と `disableNewComment` からテーマの状態を 1 回だけ決める（`vision/idea-discussion/backend/server.ts`）。次のテーマは「下書き」になる。
+**[v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) では直っている**（[PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581)、2026-12-24 に merge）。公開中のテーマは公開中のまま移る。v1.0 で無効にしていたテーマは、今も下書きになる。下は、直す前の `main` に移した環境の記録。
+
+直す前の `main` は起動時に、v1.0 の `isActive` と `disableNewComment` からテーマの状態を 1 回だけ決めていた（`vision/idea-discussion/backend/server.ts`）。次のテーマは「下書き」になった。
 
 - v1.0 で無効にしていたテーマ
 - 有効でも、`disableNewComment` の欄が DB に無いテーマ。この欄は 2025-05-22 の `20157f1` で足されたので、それより前に作り、その後に保存し直していないものが当てはまる
@@ -134,9 +136,9 @@ LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動�
 
 データは消えない。管理者が状態を「公開中」に変えると、参加者からまた見えるようになる（再現の中で確かめた）。
 
-- **移す前に避ける**: v1.0 の管理画面で、公開しているテーマを一度保存する。当てはまるテーマは、DB で `db.themes.find({isActive: true, disableNewComment: {$exists: false}}, {title: 1})` とすると分かる
-- **移した後に気づく**: backend のログに `fallback(draft)=1` のように 1 以上の数が出る。テーマの状態を管理画面で確かめる
-- **直すなら**: `isActive: true` で `disableNewComment` が `true` でないテーマを、すべて「公開中」にする。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576) で知らせ、[PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581) で直した（2026-12-24 に merge）。この PR のブランチでは、上の表の 1 行目も「公開中」のままになることを確かめた
+- **移す前に避ける**（直す前の `main` に移すとき。v2.0.0 に移すなら要らない）: v1.0 の管理画面で、公開しているテーマを一度保存する。当てはまるテーマは、DB で `db.themes.find({isActive: true, disableNewComment: {$exists: false}}, {title: 1})` とすると分かる
+- **移した後に気づく**: backend のログに `fallback(draft)=1` のように 1 以上の数が出る（直す前の版の書き方）。テーマの状態を管理画面で確かめる
+- **直し方**: `isActive: true` で `disableNewComment` が `true` でないテーマを、すべて「公開中」にする。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576) で知らせ、[PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581) で直した（2026-12-24 に merge）。この PR のブランチでは、上の表の 1 行目も「公開中」のままになることを確かめた
 
 詳しくは [[idobata-merge-report-2026-12-24]]。
 
@@ -144,7 +146,7 @@ LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動�
 
 `vision/frontend/src/services/api/apiClient.ts` の `withRetry` は、サーバーのエラー（500・502・503・504）とネットワークのエラーを、1 秒おきに最大 3 回やり直す。チャットの送信（`POST .../chat/messages`）も同じ。30 秒のタイムアウトは `TIMEOUT_ERROR` になり、やり直さない。429 もやり直さない。
 
-チャットの処理（`chatController.js` の `handleNewMessageByTheme`）は、スレッドを探して文脈を組み立て、LLM を呼び、返事を足してから初めて保存する。500 になるのはほぼ LLM の呼び出しの失敗（提供終了のモデル、キーの誤り、OpenRouter の障害）で、返事が生成されていないのでトークンは使われず、データベースにも残らない。500 のやり直しで費用が膨らむことはほぼ無い。例外は、LLM が成功した後の保存で失敗したとき（まれ）と、回線が途中で切れたとき（サーバーは最初のリクエストを最後まで処理しうるので、やり直しで LLM が二重に呼ばれ、履歴に同じ発言が残る）。回数制限（[PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)）では、LLM の障害の間は 1 回の送信が最大 4 回と数えられる（2026-12-22 にコードを読んで確かめた）
+チャットの処理（`chatController.ts`、v1.0 では `.js` の `handleNewMessageByTheme`）は、スレッドを探して文脈を組み立て、LLM を呼び、返事を足してから初めて保存する。500 になるのはほぼ LLM の呼び出しの失敗（提供終了のモデル、キーの誤り、OpenRouter の障害）で、返事が生成されていないのでトークンは使われず、データベースにも残らない。500 のやり直しで費用が膨らむことはほぼ無い。例外は、LLM が成功した後の保存で失敗したとき（まれ）と、回線が途中で切れたとき（サーバーは最初のリクエストを最後まで処理しうるので、やり直しで LLM が二重に呼ばれ、履歴に同じ発言が残る）。回数制限（[PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)）では、LLM の障害の間は 1 回の送信が最大 4 回と数えられる（2026-12-22 にコードを読んで確かめた）
 
 ## 2026-06-30 より前の PR は、パスが今の main と違う
 
@@ -157,13 +159,17 @@ git fetch origin pull/465/head:refs/remotes/pr/465
 git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1 なら衝突。衝突したファイルと理由が出る
 ```
 
+2026-12-23 には、`policy/` が別の repo に分かれ、`vision/` が TypeScript 版に置き換わった。それより前の PR は、上の読み替えをしてもほぼ当たらない。
+
 ただし、当たっても CI は古い main で走ったままなので、build とテストは別に流す。
 
 ## 既定の LLM モデルが提供終了していると、AI チャットが 500 になる
 
-いどばたビジョンの既定のモデル（`google/gemini-2.5-flash`・`google/gemini-2.5-pro`・`anthropic/claude-sonnet-4`）は、2026-12-21 には 3 つとも OpenRouter で提供が終わっていた。画面には「メッセージの送信中にエラーが発生しました」としか出ず、原因はバックエンドのログの 404 で分かる。`.env` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` で今あるモデルに差し替え、`docker compose up -d idea-backend` でコンテナを作り直す。いどばた政策はモデルを直書きしていて、環境変数では差し替えられなかった。2026-12-22 の [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で既定が `google/gemini-3.8-flash` に置き換わり、政策も `POLICY_LLM_MODEL` で替えられるようになった。それより前の版を動かしているか、既定のモデルがまた提供終了になったときは、同じ対処をする。2026-12-23 より後の `main` では、`.env` ではなく管理画面のシステム設定の「用途ごとのモデル」で替える（[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)、[[local-trial-2026-12-21]]）。
+いどばたビジョンの既定のモデル（`google/gemini-2.5-flash`・`google/gemini-2.5-pro`・`anthropic/claude-sonnet-4`）は、2026-12-21 には 3 つとも OpenRouter で提供が終わっていた。画面には「メッセージの送信中にエラーが発生しました」としか出ず、原因はバックエンドのログの 404 で分かる。`.env` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` で今あるモデルに差し替え、`docker compose up -d idea-backend` でコンテナを作り直す。いどばた政策はモデルを直書きしていて、環境変数では差し替えられなかった。2026-12-22 の [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で既定が `google/gemini-3.8-flash` に置き換わり、政策も `POLICY_LLM_MODEL` で替えられるようになった。それより前の版を動かしているか、既定のモデルがまた提供終了になったときは、同じ対処をする。v2.0 と今の `main` では、`.env` ではなく管理画面のシステム設定の「用途ごとのモデル」で替える（[PR 554](https://github.com/digitaldemocracy2030/idobata/pull/554)）（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)、[[local-trial-2026-12-21]]）。
 
-## 利用者画面のトップに出るのはテーマではなく重要論点
+## v1.0 までは、利用者画面のトップに出るのはテーマではなく重要論点
+
+v2.0 からは、公開中のテーマと終了したテーマもトップに出る。プルダウンに出るのは、今も重要論点だけ。下は v1.0 までの話。
 
 テーマを作ってアクティブにしても、利用者画面のトップのプルダウンと「お題リスト」には何も出ない。出るのは重要論点だけなので、管理画面で「重要論点生成」を押すまでは、テーマには `/themes` からしか辿れない（[[local-trial-2026-12-21]]）。
 
@@ -175,9 +181,9 @@ git merge-tree --write-tree --name-only origin/main pr/465   # 終了コード 1
 
 Enter で送信する入力欄は、変換を確定する Enter を無視する必要がある。Chrome では確定の Enter の `isComposing` が `true` になるが、Safari では `false` で届き、送信されてしまう。`keyCode === 229` も合わせて見る。ビジョンは `vision/frontend/src/lib/ime.ts` の `isImeKeyDown` にまとめた（[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544)、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)・[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)）。Enter で送信する入力欄を増やすときは、これを使う。
 
-## v1.0 を使うつもりで `main` を追いかけている
+## 安定した版を使うつもりで `main` を追いかけている
 
-v1.0.0 より前に clone した環境は `main` を追いかけている。そのまま `git pull` すると、2026-12-23 に入った TypeScript 版（[[idobata-main-changes-2026-12-23]]）に変わる。`git fetch origin && git switch v1.0` で切り替える（本家の `docs/production-setup.md` の「更新」）。
+v1.0.0 より前に clone した環境は `main` を追いかけている。そのまま `git pull` すると、2026-12-23 に入った TypeScript 版（[[idobata-main-changes-2026-12-23]]）に変わる。安定した版は `v2.0` ブランチ（v1.0 への修正は終わった）。2026-12-23 より前の `main` からは、`git pull` や切り替えだけでは移れないので、本家の「v1.0 から移すとき」の[手順](https://github.com/digitaldemocracy2030/idobata/blob/v2.0/docs/production-setup.md#v10-から移すとき)で移す。それより後の `main` なら、バックアップを取ってから `git fetch origin && git switch v2.0` で切り替え、同じ文書の「更新」に従う。
 
 ## repo を分けるとき、commit メッセージの番号に注意する
 
@@ -185,11 +191,11 @@ v1.0.0 より前に clone した環境は `main` を追いかけている。そ�
 
 ## Slack で報告されてきた落とし穴
 
-ここから下は [[slack-idobata-2025-03-to-2026-10]] と [[idobata-dev-meeting-minutes]] で利用者や開発者が報告したもの。今の main（7035ffa）でコードに同じ形が残っていることは確かめたが、再現はしていない。
+ここから下は [[slack-idobata-2025-03-to-2026-10]] と [[idobata-dev-meeting-minutes]] で利用者や開発者が報告したもの（末尾の、抽出の AI と「書かない」指示の 2 つは、2026-12 の作業で分かったこと）。2026-12-20 の main（7035ffa）でコードに同じ形が残っていることは確かめたが、再現はしていない。
 
 ### いどばたビジョンだけ使いたいのに、いどばた政策の準備までしてしまう
 
-人も AI も、ビジョンだけを使いたいのに、政策にしか要らない GitHub App の設定や PostgreSQL を準備しようとする（2025-10）。`policy/backend/Dockerfile` はビルド時に GitHub App の秘密鍵のファイルをコピーするので、鍵が無いと全サービスまとめてのビルドが失敗する（[Issue 500](https://github.com/digitaldemocracy2030/idobata/issues/500)）。ビジョンだけなら、compose で動かすサービスをビジョンのものに絞る。
+人も AI も、ビジョンだけを使いたいのに、政策にしか要らない GitHub App の設定や PostgreSQL を準備しようとする（2025-10）。2 つが同居していた版（v1.0 まで）の話で、今の本家にはビジョンだけがある。`policy/backend/Dockerfile` はビルド時に GitHub App の秘密鍵のファイルをコピーするので、鍵が無いと全サービスまとめてのビルドが失敗する（[Issue 500](https://github.com/digitaldemocracy2030/idobata/issues/500)）。ビジョンだけなら、compose で動かすサービスをビジョンのものに絞る。
 
 ### バックエンドのポート 3000 が広聴AI とぶつかる
 
@@ -197,13 +203,13 @@ v1.0.0 より前に clone した環境は `main` を追いかけている。そ�
 
 ### チャットのメッセージの種類を `instanceof` で見分けている
 
-フロントは `UserMessage` などのクラスで発言の種類を表し、表示を `instanceof UserMessage` で分けている。API から取った値を `as Message[]` でキャストするだけの箇所（`vision/frontend/src/components/AppLayout.tsx`）では、クラスのインスタンスにならないので、利用者の発言が AI の側に表示される。立憲民主党向けのクラウドで起き、手元では起きなかった（2025-08）。nishio は「role の値で分けていれば起きなかった」とした。議事録では、本番ビルドで JS が minify されるとこの形で壊れうる、と見ている（[[idobata-dev-meeting-minutes]]、2025-08-20）。
+フロントは `UserMessage` などのクラスで発言の種類を表し、表示を `instanceof UserMessage` で分けている。API から取った値を `as Message[]` でキャストするだけの箇所（`vision/frontend/src/components/AppLayout.tsx`）では、クラスのインスタンスにならないので、利用者の発言が AI の側に表示される（v1.0 まで。今の `main` にこのキャストは無く、`instanceof` で分ける形は残っている）。立憲民主党向けのクラウドで起き、手元では起きなかった（2025-08）。nishio は「role の値で分けていれば起きなかった」とした。議事録では、本番ビルドで JS が minify されるとこの形で壊れうる、と見ている（[[idobata-dev-meeting-minutes]]、2025-08-20）。
 
 ### 管理画面で作ったテーマが一覧に出ない
 
 2025-10 と 2025-12 に、複数の人が同じところで詰まった。議事録には、テーマのアクティブ／非アクティブの表示がおかしく、非アクティブにすると管理画面からも消える、という報告もある（2025-10-16、別の環境でも再現したらしい）。kasseika の fork が「非アクティブなテーマ」まわりを直している（[[idobata-forks-observation-2026-12-20]]）。
 
-2026-12-21 に手元で試すと、利用者画面のトップは重要論点だけを出すので、テーマを作っただけではトップに何も出なかった（上の「利用者画面のトップに出るのはテーマではなく重要論点」）。報告された件の原因がこれだったかは確かめていない。
+2026-12-21 に手元で試すと、利用者画面のトップは重要論点だけを出すので、テーマを作っただけではトップに何も出なかった（上の「v1.0 までは、利用者画面のトップに出るのはテーマではなく重要論点」）。報告された件の原因がこれだったかは確かめていない。
 
 ### compose はフロントを vite の開発サーバで動かす
 
@@ -254,7 +260,7 @@ python-service はリクエストごとに別のスレッドで動く。UMAP を
 
 ## 管理画面の `SystemConfigEdit.test.tsx` は、負荷が高いと落ちることがある
 
-2026-12-27 に、管理画面を変えていない PR 624 の CI が、このファイルのテスト 1 件で落ちた。手元でも負荷の高いときに 1 回落ち、単独では 45 件とも、全体のやり直しでも 398 件とも通った。原因の行までは追っていない。
+2026-12-27 に、管理画面を変えていない PR 624 の CI が、このファイルのテスト 1 件で落ちた。手元でも負荷の高いときに 1 回落ち、単独では 45 件とも、全体のやり直しでも 398 件とも通った。[PR 634](https://github.com/digitaldemocracy2030/idobata/pull/634) で、`useEffect` が API を呼ぶ前に回数を確かめていたのを直した。直す前の失敗を手元で再現して確かめたわけではない（[[test-ci-plan-2026-12-22]]）。
 
 ## `gh pr edit` が projectCards のエラーで失敗することがある
 

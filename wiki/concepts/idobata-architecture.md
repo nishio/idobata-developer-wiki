@@ -15,7 +15,7 @@ sources:
 
 # いどばた本家の全体構成
 
-> **2026-12-23 に、いどばた政策は [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれた**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。このページは、2 つが同居していた版（v1.0 も同じ形）の説明。今の `main` にはビジョンだけがある。同じ日にビジョンも TypeScript 版に置き換わった（[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)、[[idobata-main-changes-2026-12-23]]）ので、ビジョンのファイル名と LLM の設定の仕方も、このページとは違う。
+> **2026-12-23 に、いどばた政策は [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれた**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。このページは、2 つが同居していた版（v1.0 も同じ形）の説明。今の `main` にはビジョンだけがある。同じ日にビジョンも TypeScript 版に置き換わった（[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)、[[idobata-main-changes-2026-12-23]]）ので、ビジョンのファイル名と LLM の設定の仕方も、このページとは違う。`main` では [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641) から、同じ会話の抽出を発言の順に 1 つずつ行う。v1.0 では、政策のモデルを `POLICY_LLM_MODEL` で替えられ、画面を静的に配信する本番用の compose（`deploy/vision/`）もある。
 
 想定読者: [digitaldemocracy2030/idobata](https://github.com/digitaldemocracy2030/idobata) を初めて開く開発者。どのディレクトリが何で、どのサービスがどこを呼び、データがどこに溜まるかを先に 1 枚でつかみたい人。ファイル単位の話はコード構造のページ（[[idobata-vision-code-2026-12-21]]、[[idobata-policy-code-2026-12-21]]）に、repo 全体の仕組み（CI・CLA・workspace）は [[idobata-repo-docs-2026-12-21]] にある。ここでは重ねて書かない。
 
@@ -91,7 +91,7 @@ flowchart LR
 ### いどばたビジョン
 
 1. 利用者がテーマのページ（か重要論点のページ）のチャットで書く。API サーバーが LLM で返答を作り、その場で返す（同期）
-2. 返答の直後に、最新の発言から課題と解決策を抜き出す（非同期。同じ会話の抽出は、発言の順に 1 つずつ）。結果を socket.io で画面に知らせる
+2. 返答の直後に、最新の発言から課題と解決策を抜き出す（非同期）。結果を socket.io で画面に知らせる
 3. 管理者が管理画面で「重要論点生成」を押すと、テーマの課題を全部並べて LLM に 6 件の重要論点を作らせる
 4. 意見か重要論点が増えるか、意見の文が直るたびに、重要論点 × 意見の組ごとに LLM が関連を判定し、`QuestionLink` に保存する（非同期）
 5. 管理者が重要論点ごとに「論点まとめ」「意見まとめ」「イラストまとめ」を作らせる（非同期、完了の通知なし）。利用者画面の重要論点のページに出る
@@ -141,4 +141,4 @@ flowchart LR
 - 2026-12-21: `c364627` は main ではなく open の PR 522 のブランチの commit なので書き方を直した。makefile の政策のターゲットと、`env_file` を渡す範囲の書き方を直した（検証）
 - 2026-12-23: PR 522 が merge 済みであることを反映した
 - 2026-12-24: 冒頭に、ビジョンが TypeScript 版に置き換わったことを書いた（[[idobata-main-changes-2026-12-23]]）
-- 2026-12-29: 抽出を発言の順に行うこと（[PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)）と、意見の文が直ったときにも結び付けをやり直すことを足した（[[opinion-order-quint-2026-12-28]]）
+- 2026-12-29: `main` では抽出を発言の順に行うこと（[PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)）と、意見の文が直ったときにも結び付けをやり直すことを足した（[[opinion-order-quint-2026-12-28]]）

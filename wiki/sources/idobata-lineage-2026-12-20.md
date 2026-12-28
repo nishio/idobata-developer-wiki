@@ -96,7 +96,7 @@ flowchart LR
 ## 読み取れること
 
 - **fork は本家の merge の直後にまとまって分かれる**。2025-09 以降の分岐点は 5 つの commit（PR 464・428・469・468・505 の merge）に集まっている。本家が動いた時に誰かが見つけて fork し、そのまま本家には戻らない、という形
-- **本家が止まった後も、枝は伸びている**。本家の機能の変更は 2026-07 で止まったが、kasseika・samboofficeota-hue・KKA-KBS・tahashika0712 は 2026 年の秋から冬にも開発している。本家に戻った枝は無い（[[idobata-forks-observation-2026-12-20]]）
+- **本家が止まった後も、枝は伸びている**。本家の機能の変更は 2026-07 で止まったが、kasseika・samboofficeota-hue・KKA-KBS・tahashika0712 は 2026 年の秋から冬にも開発している。この時点で本家に戻った枝は無い（[[idobata-forks-observation-2026-12-20]]）
 - **大きな枝ほど本家の古い時点から分かれている**。samboofficeota-hue は本家に 33 コミット、kasseika は 17 コミット遅れたまま。本家の `vision/` / `policy/` 再編を取り込んだ大きな枝は無い
 - **作り直した派生は、git の上では親子ではない**。Cartographer の最初のコミットは Create Next App で、いどばたの履歴を持たない（README にいどばたへの言及も無い）。始めた人（blu3mo）がいどばたの創始者と同じなのが系譜のつながり。idobata-bot は本家に PR を出した kuboon が一から書いた。どちらもライセンスが本家（GPL-3.0）と違う（AGPL-3.0、MIT）
 - **名前が同じ別物が多い**。GitHub で「idobata」を探すと、2013 年からあるチャットサービス idobata.io の周辺ツールが大半を占める。いどばたの系譜を探すときは、digitaldemocracy2030 の fork 一覧から辿るほうが確実
@@ -114,3 +114,4 @@ flowchart LR
 - 2026-12-21: Cartographer を定例で試した記録は [[slack-cartographer-2025-10-to-11]] にある
 - 2026-12-21: Cartographer と倍速会議 OSS のコードを読んだ記録は [[cartographer-baisoku-kaigi-code-2026-12-21]]。製品のページは [[cartographer]]、[[baisoku-kaigi]]
 - 2026-12-21: Cartographer の repo の持ち主 tkgshn は、ぶるーもと同じ合同会社多元現実のたか（nishio が確認）。Cartographer → 倍速会議 OSS の間（改名、現場での利用、2026-02 の OSS にするかの相談）は [[slack-plural-reality-baisoku-2025-12-to-2026-03]]
+- 2026-12-29: この後、2026-12-23 に kasseika の枝が本家に戻った（[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)、[[idobata-main-changes-2026-12-23]]）

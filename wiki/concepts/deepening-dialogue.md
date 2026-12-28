@@ -37,7 +37,7 @@ sources:
 | 止めどころ | 無い。抽出は毎回の発言の後に走る | 合意したら commit し、PR を作ってリンクを渡す | 問いに答え切ったら。次の問いが足されるまで待つ | 新規か応答の意見の形が決まったら下書きを出す |
 | 誘導 | 話題が曖昧なら、既存の重要論点の 1 つを言い換えて勧める | 文書の改善だけに集中させる | 問いそのものが誘導。AI へのメモで運営が向きを足せる | 誘導しない。文書と関係ない話は文書に戻す |
 | 長さの指示 | 最大 4 文 | 最大 500 文字 | 候補は 40〜50 文字 | 簡潔に |
-| prompt の場所 | `vision/idea-discussion/backend/controllers/chatController.js`（テーマの `customPrompt` で差し替え可） | `policy/backend/src/services/policyChatService.ts` | `agents/llm.ts`・`app/lib/llm.ts` など（baisoku-kaigi-oss） | `web/server/lib/chat/prompt.ts` |
+| prompt の場所 | `vision/idea-discussion/backend/controllers/chatController.js`（テーマの `customPrompt` で差し替え可。v2.0 からは `backend/constants/pipelineStages.ts`） | `policy/backend/src/services/policyChatService.ts` | `agents/llm.ts`・`app/lib/llm.ts` など（baisoku-kaigi-oss） | `web/server/lib/chat/prompt.ts` |
 
 出典: いどばたビジョンは [[idobata-vision-code-2026-12-21]] の 3 節と `chatController.js` の既定の system prompt（b53e05b）。いどばた政策は [[idobata-policy-code-2026-12-21]] の 3 節と `policyChatService.ts` の prompt（「ユーザーの提案に疑問を投げかけ、最終的な変更が強力でよく考慮されたものになるように、その影響をユーザーが考えるのを手伝ってください」）。Cartographer・倍速会議は [[cartographer-baisoku-kaigi-code-2026-12-21]]。idobata-bot は `docs/design.md` の 6 節と `prompt.ts`（82a2dc2）、[[idobata-and-idobata-bot-repos-2026-12-11]]。
 
@@ -83,9 +83,10 @@ sources:
 ## Open Questions
 
 - いどばたビジョンの既定の prompt の「心理的安全性の確保」の項目は試作の時点（2025-04-09〜10）からあったが、試作の repo のどの commit で、どんな理由で入ったかは追っていない
-- テーマの `customPrompt` を運用でどう使っていたか（チームみらい、和歌山、企業の研修）。fork の kasseika はステージごとのプロンプトをテーマ単位で上書きし、変更履歴を公開している（[[idobata-forks-observation-2026-12-20]]）が、本家の利用者の例は見ていない
+- テーマの `customPrompt` を運用でどう使っていたか（チームみらい、和歌山、企業の研修）。fork の kasseika にあった、ステージごとのプロンプトをテーマ単位で上書きし、変更履歴を公開する機能は、v2.0 で本家に入った（[[idobata-forks-observation-2026-12-20]]）が、本家の利用者の例は見ていない
 - 同期の研修（30 分ほどで一斉に使う、[[slack-idobata-2026-10-to-12]] の 4 節）と、数か月かけて非同期に使う場合とで、深掘りの深さをどう変えるべきか
 
 ## Updates
 
 - 2026-12-21: 初回作成。4 つの道具の prompt（本家 b53e05b、idobata-bot 82a2dc2、baisoku-kaigi-oss のコードを読んだ記録）と、Slack・議事録の記述を突き合わせた
+- 2026-12-29: いどばたビジョンの prompt の場所と、テーマごとの上書きが v2.0 で変わったことを書いた

@@ -59,7 +59,7 @@ sources:
 - **開発の速さを優先するルール**。5-03 に「原則、レビューを受ける側が自分でマージしてよい」を CONTRIBUTING.md に追記した。5-02 の時点で「この 1 週間で 5 人で 80 PR、430 コミット、46,000 行」
 - **Devin を中心にした開発**。jujunjun110 の型は「ChatGPT で指示書の Markdown を作る → ブランチに置く → Slack で `@devin` に渡す → Devin が実装してスクショつきの PR を出す → スクショを見て差し戻す」。新 UI の大半はこの形で作られた。Devin が苦手だったのは、細かいデザインの調整（Cline の方が早かった）、色の管理（色を個別に定義して散らかすので、デザインガイドとカラートークンで縛った）、認証（「ほぼ書き直し」になった）
 - 設計の判断: チャットは、ページごとの ChatManager（ロジック）と共通 UI の FloatingChat に分けた。抽出の完了はポーリングをやめ、WebSocket のイベントで受け取る（PR 142）。エンドユーザーは localStorage の uuid による疑似ログインのまま
-- **5-17 にチームみらいで実運用が始まった**。ビジョンはワークショップで課題 276 件と解決策 346 件。政策は公開から 2 日で約 1000 件の PR が集まった。「PR が多すぎてさばけない」（ラベル付け、似た PR の検出、同じ箇所を触る PR の比較）が中心の課題になり、jujunjun110 が [Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)〜[Issue 353](https://github.com/digitaldemocracy2030/idobata/issues/353) を立てた
+- **5-17 にチームみらいで実運用が始まった**。ビジョンはワークショップで課題 276 件と解決策 346 件。政策は公開から 2 日で約 1000 件の PR が集まった。「PR が多すぎてさばけない」（ラベル付け、似た PR の検出、同じ箇所を触る PR の比較）が中心の課題になり、jujunjun110 が Devin に [Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)〜[Issue 353](https://github.com/digitaldemocracy2030/idobata/issues/353) を起票させた
 - 立憲民主党も導入を検討し始めた。ただし、大きな負荷に耐える構成やクラウドへのデプロイ手順は前例が無く、文書も無かった
 
 ## 4. 新 UI と、PR を作る形の限界（2025-06〜09）
@@ -72,7 +72,7 @@ sources:
   - GitHub に直接書き込んだので、データを機械で処理しにくい（API のレート制限で全件を分析できない）。優先順位を付ける機能、似た提案を合流させる機能が無い。PR 同士の conflict を人が解いた。提案した人に何も返らない
   - GitHub のデータ構造と UI は解こうとしている問題に合っておらず、GitHub を前提にすると発想が縛られる。出力は「利用者が何を問題と思っているか、どんな解決策を出しているか」の抽出にし、問題が似ている提案は解決策が違ってもまとめる。共感の多い問題から熟議を始める
   - kuboon は「DB にもコピーして Issue にする」案を出した。policy-edit から PR を作る機能を続けるかは決まらなかった
-- 参院選の後、チームみらいの政策の repo はアーカイブされ、チャットは止まった（[PR 430](https://github.com/digitaldemocracy2030/idobata/pull/430)）。kuboon の MCP 経由をやめる修正（[PR 429](https://github.com/digitaldemocracy2030/idobata/pull/429)）は 7-27 に inactivity で自動で閉じられた（2025-12-22 に kuboon が開き直し、2026-06-30 に kuboon が閉じた）
+- 参院選の後、チームみらいの政策の repo はアーカイブされ、チャットは止まった（[PR 430](https://github.com/digitaldemocracy2030/idobata/pull/430)）。kuboon の MCP 経由をやめる修正（[PR 429](https://github.com/digitaldemocracy2030/idobata/pull/429)）は 7-27 に inactivity で自動で閉じられた（2025-12-22 に kuboon が開き直し、2026-07-01 に kuboon が閉じた）
 - 9-26、立憲民主党の「りっけん対話アリーナ」は党内の体制変更で中止になった
 - 9-04、jujunjun110 が本業のため数か月は手を動かせないと表明した。9-22 にぶるーもが、コミッターで今後を話す「再キックオフ」を提案した。定例は 9-25 から毎週木曜 20 時に移った
 
@@ -128,7 +128,7 @@ sources:
 
 ## Open Questions
 
-- いどばた政策から PR を作る機能を続けるかは、結論が出ないまま本家の機能の変更が止まった。MCP を経由する構成は、2026-06-30 に kuboon が Devin に頼んだ [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502) で廃止され、backend が GitHub を直接呼ぶ形になった（同じ目的の [PR 429](https://github.com/digitaldemocracy2030/idobata/pull/429) は同じ日に閉じられた）。GitHub に PR を作る形そのものは残っている
+- いどばた政策から PR を作る機能を続けるかは、結論が出ないまま本家の機能の変更が止まった。MCP を経由する構成は、2026-07-01 に kuboon が Devin に頼んだ [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502) で廃止され、backend が GitHub を直接呼ぶ形になった（同じ目的の [PR 429](https://github.com/digitaldemocracy2030/idobata/pull/429) は同じ日に閉じられた）。GitHub に PR を作る形そのものは残っている
 - 確信度レバー（AI の反論の強さを運営が調整する）は決着していない
 - 「議論は広がるが集約できない」（2026-09 の相談）と、2025-08 の「自分の意見が採用されたか分からない」「論点が自動で更新されない」は、いどばたビジョンの出口の設計に関わるが、まだ手が入っていない
 
@@ -137,6 +137,7 @@ sources:
 - 2026-12-21: 初回作成
 - 2026-12-21: Slack に貼られた Google Docs を読んで訂正した。PR 465 は未 merge、PR 428 の merge は 2025-10-02、PR 429 の開き直しと close、種延の発言は 3-20 の定例、4-19 の設計メモのバックエンド統合の方針、GitHub に PR を作る形にした動機。議事録のページへのリンクを足した
 - 2026-12-21: PR 465 を PR の棚卸しで close し、Issue 516 に戻したことを書いた
-- 2026-12-21: MCP は 2026-06-30 の PR 502 で廃止済みだったことを Open Questions に書いた
+- 2026-12-21: MCP は 2026-07-01 の PR 502 で廃止済みだったことを Open Questions に書いた
 - 2026-12-21: 読んでいなかった #2_開発_cartographer と #2_いどばたp1_opt2_パブコメミラー を読み、[[slack-cartographer-2025-10-to-11]] に書いた。#8_開発_いどばた_github は GitHub の通知なので読んでいない
 - 2026-12-22: 引き継ぎの公開ログが無い理由（4-01 の kuboon の発言）を足した
+- 2026-12-29: PR 502・429 の日付を日本時間（07-01）に直し、Issue 341〜353 は Devin が起票したことを書いた

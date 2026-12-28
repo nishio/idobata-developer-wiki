@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:40] update | wiki 全体の整合性を調べ、v2.0.0 と TypeScript 化の後に古くなった記述を直した
+
+- nishio「Wikiを全部読んで整合性チェック」「確かなものは直して」。全ページを分担して読み、本家の PR・Issue の状態とコードに照らした。安定した版の案内（v1.0 → v2.0）、直った不具合の書き方、summary、ページどうしの食い違いを直した。判断が要るもの（出典の扱い、fork の名指し、事例の欠けの書き方、日付の UTC と日本時間の混在）は直していない
+- 更新: [[gotchas]]、[[test-ci-plan-2026-12-22]]、[[release-check-2026-12-25]]、[[idobata-main-changes-2026-12-23]]、[[local-trial-2026-12-21]]、[[participant-identification]]、[[early-design-decisions]]、[[idobata-merge-report-2026-12-24]]、[[idobata]] ほか
+
 ## [2026-12-29 01:33] update | Issue の棚卸しに、いまの状態と 512 の残りを書いた
 
 - [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)〜[632](https://github.com/digitaldemocracy2030/idobata/pull/632) が `main` に入った。512 で残っているのは、第 2・第 3 段階と、本物の LLM での確認
@@ -778,16 +783,3 @@
 - IP ごとの上限は大教室と攻撃を区別できないので、本番の研修を止めないことを優先した。IP は 1 分 600 回、1 日の上限は既定で無し。上限に当たったら backend のログにどの上限かを出し（IP は出さない）、利用者画面は 429 のときにサーバーの「多すぎます」を見せる。手順書に「研修や授業で使うとき」を足した
 - ついでに見つけた既存の挙動: 利用者画面は 500 を最大 3 回まで自動でやり直す。チャットの送信は冪等でないので、本体が 500 を返すと同じメッセージが最大 4 回送られる（今回は直していない）
 - 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 01:38] analysis | AI のチャットと管理者のログインに回数制限を付ける PR 534 を出した
-
-- nishio「go」（残りの穴のうち回数制限）。[PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534): express-rate-limit 8。チャットは「IP と userId の組」と「IP」の 2 段（研修・授業では同じ IP から大勢来るので、kasseika の「IP × userId」に倣った）。ログインは失敗だけを数える。どの値も環境変数で変えられる
-- 設計の要は利用者の IP の取り方だった。backend は `trust proxy` を設定しておらず、nginx の後ろでは全員が同じ IP になる。無条件に `X-Forwarded-For` を信じると、直接さらした構成で偽の IP を名乗れる。`TRUST_PROXY` を足して既定は信じず、本番用の compose では 1 にした。nginx を通して確かめた
-- 別のセッションの結合テスト（PR 533）も含めて通った。vitest の globalSetup が MongoDB を起動するので、node:24-slim（libcurl が無い）ではなく node:24 で走らせる必要があった
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 01:37] concept | 参加者の識別の方式を、fork・派生のコードを読んで比べた
-
-- nishio「参加者の識別の方法について、いろいろなfork/derivedではどのようにしているのか」「ユーザのハードルを下げたいケースと、ユーザが社員などであることを保証したい(SSOなど)のケースとがある、ユーザからの見え方も考慮して」
-- 本家・kasseika・samboofficeota-hue・KKA-KBS・倍速会議 OSS のコードを読んだ。3 系統（端末の ID をそのまま信じる、サーバーが署名した匿名トークン、外部の IdP）と、kasseika の「入口だけログイン」に分かれる。samboofficeota-hue と倍速会議は、監査の指摘から独立にほぼ同じ HMAC の署名付きトークンに行き着いていた
-- 新規: [[participant-identification]]。2 つの場面、各実装、参加者からの見え方、向き不向き、本家への示唆（既定は署名付きトークン、任意で入口のログインと SSO）

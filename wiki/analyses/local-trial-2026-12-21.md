@@ -16,8 +16,8 @@ sources:
 ## 要点
 
 - いどばたビジョンは、手順書のクイックスタートどおりに 4 サービス（`frontend idea-backend mongo admin`）を起動すれば、OpenRouter のキーだけで最後まで動く。**ただし既定の LLM モデルは 3 つとも提供終了していて、`.env` で差し替えないとチャットが 500 になる**（[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)）
-- テーマを作っただけでは、利用者画面のトップに何も出ない。トップのプルダウンと「お題リスト」に出るのは重要論点だけで、管理画面で重要論点を生成すると出る
-- 管理画面の「イラストまとめ」の「更新する」は、押した行ではなく前に選んだ重要論点に対して動く（[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)）
+- テーマを作っただけでは、利用者画面のトップに何も出ない。トップのプルダウンと「お題リスト」に出るのは重要論点だけで、管理画面で重要論点を生成すると出る。→ v2.0 からは、公開中のテーマもトップに出る
+- 管理画面の「イラストまとめ」の「更新する」は、押した行ではなく前に選んだ重要論点に対して動く（[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)）。→ [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した
 - idobata-bot は Deno と SQLite で起動でき、API キーは要らない。ただし手元で動くのは文書の表示と段落の選択まで。AI との対話は Cloudflare Workers AI の binding が要るので 503 になり、文書の登録と意見の投稿は kuboon の IdP（id.kbn.one）でのログインが要る
 
 ## いどばたビジョン
@@ -30,7 +30,7 @@ sources:
 2. `docker compose up --build -d frontend idea-backend mongo admin`。政策のサービスは起動しないので、GitHub App も PostgreSQL も要らない（[[gotchas]] の「ビジョンだけ使いたいのに、いどばた政策の準備までしてしまう」）
 3. `POST /api/auth/initialize` で管理者を作る
 
-**今の main（2026-12-22 以降）で変わったこと**: 手順 1 で `.env` に `ADMIN_BOOTSTRAP_TOKEN` も書き、手順 3 で同じ値を `x-admin-bootstrap-token` ヘッダーに付ける（[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)）。作り終えたら空に戻す。下の「既定の LLM モデルが提供終了していた」は [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で直ったので、差し替えは要らない。正しい手順は本家の [`docs/development-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/development-setup.md)
+**今の main（2026-12-22 以降）で変わったこと**: 手順 1 で `.env` に `ADMIN_BOOTSTRAP_TOKEN` も書き、手順 3 で同じ値を `x-admin-bootstrap-token` ヘッダーに付ける（[PR 530](https://github.com/digitaldemocracy2030/idobata/pull/530)）。作り終えたら空に戻す。v2.0 と今の `main` では、`.env` に `SYSTEM_CONFIG_ENCRYPTION_KEY`（`openssl rand -base64 32` の出力）も必須で、LLM の API キーは `.env` に書かず、起動した後に管理画面の「システム設定」で登録する。下の「既定の LLM モデルが提供終了していた」は [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で直ったので、差し替えは要らない。正しい手順は本家の [`docs/development-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/development-setup.md)
 
 試した機械では、別のサーバーがポート 3000 を使っていた（[[gotchas]] の「バックエンドのポート 3000 が広聴AI とぶつかる」と同じ形）。本家の `docker-compose.yml` は触らずに、上書き用の compose ファイルで `idea-backend` のホスト側のポートを 3100 にした。`.env` の `IDEA_FRONTEND_API_BASE_URL` と `ADMIN_API_BASE_URL` も 3100 に合わせる。
 
@@ -163,7 +163,7 @@ export default router;
 
 ## 再開するとき
 
-試した環境は消さずに止めてある（`docker compose stop`）。Issue 517・518 を直して確かめるときは、ここから再開できる。
+試した環境は消さずに止めてある（`docker compose stop`）。Issue 517・518 はどちらも直った。当時の版で確かめ直すときは、ここから再開できる。
 
 - いどばたビジョン: `work/idobata` で `docker compose -f docker-compose.yml -f ../idobata-compose.port.yml start`。上書き用の compose ファイル（ポート 3100）は `work/idobata-compose.port.yml` に置いた。`.env` には差し替えたモデルが入っている。MongoDB の volume（`idobata_mongo_data`）に、試したテーマ・重要論点 6 件・3 種のまとめが残っている。管理者は手順書の例のまま（`admin@example.com`）
 - idobata-bot: `work/idobata-bot` で `deno task dev`。試した文書は `data/app.db` に残っている
@@ -188,3 +188,4 @@ export default router;
 - 2026-12-22: 比べの表の「最後まで試せるか」を、kuboon の答え（デプロイ済みのものを使って意見が欲しい段階）に合わせた
 - 2026-12-23: 起動の手順に、今の main で変わったこと（`ADMIN_BOOTSTRAP_TOKEN`、既定のモデル）を足した
 - 2026-12-24: 画面操作に使ったスクリプトを [scripts/verify/local-trial-2026-12-21](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/local-trial-2026-12-21) に置いた
+- 2026-12-29: v2.0 からの起動の手順の違い（`SYSTEM_CONFIG_ENCRYPTION_KEY` と、管理画面での API キーの登録）を足した

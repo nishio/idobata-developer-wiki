@@ -25,7 +25,7 @@ sources:
 
 - **commit**: 全 1,186 件（merge を含む）のうち 432 件の author が `Devin AI`。2025-04 に 100 件、2025-05 に 303 件で、6 月以降は月に 10 件以下。人で最も多い jujunjun110（433 件）と並ぶ（[[idobata-lineage-2026-12-20]]、[[jujunjun110]]）
 - **PR**: 全 320 件のうち 166 件を `devin-ai-integration` が作り、そのうち 110 件が merge された
-- **Issue**: 32 件を `devin-ai-integration` が起票した。policy-editor のラベルの Issue は 2026-12-21 の検索で 58 件、そのうち 21 件が Devin（[[policy-editor-issues-lessons]] は読んだ時点の 55 件で集計している）
+- **Issue**: 32 件を `devin-ai-integration` が起票した。policy-editor のラベルの Issue は 2026-12-21 の検索で 58 件、そのうち 21 件が Devin（[[policy-editor-issues-lessons]] は 57 件で集計している）
 - 最初の commit は 2025-04-22、最後は 2026-07-02
 
 ## 何をしたか
@@ -41,7 +41,7 @@ sources:
 
 - 苦手だったのは、細かいデザインの調整（Cline の方が早かった）、色の管理（色を個別に定義して散らかすので、デザインガイドとカラートークンで縛った）、認証（「ほぼ書き直し」になった）（[[slack-idobata-2025-03-to-2026-10]]）
 - Slack から起票させた Issue は、元の発言の引用と優先度が付いていて読みやすい（[[policy-editor-issues-lessons]]）
-- 一方で、政策の側では設計書だけが merge され、Devin の実装の PR は close されたものがある（[Issue 342](https://github.com/digitaldemocracy2030/idobata/issues/342) の [PR 354](https://github.com/digitaldemocracy2030/idobata/pull/354)・[PR 359](https://github.com/digitaldemocracy2030/idobata/pull/359)）。[Issue 344](https://github.com/digitaldemocracy2030/idobata/issues/344) の本文には「Devin に頼めばよいので実装は不要でもよい」とある（[[policy-editor-issues-lessons]]）
+- 一方で、政策の側では、設計書の PR だけが merge され、Devin の実装の PR は close されたものがある（[Issue 342](https://github.com/digitaldemocracy2030/idobata/issues/342)。merge されたのは設計書の [PR 354](https://github.com/digitaldemocracy2030/idobata/pull/354)・[PR 359](https://github.com/digitaldemocracy2030/idobata/pull/359)）。[Issue 344](https://github.com/digitaldemocracy2030/idobata/issues/344) の本文には「Devin に頼めばよいので実装は不要でもよい」とある（[[policy-editor-issues-lessons]]）
 - Devin に Issue を渡すための運用の案（[Issue 313](https://github.com/digitaldemocracy2030/idobata/issues/313)、Issue のタイトルを Actions で整形）は、2026-12-21 の棚卸しで close された（[[maintenance-status-2026-12-21]]）
 - 同じ時期には Cline も使われていた。Cline 向けの `.clinerules` と指示書の置き場 `xxxx/project/` が本家に残っている。2026-12-21 に本家に入った `AGENTS.md` が、今のエージェント向けの文書になっている（[[idobata-repo-docs-2026-12-21]]）
 

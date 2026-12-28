@@ -16,7 +16,7 @@ sources:
 
 - 2026-12-20 に nishio の依頼で着手した。対象は main `390ea722`（最終 push 2026-07-03）
 - [PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) は 2026-12-20 06:55（JST）に nishio が merge した（main `7035ffa`）。merge 後の main の CI（`check`）は成功し、open alert は 0 件になった
-- 見つけた既存の不具合 2 つは Issue [514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[515](https://github.com/digitaldemocracy2030/idobata/issues/515) にした（どちらも未着手・assignee なし）
+- 見つけた既存の不具合 2 つは Issue [514](https://github.com/digitaldemocracy2030/idobata/issues/514)・[515](https://github.com/digitaldemocracy2030/idobata/issues/515) にした（どちらもその後に直って close した。[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544)・[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523)）
 - 脆弱性の中身（advisory・重大度の内訳）は公開境界により書かない（[security-maintenance](https://nishio.github.io/kouchou-ai-developer-wiki/concepts/security-maintenance)）
 
 ## 何をしたか
@@ -50,7 +50,7 @@ mongoose 9 では `pre` フックの第 1 引数が `next` ではなく options 
 ### 4. npm 9.2・10.9 は workspace の依存更新の途中で落ちた。lockfile は npm 10 の形式に揃える
 
 - npm 9.2（手元）と 10.9 は `Cannot read properties of null (reading 'edgesOut')` で落ちた（peer 依存の集合を組む処理の中）。npm 11 なら通った
-- npm 11 が書く lockfile には `libc` 欄が付き、npm 10 は `"peer": true` を足す。いどばたの CI と Docker は node 20（npm 10）なので、そのままだと install のたびに差分が出る。最後に node 20 のコンテナで `npm install` し直して npm 10 の形式に揃え、2 回目の install で差分が出ないことを確かめた
+- npm 11 が書く lockfile には `libc` 欄が付き、npm 10 は `"peer": true` を足す。いどばたの Docker は node 20（npm 10）なので（CI は、後で確かめると版の指定が無く node 24 だった。[[gotchas]]）、そのままだと install のたびに差分が出る。最後に node 20 のコンテナで `npm install` し直して npm 10 の形式に揃え、2 回目の install で差分が出ないことを確かめた
 
 ### 5. 依存の配置が変わると、root の `node_modules` しかコピーしない Dockerfile が壊れる
 
@@ -94,3 +94,4 @@ lockfile の検査だけでは、この配置は分からない。Dockerfile が
 - 2026-12-21: 広聴AI 開発者Wiki から idobata-developer-wiki に移した
 - 2026-12-23: security updates の問いを閉じた
 - 2026-12-25: `returnDocument` への置き換えは [PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで元に戻っていたので、[PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618) で入れ直した（[[gotchas]]）
+- 2026-12-29: Issue 514・515 が直ったことと、CI の Node の版を書いた

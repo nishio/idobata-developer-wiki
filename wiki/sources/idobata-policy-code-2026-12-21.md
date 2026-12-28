@@ -14,7 +14,7 @@ sources:
 
 # いどばた政策（policy/）のコード構造を読んだ記録（2026-12-21）
 
-> **このコードは 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ移った**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。フォルダが 1 段上がったので、下の `policy/backend/…` は新しい repo では `backend/…` と読み替える。
+> **このコードは 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ移った**（[PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546)）。フォルダが 1 段上がったので、下の `policy/backend/…` は新しい repo では `backend/…` と読み替える。モデルは、[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541)（2026-12-22）から環境変数 `POLICY_LLM_MODEL` で替えられ、既定は `google/gemini-3.8-flash` になった。下の 3 節と環境変数の表は、その前の版のもの。
 
 ## このページについて
 
@@ -145,7 +145,7 @@ Markdown の表示（`src/components/ui/MarkdownViewer.tsx`）は `remark-gfm` �
 ### LLM を呼ぶ箇所、prompt、既定のモデル
 
 - LLM を呼ぶのは `policy/backend/src/services/policyChatService.ts` の `processQuery` だけ。`openai` SDK の `baseURL` を `https://openrouter.ai/api/v1` にし、`OPENROUTER_API_KEY` で呼ぶ
-- モデルは **`google/gemini-2.5-pro-preview-03-25` の直書き**（2 回の呼び出しとも）。`max_tokens` は 50000。環境変数では変えられない。`.env.template` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` はビジョンの backend だけが読む。このモデルが 2026-12-21 の OpenRouter の一覧に無かったことは [[local-trial-2026-12-21]] にある（政策のチャットは試していない）
+- モデルは **`google/gemini-2.5-pro-preview-03-25` の直書き**（2 回の呼び出しとも）。`max_tokens` は 50000。環境変数では変えられない（PR 541 より前。今は `POLICY_LLM_MODEL` で替えられる）。`.env.template` の `LLM_MODEL`・`LLM_PRO_MODEL`・`LLM_VISUAL_MODEL` はビジョンの backend だけが読む。このモデルが 2026-12-21 の OpenRouter の一覧に無かったことは [[local-trial-2026-12-21]] にある（政策のチャットは試していない）
 - system prompt も同じファイルに直書き（ファイルの外の prompt は無い）。内容は、批判的に議論する → 合意したら「下書きスペース（ブランチ）」に commit する → PR のタイトルと本文（1000 文字以上、利用者の名前入り）を設定する → PR のリンクを渡す、の 4 段階と、Git の用語を使わないこと、返答は最大 500 文字。[[policy-editor-issues-lessons]] の 2 節で推測として書いた「1000 文字以上」の指示は、今の main の prompt にもある
 - ツールの説明文は `tools/index.ts`、引数の説明は `tools/upsertFile.ts`・`tools/updatePr.ts` の JSON Schema にある。英語
 
@@ -225,7 +225,7 @@ compose は `VITE_PRIMARY_COLOR` と `VITE_COLOR_BG_SUB` も渡すが、読む�
 
 ## Open Questions
 
-- 3 節の「推測」と書いた 3 点（今回の発言が 2 回届く、最初の送信で名前が空になる、同じブランチの 2 回目の commit の後に古い内容が表示され LLM にも送られる）は、動かして確かめていない。モデルが OpenRouter から消えているので、確かめるには `policyChatService.ts` のモデルを書き換える必要がある
+- 3 節の「推測」と書いた 3 点（今回の発言が 2 回届く、最初の送信で名前が空になる、同じブランチの 2 回目の commit の後に古い内容が表示され LLM にも送られる）は、動かして確かめていない。モデルが OpenRouter から消えているので、この版で確かめるには `policyChatService.ts` のモデルを書き換える必要がある（PR 541 より後の版なら `POLICY_LLM_MODEL` で足りる）
 - `users`・`accounts`・`sessions`・`verification_tokens` を何のために作ったか（ログインを入れる計画の名残か）。最初のマイグレーションを入れた commit と PR は調べていない
 - チームみらいでの運用（2025-05〜07）のときのコードと今のコードの違い。MCP を経由していたこと以外（prompt やモデル）が当時と同じかは確かめていない
 - `nginx` で `/policy/` の下に出すとき、Vite に `base` の設定が無いまま動くのか
@@ -234,3 +234,4 @@ compose は `VITE_PRIMARY_COLOR` と `VITE_COLOR_BG_SUB` も渡すが、読む�
 
 - 2026-12-21: 初回作成
 - 2026-12-23: 冒頭に、扱いが検討中であることを書いた
+- 2026-12-29: モデルを `POLICY_LLM_MODEL` で替えられるようになったこと（PR 541）を書いた

@@ -13,6 +13,8 @@ sources:
 
 ## 動かしている人へ
 
+**この後、同じ日に [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を公開し、v1.0 への修正は終わった。今から更新するなら v2.0.0 に移る**（[手順](https://github.com/digitaldemocracy2030/idobata/blob/v2.0/docs/production-setup.md#v10-から移すとき)）。下は、v1.0.1 を出した時点の案内。
+
 - **v1.0.0 を使っているなら、[v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) に更新する。** ログインしていない人が、backend を止められる不具合を直した。データが読まれたり書き換わったりする問題ではない。設定とデータの形は変わらない
 - `main` を使っているなら、[PR 604](https://github.com/digitaldemocracy2030/idobata/pull/604) が入った版（2026-12-25 の昼以降）に更新する
 
@@ -64,9 +66,10 @@ mutation test は、コードをわざと 1 か所ずつ壊し、テストが落
 - 直す前に、隔離したサーバーで backend が止まることを再現した。直した後は、本番用のイメージ（`v1.0` と `main` の両方）に同じ値を送り、動き続けることを確かめた
 - `main` は nginx と MongoDB もつなぎ、画像を参加者の ID を変えながら 700 回送ると、600 回で止まった
 - 足したテストのうち、画像の上限・公開範囲・意見の更新のものは、直す前のコードで落ちることを確かめた
-- LLM は使っていない。本物の LLM での通しの確認は、まだ残っている（[[idobata-review-candidates-2026-12-24]]）
+- LLM は使っていない。本物の LLM での通しの確認は、この後、同じ日に済んだ（[[v2-release-2026-12-25]]）
 
 ## Updates
 
 - 2026-12-25: 初回作成
 - 2026-12-25: [PR 605](https://github.com/digitaldemocracy2030/idobata/pull/605) が `main` に入った
+- 2026-12-29: 今から更新する人の行き先を v2.0.0 に直した

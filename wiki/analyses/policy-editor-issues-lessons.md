@@ -11,6 +11,8 @@ sources:
 
 # いどばた政策の Issue（policy-editor ラベル 57 件）から分かったこと
 
+> いどばた政策のコードは 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ移った。文中の「今の main」は、分ける前の本家の main のこと。`policy/backend/…` は、新しい repo では `backend/…` と読み替える。
+
 ## 要点
 
 詳しくは下の「分かったこと」の各節。括弧の中は出元の Issue。
@@ -245,7 +247,7 @@ Issue 350 が求めた「軽い表現の修正」「文言の追加」「大規�
 
 ## Open Questions
 
-- 後継の [[idobata-bot]] に、Issue として引き継ぐものがあるか。上の「後継を作る人へ」の 7 項目は、後継の repo で確かめる方がよい
+- 後継の [[idobata-bot]] に、Issue として引き継ぐものがあるか。上の「後継を作る人へ」の 8 項目は、後継の repo で確かめる方がよい
 - [Issue 374](https://github.com/digitaldemocracy2030/idobata/issues/374)・[Issue 301](https://github.com/digitaldemocracy2030/idobata/issues/301)・[Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431) がまだ起きるかは、コードを読んで判断しただけ。ブラウザで（431 は Mac の Safari で）動かして確かめてはいない → 431 は 2026-12-23 に Mac の Safari の実機で確かめ、[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直った。374 と 301 は確かめていないまま
 - masatosasano2 が何をもって [Issue 350](https://github.com/digitaldemocracy2030/idobata/issues/350) を「解決済み」とみたかは分からない。[PR 25](https://github.com/team-mirai/random/pull/25) には性質の分類が無いので、節ごとにまとまれば優先度を決められると考えたのかもしれない（推測）。team-mirai/random のほかのスクリプトや [team-mirai-volunteer/policy-pr-hub](https://github.com/team-mirai-volunteer/policy-pr-hub) に性質の分類があるかは確かめていない
 
@@ -261,3 +263,4 @@ Issue 350 が求めた「軽い表現の修正」「文言の追加」「大規�
 - 2026-12-21: 初回作成。55 件の本文とコメントを全部読み、関連 PR は GitHub の cross-reference と 2025-04〜08 の policy に触れる PR の一覧から拾った
 - 2026-12-21: 431 と同じ判定がいどばたビジョンにもあるので、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（vision）として立て直し、431 にリンクをコメントした。431 は政策の Issue として残した。Open Questions の「立て直すかは決めていない」を消した
 - 2026-12-25: Issue 341 のラベル付けが入ったのは本家ではなく team-mirai/random だったので、2 か所を直した（[[old-branches-2026-12-25]]）
+- 2026-12-29: コードが idobata-policy へ移ったことを冒頭に書いた

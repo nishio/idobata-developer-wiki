@@ -1,7 +1,7 @@
 ---
 title: "いどばた（本家 digitaldemocracy2030/idobata）"
 name: idobata
-summary: "AI との対話で意見を集める OSS。テーマへの意見から論点を抽出する「いどばたビジョン」と、施策案への改善提案を GitHub の PR にする「いどばた政策」の 2 モジュール。2026-07 で機能の変更が止まり、2026-12 から nishio が依存更新と保守を引き受けた"
+summary: "AI との対話で意見を集める OSS。テーマへの意見から論点を抽出する「いどばたビジョン」と、施策案への改善提案を GitHub の PR にする「いどばた政策」から成る（政策は 2026-12-23 に別の repo へ分かれた）。2026-07 で機能の変更が止まり、2026-12 から nishio と種延（mtane0412）が保守している。2026-12-25 に TypeScript 版の v2.0.0 を公開した"
 type: entity
 sources:
   - idobata-and-idobata-bot-repos-2026-12-11.md
@@ -57,7 +57,7 @@ sources:
 - 2026-12-25 に、backend を止められる不具合を直した [v1.0.1](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.1) を出した（[[release-check-2026-12-25]]）
 - 2026-12-23 に、`main` のビジョンを [[kasseika-idobata]] の TypeScript 版に置き換え、v1.0 の修正を積み直した。取り込んだのは kasseika の作者の種延（mtane0412）で、本家のメンテナに加わった（[[idobata-main-changes-2026-12-23]]）
 - 2026-12-25 に、その TypeScript 版を [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) として出した。安定版は `v2.0` ブランチで、いどばた政策は入っていない（[[v2-release-2026-12-25]]）
-- 公開 fork は 52 件あり、kasseika と samboofficeota-hue が本格的に枝分かれしている。どの fork も本家に PR を出していない（[[idobata-forks-observation-2026-12-20]]）
+- 公開 fork は 52 件あり、kasseika と samboofficeota-hue が本格的に枝分かれしている。2026-12-20 の時点で、この 2 つは本家に PR を出していなかった（[[idobata-forks-observation-2026-12-20]]）。kasseika 版は 2026-12-23 に本家に取り込まれた（[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549)）
 
 ## 関連
 
@@ -90,3 +90,4 @@ sources:
 - 2026-12-23: 関連に、オードリー・タンの書面インタビューでの指摘を足した（[[audrey-tang-interview-2026-11-21]]）
 - 2026-12-24: `main` のビジョンが TypeScript 版に置き換わったことを書いた（[[idobata-main-changes-2026-12-23]]）
 - 2026-12-25: v2.0.0 の公開を書いた（[[v2-release-2026-12-25]]）
+- 2026-12-29: summary に政策の分割・v2.0.0・今の保守の担当を入れ、fork からの PR の記述を直した

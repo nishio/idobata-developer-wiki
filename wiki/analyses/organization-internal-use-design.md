@@ -39,7 +39,7 @@ sources:
 
 ## 今の本家で足りないところ
 
-本家の main（2026-12-22）のコードで確かめた。
+本家の main（2026-12-22）のコードで確かめた。その後 TypeScript 版に置き換わり、v2.0 では LLM と埋め込みの接続先を管理画面で決め、テーマの状態は「有効かどうか」から下書き・公開中・終了などに変わった（[[idobata-main-changes-2026-12-23]]）。
 
 | 要件 | 今の本家 |
 |---|---|
@@ -50,7 +50,7 @@ sources:
 | 埋め込みの送り先を替える | python-service（`app/main.py`）は OpenAI の Python SDK の既定のクライアント（`OpenAI()`）。SDK は環境変数 `OPENAI_BASE_URL` を読むので、OpenAI 互換の送り先には替えられるはず（試していない） |
 | 管理者の役割 | `AdminUser` の `role` は `admin`・`editor` の 2 つ。区分ごとの閲覧の制限は無い。管理者はメールとパスワードで、SSO ではない |
 | LLM への入出力のログ | `llmService.js` が、送るメッセージと応答の全文を標準出力に出している。参加者の発言がサーバーのログに残るので、保存先・期間・読める人は今から決めておく必要がある（本家の `docs/production-setup.md` にも注意がある）。出力を止める設定は無い。誰の操作か、どのテーマかを結び付けた記録も無い |
-| 外部への送り先の一覧 | 文書に無い。LLM（OpenRouter）、埋め込み（OpenAI）のほか、イラストまとめの HTML は閲覧者のブラウザで Google Fonts を読む |
+| 外部への送り先の一覧 | 文書に無かった。→ PR 535 で `docs/production-setup.md` に「外部への送り先」の節を足した。LLM（OpenRouter）、埋め込み（OpenAI）のほか、イラストまとめの HTML は閲覧者のブラウザで Google Fonts を読む |
 
 fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）を参加者 ID にし、LLM を LiteLLM 経由で呼んでいる。どちらも本家には戻っていない（[[idobata-forks-observation-2026-12-20]]、[[participant-identification]]）。
 
@@ -132,3 +132,4 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 - 2026-12-23: 入れる順番に、TypeScript 版の取り込みとの前後を書いた
 - 2026-12-24: TypeScript 版が入り、2 以降に着手できるようになったことと、接続先が管理画面の設定になったことを書いた
 - 2026-12-24: [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592)（同じ日に `main` に入った）は、処理名・モデル・トークン数だけの 1 行をログに足す。発言の本文は含まない。入出力の全文を出すログはそのままで、止める設定もまだ無い
+- 2026-12-29: 「外部への送り先の一覧」が文書に入ったことと、表の後に変わったことを書いた

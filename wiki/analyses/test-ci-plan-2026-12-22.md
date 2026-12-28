@@ -1,7 +1,7 @@
 ---
 title: "大きな変更の前にテストと CI を固める計画 2026-12-22"
 type: analysis
-summary: "本家のテストと CI の今の状態（CI は lint・型検査・vitest の 1 本。テストは 47 件ですべて通るが、ビジョンの本体の controllers・workers・画面には 1 件も無く、backend の型検査も JavaScript を見ていない。DB・Docker・API・画面は確かめていない）と、大きな変更（kasseika のビジョンを入れる、TypeScript に移す）の前に固める順番の案。中身を置き換えても使い続けられる、API と画面を外から叩くテストを先に書く"
+summary: "2026-12-21 の時点の本家のテストと CI の状態（CI は lint・型検査・vitest の 1 本。テストは 47 件ですべて通るが、ビジョンの本体の controllers・workers・画面には 1 件も無く、backend の型検査も JavaScript を見ていない。DB・Docker・API・画面は確かめていない）と、大きな変更（kasseika のビジョンを入れる、TypeScript に移す）の前に固める順番の案。中身を置き換えても使い続けられる、API と画面を外から叩くテストを先に書く。案の 1〜5 は 2026-12-28 までに main に入り、check・python・e2e の 3 つが必須のチェックになった。残りはモデルの提供終了の検知など"
 sources:
   - maintenance-status-2026-12-21.md
   - fork-backport-options-2026-12-21.md
@@ -13,7 +13,7 @@ sources:
 
 nishio「大幅な変更をする前にテストや CI をしっかりさせたいね」（2026-12-22）。ここで言う大きな変更は、kasseika のビジョンを本家に入れる案と、本家の backend を TypeScript に移すこと（[[fork-backport-options-2026-12-21]]）。
 
-## 今の状態（本家 0a2758f、2026-12-21）
+## 2026-12-21 の時点の状態（本家 0a2758f）
 
 - CI は `.github/workflows/check.yml` の 1 本。push と PR で `npm ci` と `npm run check`（Biome の lint、`tsc --noEmit`、vitest）を走らせる。Node の版は指定していない（`actions/setup-node` に `node-version` が無い）
 - テストは少ない。ビジョンの backend に `services/llmService.test.js`（既定のモデル名）と `tests/socketService.test.js`、政策に 3 本。ビジョンの利用者画面と管理画面は 0 本で、`vitest run --passWithNoTests` で通っている。LLM を差し替える `tests/mockLlmService.js` はある
@@ -69,7 +69,7 @@ nishio に勧められて、etude-verification の [自分のプロジェクト�
 - 保存したデータが壊れる、消える（mongoose の pre フックの不具合。[[gotchas]]）
 - 起動しない（[Issue 515](https://github.com/digitaldemocracy2030/idobata/issues/515)。[PR 523](https://github.com/digitaldemocracy2030/idobata/pull/523) で直った）
 
-過去の不具合（[[gotchas]] と本家の Issue）を形で分けると、ほとんどが「値の扱い」（`instanceof` の判定、`userId_questionId` の連結、一括置換）か「1 回の操作の検査漏れ」（非アクティブなテーマの絞り込み、スレッドの持ち主の確認）。順序が効くのは、イラストまとめのボタン（React の state を古い値で読む。[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)）くらいで、順序を調べる道具（Quint など）の出番は当面無い。
+過去の不具合（[[gotchas]] と本家の Issue）を形で分けると、ほとんどが「値の扱い」（`instanceof` の判定、`userId_questionId` の連結、一括置換）か「1 回の操作の検査漏れ」（非アクティブなテーマの絞り込み、スレッドの持ち主の確認）。順序が効くのは、イラストまとめのボタン（React の state を古い値で読む。[Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)）くらいで、順序を調べる道具（Quint など）の出番は当面無い。→ 意見の非公開が入って変わった（[[opinion-order-quint-2026-12-28]]）。
 
 ## 考え方: 中身を置き換えても使えるテストを先に
 
@@ -79,7 +79,7 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 
 どれも本家の中だけで完結する（他の人の返事を待たない）。
 
-1. **CI の土台と「通った」が空の解消**: Node の版を固定する。これは [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)（2026-12-21 merge）で済んだ。Dockerfile・compose・CI がすべて Node 24（npm 11）に揃った。それまで CI は版を指定しておらず runner の Node 24 で、Docker は EOL の Node 20 だった。Node の公式のスケジュールでは、2026-12 の Active LTS は 26（2026-10-28 から、2029-04-30 まで）、24 は Maintenance LTS（2028-04-30 まで）。26 に上げるかは、kasseika のビジョンを入れる案（kasseika は Node 22）と合わせて決める。テストの無い workspace が黙って通らないよう `--passWithNoTests` を外す（外すとテストの無い workspace が落ちるので、2 と同時に入れるか、テストを置くまで対象から外すことを明示する）。backend の型検査を、JavaScript も見るようにするか、見ていないことを明示するかを決める。main への merge の前に check を必須にする（branch protection）
+1. **CI の土台と「通った」が空の解消**: Node の版を固定する。これは [PR 525](https://github.com/digitaldemocracy2030/idobata/pull/525)（2026-12-22 merge）で済んだ。Dockerfile・compose・CI がすべて Node 24（npm 11）に揃った。それまで CI は版を指定しておらず runner の Node 24 で、Docker は EOL の Node 20 だった。Node の公式のスケジュールでは、2026-12 の Active LTS は 26（2026-10-28 から、2029-04-30 まで）、24 は Maintenance LTS（2028-04-30 まで）。26 に上げるかは、kasseika のビジョンを入れる案（kasseika は Node 22）と合わせて決める。テストの無い workspace が黙って通らないよう `--passWithNoTests` を外す（外すとテストの無い workspace が落ちるので、2 と同時に入れるか、テストを置くまで対象から外すことを明示する）。backend の型検査を、JavaScript も見るようにするか、見ていないことを明示するかを決める。main への merge の前に check を必須にする（branch protection）
 2. **核に届く土台（API のテスト）**: CI で MongoDB を立て、LLM は偽の実装（実際には `tests/integration/fakeLlm.js` を新しく書き、使われていなかった `mockLlmService` は消した）で差し替えて、主要な API を本物の Express と MongoDB を通して外から叩く。テーマの作成、チャット、抽出、重要論点の生成。上の「壊れたら困るもの」は拒否の側も書く（他の参加者のスレッドは読めない・書けない、管理者でなければ拒否される）。[Issue 519](https://github.com/digitaldemocracy2030/idobata/issues/519) もこれで満たす
 3. **変異を当てる**: 2 の土台に mutation test を当てる（JavaScript なら Stryker）。汎用の変異に加えて、恐れる壊れ方の変異を手で数個足す（認可の判定を「常に許可」にする、持ち主の確認を消す、テーマの状態の絞り込みを外す）。生き残った変異の集まる所に、テストを足す
 4. **起動の確認**: CI で Docker のイメージをビルドし、ビジョンのサービス（`frontend idea-backend mongo admin`）を compose で起動して応答を見る
@@ -115,16 +115,16 @@ kasseika のビジョンを入れても、TypeScript に移しても、backend �
 - **案の 1 で後回しにしたもの**: テストが中身を持ったので、今なら意味がある
   - ~~branch protection（main への merge の前に `check` を必須にする）~~ → 2026-12-28 に済んだ（下の「案の 4 と 5」）
   - `--passWithNoTests` を、テストのある workspace から外す
-  - backend の `checkJs`。古い `.ts` を消したので、有効にすると型エラーは 24 件まで減る見込み（2026-12-22 の手元の計測。PR 533 の前）。ただし過去の不具合の形は型で捕まらないものが多く、TypeScript に移す案と重なるので優先度は低い
+  - （backend が TypeScript になったので、要らなくなった）backend の `checkJs`。古い `.ts` を消したので、有効にすると型エラーは 24 件まで減る見込み（2026-12-22 の手元の計測。PR 533 の前）。ただし過去の不具合の形は型で捕まらないものが多く、TypeScript に移す案と重なるので優先度は低い
 - **Stryker で残ったもの**: 対象のファイルで、どのテストも届かない変異が 699 個（`getThreadByUserAndQuestion` など、まだ叩いていない API）。生き残った変異の多くは LLM へのプロンプトの組み立てで、偽の LLM はプロンプトを見ないので捕まらない。「仕様が決まっていない」領域なので、AI に落ちる例を出させて作者が裁く形が要る
   - 2026-12-22: 699 個のうち、重要論点ごとのチャットと管理者のアカウントの分は手元でテストを書いた。大きな変更の直後なので、PR は数日おいてから出す
-- **案の 4〜6**: 起動の確認（CI で compose を起動）、画面を通した確認（Playwright）、既定のモデルの提供終了の検知。[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で既定は 3 つとも同じモデルになったので、既定のまま動かしている環境では、それが終わるとビジョンの LLM の処理が全部止まる。v1.0 を長く使う人がいるほど、検知の価値は上がる
+- **案の 4〜6**（4 と 5 は [PR 634](https://github.com/digitaldemocracy2030/idobata/pull/634) で済んだ。残りは 6 の、モデルの提供終了の検知）: 起動の確認（CI で compose を起動）、画面を通した確認（Playwright）、既定のモデルの提供終了の検知。[PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で既定は 3 つとも同じモデルになったので、既定のまま動かしている環境では、それが終わるとビジョンの LLM の処理が全部止まる。v1.0 を長く使う人がいるほど、検知の価値は上がる
   - 画面を通した確認には、手で動かしたスクリプトが出発点になる（[通しの流れ](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/v1.0-walkthrough-2026-12-22)、[API を偽の応答にする形](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/pr-544-ime-and-buttons)）。どちらも v1.0 の頃の画面に合わせたもので、今の `main` に合わせて直す必要がある。そのときに効いたこと:
     - **中身の少ない状態と、大きい画面を入れる**。フッターが入力欄を覆う不具合（[PR 542](https://github.com/digitaldemocracy2030/idobata/pull/542)）は、意見が 0 件のテーマを 1440×900 以上で開いたときだけ出た。中身のある論点のページや 1280×720 では出ない
     - **要素があるかではなく、実際にクリックできるかを見る**。覆われた入力欄も DOM にはある。Playwright の `click` は、別の要素が手前にあると失敗する
     - **画面だけの修正なら、backend を立てなくてよい**。`page.route` で API を偽の応答にすると、Vite だけで確かめられる。ただし、偽の応答が足りないと入力欄が無効のままになるなど、別の理由で落ちる
     - **Safari の IME は代用で近似できる**。`keyCode` 229 の Enter を送ると Chromium でも判定を確かめられる。実機の確認の代わりにはならない
-- **Issue 514 を直す**: 結合テストが今の誤った振る舞いを期待値にしているので、直すときは期待を反転する
+- ~~**Issue 514 を直す**: 結合テストが今の誤った振る舞いを期待値にしているので、直すときは期待を反転する~~ → [PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直した（2026-12-23）
 
 ## 案の 4 と 5（2026-12-28、PR 634。`main` に入った）
 
@@ -153,7 +153,7 @@ E2E はいつも空のデータベースから始めるので、項目を必須�
 
 - ~~API のテストで MongoDB をどう立てるか~~ → mongodb-memory-server-core にした（PR 533）
 - LLM の出力（抽出・重要論点）について、どの性質を「裁いた仕様」としてテストにするか
-- いどばた政策（`policy/`）にどこまでテストを足すか。政策は保守しない可能性が高い（未定）ので、ビルドが通ることの確認だけにするか
+- （政策は 2026-12-23 に idobata-policy へ分かれたので、本家の問いではなくなった）いどばた政策（`policy/`）にどこまでテストを足すか。政策は保守しない可能性が高い（未定）ので、ビルドが通ることの確認だけにするか
 
 ## Updates
 
@@ -175,3 +175,4 @@ E2E はいつも空のデータベースから始めるので、項目を必須�
 - 2026-12-28: PR 640 が `main` に入ったので、更新テストの節を直した
 - 2026-12-29: merge queue が実際に動いたことを足し、「次にやること」の branch protection を済みにした
 - 2026-12-29: 「進み具合」の PBT に、意見の非公開の PBT が PR 639 で入ったことを足した
+- 2026-12-29: summary と「次にやること」を、済んだものに合わせて直した。PR 525 の merge の日付を日本時間に直した

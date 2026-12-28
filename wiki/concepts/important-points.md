@@ -69,7 +69,7 @@ sources:
 - **個数と問いの型を変えた**（2026-12-25、[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617)）。必ず 6 件作らせるのをやめ、話題の数に合わせて 1〜6 件にした。意見が少ないテーマで、論点が無理に作られて見えるという声があったため（[[idobata-review-candidates-2026-12-24]]）。型は、2025-05-04 に足した「望ましいだろうか？」をやめ、すべて「どうすれば〜できるだろうか？」に戻した。重要論点は賛否を集めるものではなく、考えを広げてもらう入口だという kasseika の考え方（[kasseika/idobata の PR 309](https://github.com/kasseika/idobata/pull/309)）を取り込んだもの
   - 本物の LLM で前後を比べると、課題 1 件で 6 件 → 2 件、評価用データの課題すべてで 6 件 → 5〜6 件になった。前は、課題が 1 件でも「部活の時間を短縮するのは望ましいか」のように、意見に無い問いで 6 件にそろえていた。条件と数字は [scripts/verify/llm-question-count](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/llm-question-count)
   - 上限の 6 件はプロンプトの指示だけで、コードでは切っていない。テーマの AI 設定でプロンプトを変えているテーマには効かない
-- **AI による解決策の生成はやらない**と決めた（2025-05〜09。[[idobata-dev-meeting-minutes]] の「いどばたビジョンの範囲」）。試作にあった政策ドラフトの生成（`policyGenerator.js`）は今も残るが、呼ぶボタンは利用者画面の `/legacy` の古い画面にしかなく、その画面は v1.0.0 では開くとエラーになる（[[idobata-vision-code-2026-12-21]] の 3 節）
+- **AI による解決策の生成はやらない**と決めた（2025-05〜09。[[idobata-dev-meeting-minutes]] の「いどばたビジョンの範囲」）。試作にあった政策ドラフトの生成（`policyGenerator.js`）は v1.0 まで残っていて（TypeScript 版では外した）、呼ぶボタンは利用者画面の `/legacy` の古い画面にしかなく、その画面は v1.0.0 では開くとエラーになる（[[idobata-vision-code-2026-12-21]] の 3 節）
 - **呼び名を「重要論点」に揃えた**（[PR 428](https://github.com/digitaldemocracy2030/idobata/pull/428)、2025-10-02 merge。[[slack-idobata-2025-03-to-2026-10]] の 4 節）。モデル名は `SharpQuestion` のまま
 - **画面の階層を 1 段にした**（2025-07-30）。「テーマ > 論点」から「お題」の 1 段に変え、チャットを論点ごとに持つ形にした。その後「テーマの機能が欲しい」という声が出た（[[idobata-dev-meeting-minutes]]）。コードにはテーマが残っていて、利用者画面のトップに出るのは重要論点だけ（[[local-trial-2026-12-21]]）
 
@@ -91,7 +91,7 @@ sources:
 - **問いは自動では更新されない**。04-11 には「問いは常に更新され、その時の最新の問いの群れがある」イメージが共有されたが、生成は管理者がボタンを押したときだけ。2025-08 に「論点が自動で更新されない」が課題に挙がっている（[[slack-idobata-2025-03-to-2026-10]] の Open Questions）
 - **使われない欄**。`SharpQuestion.sourceProblemIds` は宣言されているが値を入れるコードが無く、問いと課題のつながりは `QuestionLink` だけが持つ（[[idobata-vision-code-2026-12-21]] の 2 節）
 - **4〜6 件目の文面の崩れ**（v1.0。2026-12-25 からは、この型の問いを作らない）。プロンプトの例文が「それが○○になるの望ましいだろうか？」と助詞が抜けており、生成された問いにもそのまま写る（[[local-trial-2026-12-21]]、[[idobata-vision-code-2026-12-21]] の 3 節）
-- **少数の意見**。どの重要論点にも結ばれなかった課題は、まとめにも参考情報にも出ない。kasseika は、関連度 0.8 以上でどの論点にも結ばれなかった課題を「その他の意見」として要約して残している（[[idobata-forks-observation-2026-12-20]]）。集めた後に AI でまとめると落ちる意見がある、という懸念は [[prevent-duplicates-before-posting]] の出発点でもある
+- **少数の意見**。v1.0 では、どの重要論点にも結ばれなかった課題は、まとめにも参考情報にも出ない。v2.0 には、次の kasseika の「その他の意見」が入った。kasseika は、関連度 0.8 以上でどの論点にも結ばれなかった課題を「その他の意見」として要約して残している（[[idobata-forks-observation-2026-12-20]]）。集めた後に AI でまとめると落ちる意見がある、という懸念は [[prevent-duplicates-before-posting]] の出発点でもある
 
 ## 運営が選ぶことと、恣意的に選ばれる心配
 
@@ -125,3 +125,4 @@ sources:
 - 2026-12-25: 運営が論点を 1 件ずつ選べるようになったこと（[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595)）と、その考え方を足した
 - 2026-12-25: 個数と問いの型の変更（[PR 617](https://github.com/digitaldemocracy2030/idobata/pull/617)）と、取り下げた論点の文を伏せる機能（[PR 615](https://github.com/digitaldemocracy2030/idobata/pull/615)）を足した。Open Questions の「元の文を DB に残すか」は、残すと決まったので閉じた
 - 2026-12-28: 論点の作り方の 2 方式を比べた結果につないだ
+- 2026-12-29: 政策ドラフトの生成が外れたことと、「その他の意見」が本家に入ったことを書いた

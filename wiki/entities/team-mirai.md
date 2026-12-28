@@ -10,7 +10,6 @@ sources:
   - idobata-public-practices-2026-06-30.md
   - gotchas.md
   - slack-idobata-2026-10-to-12.md
-  - idobata-strategy-meeting-2026-10-28.md
   - https://team-mir.ai
   - https://github.com/team-mirai/policy
 ---
@@ -48,10 +47,9 @@ sources:
 
 - 2025-12 の kuboon の整理では、dd2030 の管理下で公開しているインスタンスは無く、チームみらいのサブドメインにビジョンと政策が 1 つずつあり、ビジョンは古い commit のまま使われていた（[[slack-idobata-2025-03-to-2026-10]]）。2026-03 に大木が Slack に貼った利用事例の一覧にも、チームみらいの「みらいいどばた会議」がいどばたビジョンの例として載っている（Slack の公開ログ）
 - 2025-10 には、新 UI で情報の階層を 1 段にしたことへの反動として、チームみらいと和歌山から「テーマの機能が欲しい」という声が出た（[[idobata-dev-meeting-minutes]]）。和歌山では 2026 年に、県議会議員がいどばたを元にした [[wakayama-talk]] を公開している
-- 2026-10-28 のいどばた戦略会議では、大木が「チームみらいのコードベースを fork した方が早いのでは」と尋ね、kuboon は今の規模なら自分で作れると答えた（[[idobata-strategy-meeting-2026-10-28]]）
 - 2026-11 には、チームみらいの note（対立から始めて意見を集める試み）をめぐる議論が dd2030 の Slack であった（[[slack-idobata-2026-10-to-12]]）
 - team-mirai には広聴AIの fork（[team-mirai/kouchou-ai](https://github.com/team-mirai/kouchou-ai)、2025-05-27 作成）もある（[[kouchou-ai]]）
-- 2026-12-25 に確かめると、「みらいいどばた会議」のサイトと、いどばた政策の閲覧ページは 404 だった。政策集のサイトは 2026 年版に変わっている。dd2030.org の[いどばたの活用事例](https://dd2030.org/idobata/case)は、チームみらいの事例を過去形に直し、リンク先を当時のマニフェストの repo（[team-mirai/policy](https://github.com/team-mirai/policy)）にした（[website PR #238](https://github.com/digitaldemocracy2030/website/pull/238)）
+- 2026-12-25 に確かめると、「みらいいどばた会議」のサイトと、いどばた政策の閲覧ページは 404 だった。政策集のサイトは 2026 年版に変わっている。dd2030.org の[いどばたの活用事例](https://dd2030.org/idobata/case)は、チームみらいの事例を過去形に直し、リンク先を当時のマニフェストの repo（[team-mirai/policy](https://github.com/team-mirai/policy)）にした（[website PR 238](https://github.com/digitaldemocracy2030/website/pull/238)）
 
 ## Open Questions
 

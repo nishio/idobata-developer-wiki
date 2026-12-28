@@ -49,7 +49,7 @@ sources:
 
 ## 2. 2 つの試作を 1 つの repo にまとめ、バックエンドは統合しない
 
-**決めたこと**: ぶるーもの「課題と解決策」の試作と、AI と話して文書に PR を作る試作を、2025-04-22 に 1 つの repo の `idea-discussion/` と `policy-edit/` に置いた（Devin への依頼は「まじで移動するだけで良い。他に何もしないで。」。[PR 10](https://github.com/digitaldemocracy2030/idobata/pull/10)、[PR 11](https://github.com/digitaldemocracy2030/idobata/pull/11)）。バックエンドは統合しない。フロントは「数週間は統合しない」（[[idobata-dev-meeting-minutes]]）。
+**決めたこと**: ぶるーもの「課題と解決策」の試作と、AI と話して文書に PR を作る試作を、2025-04-23 に 1 つの repo の `idea-discussion/` と `policy-edit/` に置いた（Devin への依頼は「まじで移動するだけで良い。他に何もしないで。」。[PR 10](https://github.com/digitaldemocracy2030/idobata/pull/10)、[PR 11](https://github.com/digitaldemocracy2030/idobata/pull/11)）。バックエンドは統合しない。フロントは「数週間は統合しない」（[[idobata-dev-meeting-minutes]]）。
 
 **理由**: 4-19 の設計メモは逆に「1 つの express で全部をまかなう」方針だった。4-17 からの Slack のスレッドで、ぶるーもは「政策の側は MCP サーバーに、ビジョンの側はデータベースに依存していて、どちらに寄せても同じくらい大変」と書いた。4-24 のぶるーものまとめで、当面の目的を「5 月上旬の立憲民主党での運用に向けてビジョンを急いで整える」「東京都 AI 戦略いどばた会議の運用をもとに政策を安定させる」の 2 つとし、バックエンドは統合不要とした。4-29 のプロジェクト概要（commit `6b34147`）も「Backend は、それぞれ独立したまま運用を続ける（統合メリットが薄いため）」と書く（[[idobata-dev-meeting-minutes]]）。
 

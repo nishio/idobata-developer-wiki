@@ -103,7 +103,6 @@ sources:
 
 - fork の成果（kasseika の認可修正・レート制限・最小寄与人数・参考資料、KKA-KBS のマルチテナント）を本家に戻す経路が無い。本家の機能の変更は 2026-07-03 の PR 505 が最後で（その後は 12-20 の依存更新だけ）、fork 側も本家に PR を出していない。→ kasseika 版は 2026-12-23 に [PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) で本家に入った（最小寄与人数は除く。[[idobata-main-changes-2026-12-23]]）。KKA-KBS のマルチテナントは入っていない
 - kasseika は本家の vision / policy 再編を取り込んでいない。差分は 716 ファイルで、本家に戻すなら機能ごとに切り出す必要がある。→ 切り出さず、`vision/` をまとめて置き換えた
-- samboofficeota-hue の会議室は、本物の LLM でどこまで確かめたかの記録が無い
 
 ## Updates
 

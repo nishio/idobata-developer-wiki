@@ -31,7 +31,6 @@ jujunjun110 が 2025-04-23 に立てた 3 件（[Issue 17](https://github.com/di
 ## Open Questions
 
 - 初代の 4 repo のうち、どれを jujunjun110 が書いたか（確かめていない）
-- 2025-08-16 の後に本家に戻ってきたか（2026-12-21 時点の本家の commit には無い）
 
 ## Updates
 

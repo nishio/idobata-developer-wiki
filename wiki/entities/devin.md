@@ -26,11 +26,11 @@ sources:
 - **commit**: 全 1,186 件（merge を含む）のうち 432 件の author が `Devin AI`。2025-04 に 100 件、2025-05 に 303 件で、6 月以降は月に 10 件以下。人で最も多い jujunjun110（433 件）と並ぶ（[[idobata-lineage-2026-12-20]]、[[jujunjun110]]）
 - **PR**: 全 320 件のうち 166 件を `devin-ai-integration` が作り、そのうち 110 件が merge された
 - **Issue**: 32 件を `devin-ai-integration` が起票した。policy-editor のラベルの Issue は 2026-12-21 の検索で 58 件、そのうち 21 件が Devin（[[policy-editor-issues-lessons]] は 57 件で集計している）
-- 最初の commit は 2025-04-22、最後は 2026-07-02
+- 最初の commit は 2025-04-23（日本時間）、最後は 2026-07-02
 
 ## 何をしたか
 
-- **repo の再編（2025-04-22）**: 2 つの試作を 1 つの repo に置く [PR 10](https://github.com/digitaldemocracy2030/idobata/pull/10)・[PR 11](https://github.com/digitaldemocracy2030/idobata/pull/11)。依頼のプロンプトは「まじで移動するだけで良い。他に何もしないで。」で、2 つのアプリを `idea-discussion/` と `policy-edit/` に置いただけだった（[[idobata-dev-meeting-minutes]]）
+- **repo の再編（2025-04-23）**: 2 つの試作を 1 つの repo に置く [PR 10](https://github.com/digitaldemocracy2030/idobata/pull/10)・[PR 11](https://github.com/digitaldemocracy2030/idobata/pull/11)。依頼のプロンプトは「まじで移動するだけで良い。他に何もしないで。」で、2 つのアプリを `idea-discussion/` と `policy-edit/` に置いただけだった（[[idobata-dev-meeting-minutes]]）
 - **2025-05 の急速な開発**: jujunjun110 の型は「ChatGPT で指示書の Markdown を作る → ブランチに置く → Slack で `@devin` に渡す → Devin が実装してスクショつきの PR を出す → スクショを見て差し戻す」。新 UI の大半はこの形で作られた。締め切り（体験会、[[team-mirai]] の運用）に間に合わせるため、セルフマージを認めた（[[slack-idobata-2025-03-to-2026-10]]）
 - **小さな機能**: 「賛同」ボタンを「興味マーク」のボタンに作り直した [PR 199](https://github.com/digitaldemocracy2030/idobata/pull/199)（2025-05-05、Pin が依頼）。これが今の「気になる」ボタンの元（[[idobata-dev-meeting-minutes]]）。参院選の後に政策のチャットを止める環境変数を足した [PR 430](https://github.com/digitaldemocracy2030/idobata/pull/430)（2025-07）
 - **Issue の起票**: Slack での人の発言や試用の感想を Devin に起票させた。2025-04-22〜27 の東京都AI戦略井戸端会議の感想（[Issue 3](https://github.com/digitaldemocracy2030/idobata/issues/3)〜[Issue 9](https://github.com/digitaldemocracy2030/idobata/issues/9) など）と、2025-05-21 にチームみらいの政策チームの困りごとを jujunjun110 の依頼で起票した [Issue 341](https://github.com/digitaldemocracy2030/idobata/issues/341)〜[Issue 353](https://github.com/digitaldemocracy2030/idobata/issues/353)。確信度レバー（[Issue 57](https://github.com/digitaldemocracy2030/idobata/issues/57)）も Devin の起票（[[policy-editor-issues-lessons]]）

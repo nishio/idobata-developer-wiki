@@ -32,7 +32,7 @@ sources:
 
 ### A. 端末が作った ID をそのまま信じる
 
-- **本家のいどばたビジョン**: 初めて開いたときにブラウザが UUID を作り、`localStorage` の `idobataUserId` に置く（`vision/frontend/src/utils/userIdManager.ts`）。チャット・いいね・表示名の変更で、この ID を本文やクエリに入れて送る。サーバーはそれを信じる。[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)（2026-12-21）で、課題の一覧からスレッド ID を外し、他人のスレッドの読み書きを 403 にした。UUID は推測できないので、漏れなければ本人の証明として働く（[GHSA-xgf9-96px-v96p](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-xgf9-96px-v96p)）
+- **本家のいどばたビジョン**: 初めて開いたときにブラウザが UUID を作り、`localStorage` の `idobataUserId` に置く（`vision/frontend/src/utils/userIdManager.ts`）。チャット・いいね・表示名の変更で、この ID を本文やクエリに入れて送る。サーバーはそれを信じる。[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)（2026-12-22）で、課題の一覧からスレッド ID を外し、他人のスレッドの読み書きを 403 にした。UUID は推測できないので、漏れなければ本人の証明として働く（[GHSA-xgf9-96px-v96p](https://github.com/digitaldemocracy2030/idobata/security/advisories/GHSA-xgf9-96px-v96p)）
 - **Cartographer**: localStorage の UUID を、そのまま `Authorization: Bearer` で送る。サイト全体には Basic 認証と IP の許可リストを掛けられる
 - **いどばた政策**: 識別は無い。最初の送信のときにブラウザの `prompt()` で名前を聞き、`localStorage` の `userName` に置くだけ。名前は PR の本文に書かれる
 
@@ -52,7 +52,7 @@ sources:
 
 ### D. 外部の IdP（SSO）の ID を参加者 ID にする
 
-- **KKA-KBS**: AWS のロードバランサ（ALB）で OIDC の認証をかけ、ALB が付ける `x-amzn-oidc-identity`（IdP の `sub`）を参加者 ID にする（`vision/idea-discussion/backend/utils/participantId.js`）。ヘッダが無いときは、本文やクエリの userId に戻る。所属する組織（テナント）も、`sub` から DynamoDB の所属表を引いて決める（`middleware/tenantMiddleware.js`）
+- **KKA-KBS**: AWS のロードバランサ（ALB）で OIDC の認証をかけ、ALB が付ける `x-amzn-oidc-identity`（IdP の `sub`）を参加者 ID にする（`vision/idea-discussion/backend/utils/participantId.js`）。所属する組織（テナント）も、`sub` から DynamoDB の所属表を引いて決める（`middleware/tenantMiddleware.js`）
 - **idobata-bot**: kuboon の IdP（id.kbn.one）の `sub` を userId にする。ID token をブラウザの DPoP の鍵に結び付け、サーバーはセッションを持たずに毎回検証する。MCP からは OAuth 2.1 のアクセストークンで、同じ `sub` を使う。文書を読むだけならログインは要らず、意見の投稿には要る
 - **倍速会議 OSS の主催者**: 主催者は WorkOS AuthKit でログインする。参加者は B の匿名トークン
 
@@ -76,7 +76,7 @@ D では、参加者が「この意見は会社に誰のものか分かる」と
 | 部外者の参加 | 防げない | 防げない | 共有アカウントが漏れなければ防げる | 防げる |
 | 一人が何人分にもなる | 防げない | 防げない | 防げない | 防げる |
 | 端末をまたいだ継続 | できない | できない | できない | できる |
-| 運用の前提 | なし | 署名の鍵を 1 つ持つ | 管理画面でアカウントを作る | IdP と、そのヘッダを付けるプロキシ。KKA-KBS の形では、ALB を通らずに backend に届く経路があると、ヘッダを偽れる |
+| 運用の前提 | なし | 署名の鍵を 1 つ持つ | 管理画面でアカウントを作る | IdP と、そのヘッダを付けるプロキシ。プロキシを通らずに backend に届く経路があると、ヘッダを偽れる |
 
 参加人数・いいね・（kasseika にあった）最小寄与人数 k は、どれも「異なる userId の数」で数えている。A・B・C では、一人が別のブラウザを使えば水増しできる。ハードルを下げたい場面では、これをある程度は許すことになる。kasseika は、研修で参加者が同じグローバル IP から来ることを踏まえて、回数制限を「IP × userId」で数えている。
 
@@ -88,7 +88,7 @@ D では、参加者が「この意見は会社に誰のものか分かる」と
 2. **任意で C（入口をログインで閉じる）**。研修など、関係者だけに開きたいが SSO は無い場面。`main` に入った（2026-12-23）
 3. **任意で D（SSO）**。社員であることを保証したい場面。そのとき、SSO の ID をそのまま参加者 ID として他の参加者や運営者に見せるか、入口の確認にだけ使って中では仮名にするかを、設定で選べるようにする
 
-D を入れるなら、どのプロキシのヘッダを信じるかを明示的な設定にし、未設定のときはヘッダを読まないようにする。KKA-KBS の「ヘッダが無ければ本文の userId に戻る」は、ALB の外に出すとそこが穴になる。
+D を入れるなら、どのプロキシのヘッダを信じるかを明示的な設定にし、未設定のときはヘッダを読まないようにする。ヘッダが無いときに本文の userId で代える作りにすると、プロキシを通らない経路があったときに、他人の ID を名乗れてしまう。
 
 組織の中で使うときの要件（参加者の区分ごとの情報区分、LLM の送り先、監査のためのログと識別）は [[organization-internal-use-design]] で掘り下げた。
 

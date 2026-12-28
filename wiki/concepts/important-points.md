@@ -59,7 +59,7 @@ sources:
 - **04-09〜10、1 日の試作**。ぶるーもは「気合いで vibe code してデモを作る」と書き、[blu3mo/idobata-prototype-20250409](https://github.com/blu3mo/idobata-prototype-20250409) を作った（最初の commit は 2025-04-09、04-10 までに 30 commit。GitHub API で確かめた）。04-10 に「課題と解決策の 2 種類の主張を抽出し、AI が生成したシャープな問いで収束・整理する PoC」として共有し、同じデータを analyst で分析した結果と並べて見せた
 - **04-10 の評価**（ぶるーもの「現状認識」）。問いの質が上がった、How Might We の形が効いていて漠然とした「論点」より頭に入る。課題と解決策を分けたのも良かった。政策を作るフェーズへのつなぎ（AI の政策ドラフトを使うか、問いごとの市民意見レポートを人が読んで政策を作る）も想像できる。jujunjun110 は「人間は問いを与えられると自然に考えてしまう」ところをうまく刺激している、と書いた
 - **04-11、新しい repo を土台にする合意**。Pin は「データモデルもパイプラインも新しく作ったものの方が良い」とし、jujunjun110 も賛成した。analyst に足すのではなく試作を土台にすることになった
-- **04-22、本家に移す**。Devin が試作を `digitaldemocracy2030/idobata` の `idea-discussion/` に移した（commit `1dd7f93`、[PR 10](https://github.com/digitaldemocracy2030/idobata/pull/10)・[PR 11](https://github.com/digitaldemocracy2030/idobata/pull/11)。[[idobata-dev-meeting-minutes]]）
+- **04-23、本家に移す**。Devin が試作を `digitaldemocracy2030/idobata` の `idea-discussion/` に移した（commit `1dd7f93`、[PR 10](https://github.com/digitaldemocracy2030/idobata/pull/10)・[PR 11](https://github.com/digitaldemocracy2030/idobata/pull/11)。[[idobata-dev-meeting-minutes]]）
 
 同じ時期の「ツール整理」（2025-04-15、ぶるーも）は、熟議システム（後のいどばたビジョン）をダブルダイヤモンドの「問題定義のフェーズ」に置き、出口に「市民意見レポート」と「政策ドラフト」を挙げている（[[idobata-related-gdocs-2025-2026]]）。
 

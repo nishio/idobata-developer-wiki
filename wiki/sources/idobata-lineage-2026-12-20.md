@@ -24,7 +24,7 @@ flowchart LR
     T0["東京都AI戦略井戸端会議<br/>2025-03 Discourse"]
     P1["idea-discussion の試作<br/>blu3mo 2025-04-09"]
     P2["policy-edit の始まり<br/>2025-04-13 MCP"]
-    M["本家 digitaldemocracy2030/idobata<br/>2025-04-22 モノレポ化"]
+    M["本家 digitaldemocracy2030/idobata<br/>2025-04-23 モノレポ化"]
     G0 -.-> T0
     G0 -.-> P1
     G0 -.-> P2
@@ -50,7 +50,7 @@ flowchart LR
 ├┄ blu3mo/idobata-prototype-20250409（2025-04-09）─┐
 └┄ digitaldemocracy2030/idobata（2025-04-13、MCP）─┤
                                                    ▼
-本家 digitaldemocracy2030/idobata（2025-04-22 に 2 つを idea-discussion / policy-edit としてまとめる。GPL-3.0）
+本家 digitaldemocracy2030/idobata（2025-04-23 に 2 つを idea-discussion / policy-edit としてまとめる。GPL-3.0）
 │
 ├─ 2025-05〜08 分岐: ttizze, itoz, masatosasano2, YoshihisaSaitou, machidatomohiko,
 │                   UYAMO, chaspy, blu3mo …（ahead 1〜12。ほとんどが本家への PR 用）
@@ -87,7 +87,7 @@ flowchart LR
 |---|---|
 | 2025-01〜03 | 初代のいどばた PJ。オンラインの政策熟議の場（Discourse）に、モデレーション・分析・SNS 連携の AI を付ける構成。4 つの repo は今はアーカイブ |
 | 2025-04-09〜13 | blu3mo がテーマへの意見をチャットで集める試作（後の idea-discussion）と、MCP で文書を直す試作（後の policy-edit）を作る |
-| 2025-04-22 | 2 つを 1 つの repo の `idea-discussion/` と `policy-edit/` にまとめる |
+| 2025-04-23 | 2 つを 1 つの repo の `idea-discussion/` と `policy-edit/` にまとめる |
 | 2025-05 | いちばん活発な月。埋め込みの Python サービス（05-01）。Devin のコミットが多い（全体でも人と並ぶ 432 件） |
 | 2025-09〜10 | 月 3 コミットに減る。PR 464（開発サーバーの設定）、PR 428（用語を「重要論点」に統一）、PR 469 など、外部の開発者からの PR |
 | 2026-06-23〜07-03 | `vision/` と `policy/` の 2 つのトップレベルに整理（06-30）、docs を更新。PR 505 が最後の機能変更 |
@@ -103,7 +103,6 @@ flowchart LR
 
 ## Open Questions
 
-- wakayama 版いどばた（Wakayama Talk）は公開 repo が見つからなかった（[[idobata]] にある Slack の報告だけ）。木のどこに付くかは分からない
 - fork の孫は API で 0 件だった（101ta28 の fork 数は 1 と出るが、一覧は空）。削除されたか非公開になったと見られる
 - push の無い fork 24 件は、使っているが変えていないのか、置いてあるだけなのかを区別できない
 

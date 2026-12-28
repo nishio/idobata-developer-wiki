@@ -45,7 +45,7 @@ sources:
 
 政策の Markdown 文書を GitHub に置き、市民はいどばたのサイトで文書を読みながら AI と話す。AI が代わりにブランチを切ってファイルを書き換え、Draft の PR を作る（[[idobata]]）。チームみらいが 2025-05-17 から参院選 2025 まで使い、約 9,000 件の提案のうち 254 件が政策に取り込まれた（[[idobata-dev-meeting-minutes]]より）。Issue の大半は、この公開の直前と直後に書かれた。
 
-その後、MCP サーバーを経由する構成は [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502)（2026-06-30）で廃止された。「たくさんの人から PR として diff を集める」形そのものも、2025-10 に「政策を磨いていく実際の進み方に合わない」と見直されている（[[slack-idobata-2025-03-to-2026-10]]より）。
+その後、MCP サーバーを経由する構成は [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502)（2026-07-01）で廃止された。「たくさんの人から PR として diff を集める」形そのものも、2025-10 に「政策を磨いていく実際の進み方に合わない」と見直されている（[[slack-idobata-2025-03-to-2026-10]]より）。
 
 ## Issue が書かれた 4 つの波
 

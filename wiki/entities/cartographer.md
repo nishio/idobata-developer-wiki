@@ -13,7 +13,7 @@ sources:
 
 ## What
 
-**Cartographer** は、あるテーマについて複数の人の認識を集め、どこで合意し、どこで割れ、どこが誰にも分かっていないかを地図にする Web アプリの試作。いどばたの創始者ぶるーも（blu3mo）が 2025-10-11 に作り始めた。repo は [tkgshn/cartographer](https://github.com/tkgshn/cartographer)（AGPL-3.0）で、2025-10-24 のスナップショットのままアーカイブされている。続きは [[baisoku-kaigi]]（倍速会議）。[[cartographer-baisoku-kaigi-code-2026-12-21]]より
+**Cartographer** は、あるテーマについて複数の人の認識を集め、どこで合意し、どこで割れ、どこが誰にも分かっていないかを地図にする Web アプリの試作。いどばたの創始者ぶるーも（blu3mo）が 2025-10-12 に作り始めた。repo は [tkgshn/cartographer](https://github.com/tkgshn/cartographer)（AGPL-3.0）で、2025-10-24 のスナップショットのままアーカイブされている。続きは [[baisoku-kaigi]]（倍速会議）。[[cartographer-baisoku-kaigi-code-2026-12-21]]より
 
 ## 仕組み
 

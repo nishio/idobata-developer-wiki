@@ -199,7 +199,7 @@ git で管理している lockfile は root の `package-lock.json` と `vision/
 | `vision/frontend/project/` | 19（うち画像 2） | 2025-04-27〜07-17 |
 | `vision/admin/project/` | 5 | 2025-04-29〜05-03 |
 | `vision/admin/projects/` | 1 | 2025-04-29 |
-| `vision/idea-discussion/project/` | 2（`system.md`・`todo.md`） | 2025-04-22〜07-17 |
+| `vision/idea-discussion/project/` | 2（`system.md`・`todo.md`） | 2025-04-23〜07-17 |
 
 どれも 2026-06-30 の再編（`ec2efc9`）で場所が動いただけで、中身は 2025 年のまま。設計の経緯を知る手がかりにはなるが、今のコードの説明としては使えない。`AGENTS.md` を入れたとき（[PR 520](https://github.com/digitaldemocracy2030/idobata/pull/520)）は `.clinerules` を残し、残すか消すかを別に決めることにした。その続きが [PR 522](https://github.com/digitaldemocracy2030/idobata/pull/522)（root の `.clinerules` を消す。`policy/project/` などの指示書には触らない）。このほかに `vision/idea-discussion/backend/typescript-migration-plan.md` と `vision/idea-discussion/docs/` の 2 本（チャットの流れ、socket での抽出の計画）がある。
 

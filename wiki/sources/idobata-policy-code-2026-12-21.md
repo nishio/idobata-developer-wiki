@@ -26,7 +26,7 @@ sources:
 
 `policy/` の最後の変更は 2026-12-20 の依存の更新（`e1bc046`、[[idobata-dependabot-fix-2026-12-20]]）。機能に関わる最近の変更は 2 つある。
 
-- [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502)（2026-06-30 merge）: `policy/mcp`（MCP サーバー `github-contribution-mcp`）を消し、2 つのツールを backend の中に移した。変更前は「frontend → backend →（stdio の MCP）→ policy/mcp → GitHub」、変更後は「frontend → backend → GitHub」（PR の本文より）
+- [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502)（2026-07-01 merge）: `policy/mcp`（MCP サーバー `github-contribution-mcp`）を消し、2 つのツールを backend の中に移した。変更前は「frontend → backend →（stdio の MCP）→ policy/mcp → GitHub」、変更後は「frontend → backend → GitHub」（PR の本文より）
 - [PR 505](https://github.com/digitaldemocracy2030/idobata/pull/505)（2026-07-03 merge）: `GITHUB_TARGET_PATH` で、読む・書く範囲を対象 repo のサブフォルダに限れるようにした
 
 ## 1. 全体の構成

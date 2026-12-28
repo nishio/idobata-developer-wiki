@@ -57,7 +57,6 @@ README は目的を「PoC のいどばたビジョンを組織内で継続的に
 ## Open Questions
 
 - ~~作者に、本家に戻す意向や共同保守者になる意向があるか~~ → 反応は前向き（2026-12-22、[[slack-idobata-2026-10-to-12]] の 7 節）
-- organization `kasseika` は GitHub のプロフィールに説明が無く、会社の名前は公開の出典で確かめていない
 - 2026-12-18 以降の commit（クラスタリングの解決策への適用など）は、[[idobata-forks-observation-2026-12-20]] の観測に入っていない
 
 ## Updates

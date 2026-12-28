@@ -26,7 +26,7 @@ sources:
 
 ### 構成
 
-Next.js（App Router）＋ Prisma ＋ PostgreSQL（Neon）。LLM は OpenRouter 経由の `google/gemini-2.5-pro`、タイムアウトは 30 秒（`app/lib/llm.ts`）。設計書 `docs/design.md` と 3 段階の実装手順 `docs/steps.md` を先に書き、2025-10-11〜12 の 2 日で phase 1〜3 を実装した（commit の履歴）。後半の機能（PCA の地図、セッションの削除、印刷用ページ）は Claude と Devin の PR で入っている。
+Next.js（App Router）＋ Prisma ＋ PostgreSQL（Neon）。LLM は OpenRouter 経由の `google/gemini-2.5-pro`、タイムアウトは 30 秒（`app/lib/llm.ts`）。設計書 `docs/design.md` と 3 段階の実装手順 `docs/steps.md` を先に書き、2025-10-12（日本時間。commit の現地時間では 10-11〜12）に phase 1〜3 を実装した（commit の履歴）。後半の機能（PCA の地図、セッションの削除、印刷用ページ）は Claude と Devin の PR で入っている。
 
 ユーザーの識別はブラウザの localStorage に置いた UUID を `Authorization: Bearer` で送るだけ。サイト全体の Basic 認証と IP の許可リストを `middleware.ts` で掛けられる。
 

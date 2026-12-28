@@ -38,7 +38,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [kouchou-ai](entities/kouchou-ai.md) — 広聴AI。同じ団体の、集めた声を分析・可視化する OSS。いどばたとの役割分担
 - [kasseika-idobata](entities/kasseika-idobata.md) — 企業研修向けにいどばたビジョンを深掘りした fork。2026-12-23 に本家のビジョンがこの版に置き換わった
 - [samboofficeota-hue-idobata](entities/samboofficeota-hue-idobata.md) — 教育・地域での実践から新しい製品を探る fork（広聴AI連携、いどばた会議室）
-- [wakayama-talk](entities/wakayama-talk.md) — 和歌山でいどばたを元に作られた Wakayama Talk（公開 repo は見つかっていない）
+- [wakayama-talk](entities/wakayama-talk.md) — 和歌山でいどばたを元に作られた、住民の声を集めるサイト Wakayama Talk
 
 ## 考え方
 

@@ -71,6 +71,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [cartographer-baisoku-kaigi-code-2026-12-21](sources/cartographer-baisoku-kaigi-code-2026-12-21.md) — Cartographer と倍速会議 OSS のコードを読んだ記録（問いの生成、深掘り、レポートと地図）
 - [idobata-public-practices-2026-06-30](sources/idobata-public-practices-2026-06-30.md) — 公開されている利用例
 - [audrey-tang-interview-2026-11-21](sources/audrey-tang-interview-2026-11-21.md) — オードリー・タンの書面インタビューのうち、いどばたに関わる部分。次の課題は「フィードバックループを閉じる」こと
+- [civic-ai-6-pack-of-care-2026-12-28](sources/civic-ai-6-pack-of-care-2026-12-28.md) — civic.ai の要約。影響を受ける人が確かめ、直し、止められる AI のための 6 つの原則と指標、Kami
 - [idobata-merge-report-2026-12-24](sources/idobata-merge-report-2026-12-24.md) — TypeScript 版を本家に取り込んだ報告書の要約。動作確認の結果と、残った不具合 5 件
 - [starley-repair-after-merge-2026-12-25](sources/starley-repair-after-merge-2026-12-25.md) — Starley のブログ記事の要約。レビューで止めず、merge の後にエージェントが監査して直す仕組みと、その限界
 
@@ -85,6 +86,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [issue-triage-2026-12-28](analyses/issue-triage-2026-12-28.md) — 開いている Issue 77 件を v2.0 の後の `main` と照らした結果と、先に決めることがある Issue の一覧
 - [repair-after-merge-for-idobata-2026-12-28](analyses/repair-after-merge-for-idobata-2026-12-28.md) — 「merge の後に修復する」という記事の考え方をいどばたに当てはめた考察。merge の後の監査と、欠陥の種類ごと塞ぐ直し方
 - [post-merge-audit-2026-12-28](analyses/post-merge-audit-2026-12-28.md) — v2.0.0 から `main` までの差分をまとめて監査した記録。意見を非公開にしても同じ内容が残る場合を 3 つ見つけた（PR 636）
+- [idobata-in-civic-ai-2026-12-28](analyses/idobata-in-civic-ai-2026-12-28.md) — civic.ai の 6 つの原則にいどばたを当てはめた考察。聴く量を増やすより、主催者の返事と、自分の声の使われ方を確かめる道筋を先に作る案
 - [release-check-2026-12-25](analyses/release-check-2026-12-25.md) — v2.0 の前の mutation test と脆弱性の検査、直したこと、v1.0.1 のリリース
 - [idobata-review-candidates-2026-12-24](analyses/idobata-review-candidates-2026-12-24.md) — TypeScript 版の移行の区切りと、v2.0 までに見直す候補 5 つ
 - [v1-main-screen-parity-2026-12-24](analyses/v1-main-screen-parity-2026-12-24.md) — v1.0.0 と main の画面の機能の突き合わせ。v2.0 の前に直すもの 3 つ（修正済み）と、決めること 4 つ（うち 1 つが残る）。関連度 0.8 の基準の意味

@@ -8,6 +8,11 @@
 - [PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)（ドラフト）。反応から生まれた意見、v2.0.0 で作った「その他の意見」、v2.0.0 への取り込みの 3 つ。v2.0.0 の利用者には関係ない
 - 新規: [[post-merge-audit-2026-12-28]]、`scripts/verify/audit-2026-12-28-hidden-opinions/`。更新: [[repair-after-merge-for-idobata-2026-12-28]]、[[issue-triage-2026-12-28]]、index
 
+## [2026-12-28 13:32] analysis | civic.ai の「6-Pack of Care」を要約し、いどばたの居場所とこれからを考えた
+
+- いどばたは「気づく」ための道具で、聴いた後の返事が弱い、という見立て。提案（主催者の返事の欄など）はまだ決まっていない
+- 新規: [[civic-ai-6-pack-of-care-2026-12-28]]、[[idobata-in-civic-ai-2026-12-28]]。更新: [[audrey-tang-interview-2026-11-21]]、index
+
 ## [2026-12-28 13:11] update | 公開済みの意見を 1 件ずつ非公開にする PR 635 が入った
 
 - [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)。衝突した [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[633](https://github.com/digitaldemocracy2030/idobata/pull/633) は main に合わせ直した。631 では、表示を止めているイラスト要約の作成日時も返さない

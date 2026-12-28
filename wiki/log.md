@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:11] update | PR 641 が `main` に入り、結び付けの 2 件目を直す PR 645 を出した
+
+- [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)、`69bac46`。[PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645)（ドラフト）は、意見の文を直した後に、直す前の文での論点との結び付きが残らないようにする。処理が重ならなくても残ることが分かり、一緒に直した
+- 更新: [[opinion-order-quint-2026-12-28]]、`scripts/verify/quint-order/`
+
 ## [2026-12-29 00:06] update | merge queue が実際に動いたことを書いた
 
 - 2026-12-28 に 6 本の PR が queue の検査に通って `main` に入った。「次にやること」の branch protection を済みにした
@@ -842,7 +847,3 @@
 ## [2026-12-22 00:12] analysis | 大きな変更の前にテストと CI を固める計画を書いた
 
 - nishio「大幅な変更をする前にテストや CI をしっかりさせたいね」。本家（0a2758f）の CI とテストを確かめ、[[test-ci-plan-2026-12-22]] に今の状態と順番の案を書いた。kasseika を入れても TypeScript に移しても捨てずに済むよう、API と画面を外から叩くテストを先に書く。[[maintenance-status-2026-12-21]] の「次にやること」からリンクした
-
-## [2026-12-22 00:07] decision | 本家の backend を将来は TypeScript にしたい
-
-- nishio「将来的には TypeScript にしたいな。idobata-bot も kasseika も TypeScript だし」。[[fork-backport-options-2026-12-21]] の「見立て」と [[maintenance-status-2026-12-21]] に書いた。kasseika のビジョンを本家に入れる案（B）が通れば一度で TypeScript になる。本家で独自に移すと別の TypeScript のコードができて B が難しくなるので、独自の TypeScript 化は B の行方が見えてからにする

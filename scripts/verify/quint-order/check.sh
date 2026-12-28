@@ -19,6 +19,7 @@ check() { # ポート ファイル モジュール 性質 期待
 check 18831 extraction extraction_now    hiddenHasNoTwin    ng &
 check 18832 extraction extraction_serial hiddenHasNoTwin    ok &
 check 18833 linking    linking_now       linkIsFresh        ng &
+check 18843 linking    linking_check     linkIsFresh        ng &
 check 18834 linking    linking_fixed     linkIsFresh        ok &
 wait
 check 18835 drafts     drafts_normal     savedPublishable   ok &

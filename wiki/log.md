@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:37] update | idobata と idobata-policy の README から、dd2030.org のいどばたの案内ページへリンクした
+
+- [idobata PR 643](https://github.com/digitaldemocracy2030/idobata/pull/643) と [idobata-policy PR 1](https://github.com/digitaldemocracy2030/idobata-policy/pull/1) を merge した。idobata の英語の README からは英語版のページへリンクしている
+- 更新: [[docs-entry-and-reader-guide-2026-12-24]]
+
 ## [2026-12-28 18:34] update | PR 641 を直し、抽出の読み違えを直した
 
 - [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)（ドラフト）の最初の版は、続けて発言したとき、間の発言の意見が抜ける作りだった。CodeRabbit の指摘で見つけ、`main` に入る前に直した

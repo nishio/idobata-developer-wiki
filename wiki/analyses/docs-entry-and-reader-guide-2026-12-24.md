@@ -117,3 +117,4 @@ nishio の考えは、名前がどうなるにしても、idobata-policy・idoba
 - 2026-12-28: [website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) の案で、「今後は idobata-bot を中心に」をやめ、「いどばたの経験をもとにした新しいプロジェクト」の一つとして案内することにした。試作版の段階で方針が決まったように見せないため。載せ方は kuboon に確かめる前
 - 2026-12-28: idobata-bot の載せ方を kuboon に確かめ、[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) の案を「いどばた政策の後継として開発中、フィードバック歓迎」に直した。ドラフトのまま。残りは「いどばた2027」の意見募集（2026-12-31 まで）の結果と食い違わないかの確認
 - 2026-12-28: [website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) を merge し、日英の公開ページで確かめた。残りは、idobata と idobata-policy の README から dd2030.org/idobata へのリンクと、「いどばた2027」の募集（2026-12-31 まで）が終わった後の書き方の確認
+- 2026-12-28: [idobata PR 643](https://github.com/digitaldemocracy2030/idobata/pull/643) と [idobata-policy PR 1](https://github.com/digitaldemocracy2030/idobata-policy/pull/1) が merge され、2 つの repo の README から dd2030.org/idobata へリンクした。残りは「いどばた2027」の募集が終わった後の書き方の確認

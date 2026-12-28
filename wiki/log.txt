@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 01:56	update	Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを書いた
 2026-12-29 01:53	update	下書きの作り直しを直す PR 648 が `main` に入り、CodeRabbit の上限の見分け方を書いた
 2026-12-29 01:48	update	整合性の確認で判断待ちだった 4 点を直した
 2026-12-29 01:40	update	wiki 全体の整合性を調べ、v2.0.0 と TypeScript 化の後に古くなった記述を直した

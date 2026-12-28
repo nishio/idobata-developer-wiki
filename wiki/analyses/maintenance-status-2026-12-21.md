@@ -272,7 +272,7 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
   - ALB の OIDC と各 IdP の組み合わせで、`x-amzn-oidc-data` にグループや雇用区分が入るか（[[organization-internal-use-design]] の Open Questions）
 - **決めること**
   - ~~[Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517) 既定の LLM モデルの差し替え~~ → [PR 541](https://github.com/digitaldemocracy2030/idobata/pull/541) で置き換えた（2026-12-22）
-  - `.github/dependabot.yml` による定期の依存更新を入れるか（security updates だけは有効）→ GitHub Actions の Action だけ、月 1 回の更新を入れた（[PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644)、2026-12-29）。npm などは入れていない
+  - `.github/dependabot.yml` による定期の依存更新を入れるか（security updates だけは有効）→ GitHub Actions の Action だけ、月 1 回の更新を入れた（[PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644)、2026-12-29）。最初の更新の [PR 647](https://github.com/digitaldemocracy2030/idobata/pull/647) も入った。npm などは入れていない
 - **他人の返事を待つもの**（後ろに回す）: samboofficeota-hue の作者に意向を聞く（[[fork-backport-options-2026-12-21]]）。kasseika の作者からは前向きな反応があり、予定が決まった
 - 機能の要望で開いているもの: [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516)（アバターを選ぶ）、[Issue 511](https://github.com/digitaldemocracy2030/idobata/issues/511)・[Issue 512](https://github.com/digitaldemocracy2030/idobata/issues/512)（自治体の要望）。→ 511 は 2026-12-24 に close。512 は第 1 段階（公開済みの意見を 1 件ずつ非公開にする。[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)）が入った
 
@@ -364,3 +364,4 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
 - 2026-12-25: v2.0.0 の公開と、v1.0 への修正の終了を「今の状態」に反映した（[[v2-release-2026-12-25]]）
 - 2026-12-28: 開いている Issue を v2.0 の後のコードと照らし直した（[[issue-triage-2026-12-28]]）
 - 2026-12-29: 「次にやること」に、Dependabot の定期の更新、Issue 511・512 のその後を書いた
+- 2026-12-29: Dependabot の定期の更新の最初の PR（PR 647）が入ったことを足した

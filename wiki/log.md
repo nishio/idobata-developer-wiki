@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:56] update | Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを書いた
+
+- [PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644)・[PR 647](https://github.com/digitaldemocracy2030/idobata/pull/647) が `main` に、[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) が `v2.0` に入った。`v2.0` への変更は PR が必須で、`v` で始まるタグは打った後に動かせない
+- 更新: [[gotchas]]、[[v2-release-2026-12-25]]、[[maintenance-status-2026-12-21]]
+
 ## [2026-12-29 01:53] update | 下書きの作り直しを直す PR 648 が `main` に入り、CodeRabbit の上限の見分け方を書いた
 
 - [PR 648](https://github.com/digitaldemocracy2030/idobata/pull/648)、`ca37d75`。順序の全探索で見つけた 3 件は、すべて直った。CodeRabbit は、上限に当たるとレビューせずに `neutral` で終わる

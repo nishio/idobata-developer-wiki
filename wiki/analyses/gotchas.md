@@ -280,7 +280,7 @@ backend・frontend・admin の全テストと lint・型検査を同時に走ら
 - **ドラフトを解除した後に、レビューが付く。** 必須のチェックはすでに通っているので、レビューを待たずに merge できてしまう。[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) では、解除の約 5 分後に指摘が 2 件付き、軽微だったので merge の後に [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642) で直した。急がないなら、merge を頼む前にドラフトを解除し、レビューを読む
 - **中身が固まっている PR は、最初から通常の PR で出す。** nishio の PR では、2026-12-29 からこうする。CLA のチェックを待つ間にレビューが付き、指摘も同じ PR で直せる。ドラフトにするのは、方針を相談したいものと、作りかけのもの。レビューの回数には上限があるので、続けて何本も出すと付かないことがある
 - **CodeRabbit のチェックが終わっていても、レビューされたとは限らない。** 上限に当たると、チェックは失敗ではなく `neutral`（`Review rate limited`）で終わり、PR には `Review limit reached` というコメントが付く。2026-12-29 に 4 本のドラフトを続けて解除したら、レビューが付いたのは [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630) だけだった。指摘が無いことを確かめるときは、このコメントが無いかも見る。付かなかった PR は、差分を自分で読む
-- **`gh pr merge` が `Auto merge is not allowed for this repository` で断られることがある。** 解除の直後だけでなく、約 8 分待って、必須のチェックがすべて通った状態で実行し直しても出た（gh 2.46.0、[PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)）。gh が、本家の設定で許していない自動 merge の API を呼ぶため。PR はキューに入らず、開いたまま残る。しばらく待っても merge されないときは、キューに入っているかを見る。次のコマンドで直接キューに入れられた
+- **`gh pr merge` が `Auto merge is not allowed for this repository` で断られることがある。** 解除の直後だけでなく、約 8 分待って、必須のチェックがすべて通った状態で実行し直しても出た（gh 2.46.0、[PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)）。ドラフトにせずに出した [PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644) でも同じだった。gh が、本家の設定で許していない自動 merge の API を呼ぶため。PR はキューに入らず、開いたまま残る。しばらく待っても merge されないときは、キューに入っているかを見る。次のコマンドで直接キューに入れられた
 
 ```sh
 gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(input:{pullRequestId:$id,expectedHeadOid:$h}){mergeQueueEntry{position state}}}' \
@@ -288,6 +288,27 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 ```
 
 - **CLA の同意は、PR の本文のチェックを見て確かめる。** AI のエージェントは代わりに付けない（本家の `AGENTS.md`）
+
+## workflow の Action は、タグではなく SHA で書く
+
+本家の `.github/workflows/` では、Action を commit の SHA で指定し、横に版をコメントで書く（[PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644)、2026-12-29 から）。タグは配布元が後から別の commit に付け替えられるので、CI で動くものが知らないうちに変わらないようにするため。
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+- **SHA は、版のタグから引く。** `git ls-remote --tags https://github.com/actions/checkout` で、`v7.0.1` のような細かい版のタグの SHA を見る。`^{}` の付いた行があれば、そちらが commit の SHA
+- **`main` の更新は、Dependabot が月 1 回、1 つの PR にまとめて届ける**（`.github/dependabot.yml`）。公開から 7 日たっていない版は入らない。対象は Action だけで、npm・pip・Docker のイメージは入っていない
+- **CI が緑でも、動いていない Action がある。** `upload-artifact` は e2e が失敗したときだけ、`assign-bot.yml` の `github-script` は `/assign` か `/unassign` で始まるコメントが付いたときだけ動く。この 2 つの版が上がる PR は、リリースノートの破壊的変更を workflow の書き方と突き合わせる。最初の更新の [PR 647](https://github.com/digitaldemocracy2030/idobata/pull/647)（5 種類とも大きな版の更新）では、当たるものは無かった
+- **`v2.0` ブランチには Dependabot の設定が効かない。** Action を上げるときは、手で SHA を変える（[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) で固定した）
+
+## `v2.0` ブランチと、リリースのタグには決まりがある
+
+2026-12-28 に、本家のルール（ruleset）を足した。例外の権限を持つ人はいない。[ルールの一覧](https://github.com/digitaldemocracy2030/idobata/rules)で見られる。
+
+- **`v2.0` には直接 push できない。** PR を出し、`check` が通ってから merge する。`main` と違って merge queue は無く、`python` と `e2e` のジョブも無い。[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) では、`check` が終わるまで merge できず、通った後に `gh pr merge` で入った
+- **`main` と同じ必須のチェックを `v2.0` に付けない。** `v2.0` の workflow に無いジョブは、いつまでも待ったままになり、merge できなくなる
+- **`v` で始まるタグは、打った後に動かすことも消すこともできない。** 間違えたら、次の番号で出し直す。打つ前に、指す commit を確かめる（断られるかを実際に試してはいない）
 
 ## 開発者 wiki を複数の AI のセッションで同時に編集すると、書きかけが混ざる
 
@@ -346,3 +367,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: AI の返事を待つ間にデータが変わることと、抽出が意見を探す範囲を足した。「非公開の意見を除く」の項の、抽出の説明と関数の名前を直した（PR 641・645・648 の作業から）
 - 2026-12-29: 中身が固まっている PR は、最初から通常の PR で出すことを足した
 - 2026-12-29: CodeRabbit が上限でレビューしなかったときの見分け方を足した（PR 630〜633・648 の merge から）
+- 2026-12-29: Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを足した。`gh pr merge` が断られるのは、ドラフトでない PR でも起きることを足した（PR 644・646・647）

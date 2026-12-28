@@ -231,6 +231,35 @@ python-service はリクエストごとに別のスレッドで動く。UMAP を
 
 `Projects (classic) is being deprecated` と出て、本文は変わらない。REST なら通る: `gh api -X PATCH repos/<owner>/<repo>/pulls/<番号> -F body=@<ファイル>`。変わったかは、読み直して確かめる。
 
+## 全テストを並べて走らせると、負荷で時間切れになることがある
+
+backend・frontend・admin の全テストと lint・型検査を同時に走らせたら、backend の 9 件と admin の 6 件が落ちた（[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)、2026-12-28）。15 件のうち 12 件は 5 秒の時間切れだった。落ちた 6 ファイルだけで走らせ直すと、すべて通った。
+
+- 落ちたら、まず `Test timed out in 5000ms` かを見て、**落ちたファイルだけを走らせ直す**。それでも落ちるなら、本物の失敗として調べる
+- 時間切れのほかに、入力した文字が混ざる、要素が見つからない、という落ち方も一緒に出た。見た目だけでは負荷のせいと決められない
+
+## ドラフトの PR を merge するとき
+
+`main` には merge queue があり（[[test-ci-plan-2026-12-22]]）、CodeRabbit はドラフトを見ない（[[idobata-repo-docs-2026-12-21]]）。この 2 つが重なる。
+
+- **ドラフトを解除した後に、レビューが付く。** 必須のチェックはすでに通っているので、レビューを待たずに merge できてしまう。[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) では、解除の約 5 分後に指摘が 2 件付き、軽微だったので merge の後に [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642) で直した。急がないなら、merge を頼む前にドラフトを解除し、レビューを読む
+- **`gh pr merge` が `Auto merge is not allowed for this repository` で断られることがある。** 解除の直後に実行したときに出た。PR はキューに入らず、開いたまま残る。しばらく待っても merge されないときは、キューに入っているかを見る。次のコマンドで直接キューに入れられた
+
+```sh
+gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(input:{pullRequestId:$id,expectedHeadOid:$h}){mergeQueueEntry{position state}}}' \
+  -f id="$(gh pr view <番号> --json id --jq .id)" -f h=<確かめた commit>
+```
+
+- **CLA の同意は、PR の本文のチェックを見て確かめる。** AI のエージェントは代わりに付けない（本家の `AGENTS.md`）
+
+## 開発者 wiki を複数の AI のセッションで同時に編集すると、書きかけが混ざる
+
+`wiki/log.md`・`log.txt`・`index.txt` は、どのセッションも書き換える。触ったファイルだけを commit しても、同じファイルの中の、ほかのセッションの行が一緒に入る。2026-12-28 に、まだ無いページを指す行をこれで公開してしまい、次の commit で外した。
+
+- `git status` に自分のものでない変更があるときは、`git worktree add --detach <場所> origin/main` で別の作業ツリーを作り、そこで書いて `git push origin HEAD:main` する
+- `index.txt` と `log.txt` も、その作業ツリーの中で作り直す
+- push の前に、`git diff` で自分の行だけかを見る
+
 ## PR を積むとき
 
 - **土台の PR がもう merge されていないかを、積む前に確かめる**。PR 533 が main に merge された後に、PR 536 の base を PR 533 のブランチにして出したので、PR 536 の merge は main ではなく PR 533 のブランチに入った。土台が merge 済みなら base は main にする。merge 済みのブランチに向けた PR は、GitHub が自動で main に向け直さない
@@ -274,3 +303,4 @@ python-service はリクエストごとに別のスレッドで動く。UMAP を
 - 2026-12-25: API の検査を厳しくしたときに、画面が送る値も見ることを足した（PR 616）
 - 2026-12-25: 伏せた論点の扱い（PR 615・620）と、前後を比べる台本で両側が動いたことを確かめることを足した
 - 2026-12-28: UMAP を同時に動かさないこと、「書かない」指示の副作用の測り方、時々落ちる管理画面のテスト、`gh pr edit` の失敗を足した
+- 2026-12-29: 負荷でテストが時間切れになること、ドラフトの PR を merge するときの注意、wiki を同時に編集するときの注意を足した（PR 636・642 の作業から）

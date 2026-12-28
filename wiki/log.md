@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:05] update | 監査の PR を merge するまでに分かった、作業上の注意を書いた
+
+- 負荷でのテストの時間切れ、ドラフトの PR を merge するとき（レビューが後から付く、`gh pr merge` が断られる）、wiki の同時編集で書きかけが混ざること
+- 更新: [[gotchas]]
+
 ## [2026-12-28 18:40] update | 意見の非公開のテストを足す PR 639 が `main` に入った
 
 - [PR 639](https://github.com/digitaldemocracy2030/idobata/pull/639)

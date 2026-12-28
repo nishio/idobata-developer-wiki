@@ -64,7 +64,7 @@ sources:
 - **コード** — 全体の構成は [[idobata-architecture]]。中身は [[idobata-vision-code-2026-12-21]]（ビジョン）、[[idobata-policy-code-2026-12-21]]（政策）、[[idobata-repo-docs-2026-12-21]]（文書・CI・CLA）。ビジョンの中心の考え方は [[important-points]]、初期の設計判断は [[early-design-decisions]]
 - **人と利用者** — 創始者の [[blu3mo]]、2025 年に最も多く commit した [[jujunjun110]]、開発の中心だった AI エージェントの [[devin]]、いどばた政策の最大の利用者の [[team-mirai]]
 - **fork** — [[kasseika-idobata]]、[[samboofficeota-hue-idobata]]、和歌山の [[wakayama-talk]]
-- **[[idobata-bot]]** — kuboon が、いどばたの経験をもとに個人 repo で新しく作っている試作。いどばた政策と同じく文書に意見を付けるが、GitHub を使わない
+- **[[idobata-bot]]** — kuboon が、いどばた政策の後継として個人 repo で開発中の試作。いどばた政策と同じく文書に意見を付けるが、GitHub を使わない
 - **[[cartographer]]** — いどばたの創始者 blu3mo が新規に作った派生。追加質問の生成や調査設計の理解補助に寄る。まず広く聞いてから深め、yes / no で答えられないときは人ごとに生成した選択肢か自由記述で答える。2025-10〜11 に定例で 3 回試した（[[slack-cartographer-2025-10-to-11]]）。倍速会議 OSS に続く（[[idobata-lineage-2026-12-20]]）
 - **[[baisoku-kaigi]]（倍速会議）** — Cartographer の後継。多元現実が 2026-11 に AGPL-3.0 で公開し、ホスト版も出している。5 段階の回答に、候補と自由記述、エージェントによる深掘りの繰り返しを足した
 - **wakayama 版いどばた（Wakayama Talk）** — 和歌山県向け。2026-05-23 に地元新聞社向けの記者会見があった（Slack の報告）。公開 repo は見つかっていない

@@ -19,7 +19,7 @@ idobata	entity	entities/idobata.md	AI との対話で意見を集める OSS。�
 jujunjun110	entity	entities/jujunjun110.md	Jun Ito。Slack の表示名はエディ。2025-04〜08 に本家で最も多くの commit を書き、Devin に指示書を渡して実装させる開発の型を作った。いどばた政策のチームみらいでの運用を技術面から支え、2025-07 にその振り返りと「いどばた政策 v2」の提案をまとめた
 kasseika-idobata	entity	entities/kasseika-idobata.md	種延（GitHub の mtane0412）が会社の organization で開発している、いどばた本家の fork。6〜20 人の組織内研修で使い続けるために、いどばたビジョンだけを残して backend を TypeScript に移し、最小寄与人数・参考資料・クラスタリングで作る重要論点などを足した。公開 fork の中で最も活発で、2026-12-23 に本家のいどばたビジョンがこの版に置き換わった
 kouchou-ai	entity	entities/kouchou-ai.md	dd2030 の OSS で、集まった自由記述を抽出・埋め込み・階層クラスタリングで意見の地図にする。いどばたは「対話で集める・深く聴く」側、広聴AIは「集めた後に地図にする」側として役割を分け、一本化しない。CLA や Issue の運用はいどばたが広聴AIにならった。詳細は広聴AI 開発者Wiki にある
-kuboon	entity	entities/kuboon.md	Ohkubo KOHEI。2025-11 からいどばたの PO。2026-06〜07 に本家の docs 整備と小さな修正を行い、2026-10 からは、いどばたの経験をもとにした新しい試作 idobata-bot を個人 repo で作っている
+kuboon	entity	entities/kuboon.md	Ohkubo KOHEI。2025-11 からいどばたの PO。2026-06〜07 に本家の docs 整備と小さな修正を行い、2026-10 からは、いどばた政策の後継となる試作 idobata-bot を個人 repo で作っている
 samboofficeota-hue-idobata	entity	entities/samboofficeota-hue-idobata.md	いどばた本家の 2025-09-06 の時点から分かれた fork。高校の授業や市のアンケートでの実践を元に、チャットのプロンプトの見直し、広聴AIとの連携、AI メンバー 3 体と話す「いどばた会議室」、一人用の「ひとりいどばた」を作った。本家と同じ JavaScript のままで、外部の監査に対応した認可などの修正は本家に戻す候補になっている
 team-mirai	entity	entities/team-mirai.md	2025 年の参院選で生まれた国政政党。党首の安野貴博はいどばたの初代の repo を公開した人でもある。2025-05-17 から参院選 2025 まで、いどばた政策でマニフェストへの改善提案を集め、約 9,000 件のうち 254 件を政策に取り込んだ。この運用で、GitHub に PR を作る形の限界がはっきりした
 wakayama-talk	entity	entities/wakayama-talk.md	和歌山県議会議員の岩永淳志らが、いどばたを元に作った住民の声を集めるサイト。開発は dd2030 の Slack にいるエンジニアの柴崎。2026-04-19 に公開し、2026-05-23 の時点で 533 人、課題 439 件と対策案 431 件。いどばたビジョンを議員が使う例で、公開 repo は見つかっていない

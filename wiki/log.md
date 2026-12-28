@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 18:21] update | idobata-bot を「いどばた政策の後継として開発中、フィードバック歓迎」と紹介することにした
+
+- kuboon に確かめた。[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239) の案を日英とも直した（ドラフトのまま）
+- 更新: [[idobata-bot]]、[[idobata]]、[[kuboon]]、[[docs-entry-and-reader-guide-2026-12-24]]、index
+
 ## [2026-12-28 17:26] update | 続けて発言すると同じ意見が 2 つできるのを防ぐ PR 641 を出した
 
 - [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)（ドラフト）。同じ会話の抽出を、前のものが終わってから始める。すでに 2 つできている意見はそのまま
@@ -803,46 +808,3 @@
 - nishio「431建て直し」。いどばたビジョンの入力欄 2 か所（`ChatInput.tsx`・`ChatSheet.tsx`）が政策と同じく `isComposing` だけで判定しているので、[Issue 524](https://github.com/digitaldemocracy2030/idobata/issues/524)（bug・vision）を立て、431 にリンクをコメントした。431 は政策の Issue として残した（close は急がない方針のまま）
 - nishio「node 20, EOLは？」。node 20 は 2026-04-30 に EOL。CI は版の指定が無く node 24 で動き、Dockerfile と compose は node 20。[[idobata-repo-docs-2026-12-21]] の Open Questions に書いた
 - 更新: [[policy-editor-issues-lessons]]、[[maintenance-status-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]
-
-## [2026-12-21 18:16] analysis | コード構造・concepts・entities を書き、Open Questions を 5 つ確かめた
-
-- nishio「情報のたりてないところはある？」への答え（コード構造が無い、concepts/ が無い、よく出る人・組織のページが無い、一人で確かめられる Open Questions）を受けて、「コード構造調べて書いて」「concepts作るべき」「entity作るべき」「2:確かめて」「dynamic workflow でやって」。9 エージェントのワークフローで並行して書き、最後に 1 エージェントが主な主張約 110 件をコードと突き合わせて 13 件を直した
-- 作成（source）: [[idobata-vision-code-2026-12-21]]、[[idobata-policy-code-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]。分かったこと: ビジョンの結び付けは埋め込みを使わず論点×意見の組ごとに LLM が判定する、抽出・まとめは setTimeout でジョブキューが無い、テストは mock の 2 ファイルだけ。政策はモデルを直書きしていて LLM_MODEL が効かない、DB は interaction_logs だけを書く。CI は node を指定しておらず実際は node 24
-- 作成（concept、`concepts/` を新設）: [[idobata-architecture]]、[[important-points]]、[[prevent-duplicates-before-posting]]、[[deepening-dialogue]]、[[early-design-decisions]]
-- 作成（entity）: [[blu3mo]]、[[jujunjun110]]、[[devin]]、[[team-mirai]]、[[kouchou-ai]]、[[kasseika-idobata]]、[[samboofficeota-hue-idobata]]、[[wakayama-talk]]。fork の作者を Slack の人と名前の対応で結び付けた推測は、本人に確かめていないので消した
-- Open Questions: [[policy-editor-issues-lessons]]（Issue 374・301・431 は main で直っていない。431 と同じ判定がビジョンの入力欄 2 か所にもある。Issue 350 のチームみらい側の PR を読んだ）、[[idobata-dev-meeting-minutes]]（バックエンドを統合しなかったのは 2 つの運用を並行するため。「関心がある」ボタンは「気になる」とは別の案で、コードには入っていない）、[[local-trial-2026-12-21]]（Workers AI は手元でも remote で動きアカウントが要る。OpenAI 互換の API を呼ぶ AiBinding に差し替えれば手元で対話できることを確かめた）
-- 更新: [[idobata]]、[[idobata-bot]] からリンク。[[idobata-forks-observation-2026-12-20]] の実在しない「PR 500」を PR 504 に直した。index
-
-## [2026-12-21 18:12] source | Cartographer と倍速会議のコードの記録に改名の時期を足した
-
-- nishio「file back」。別のセッションが Slack から見つけた改名の時期（[[slack-plural-reality-baisoku-2025-12-to-2026-03]]）を、[[cartographer-baisoku-kaigi-code-2026-12-21]] の Open Questions にも反映した
-
-## [2026-12-21 17:56] analysis | `.clinerules` を消す PR 522 と、Issue 515 を直す PR 523 を出した
-
-- nishio「go」（`.clinerules` を消すことと、Issue 83 の前提の Issue 515 を直すこと）
-- PR 522: 2025-06 の Cline 向けの 6 行の指示を消した。AI 向けの指示は AGENTS.md に移っている
-- PR 523: backend の `start` を `node server.js` にし、`NODE_ENV=production` のときだけ通る静的配信の分岐（Express 5 で起動時に落ちる `app.get("*")`、実在しない `../frontend/dist`）を消した。まっさらな clone で `--target production` のイメージを作り、MongoDB 7 につないで、起動・管理者の作成とログイン・テーマの作成と一覧を確かめた
-- どちらも CI は通過、未 merge。PR テンプレートの CLA のチェックは nishio が付ける
-- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]
-
-## [2026-12-21 17:49] source | Slack を「多元現実」「倍速」で検索し、Cartographer のその後を書いた
-
-- nishio「"多元現実" で検索してみて」「"たか"=tkgshn」「まとめてpush」
-- 多元現実はぶるーもが共同創業した会社で、たか（tkgshn）もその一員。Cartographer は 2025-12 には「倍速会議」の名前で、構想日本の自分ごと化会議（太田市）と dd2030 のコアループの市民熟議（2026-01-10）で使われていた。たかは「いどばたどうする？」の会議の後、多元現実はすでに現場に入っていた、と書いている
-- 2026-02 の OSS にするか・AGPL にするかの相談、yes / no の問いで熟議ができるかの議論、派生の倍速アンケート（鈴木健の「意見を持った人には向かないのでは」という指摘と作り直し）と Flux
-- 動いている URL、個人の連絡先、「非公開情報から抜いた」とされた個人の経歴は書かなかった
-- 作成: [[slack-plural-reality-baisoku-2025-12-to-2026-03]]。更新: [[cartographer]]、[[baisoku-kaigi]]（改名の時期の Open Question に答えた）、[[idobata-lineage-2026-12-20]]、[[slack-cartographer-2025-10-to-11]]、index
-
-## [2026-12-21 17:47] source | Cartographer と倍速会議 OSS の repo を clone して読み、製品のページを作った
-
-- nishio「clone して、baisoku-kaigi-oss もね」「概念ページとして Cartographer と倍速会議をページにすべきだね」。製品は AGENTS.md で entities/ に置く決まりなので entities にした
-- `work/cartographer`（af41c10。コードは 2025-10-24 まで）と `work/baisoku-kaigi-oss`（8673299）に clone した。cartographer は自分で読み、baisoku-kaigi-oss はエージェントに読ませて要の主張を手で確かめた
-- 分かったこと: cartographer の repo は 2025-10-24 のスナップショットで、その後の開発は非公開の repo で続き、2026-11-06 に倍速会議 OSS として切り出された。Slack の「3 段階」はコードに段階の上限があるのではなく、管理者が問いを 10 個ずつ足す繰り返し。倍速会議は、Yes でも No でもないときの候補と自由記述、回答 8 割で進むエージェント（既定は off）、じぶんレポートの埋め込みで作る地図、Decidim からの取り込みを持つ。README は Haskell backend を任意と書くが、セッション作成には必須
-- 作成: [[cartographer-baisoku-kaigi-code-2026-12-21]]、[[cartographer]]、[[baisoku-kaigi]]。更新: [[slack-cartographer-2025-10-to-11]]（Open Questions の 1 つに答えた）、[[idobata]]、[[idobata-lineage-2026-12-20]]、index
-
-## [2026-12-21 17:45] source | いどばた戦略会議（2026-10-28）の議事メモを読んだ
-
-- nishio「議事メモは読むべきだ」。Slack に貼られた 2 本（大木の議事録 PDF、Gemini のメモの Google Doc）は認証が要って取れなかったので、nishio が落として `raw/gdocs/` に置いた。以前 `raw/gdocs/` にあった同じ Doc の書き出しは、中身ではなくログイン画面だった
-- 貼られていたのは #2_開発_いどばた ではなく #2_いどばたボット の告知スレッド
-- 分かったこと: 「コアループ」は Coreloop というプロジェクト。その要望を PRD にする作業をいどばたで行い、次に Coreloop の提言書で意見を募る 2 段。新しいものは kuboon がスクラッチで作り、既存のいどばたも当面 kuboon が保守する、という暫定の方針だった
-- 作成: [[idobata-strategy-meeting-2026-10-28]]。更新: [[slack-idobata-2026-10-to-12]]（Open Questions の 1 つを消した）、[[dd2030]]、[[kuboon]]、index

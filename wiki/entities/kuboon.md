@@ -1,7 +1,7 @@
 ---
 title: "kuboon（Ohkubo KOHEI、いどばたの PO）"
 name: kuboon
-summary: "Ohkubo KOHEI。2025-11 からいどばたの PO。2026-06〜07 に本家の docs 整備と小さな修正を行い、2026-10 からは、いどばたの経験をもとにした新しい試作 idobata-bot を個人 repo で作っている"
+summary: "Ohkubo KOHEI。2025-11 からいどばたの PO。2026-06〜07 に本家の docs 整備と小さな修正を行い、2026-10 からは、いどばた政策の後継となる試作 idobata-bot を個人 repo で作っている"
 type: entity
 sources:
   - idobata-and-idobata-bot-repos-2026-12-11.md

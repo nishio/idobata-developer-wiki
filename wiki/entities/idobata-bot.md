@@ -10,7 +10,7 @@ sources:
 
 ## What
 
-**idobata-bot** は [[kuboon]] の個人 repo [kuboon/idobata-bot](https://github.com/kuboon/idobata-bot)（MIT）で作られている、文書への意見募集サービス。トップページで proof of concept と明示している。2026-10-28 のいどばた戦略会議の後に作られた。いどばたビジョンに置き換わるものではなく、いどばたを作り、使ってきた経験をもとにした新しいプロジェクトの一つ。[[idobata-and-idobata-bot-repos-2026-12-11]]より
+**idobata-bot** は [[kuboon]] の個人 repo [kuboon/idobata-bot](https://github.com/kuboon/idobata-bot)（MIT）で作られている、文書への意見募集サービス。トップページで proof of concept と明示している。2026-10-28 のいどばた戦略会議の後に作られた。**いどばた政策の後継として開発中で、フィードバックを歓迎している**（kuboon に確かめた紹介のしかた、[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239)）。いどばたビジョンに置き換わるものではない。[[idobata-and-idobata-bot-repos-2026-12-11]]より
 
 kuboon の説明では「任意の文書をアップロードしていどばたできる」のがコンセプト（2026-12-17、[[slack-idobata-2026-10-to-12]]）。
 
@@ -86,3 +86,4 @@ kuboon の説明では「任意の文書をアップロードしていどばた�
 - 2026-12-23: 「いどばた2027」に 12 件の意見が付いたことと、付いた意見の読み方を足した
 - 2026-12-24: 広聴AI の「広聴AI2027」を登録したこと、長い文書を載せるときの単位の分け方を足した
 - 2026-12-28: idobata-bot の呼び方を「後継の試作」から「経験をもとに新しく作られている試作」に直した。置き換わるものと読まれないようにするため
+- 2026-12-28: kuboon に確かめ、「いどばた政策の後継として開発中、フィードバック歓迎」と紹介することにした。後継なのはいどばた政策に対してで、いどばたビジョンに対してではない（[website PR 239](https://github.com/digitaldemocracy2030/website/pull/239)）

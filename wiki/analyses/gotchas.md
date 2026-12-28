@@ -243,7 +243,7 @@ backend・frontend・admin の全テストと lint・型検査を同時に走ら
 `main` には merge queue があり（[[test-ci-plan-2026-12-22]]）、CodeRabbit はドラフトを見ない（[[idobata-repo-docs-2026-12-21]]）。この 2 つが重なる。
 
 - **ドラフトを解除した後に、レビューが付く。** 必須のチェックはすでに通っているので、レビューを待たずに merge できてしまう。[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) では、解除の約 5 分後に指摘が 2 件付き、軽微だったので merge の後に [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642) で直した。急がないなら、merge を頼む前にドラフトを解除し、レビューを読む
-- **`gh pr merge` が `Auto merge is not allowed for this repository` で断られることがある。** 解除の直後に実行したときに出た。PR はキューに入らず、開いたまま残る。しばらく待っても merge されないときは、キューに入っているかを見る。次のコマンドで直接キューに入れられた
+- **`gh pr merge` が `Auto merge is not allowed for this repository` で断られることがある。** 解除の直後だけでなく、約 8 分待って、必須のチェックがすべて通った状態で実行し直しても出た（gh 2.46.0、[PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)）。gh が、本家の設定で許していない自動 merge の API を呼ぶため。PR はキューに入らず、開いたまま残る。しばらく待っても merge されないときは、キューに入っているかを見る。次のコマンドで直接キューに入れられた
 
 ```sh
 gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(input:{pullRequestId:$id,expectedHeadOid:$h}){mergeQueueEntry{position state}}}' \
@@ -304,3 +304,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-25: 伏せた論点の扱い（PR 615・620）と、前後を比べる台本で両側が動いたことを確かめることを足した
 - 2026-12-28: UMAP を同時に動かさないこと、「書かない」指示の副作用の測り方、時々落ちる管理画面のテスト、`gh pr edit` の失敗を足した
 - 2026-12-29: 負荷でテストが時間切れになること、ドラフトの PR を merge するときの注意、wiki を同時に編集するときの注意を足した（PR 636・642 の作業から）
+- 2026-12-29: `gh pr merge` が断られるのは、ドラフトの解除の直後だけではないことを足した（PR 640）

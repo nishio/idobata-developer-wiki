@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 00:05] update | `gh pr merge` が断られるのは、ドラフトの解除の直後だけではなかった
+
+- [PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640) では、約 8 分待っても同じだった。merge 後の `main` の CI は緑
+- 更新: [[gotchas]]
+
 ## [2026-12-29 00:05] update | 監査の PR を merge するまでに分かった、作業上の注意を書いた
 
 - 負荷でのテストの時間切れ、ドラフトの PR を merge するとき（レビューが後から付く、`gh pr merge` が断られる）、wiki の同時編集で書きかけが混ざること

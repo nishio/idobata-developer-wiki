@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-28 13:11	update	公開済みの意見を 1 件ずつ非公開にする PR 635 が入った
 2026-12-28 13:10	analysis	Starley の「merge の後に修復する」の記事を要約し、いどばたに当てはめた考察を書いた
 2026-12-28 13:08	update	E2E が `main` に入り、CI の 3 つのジョブが必須のチェックになった
 2026-12-28 05:07	update	公開済みの意見を 1 件ずつ非公開にする PR 635 を出した（Issue 512 の第 1 段階）

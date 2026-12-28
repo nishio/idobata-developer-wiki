@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:11] update | 公開済みの意見を 1 件ずつ非公開にする PR 635 が入った
+
+- [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)。衝突した [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[633](https://github.com/digitaldemocracy2030/idobata/pull/633) は main に合わせ直した。631 では、表示を止めているイラスト要約の作成日時も返さない
+- 更新: [[issue-triage-2026-12-28]]
+
 ## [2026-12-28 13:10] analysis | Starley の「merge の後に修復する」の記事を要約し、いどばたに当てはめた考察を書いた
 
 - 本家で 2026-12-19〜28 に merge された PR 97 本を数え、レビュー待ちでは止まっていないことを確かめた。提案（まとめての監査など）はまだ決まっていない

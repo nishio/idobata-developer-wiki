@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 14:28] analysis | 見せない値に目印を入れて参加者への露出を調べ、取り込んだ意見の出所の情報を除く PR 637 を出した
+
+- [PR 637](https://github.com/digitaldemocracy2030/idobata/pull/637)（ドラフト）。書き込み API の応答と、チャットの AI に渡る入力では見つからなかった
+- 新規: [[exposure-audit-2026-12-28]]。更新: index
+
 ## [2026-12-28 14:24] update | 主催者の約束と返事を載せる欄の Issue 638 を立てた
 
 - [Issue 638](https://github.com/digitaldemocracy2030/idobata/issues/638)。テーマに自由記述の欄を 2 つ足す案。作る前に、会を開いた人に聞き、今の機能で試す

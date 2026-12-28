@@ -5,7 +5,7 @@
 
 ## [2026-12-29 01:33] update | Issue の棚卸しに、いまの状態と 512 の残りを書いた
 
-- [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)〜[632](https://github.com/digitaldemocracy2030/idobata/pull/632) は merge の判断待ち。512 で残っているのは、第 2・第 3 段階と、本物の LLM での確認
+- [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)〜[632](https://github.com/digitaldemocracy2030/idobata/pull/632) が `main` に入った。512 で残っているのは、第 2・第 3 段階と、本物の LLM での確認
 - 更新: [[issue-triage-2026-12-28]]
 
 ## [2026-12-29 01:18] decision | 中身が固まっている PR は、ドラフトにせず最初から通常の PR で出す

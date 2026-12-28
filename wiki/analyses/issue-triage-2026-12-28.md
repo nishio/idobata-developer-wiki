@@ -21,11 +21,11 @@ sources:
 - **済んだことと残りをコメントしたもの（ビジョン 16 件）**: [20](https://github.com/digitaldemocracy2030/idobata/issues/20)・[50](https://github.com/digitaldemocracy2030/idobata/issues/50)・[185](https://github.com/digitaldemocracy2030/idobata/issues/185)・[206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210)・[216](https://github.com/digitaldemocracy2030/idobata/issues/216)・[218](https://github.com/digitaldemocracy2030/idobata/issues/218)・[219](https://github.com/digitaldemocracy2030/idobata/issues/219)・[220](https://github.com/digitaldemocracy2030/idobata/issues/220)・[263](https://github.com/digitaldemocracy2030/idobata/issues/263)・[268](https://github.com/digitaldemocracy2030/idobata/issues/268)・[270](https://github.com/digitaldemocracy2030/idobata/issues/270)・[332](https://github.com/digitaldemocracy2030/idobata/issues/332)・[397](https://github.com/digitaldemocracy2030/idobata/issues/397)・[512](https://github.com/digitaldemocracy2030/idobata/issues/512)・[516](https://github.com/digitaldemocracy2030/idobata/issues/516)
 - **同じく政策（4 件）**: [283](https://github.com/digitaldemocracy2030/idobata/issues/283)・[284](https://github.com/digitaldemocracy2030/idobata/issues/284)・[316](https://github.com/digitaldemocracy2030/idobata/issues/316)・[352](https://github.com/digitaldemocracy2030/idobata/issues/352)。283 と 352 には、コードから見つけた不具合の見込みを書いた。政策の扱いが決まっていないので、直してはいない
 - **本文を直したもの**: [567](https://github.com/digitaldemocracy2030/idobata/issues/567)。残りは、メンテナーの一覧を本人に確かめて直すことだけ
-- **PR を出したもの（レビュー待ち）**: 下の 3 件
+- **PR を出したもの（2026-12-29 に `main` に入った）**: 下の 3 件
 
 | PR | 内容 | Issue |
 |---|---|---|
-| [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630) | 論点のページの意見一覧を、Markdown でコピー・保存する | [217](https://github.com/digitaldemocracy2030/idobata/issues/217)（merge すると閉じる） |
+| [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630) | 論点のページの意見一覧を、Markdown でコピー・保存する | [217](https://github.com/digitaldemocracy2030/idobata/issues/217)（merge で閉じる） |
 | [PR 631](https://github.com/digitaldemocracy2030/idobata/pull/631) | 3 つのレポートに、最後に作った日時を出す | [215](https://github.com/digitaldemocracy2030/idobata/issues/215) の一部 |
 | [PR 632](https://github.com/digitaldemocracy2030/idobata/pull/632) | ボタンと開く画面に、読み上げソフト向けの名前を付ける | [339](https://github.com/digitaldemocracy2030/idobata/issues/339) の一部 |
 
@@ -65,4 +65,4 @@ sources:
 - 2026-12-28: 512 の第 1 段階を [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)（ドラフト）にした。設計案の 3 つは推奨のとおりに決まった（nishio）。参加者には件数と理由の区分だけを見せる。その意見から作ったまとめは、作り直すまで見せない。文は DB に残し、元に戻せる。確かめた台本は `scripts/verify/issue-512-hide-opinion/`
 - 2026-12-28: PR 635 を merge した。衝突した PR 630・631・633 は、main に合わせ直した
 - 2026-12-28: 512 の第 1 段階に、同じ内容が別の形で残る場合が 3 つあり、[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) で直した（[[post-merge-audit-2026-12-28]]）
-- 2026-12-29: [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[632](https://github.com/digitaldemocracy2030/idobata/pull/632) は、CI が通り、`main` との衝突も無く、merge の判断を待っている。512 の第 1 段階には、その後 [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)・[642](https://github.com/digitaldemocracy2030/idobata/pull/642) の直しも入った。終わりの条件を募集した 7 件には、まだ返事が無い
+- 2026-12-29: [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[632](https://github.com/digitaldemocracy2030/idobata/pull/632) が `main` に入った。512 の第 1 段階には、その後 [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)・[642](https://github.com/digitaldemocracy2030/idobata/pull/642) の直しも入った。終わりの条件を募集した 7 件には、まだ返事が無い

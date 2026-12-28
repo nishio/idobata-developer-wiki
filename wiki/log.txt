@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 01:10	update	AI の返事を待つ間に起きる不具合の避け方を「つまずきやすい点」に書いた
 2026-12-29 00:59	update	並びを固定した PBT の注意と、別の並びの試し方を書いた
 2026-12-29 00:56	update	下書きの作り直しの 3 件目を直す PR 648 を出した
 2026-12-29 00:50	update	結び付けの 2 件目を直す PR 645 が `main` に入った

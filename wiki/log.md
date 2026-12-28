@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 01:10] update | AI の返事を待つ間に起きる不具合の避け方を「つまずきやすい点」に書いた
+
+- 裏で走る処理を変えるときに見ることと、抽出が意見を探す範囲を足した。「抽出は会話の全体を毎回読み直す」という、読み違えやすい説明を直した
+- 更新: [[gotchas]]、[[idobata-architecture]]、[[opinion-order-quint-2026-12-28]]
+
 ## [2026-12-29 00:59] update | 並びを固定した PBT の注意と、別の並びの試し方を書いた
 
 - 固定した並びが大事な場面を通らないことがある。足した性質ごとに、コードを壊して落ちるかを確かめる
@@ -802,19 +807,3 @@
 - 本家で公開された 5 件の Security Advisory と、修正の PR 527・529〜532 の対応を [[maintenance-status-2026-12-21]] に表で書いた。中身は advisory へのリンクに任せ、題名と重大度だけを書いた
 - Issue 431（政策のチャットで、Mac の Safari の日本語の確定の Enter で送信される）に、同じ判定のしかたがビジョンにもあることと Issue 524 へのリンクをコメントした（524 から 431 へのリンクは本文にある）
 - 更新: [[maintenance-status-2026-12-21]]、[[idobata]]
-
-## [2026-12-22 01:01] analysis | 最初の管理者の Advisory の重大度を Medium に直した
-
-- nishio「攻撃機会が狭いからHighではないのでは？」。影響を C:H/I:H/A:H にしていたのを、管理者にできることに合わせて C:L/I:H/A:L に直すと CVSS の基本値は 7.0（High の下限）。機会の狭さ（管理者を作るまでの間だけ）と、乗っ取りに気づけることは基本値に入らないので、ベクトルは削らず、重大度だけを Medium と明示し、理由を本文に書いた（GitHub では重大度を付けると CVSS のベクトルは外れる）
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 00:59] analysis | PR 529〜532 が merge され、Advisory を 4 件公表した
-
-- nishio「mergeした」「Advosoryつくって」。4 件を作って公表した（GHSA-xgf9-96px-v96p・GHSA-m9mj-r35h-64cm・GHSA-p8gm-fmm7-r62w が High、GHSA-vpr4-pg8r-h2gw が Medium）。影響する範囲は各 PR の merge commit より前の main
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 00:59] analysis | いどばたの概要と入口に、2026-12-21〜22 の保守の結果を反映した
-
-- nishio「file back」
-- [[idobata]] の「本家の状態」に、Issue のラベル、AGENTS.md・SECURITY.md、repo のセキュリティの設定、本番で動かす手順と設定、node 24 を足した。「機能の変更は 2026-07-03 が最後」を「2026-12-19 まで止まっていた」に直した
-- index.md の「目的から選ぶ」に「自分の組織でホスティングする」を足し、「開発に参加する」に AGENTS.md を添えた

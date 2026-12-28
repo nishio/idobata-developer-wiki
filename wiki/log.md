@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 16:32] update | 主催者の返事を手で試すやり方を、Issue 638 に合わせた
+
+- 返事もテーマの「説明」に書く。説明は対話の AI にも渡るので、「終了」にしてから書く
+- 更新: [[idobata-in-civic-ai-2026-12-28]]
+
 ## [2026-12-28 14:28] analysis | 見せない値に目印を入れて参加者への露出を調べ、取り込んだ意見の出所の情報を除く PR 637 を出した
 
 - [PR 637](https://github.com/digitaldemocracy2030/idobata/pull/637)（ドラフト）。書き込み API の応答と、チャットの AI に渡る入力では見つからなかった
@@ -878,69 +883,3 @@
 - nishio「close はいそがない」。[[policy-editor-issues-lessons]] と [[maintenance-status-2026-12-21]] に書いた
 - 開いている Issue をプロダクトごとに仕分けた際に [Issue 300](https://github.com/digitaldemocracy2030/idobata/issues/300)（スマホのチャット欄の高さ）と [Issue 431](https://github.com/digitaldemocracy2030/idobata/issues/431)（Mac Safari で日本語の確定の Enter で送信される）に policy-editor ラベルが付き、57 件になった。2 件を読んでページの要点・7 節・一覧に足した
 - Issue 431 は PR を作る形に依らない。今の main のいどばたビジョンのチャット入力も `isComposing` だけで判定しているので、ビジョンでも起きる可能性がある（未確認）。Open Questions に入れた
-
-## [2026-12-21 16:31] analysis | いどばたビジョンと idobata-bot を手元で起動して試し、見つけた不具合を Issue 517・518 にした
-
-- nishio「work/ の中に idobata を clone して起動し、vision 部分が使えるか試してみて」「idobata-bot も同様に clone して起動してみて」「go」
-- いどばたビジョン（f6713e9）を docker compose で起動し、チャット → 抽出 → 重要論点生成 → 論点まとめ・市民意見レポート・イラストまとめまで通した。既定の LLM モデルが 3 つとも OpenRouter で提供終了していて、`.env` で差し替えた
-- 管理画面のイラストまとめのボタンが、前に選んだ重要論点に対して動く不具合を Playwright で確かめた
-- 本家に [Issue 517](https://github.com/digitaldemocracy2030/idobata/issues/517)（既定のモデルの提供終了）と [Issue 518](https://github.com/digitaldemocracy2030/idobata/issues/518)（イラストまとめのボタン）を立てた
-- idobata-bot（82a2dc2）は `deno task dev` で起動し、テスト 95 件が通った。文書の表示と段落の選択までは動くが、AI との対話は Workers AI が要るので手元では 503
-- 新規: [[local-trial-2026-12-21]]。更新: [[gotchas]]、[[maintenance-status-2026-12-21]]、[[idobata]]、[[idobata-bot]]
-
-## [2026-12-21 16:30] analysis | 本家の開いている Issue をプロダクトのラベルで仕分けた
-
-- nishio「いどばた政策系にラベルをつけて分ける」「全体IssueとビジョンIssueを分けたい」「80は閉じて」
-- 既存の `policy-editor` に加え、`vision` と `repo-wide` のラベルを作り、開いている Issue 全件に 1 つずつ付けた（policy-editor 57・vision 64・repo-wide 9）。タイトルの接頭辞を手がかりにし、無いものは本文・添付のスクショ・関連 PR で決めた
-- Issue 300・431 は政策側と分かり policy-editor にした。[[policy-editor-issues-lessons]] で読んだ 55 件には入っていないので、そのページの Updates に書いた
-- Issue 406（音声入力）は vision にし、同じ要望の Issue 222 との関係をコメントした。中身の無い Issue 80 は close した
-- 更新: [[maintenance-status-2026-12-21]]、[[policy-editor-issues-lessons]]
-
-## [2026-12-21 16:07] analysis | いどばた政策の Issue のまとめに要点を足し、出元の Issue へリンクした
-
-- nishio「わかったことを Wiki にまとめて、それらのまとめからは出元の Issue へリンクして」
-- [[policy-editor-issues-lessons]] の冒頭に「要点」10 項目を足し、各項目から出元の Issue と該当の節を示した。各節の「知見:」の行と「後継を作る人へ」の 7 項目にも出元の Issue のリンクを付けた
-
-## [2026-12-21 16:01] analysis | いどばた政策の Issue（policy-editor ラベル 55 件）を全部読み、分かったことをまとめた
-
-- nishio「policy-edit のタグが付いた Issue は、ベースのコードをメンテしないのでまとめて close したい。人々の貢献を無為にしないよう、まず全部読んで実験の知見としてまとめよう」。ラベルの実名は `policy-editor`
-- 55 件（全件 open、2025-04-22〜06-17、Devin 21・masatosasano2 19 ほか）の本文とコメントを読み、関連 PR を cross-reference と 2025-04〜08 の policy に触れる PR から拾った。ファイル選択とファクトチェックは設計書だけが merge され、実装の PR は close されていた
-- 知見は 8 つ: Git を見せない、LLM の応答が手順書になる、tool がファイル全体を書き直すので差分が揺れる、1 会話 = 1 PR の縛り、入口を広げると受け手が詰まる、意見を言いたいだけの人、文書を読む体験、MCP は不要だった。全 55 件の一覧と「後継を作る人へ」の 7 項目を付けた
-- 新規: [[policy-editor-issues-lessons]]。更新: [[maintenance-status-2026-12-21]]
-- まだ close していない
-
-## [2026-12-21 15:53] analysis | close した PR 465 の目的を Issue 516 に戻した
-
-- nishio「戻して」「427 はなくていいかも」。PR 465（アバターを選ぶ）の目的を [Issue 516](https://github.com/digitaldemocracy2030/idobata/issues/516) に立て、PR 465 にリンクのコメントを書いた。PR 427 は戻さない。PR 407 は元の Issue 203 が開いたまま
-- Issue には、今の main のマイページがアップロードの形のままであること、PR 465 の実装の要点、選んだアバターは localStorage ではなくサーバー側に保存するのがよさそうなことを書いた
-- 更新: [[maintenance-status-2026-12-21]]、[[slack-idobata-2025-03-to-2026-10]]
-
-## [2026-12-21 15:46] analysis | 本家の PR を棚卸しした（open 4 → 0）
-
-- nishio「PR 506 は merge。残りの 3 本と Draft は、作ってから merge するまでに policy と vision の分割が入ってコードベースが大きく変わったので close。何を解決したかったかは Issue に戻すかも」
-- PR 506（CI で `npm ci` を使う）は nishio が merge 済みだった。PR 465・427・407 は、PR 501・502 で変わったことを書いたコメントを付けて close した
-- 閉じる前に、各 PR を今の main に `git merge-tree` で当てた。PR 427 と PR 407 は衝突し、PR 465 はリネーム検出で当たった
-- 更新: [[maintenance-status-2026-12-21]] に「本家の PR の棚卸し」の節、[[slack-idobata-2025-03-to-2026-10]] の PR 465 の記述
-
-## [2026-12-21 15:43] ingest | Slack から辿れる Google Docs（定例の議事録など）を読んだ
-
-- nishio「Slack は公開なので、そこから辿れる Google Docs も公開である」。AGENTS.md の公開境界の節にこの扱いを書き足し、raw/init.txt に Docs の取り方を書いた
-- Slack に貼られた Docs 14 件のうち 13 件を txt で取り（1 件は共有が無く 401）、議事録は 3 つに分けて、その他は 1 つにまとめてエージェントに読ませ、[[slack-idobata-2025-03-to-2026-10]] と突き合わせた
-- 新しく書いたページ: [[idobata-dev-meeting-minutes]]（2025-04 の設計メモ、チームみらいでの運用の振り返り、いどばたビジョンの範囲と出口）、[[idobata-related-gdocs-2025-2026]]（ツール整理、パブコメ・ミラーの提案、合同ミーティングの事前まとめ、コミュニティ運営定例、広聴AI の議事メモの中のいどばた）
-- 訂正: [[slack-idobata-2025-03-to-2026-10]] で、PR 465 は未 merge（gh で確認）、PR 428 の merge は 2025-10-02、PR 429 は開き直されて 2026-06-30 に閉じた、種延の発言は 3-20 の定例
-- 更新: [[gotchas]]（vite の開発サーバでの運用、いどばた政策の GitHub 待ち、minify、非アクティブなテーマ）、[[idobata]]（約 9,000 件のうち 254 件が採用）
-- 読んでいないもの: Deep Research の結果の文書 4 本、各回の「今週の進捗」の外部リンク
-
-## [2026-12-21 15:31] ingest | Slack のいどばたのチャンネルを 2025-03〜2026-10 まで読んだ
-
-- nishio「idobata の slack log を読んで把握して」。slack-logs の raw 層から #2_開発_いどばた（約 2,900 件）、#2_いどばたボット、小布施のコラボのチャンネルを書き出し、2025-03〜09 は 6 つに分けてエージェントに全行を読ませ、2025-10 以降は直接読んだ
-- 新しく書いたページ: [[slack-idobata-2025-03-to-2026-10]]（時期ごとの経緯と、時期をまたぐ設計判断の理由）
-- 更新: [[idobata]] に「経緯」の節、[[kuboon]] に 2025-07〜11 の参加と PM の引き継ぎ、[[gotchas]] に Slack で報告されてきた落とし穴（今の main にコードの形が残っていることを work/idobata の clone で確かめた）、[[slack-idobata-2026-10-to-12]] から前の期間へのリンク
-- 書かなかったもの: 会議と議事録の URL、動いているインスタンスの URL、secret まわりの出来事、私的な事情。#8_devinと人間たちの部屋 の Devin の出力は読んでいない
-
-## [2026-12-21 15:30] setup | Wiki を作り、広聴AI 開発者Wiki からいどばたの記述を移した
-
-- nishio「今後ガンガン開発していくなら、広聴AI 開発者Wiki に間借りするより idobata-developer-wiki を作るべき」。Quartz と GitHub Pages の仕組み、lint・index・log・公開境界の検査のスクリプトを広聴AI 開発者Wiki から写した
-- 移したページ: [[idobata-and-idobata-bot-repos-2026-12-11]]、[[idobata-forks-observation-2026-12-20]]、[[idobata-lineage-2026-12-20]]、[[idobata-dependabot-fix-2026-12-20]]。[[idobata]]・[[idobata-bot]]・[[kuboon]] は、いどばたの側から書き直した
-- 新しく書いたページ: [[slack-idobata-2026-10-to-12]]（Slack の公開ログ）、[[maintenance-status-2026-12-21]]、[[gotchas]]、[[dd2030]]、[[idobata-public-practices-2026-06-30]]
-- 広聴AI 開発者Wiki 側には、移したページに行き先のリンクを残し、広聴AIに関わる考察はそちらに残した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:37] analysis | v2.0.0 から `main` までの差分を監査し、意見を非公開にしても同じ内容が残る場合を 3 つ見つけて PR 636 を出した
+
+- [PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)（ドラフト）。反応から生まれた意見、v2.0.0 で作った「その他の意見」、v2.0.0 への取り込みの 3 つ。v2.0.0 の利用者には関係ない
+- 新規: [[post-merge-audit-2026-12-28]]、`scripts/verify/audit-2026-12-28-hidden-opinions/`。更新: [[repair-after-merge-for-idobata-2026-12-28]]、[[issue-triage-2026-12-28]]、index
+
 ## [2026-12-28 13:11] update | 公開済みの意見を 1 件ずつ非公開にする PR 635 が入った
 
 - [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635)。衝突した [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[633](https://github.com/digitaldemocracy2030/idobata/pull/633) は main に合わせ直した。631 では、表示を止めているイラスト要約の作成日時も返さない

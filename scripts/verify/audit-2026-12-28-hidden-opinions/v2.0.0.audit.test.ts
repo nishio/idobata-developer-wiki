@@ -1,0 +1,20 @@
+import { readFileSync } from "node:fs";
+import type { Express } from "express";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { DB_STARTUP_TIMEOUT_MS, connectTestDb, disconnectTestDb } from "../db/realMongo.js";
+import { api, clearDb, loginAsFirstAdmin, setTestEnv } from "./helpers.js";
+setTestEnv();
+const { default: app } = (await import("../../app.js")) as { default: Express };
+beforeAll(connectTestDb, DB_STARTUP_TIMEOUT_MS);
+afterAll(disconnectTestDb);
+it("C: main が書き出したファイルを v2.0.0 に取り込む", async () => {
+  await clearDb();
+  const auth = await loginAsFirstAdmin(app);
+  const res = await (await api(app)).post("/api/themes/import").set("Authorization", auth).send(JSON.parse(readFileSync(process.env.AUDIT_EXPORT as string, "utf8")));
+  console.log("RESULT C import status", res.status, JSON.stringify(res.body).slice(0, 300));
+  const { default: Theme } = await import("../../models/Theme.js");
+  const t = await Theme.findOne().sort({ createdAt: -1 }).lean();
+  await Theme.updateOne({ _id: t?._id }, { status: "active" });
+  const list = await (await api(app)).get(`/api/themes/${t?._id}/problems`);
+  console.log("RESULT C status in file→", t?.status, "public list=", JSON.stringify((list.body as any[]).map((p) => p.statement)));
+});

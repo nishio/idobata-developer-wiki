@@ -85,3 +85,4 @@ gh pr list -R digitaldemocracy2030/idobata --state merged \
 ## Updates
 
 - 2026-12-28: 初回作成
+- 2026-12-28: 提案 2（まとめての監査）を 1 回試し、3 件を見つけた（[[post-merge-audit-2026-12-28]]）

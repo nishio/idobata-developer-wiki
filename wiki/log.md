@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-28 13:10] analysis | Starley の「merge の後に修復する」の記事を要約し、いどばたに当てはめた考察を書いた
+
+- 本家で 2026-12-19〜28 に merge された PR 97 本を数え、レビュー待ちでは止まっていないことを確かめた。提案（まとめての監査など）はまだ決まっていない
+- 新規: [[starley-repair-after-merge-2026-12-25]]、[[repair-after-merge-for-idobata-2026-12-28]]。更新: index
+
 ## [2026-12-28 13:08] update | E2E が `main` に入り、CI の 3 つのジョブが必須のチェックになった
 
 - [PR 634](https://github.com/digitaldemocracy2030/idobata/pull/634) を merge した。`check`・`python`・`e2e` が赤のままでは merge できず、merge queue が最新の `main` と合わせた形で検査する

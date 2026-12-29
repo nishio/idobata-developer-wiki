@@ -1,0 +1,1 @@
+registerProcessor("mic",class extends AudioWorkletProcessor{b=new Int16Array(3200);n=0;process([i]){for(const v of i[0]||[]){this.b[this.n++]=Math.max(-1,Math.min(1,v))*32767;if(this.n===3200){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Int16Array(3200);this.n=0}}return true}});

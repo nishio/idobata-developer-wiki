@@ -1,0 +1,4 @@
+import {load} from "chibi-runtime/asr"; import fs from "fs";
+const [,,model,...conds]=process.argv; const D="../data"; const M=JSON.parse(fs.readFileSync(D+"/manifest.json")); const t0=performance.now(); const r=await load(model); const loadMs=performance.now()-t0;
+for(const c of conds){const o=[];for(const m of M[c]){const b=fs.readFileSync(`${D}/pcm/${m.f}.s16`);const p=new Int16Array(b.length/2+16000);p.set(new Int16Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),8000);const t=performance.now();const x=JSON.parse(r.recognize(p));o.push({...m,hyp:x.sel||x.ctc||"",kana:x.kana,ms:performance.now()-t})}
+fs.writeFileSync(`out_${model.replace(":","_")}_${c}.json`,JSON.stringify(o));console.log(model,c,o.length,"実時間の",(o.reduce((a,x)=>a+x.sec,0)/o.reduce((a,x)=>a+x.ms/1000,0)).toFixed(1),"倍速","読み込み",loadMs|0)}

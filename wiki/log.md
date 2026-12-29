@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 23:54] experiment | 声で入力する案のために、chibi-asr を測った
+
+- nishio「これを試してみて精度が十分だったら手軽に使えるように設計してもいいかもね」。人の読み上げ 70 件で、文字の誤りは 10.3%。送る前に直せる下書きとしてなら使えそう。考えながら話す声で試すのは、また今度
+- 更新: [[voice-input-chibi-asr-2026-12-29]]（新規）
+
 ## [2026-12-29 23:54] file-back | PR 654〜661 を確かめた台本と、何本も続けて出すときの手順を残した
 
 - 画面の台本と、復元を通す台本を `scripts/verify/fork-fixes-2026-12-29/` に置いた。knip を `main` で走らせた結果も書いた

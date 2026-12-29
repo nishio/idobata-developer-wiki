@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 23:54	experiment	声で入力する案のために、chibi-asr を測った
 2026-12-29 23:54	file-back	PR 654〜661 を確かめた台本と、何本も続けて出すときの手順を残した
 2026-12-29 23:02	upstream	参加者 1 人が使う AI の量の上限（PR 662）を main に入れた
 2026-12-29 22:57	update	回数制限が、接続の切れた送信を数えないことを落とし穴に足した

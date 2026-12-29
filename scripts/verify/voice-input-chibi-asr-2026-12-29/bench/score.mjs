@@ -1,0 +1,6 @@
+import {load} from "chibi-runtime/yomi"; import fs from "fs"; const y=await load("chibi-yomi");
+const norm=s=>s.normalize("NFKC").replace(/[\p{P}\p{S}\s]/gu,"").toLowerCase(); const kana=s=>s.normalize("NFKC").split(/(?<=[。?!])/).filter(x=>x.trim()).map(x=>{try{return JSON.parse(y.read(x)).reading}catch{return ""}}).join("").replace(/[^ァ-ヶー]/g,"").replace(/ー/g,"").replace(/ヲ/g,"オ");
+const ed=(a,b)=>{a=[...a];b=[...b];let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+for(const f of fs.readdirSync(".").filter(f=>/^out_.*json$/.test(f)).sort()){const d=JSON.parse(fs.readFileSync(f));let e=0,n=0,ke=0,kn=0,emp=0;const per=[];for(const x of d){const r=norm(x.ref),h=norm(x.hyp),kr=kana(x.ref),kh=kana(x.hyp);const a=ed(r,h),k=ed(kr,kh);e+=a;n+=r.length;ke+=k;kn+=kr.length;emp+=!h;per.push(a/r.length)}per.sort((a,b)=>a-b);
+console.log(f.slice(4,-5).padEnd(32),d.length+"件","文字の誤り",(100*e/n).toFixed(1)+"%","読みの誤り",(100*ke/kn).toFixed(1)+"%","空",emp,"中央値",(100*per[per.length>>1]).toFixed(0)+"%","誤り2割超",per.filter(x=>x>.2).length)}
+const d=JSON.parse(fs.readFileSync("out_chibi-asr_idobata_tts.json"));for(const x of d)if(norm(x.ref)!==norm(x.hyp))console.log("正",x.ref,"\n認",x.hyp);

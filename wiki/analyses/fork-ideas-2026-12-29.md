@@ -123,3 +123,13 @@ tahashika0712 の文は「内容は AI がまとめて公開するので、名�
 ## Updates
 
 - 2026-12-29: 初回作成
+- 2026-12-29: 「先に進めるとよいもの」の 10 件を、互いに独立の 8 本の PR にして本家に出した。書いた時点では、どれも merge はまだ
+  - [PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654): 意見の数の計算と、「ユーザー1」→「意見1」
+  - [PR 655](https://github.com/digitaldemocracy2030/idobata/pull/655): 既定の文から政治の言葉を外す、「使い方」の誤り。サイト名の初期値は「いどばたビジョン」。すでに動いている環境のサイト名は変わらない
+  - [PR 656](https://github.com/digitaldemocracy2030/idobata/pull/656): 送信を 5xx で自動でやり直さず、送れなかった文を入力欄に戻す。時間切れのときは、サーバーに届いていることがあるので戻さない
+  - [PR 657](https://github.com/digitaldemocracy2030/idobata/pull/657): 公開の範囲の案内
+  - [PR 658](https://github.com/digitaldemocracy2030/idobata/pull/658): LLM の本文のログを既定で止める。`LLM_LOG_CONTENT=true` で出せる。`[LLM usage]` の行に `finishReason` と `durationMs` を足した。上の Open Questions の「設定で出せるようにすれば足りるか」は、この形で出して意見を待つ
+  - [PR 659](https://github.com/digitaldemocracy2030/idobata/pull/659): イラストまとめの HTML の取り出し
+  - [PR 660](https://github.com/digitaldemocracy2030/idobata/pull/660): 開発用の MongoDB のポート
+  - [PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661): 復元の手順。使い捨ての環境で、書き出し → 別名で復元 → 件数の比較 → 消す → 復元、を通してから書いた
+  - 8 本を合わせた状態で e2e の 13 件が通った。本物の LLM では試していない

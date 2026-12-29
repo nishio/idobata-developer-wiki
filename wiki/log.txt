@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:50	experiment	操作の重なりを Quint で調べて 4 件を再現し、抽出の直列化を Lean で証明した
 2026-12-29 22:47	upstream	参加者 1 人の 1 日の発言の回数と、1 回の文字数に上限を付ける PR 662 を出した
 2026-12-29 22:30	upstream	fork から取り入れる直しの PR 654〜661 を main に入れた
 2026-12-29 22:16	file-back	賛否が論点になりにくいことと、本人が確かめる案を、関係するページに書いた

@@ -91,6 +91,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [post-merge-audit-2026-12-28](analyses/post-merge-audit-2026-12-28.md) — v2.0.0 から `main` までの差分をまとめて監査した記録。意見を非公開にしても同じ内容が残る場合を 3 つ見つけた（PR 636）
 - [exposure-audit-2026-12-28](analyses/exposure-audit-2026-12-28.md) — 見せない値に目印を入れ、API の応答とチャットの AI への入力に出ないかを総当たりで調べた記録（PR 637）
 - [opinion-order-quint-2026-12-28](analyses/opinion-order-quint-2026-12-28.md) — 裏で走る抽出・結び付け・論点の作り直しの順序を Quint で全探索し、順序しだいで起きる不具合を 3 件見つけた記録
+- [races-quint-lean-2026-12-29](analyses/races-quint-lean-2026-12-29.md) — 管理者の操作の競合と生成の重なりを Quint で調べて 4 件を再現し、同じ会話の抽出が重ならないことを Lean で証明した記録
 - [opinion-hiding-mutation-pbt-2026-12-28](analyses/opinion-hiding-mutation-pbt-2026-12-28.md) — 意見の非公開（PR 635）に mutation test と、操作の順番をランダムに変えるテストを当てた記録。見つかったテストの穴と、この方法で見つからないもの
 - [idobata-in-civic-ai-2026-12-28](analyses/idobata-in-civic-ai-2026-12-28.md) — civic.ai の 6 つの原則にいどばたを当てはめた考察。聴く量を増やすより、主催者の返事と、自分の声の使われ方を確かめる道筋を先に作る案
 - [mirai-gikai-interview-and-idobata-2026-12-29](analyses/mirai-gikai-interview-and-idobata-2026-12-29.md) — みらい議会の AI インタビューといどばたビジョンの比べ。2025-07 にぶるーもが書いた「ヒアリングボットとしての価値に全振り？」から、誰が問いを決め、誰が使うかの違いを読む

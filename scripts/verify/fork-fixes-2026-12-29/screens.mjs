@@ -1,0 +1,20 @@
+import { chromium, devices } from "playwright";
+const F="http://localhost:18580",A="http://localhost:18581",out=process.argv[2];
+const j=async(u,o={},t)=>{const r=await fetch(u,{...o,headers:{"content-type":"application/json",...(t?{authorization:`Bearer ${t}`,"x-auth-token":t}:{})}});const b=await r.text();if(!r.ok)throw new Error(u+" "+r.status+b.slice(0,200));return JSON.parse(b)};
+const t=(await j(A+"/api/auth/login",{method:"POST",body:JSON.stringify({email:"admin@example.org",password:"E2e-password-1"})})).token;
+const cfg=await j(A+"/api/site-config",{},t).catch(()=>j(A+"/api/siteconfig",{},t));
+const themes=await j(A+"/api/themes?includeInactive=true",{},t); const th=themes.find(x=>x.title==="市民バスのこれから"); console.log(th?._id,th?.status);
+await j(A+"/api/themes/"+th._id,{method:"PUT",body:JSON.stringify({status:"active"})},t);
+await j(A+"/api/site-config",{method:"PUT",body:JSON.stringify({title:cfg.title,aboutMessage:cfg.aboutMessage,requireLogin:false})},t);
+const b=await chromium.launch(); const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+await p.goto(F+"/top",{waitUntil:"networkidle"}); await p.screenshot({path:out+"/top.png"});
+console.log("title",await p.title()); console.log((await p.locator("text=抽出意見数").locator("..").allInnerTexts()).join("|"));
+const qs=await j(F+`/api/themes/${th._id}/questions`); await p.goto(F+`/themes/${th._id}/questions/${qs[0]._id}`,{waitUntil:"networkidle"});
+const h=p.getByRole("heading",{name:"ほかの人の意見"}); await h.scrollIntoViewIfNeeded(); await p.mouse.wheel(0,300); await p.waitForTimeout(500); await p.screenshot({path:out+"/question.png"});
+// 失敗: サーバーが 500 を返す
+let n=0; await p.route("**/chat/messages",r=>{ if(r.request().method()!=="POST") return r.continue(); n++; return r.fulfill({status:500,contentType:"application/json",body:"{}"})});
+const box=p.getByLabel("AIへのメッセージ"); const msg="長い文でも打ち直さずに済むか。\n二行目もあります。\n三行目もあります。"; await box.fill(msg); await p.getByRole("button",{name:"送信",exact:true}).click(); await p.waitForTimeout(5000);
+console.log("posts",n,"restored",(await box.inputValue())===msg,"height",await box.evaluate(e=>e.clientHeight+"/"+e.scrollHeight)); await p.screenshot({path:out+"/failed.png"});
+await p.unroute("**/chat/messages"); await p.getByRole("button",{name:"送信",exact:true}).click(); await p.getByText("もう少し詳しく教えてください").last().waitFor(); console.log("resend ok, input:",JSON.stringify(await box.inputValue()));
+const m=await (await b.newContext(devices["Pixel 7"])).newPage(); await m.goto(F+`/themes/${th._id}`,{waitUntil:"networkidle"}); await m.getByRole("button",{name:/チャット|対話/}).last().click(); await m.waitForTimeout(800); await m.screenshot({path:out+"/mobile.png"});
+await b.close();

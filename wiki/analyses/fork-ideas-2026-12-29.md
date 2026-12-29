@@ -141,3 +141,5 @@ tahashika0712 の文は「内容は AI がまとめて公開するので、名�
   - `main` を使っている環境では、ログで LLM の応答の本文を見るには `LLM_LOG_CONTENT=true` が要る。これまでのログに残った発言は消えない
   - 開発用の MongoDB に、ほかのマシンから直接つなぐことはできなくなった
   - 「次に進めるとよいもの」には手を付けていない
+- 2026-12-29: 確かめに使った台本を repo に置いた（[画面と復元](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/fork-fixes-2026-12-29)）。復元の台本は `main` の `63edafbe` の compose でも通った
+- 2026-12-29: `v2.0` ブランチにも入れるかを決めるときの候補は、意見の数の計算（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)）と復元の手順（[PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661)）。`v2.0` で同じ動きかは、まだ確かめていない

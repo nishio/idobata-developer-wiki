@@ -319,6 +319,15 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - **CI が緑でも、動いていない Action がある。** `upload-artifact` は e2e が失敗したときだけ、`assign-bot.yml` の `github-script` は `/assign` か `/unassign` で始まるコメントが付いたときだけ動く。この 2 つの版が上がる PR は、リリースノートの破壊的変更を workflow の書き方と突き合わせる。最初の更新の [PR 647](https://github.com/digitaldemocracy2030/idobata/pull/647)（5 種類とも大きな版の更新）では、当たるものは無かった
 - **`v2.0` ブランチには Dependabot の設定が効かない。** Action を上げるときは、手で SHA を変える（[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) で固定した）
 
+## 独立した PR を何本も続けて出すとき
+
+2026-12-29 に、`main` から切った 8 本（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)〜[661](https://github.com/digitaldemocracy2030/idobata/pull/661)）を同じ日に出して入れたときの手順と結果。
+
+- **全部を合わせた状態でも確かめる。** 手元で 8 本を 1 つに merge し、全テストと e2e を走らせた。PR ごとの CI は、ほかの PR と合わせた結果を見ない。merge queue は合わせて検査するが、そこで落ちると、列に入れた後に直すことになる
+- **入った後に、確かめたものと同じかを見る。** `git diff <手元で合わせた commit> origin/main` が空なら、確かめた中身がそのまま入っている
+- **CodeRabbit のレビューは付かないと思っておく。** 8 本とも上限に当たった
+- **ほかの開いている PR と衝突する。** [PR 657](https://github.com/digitaldemocracy2030/idobata/pull/657) が入った後、同じ `ChatSheet.tsx` を触る [PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) が衝突した。片方の側だけを採ると、もう一方の案内が入力欄に結び付かなくなるところだった。両方を残して解く
+
 ## `v2.0` ブランチと、リリースのタグには決まりがある
 
 2026-12-28 に、本家のルール（ruleset）を足した。例外の権限を持つ人はいない。[ルールの一覧](https://github.com/digitaldemocracy2030/idobata/rules)で見られる。
@@ -392,3 +401,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: 「非公開の意見を除く」に、材料にする意見の種類を増やすときの注意を足した（PR 651）
 - 2026-12-29: チャットの送信のやり直しが `main` で直ったことを足した（PR 656）
 - 2026-12-29: 回数制限の `skipFailedRequests` が、接続の切れた送信も数えないことを足した（PR 662）
+- 2026-12-29: 独立した PR を何本も続けて出すときの手順を足した（PR 654〜661）

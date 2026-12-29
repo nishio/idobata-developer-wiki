@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 18:01] upstream | 手元に残っていた認可のテスト 10 件を調べ直し、足りない分を PR 652 で出した
+
+- nishio「認可のテスト10件が今のmainで足りているか調べて」「その内容で main 向けの PR を出して」。`main` を 1 か所ずつ壊して既存のテストが落ちるかを見ると、6 件に抜けがあった。`userId` を 2 つ並べると会話が返る動きも見つけ、一緒に直した（[PR 652](https://github.com/digitaldemocracy2030/idobata/pull/652)。CI は通り、merge はまだ）
+- 更新: [[test-ci-plan-2026-12-22]]、[[gotchas]]
+
 ## [2026-12-29 17:49] upstream | 参加者 1 人が使う AI の量に上限を付ける Issue 653 を立て、1 発言あたりの費用を集計した
 
 - [Issue 653](https://github.com/digitaldemocracy2030/idobata/issues/653)。1 日の発言の回数と、1 回の文字数。まだ実装していない。本物の LLM のログから見積もると、1 発言は約 0.002 ドルで、6 割ほどが意見と論点の結び付け

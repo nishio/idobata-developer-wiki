@@ -27,6 +27,12 @@ sources:
 
 `new: true` でも動作は同じだが、実行時に「the `new` option ... is deprecated」という警告が出る。`findByIdAndUpdate` も同じ。lint・型検査・テストは落ちないので、`new: true` が新しく書かれても CI では気づかない。`main` に残っていた 9 か所は [PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618) で置き換えた。
 
+## mongoose 9 は、条件に配列を渡すと「どれかに合う」で探す
+
+文字列の項目に配列を渡して `findOne({ userId: ["a", "b"] })` とすると、エラーにならず `$in` として扱われ、どれかに合うものが返る。Express は `?userId=a&userId=b` を配列にするので、`if (!userId)` だけの確認では通り抜ける。`req.query as { userId?: string }` と書いても、型検査はこれを見つけない。クエリの値を検索に渡す前に、`typeof userId !== "string" || userId === ""` で断る。
+
+チャットを読む 2 つの API（`thread` と `thread-by-question`）がこの形だった（[PR 652](https://github.com/digitaldemocracy2030/idobata/pull/652)）。合う `userId` を知らなければ何も返らないので、他人の会話が新しく読めるようになるものではなかった。
+
 ## 画面が 200 を返しても、表示されているとは限らない
 
 `deploy/vision` の nginx は、無いパスにも `index.html` を 200 で返す。vite の `base` と配信するパスが食い違うと、JavaScript の代わりに `index.html` が返り、画面は真っ白なのに、どのリクエストも 200 になる。ビルドや配信の設定を変えたら、ブラウザで開いて確かめる（[Issue 557](https://github.com/digitaldemocracy2030/idobata/issues/557)、[PR 562](https://github.com/digitaldemocracy2030/idobata/pull/562)）。
@@ -40,6 +46,8 @@ sources:
 fork が古い lockfile を持っていると、取り込みで lockfile が前の版に戻る。[PR 513](https://github.com/digitaldemocracy2030/idobata/pull/513) で上げた推移依存の一部と `vision/frontend/package.json` の `overrides` が、[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) の取り込みで戻った。テストは通るので気づきにくい。取り込みの PR では、`package.json` の `overrides` が残っているかと、`npm audit` が root と `vision/frontend` の両方で 0 件かを見る。[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585) で入れ直した。
 
 戻るのは依存だけではない。PR 513 で直した mongoose の書き方（`new: true` の置き換え）も、同じ PR 549 で元に戻っていた。警告が出るだけで落ちなかったため、2026-12-25 に [PR 618](https://github.com/digitaldemocracy2030/idobata/pull/618) で直すまで残っていた。取り込みの後は、本家で前に直した書き方が戻っていないかも grep で見る。
+
+入力の確認も同じで、v1.0 のチャットの API にあった「`userId` が文字列か」の確認が、取り込んだ版の 2 つの API には無かった（[PR 652](https://github.com/digitaldemocracy2030/idobata/pull/652)）。前の版に向けて書いたテストを今の版に書き直して走らせると、こうした抜けが見つかる。
 
 ## 開発者 wiki の `work/` に clone すると、wiki の `node_modules` で依存の欠けが隠れる
 
@@ -371,3 +379,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: Action を SHA で書くことと、`v2.0` ブランチとリリースのタグの決まりを足した。`gh pr merge` が断られるのは、ドラフトでない PR でも起きることを足した（PR 644・646・647）
 - 2026-12-29: 文書の誤りは `main` と `v2.0` の両方を直すことと、トップに出るものの説明を本家の文書でも直したことを足した（PR 649・650）
 - 2026-12-29: CLA のチェックが、前の PR の本文を写すと一緒に付くことを足した（PR 644・646 で、AI のエージェントが代わりに付けていた。本人が後から同意を確かめた）
+- 2026-12-29: mongoose が条件の配列を「どれかに合う」で探すことと、fork の取り込みで入力の確認も抜けることを足した（PR 652）

@@ -127,3 +127,4 @@ sources:
 ## Updates
 
 - 2026-12-29: 初回作成。スクリプトは `scripts/verify/persona-simulation-2026-12-29/`
+- 2026-12-29: 「2. 賛成・反対が、まとめから消える」の直しを [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651) で出した。「その他の意見」の材料に解決策も入れ、賛成と反対を同じグループにしない規則をプロンプトに足す。「1. 確認なしに公開される」は、[Issue 512 のコメント](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8176388193)で、書いた本人が載せる前に確かめる案として出した

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 01:39] upstream | 監査と順序の調査で出した PR 7 本が `main` に入った
+
+- nishio「CLAチェックしてmergeして」。[PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666)・[674](https://github.com/digitaldemocracy2030/idobata/pull/674)・[676](https://github.com/digitaldemocracy2030/idobata/pull/676)〜[680](https://github.com/digitaldemocracy2030/idobata/pull/680)。7 本を手元で 1 つに合わせて全テストを通してから、merge queue に入れた。`gh pr merge` は今回も断られ、`enqueuePullRequest` で直接入れた
+- 更新: [[security-audit-2026-12-29]]、[[races-quint-lean-2026-12-29]]
+
 ## [2026-12-30 00:28] upstream | 監査で見つけた残りの 5 件を、PR 677〜680 で出した
 
 - 非公開にした意見の中身が派生物に残る 2 件（[PR 680](https://github.com/digitaldemocracy2030/idobata/pull/680)）、取り込みの「透明性」（[PR 678](https://github.com/digitaldemocracy2030/idobata/pull/678)）、見せないものの有無が分かる件（[PR 679](https://github.com/digitaldemocracy2030/idobata/pull/679)）、イラストまとめの外部への要求（[PR 677](https://github.com/digitaldemocracy2030/idobata/pull/677)）。どれも merge はまだ
@@ -715,26 +720,3 @@
 - nishio が公開の記録（[archive.tw](https://archive.tw/2026-11-21-cybozu-shiki-civic-ai-in-the-workplace)）を共有した。「go」。指摘された「フィードバックループを閉じる」「まとめを一緒に直す」を、今のいどばたビジョンのコードと比べた
 - サイボウズ式の公開記事（2025-12-04）を利用例に足し、企業での利用に公開ページは無いとしていた記述を直した
 - 新規: [[audrey-tang-interview-2026-11-21]]。更新: [[idobata]]、[[idobata-public-practices-2026-06-30]]、index
-
-## [2026-12-23 01:38] work | いどばた政策を idobata-policy に分けた
-
-- nishio「policyを別のrepoに分割する作業まで僕が先にやった方がいいかな？」「go」。kasseika 版の取り込みを楽にするため、履歴ごと [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) に移し、本家から [PR 546](https://github.com/digitaldemocracy2030/idobata/pull/546) で外した。archive するかどうかは決めていない
-- 更新: [[maintenance-status-2026-12-21]]、[[idobata]]、[[idobata-architecture]]、[[idobata-policy-code-2026-12-21]]、[[early-design-decisions]]、[[idobata-repo-docs-2026-12-21]]、[[fork-backport-options-2026-12-21]]、[[gotchas]]、index
-
-## [2026-12-23 01:29] update | 「いどばた2027」に付いた意見 12 件を読んで書いた
-
-- nishio「いどばた2027は読めてる？」「go」。それまで現物を読んでいなかったので、公開ページを開いて本文と意見を読んだ。要点を [[maintenance-status-2026-12-21]] に足し、意見が集まっていない前提で書いていた [[wiki-review-2026-12-23]] の節を書き直した
-
-## [2026-12-23 01:20] work | いどばた v1.0.0 を公開し、種延にメンテナの招待を送った
-
-- nishio「現状のバージョンに v1.0 のタグを打ってリリースをする」「既知の問題を一旦こっちで直してしまうのではだめ？」。既定のモデル（PR 541）、フッターが入力欄を覆う不具合（PR 542）、v1.0 の文書（PR 543）、Safari の Enter ほか 4 件（PR 544）を入れてから、[v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) と `v1.0` ブランチを作った。Safari は nishio が実機で確かめた
-- 棚卸しで解決済みとして閉じた Issue 217 は、ボタンがあるだけで動いていなかったので、再開して訂正した
-- 種延（mtane0412）に `maintain` で招待を送った。取り込みの進め方は本人に任せる
-- 更新: [[maintenance-status-2026-12-21]]、[[gotchas]]、[[idobata]]、[[kasseika-idobata]]、[[fork-backport-options-2026-12-21]]、[[idobata-repo-docs-2026-12-21]]、index
-
-## [2026-12-23 01:05] analysis | wiki 全体を読み直し、古くなった記述を直し、使われ方を聞く Issue 545 を立てた
-
-- nishio「Wikiを全体的にみて考察して」。5 つの観点で分担して読み、別のエージェントが反証した。残ったものを [[wiki-review-2026-12-23]] に書いた
-- nishio「Slackを読んで」。公開ログの 12-22 の夜までを読み、kasseika の作者の反応が前向きなことと、v1.0 → TypeScript 版の取り込み → v2.0 の予定を [[slack-idobata-2026-10-to-12]] と [[maintenance-status-2026-12-21]] に書いた
-- nishio「直して」。PR 522・525・534・540・541 と Issue 517 の状態、いどばた政策の扱い（未定に統一）、起動の手順の `ADMIN_BOOTSTRAP_TOKEN` を直し、答えの出ていた Open Questions を閉じた。[[local-trial-2026-12-21]]・[[idobata-vision-code-2026-12-21]]・[[idobata-repo-docs-2026-12-21]] に、その後に変わったことを足した
-- nishio「Issueにして」。会を開いた人に、集めた意見を何に使ったかを聞く [Issue 545](https://github.com/digitaldemocracy2030/idobata/issues/545) を本家に立てた

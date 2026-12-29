@@ -328,6 +328,17 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - **CodeRabbit のレビューは付かないと思っておく。** 8 本とも上限に当たった
 - **ほかの開いている PR と衝突する。** [PR 657](https://github.com/digitaldemocracy2030/idobata/pull/657) が入った後、同じ `ChatSheet.tsx` を触る [PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) が衝突した。片方の側だけを採ると、もう一方の案内が入力欄に結び付かなくなるところだった。両方を残して解く
 
+## 直しを寝かせておくと、衝突しないまま `main` と食い違う
+
+2026-12-29 の朝に監査で作った直しを、同じ日の夜に PR にした。その間に `main` へ別の PR が入っていた。どの直しも衝突せずに載り、テストも型検査も通ったが、2 つは `main` の意図と食い違っていた。
+
+- **消したはずのログが戻る。** [PR 658](https://github.com/digitaldemocracy2030/idobata/pull/658) は、LLM の本文を既定ではログに出さないようにした。寝かせていた直しは、その前に書かれた、本文を出す行を持っていた。載せると、参加者の発言がまたログに出る。[PR 667](https://github.com/digitaldemocracy2030/idobata/pull/667) では `contentForLog` を通した
+- **約束の変わった関数が、値を返さなくなる。** [PR 656](https://github.com/digitaldemocracy2030/idobata/pull/656) は、チャットの送信を「送れたか」を返す関数に変えた。寝かせていた直しは `return;` で抜けていた。[PR 671](https://github.com/digitaldemocracy2030/idobata/pull/671) で直した。**利用者画面の `tsconfig.json` は `strict: false` なので、型検査はこれを見つけない**（管理画面と backend は `strict: true`）
+
+載せ直すときは、衝突が無くても、間に入った PR の一覧を見て、同じファイルや同じ約束（ログ、戻り値、公開の条件）を変えたものと突き合わせる。
+
+指摘を受けて直した後の版も、もう一度見てもらう。この回は、前の確認の後に手を入れた版から、直しそのものが生む問題が見つかった。
+
 ## `v2.0` ブランチと、リリースのタグには決まりがある
 
 2026-12-28 に、本家のルール（ruleset）を足した。例外の権限を持つ人はいない。[ルールの一覧](https://github.com/digitaldemocracy2030/idobata/rules)で見られる。
@@ -402,3 +413,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: チャットの送信のやり直しが `main` で直ったことを足した（PR 656）
 - 2026-12-29: 回数制限の `skipFailedRequests` が、接続の切れた送信も数えないことを足した（PR 662）
 - 2026-12-29: 独立した PR を何本も続けて出すときの手順を足した（PR 654〜661）
+- 2026-12-29: 寝かせた直しが、衝突しないまま `main` と食い違うことを足した（PR 667・671）

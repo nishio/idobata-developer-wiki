@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 00:00] file-back | 既存のコードの監査で見つけた直しを PR 667〜673 で出し、寝かせた直しの落とし穴を書いた
+
+- 直したもの: 抽出の途中失敗で同じ意見が 2 つできる（[PR 667](https://github.com/digitaldemocracy2030/idobata/pull/667)）、緊急修正の履歴が残らない（[PR 668](https://github.com/digitaldemocracy2030/idobata/pull/668)）、ソースガイドが「生成中」のまま止まる（[PR 669](https://github.com/digitaldemocracy2030/idobata/pull/669)。15 分は仮の値）、取り込みの種類 `chat`（[PR 670](https://github.com/digitaldemocracy2030/idobata/pull/670)）、ページを離れた後の購読（[PR 671](https://github.com/digitaldemocracy2030/idobata/pull/671)）、「気になる」の自動の送り直し（[PR 672](https://github.com/digitaldemocracy2030/idobata/pull/672)）、取り下げた論点への紐付け（[PR 673](https://github.com/digitaldemocracy2030/idobata/pull/673)）。どれも、直しだけを外すとテストが落ちることを確かめた。merge はまだ
+- [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651)・[PR 652](https://github.com/digitaldemocracy2030/idobata/pull/652) は、コードをわざと壊してテストが気づくかまで見る下読みをして、nishio の了解でマージキューに入れた
+- Issue 512 の第 2 段階と 638 は、方針が決まって実装中
+- 更新: [[gotchas]]、[[issue-triage-2026-12-28]]
+
 ## [2026-12-29 23:54] experiment | 声で入力する案のために、chibi-asr を測った
 
 - nishio「これを試してみて精度が十分だったら手軽に使えるように設計してもいいかもね」。人の読み上げ 70 件で、文字の誤りは 10.3%。送る前に直せる下書きとしてなら使えそう。考えながら話す声で試すのは、また今度

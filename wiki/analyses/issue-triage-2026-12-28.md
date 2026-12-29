@@ -37,7 +37,7 @@ sources:
 
 | Issue | 決めること |
 |---|---|
-| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 第 1 段階（1 件ずつ非公開にする）は決まり、[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) が入った（v2.0.0 には無い）。残りは、確認してから公開する設定と、疑わしい意見を AI が知らせること。本物の LLM が、非公開にした意見を重ねて抽出しないかも確かめていない。確認する人を管理者ではなく書いた本人にする案も、[Issue 512 のコメント](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8176388193)に書いた |
+| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 第 1 段階（1 件ずつ非公開にする）は決まり、[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) が入った（v2.0.0 には無い）。確認してから公開する設定は、テーマごとに選べる形（既定は今のまま自動で公開）で作ることに決まり、実装中（nishio、2026-12-29）。残りは、疑わしい意見を AI が知らせること。本物の LLM が、非公開にした意見を重ねて抽出しないかも確かめていない。確認する人を管理者ではなく書いた本人にする案も、[Issue 512 のコメント](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8176388193)に書いた |
 | [20](https://github.com/digitaldemocracy2030/idobata/issues/20)（優先度 高） | 署名付きの匿名トークンと組織の SSO のどちらから作るか（[[participant-identification]]） |
 | [516](https://github.com/digitaldemocracy2030/idobata/issues/516) | アバターを他の利用者にも見せるか。今の画面では、プロフィール画像は本人のマイページにしか出ない |
 | [263](https://github.com/digitaldemocracy2030/idobata/issues/263) | 表示名を外部の LLM に送ってよいか |
@@ -70,3 +70,5 @@ sources:
 - 2026-12-29: 512 に、書いた本人が載せる前に確かめる案と、先にできる小さな直し 2 つを書いた。きっかけは [[persona-sessions-2026-12-29]]
 - 2026-12-29: 653 を実装し、[PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) を出した。文字数の上限は案の 2,000 字のままで、環境変数では変えられない。1 日の回数は、AI の返事が返らなかった送信を数えない。返事の前に接続が切れた送信も数えないが、この場合は AI が使われる（[[gotchas]]）。画面を確かめた台本は `scripts/verify/issue-653/`
 - 2026-12-29: [PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) が `main` に入り、653 は close した。1 回 2,000 字の上限は nishio が了解したので、「決めること」の表から外した。安定版の `v2.0` ブランチには入れていない
+- 2026-12-29: 512 の第 2 段階の方針が決まった（nishio）。テーマごとに「管理者が確かめてから公開する」を選べるようにし、既定は今のまま自動で公開する。要望そのもので、中傷にも効き、既存のデータの移行も要らない。弱点は 2 つ。架空の会で多かった「自分の話が、確かめる前に載った」には答えない（本人が確かめる形は、同じ土台に後から足せる）。管理者が確認を忘れると、会が空に見える
+- 2026-12-29: [638](https://github.com/digitaldemocracy2030/idobata/issues/638) も方針が決まった（nishio）。テーマに自由記述の欄を 2 つ（結果の使い道、主催者からの返事）足す。どちらも任意で、更新日だけを見せ、AI には渡さない。今の「説明」の欄で代わりにすると、文が対話と抽出の AI に渡り、返事がまだ無いことも示せない。Issue にある「作る前に確かめること」は待たずに、並行で確かめる。主催者が書くかどうかは、まだ分からない

@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:30] upstream | fork から取り入れる直しの PR 654〜661 を main に入れた
+
+- nishio「CLAにチェックをつけてマージして。それからWikiにまとめといてね」。CLA のチェックは、nishio の指示で AI のエージェントが付けた。merge queue の検査を通って 8 本とも `main` に入った
+- CodeRabbit は上限に当たって見ていない。本物の LLM でも試していない
+- 更新: [[fork-ideas-2026-12-29]]、[[gotchas]]、[[maintenance-status-2026-12-21]]、[[persona-sessions-2026-12-29]]、[[organization-internal-use-design]]
+
 ## [2026-12-29 22:16] file-back | 賛否が論点になりにくいことと、本人が確かめる案を、関係するページに書いた
 
 - [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651) の作業で分かったことを反映した。プロンプトを試したスクリプトは `scripts/verify/persona-simulation-2026-12-29/try-other-opinions-prompt.sh`

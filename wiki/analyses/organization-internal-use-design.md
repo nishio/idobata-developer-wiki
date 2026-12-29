@@ -133,3 +133,4 @@ fork では、KKA-KBS が ALB の OIDC のヘッダ（`x-amzn-oidc-identity`）�
 - 2026-12-24: TypeScript 版が入り、2 以降に着手できるようになったことと、接続先が管理画面の設定になったことを書いた
 - 2026-12-24: [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592)（同じ日に `main` に入った）は、処理名・モデル・トークン数だけの 1 行をログに足す。発言の本文は含まない。入出力の全文を出すログはそのままで、止める設定もまだ無い
 - 2026-12-29: 「外部への送り先の一覧」が文書に入ったことと、表の後に変わったことを書いた
+- 2026-12-29: Open Questions の「今の全文の出力を設定で止められるようにするか」は、[PR 658](https://github.com/digitaldemocracy2030/idobata/pull/658) で既定で止める形になった（`main`）。`LLM_LOG_CONTENT=true` のときだけ本文を出す。保存期間と、読める人の決め方は残っている

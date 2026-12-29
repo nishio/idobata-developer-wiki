@@ -1,7 +1,7 @@
 ---
 title: "fork から取り入れるとよいことの考察 2026-12-29"
 type: analysis
-summary: "v2.0.0 の後の本家を基準に、fork 52 件と孫の fork 1 件を読み直した考察。大きな機能より、fork が実際の会で踏んだ失敗から学ぶ小さな直しに価値がある。先に進めるとよいのは、意見の数の計算の誤り、送信の自動のやり直し、公開の範囲の案内、政治色のある既定の文、復元の手順など。会議室や練習用テーマなどの新しい機能は、取り込む前に相談する"
+summary: "v2.0.0 の後の本家を基準に、fork 52 件と孫の fork 1 件を読み直した考察。大きな機能より、fork が実際の会で踏んだ失敗から学ぶ小さな直しに価値がある。意見の数の計算の誤り、送信の自動のやり直し、公開の範囲の案内、政治色のある既定の文、復元の手順など 10 件は、同じ日に main に入れた。会議室や練習用テーマなどの新しい機能は、取り込む前に相談する"
 sources:
   - idobata-forks-observation-2026-12-20.md
   - fork-backport-options-2026-12-21.md
@@ -34,6 +34,8 @@ sources:
 - **kasseika**: 12-21 以降の主な変更は、同じものか、発展させたものが本家にある。取り込み漏れの機能ブランチは見当たらなかった
 
 ## 先に進めるとよいもの
+
+**2026-12-29 に、10 件とも `main` に入った**（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)〜[PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661)）。安定版の `v2.0` ブランチには入れていない。下の表の「本家の今」は、直す前の `20b7e155` のもの。どの PR が何を直したかは [Updates](#updates) にある。
 
 「本家の今」は、すべて `20b7e155` のコードで確かめた。
 
@@ -123,13 +125,19 @@ tahashika0712 の文は「内容は AI がまとめて公開するので、名�
 ## Updates
 
 - 2026-12-29: 初回作成
-- 2026-12-29: 「先に進めるとよいもの」の 10 件を、互いに独立の 8 本の PR にして本家に出した。書いた時点では、どれも merge はまだ
+- 2026-12-29: 「先に進めるとよいもの」の 10 件を、互いに独立の 8 本の PR にして本家に出し、同じ日に `main` に入れた
   - [PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654): 意見の数の計算と、「ユーザー1」→「意見1」
   - [PR 655](https://github.com/digitaldemocracy2030/idobata/pull/655): 既定の文から政治の言葉を外す、「使い方」の誤り。サイト名の初期値は「いどばたビジョン」。すでに動いている環境のサイト名は変わらない
   - [PR 656](https://github.com/digitaldemocracy2030/idobata/pull/656): 送信を 5xx で自動でやり直さず、送れなかった文を入力欄に戻す。時間切れのときは、サーバーに届いていることがあるので戻さない
   - [PR 657](https://github.com/digitaldemocracy2030/idobata/pull/657): 公開の範囲の案内
-  - [PR 658](https://github.com/digitaldemocracy2030/idobata/pull/658): LLM の本文のログを既定で止める。`LLM_LOG_CONTENT=true` で出せる。`[LLM usage]` の行に `finishReason` と `durationMs` を足した。上の Open Questions の「設定で出せるようにすれば足りるか」は、この形で出して意見を待つ
+  - [PR 658](https://github.com/digitaldemocracy2030/idobata/pull/658): LLM の本文のログを既定で止める。`LLM_LOG_CONTENT=true` で出せる。`[LLM usage]` の行に `finishReason` と `durationMs` を足した。上の Open Questions の「設定で出せるようにすれば足りるか」は、この形で入れた
   - [PR 659](https://github.com/digitaldemocracy2030/idobata/pull/659): イラストまとめの HTML の取り出し
   - [PR 660](https://github.com/digitaldemocracy2030/idobata/pull/660): 開発用の MongoDB のポート
   - [PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661): 復元の手順。使い捨ての環境で、書き出し → 別名で復元 → 件数の比較 → 消す → 復元、を通してから書いた
   - 8 本を合わせた状態で e2e の 13 件が通った。本物の LLM では試していない
+- 2026-12-29: 8 本が `main` に入った。残っていることと、使う側に関わる変化:
+  - CodeRabbit は無料枠の上限に当たり、8 本ともレビューしていない。CI と、合わせた状態での画面の確認だけで入れた
+  - 本物の LLM では試していない。復元の後に、管理画面で登録した API キーが読めるかも試していない
+  - `main` を使っている環境では、ログで LLM の応答の本文を見るには `LLM_LOG_CONTENT=true` が要る。これまでのログに残った発言は消えない
+  - 開発用の MongoDB に、ほかのマシンから直接つなぐことはできなくなった
+  - 「次に進めるとよいもの」には手を付けていない

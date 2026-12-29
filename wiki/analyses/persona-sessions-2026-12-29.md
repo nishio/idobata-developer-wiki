@@ -130,3 +130,4 @@ sources:
 - 2026-12-29: 初回作成。スクリプトは `scripts/verify/persona-simulation-2026-12-29/`
 - 2026-12-29: 「2. 賛成・反対が、まとめから消える」の直しを [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651) で出した。「その他の意見」の材料に解決策も入れ、賛成と反対を同じグループにしない規則をプロンプトに足す。「1. 確認なしに公開される」は、[Issue 512 のコメント](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8176388193)で、書いた本人が載せる前に確かめる案として出した
 - 2026-12-29: [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651) は、CodeRabbit の指摘 1 件（壊れた取り込みファイルを検証で断る）を直し、CI が通った。変えたプロンプトは Claude Sonnet 5.6 で試し、賛成と反対が別の要約になった。既定のモデル（Gemini）では試していない
+- 2026-12-29: 見つかったことのうち、次は `main` で直した。「ユーザー1」を「意見1」に（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)）、サイト名の初期値と「政策立案に活かされます」（[PR 655](https://github.com/digitaldemocracy2030/idobata/pull/655)）、書く時点での公開の範囲の案内（[PR 657](https://github.com/digitaldemocracy2030/idobata/pull/657)）。案内は知らせるだけで、本人が確かめてから載せる仕組み（Issue 512）は残っている

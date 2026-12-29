@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:30	upstream	fork から取り入れる直しの PR 654〜661 を main に入れた
 2026-12-29 22:16	file-back	賛否が論点になりにくいことと、本人が確かめる案を、関係するページに書いた
 2026-12-29 18:10	upstream	fork から取り入れるとよいことの「先に進めるとよいもの」10 件を、PR 654〜661 の 8 本で出した
 2026-12-29 18:01	upstream	手元に残っていた認可のテスト 10 件を調べ直し、足りない分を PR 652 で出した

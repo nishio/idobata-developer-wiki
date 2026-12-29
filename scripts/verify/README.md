@@ -4,6 +4,7 @@ wiki や PR に書いた結果の裏付け。1 件 1 フォルダ。
 
 | フォルダ | 何を確かめたか | そのまま動くか |
 |---|---|---|
+| [issue-653](issue-653/) | チャットの入力欄の文字数の知らせと、1 日の回数の上限の文 | README のとおり動く（playwright が要る。backend は要らない） |
 | [persona-simulation-2026-12-29](persona-simulation-2026-12-29/) | 架空の人 12 人がいどばたを知って試すまでと、架空の会 4 つ（主催者 4 人・参加者 28 人） | 動く（Docker・playwright・Claude Code が要る） |
 | [llm-check-2026-12-25](llm-check-2026-12-25/) | 本物の LLM で、論点まとめの重複・名前の呼びかけ・ボタンからの誤抽出・変えたプロンプト | 動く（OpenRouter のキーと 1Password が要る） |
 | [issue-512-hide-opinion](issue-512-hide-opinion/) | 非公開にした意見が、参加者の画面・公開の API・AI への入力に残らないこと（PR 635） | 動く（`up.sh` と `check.cjs`。playwright が要る） |

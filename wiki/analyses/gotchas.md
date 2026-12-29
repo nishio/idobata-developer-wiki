@@ -33,6 +33,8 @@ sources:
 
 チャットを読む 2 つの API（`thread` と `thread-by-question`）がこの形だった（[PR 652](https://github.com/digitaldemocracy2030/idobata/pull/652)）。合う `userId` を知らなければ何も返らないので、他人の会話が新しく読めるようになるものではなかった。
 
+本文の値でも同じことが起きる。ログインの `email` に配列を送ると、候補のどれかで照合し、1 回の要求で何千件ものアドレスを試せた（[PR 674](https://github.com/digitaldemocracy2030/idobata/pull/674)）。`$` で始まるキーを断る仕組みは、配列を止めない。配列にはキーが無いため。
+
 ## 画面が 200 を返しても、表示されているとは限らない
 
 `deploy/vision` の nginx は、無いパスにも `index.html` を 200 で返す。vite の `base` と配信するパスが食い違うと、JavaScript の代わりに `index.html` が返り、画面は真っ白なのに、どのリクエストも 200 になる。ビルドや配信の設定を変えたら、ブラウザで開いて確かめる（[Issue 557](https://github.com/digitaldemocracy2030/idobata/issues/557)、[PR 562](https://github.com/digitaldemocracy2030/idobata/pull/562)）。
@@ -269,6 +271,14 @@ Gemini 2.5 Pro でキリル文字やハングル、英語が混ざった（2025-
 - **印を付けてから後で消す処理は、消すときに、自分の付けた印が残っているかを確かめる。** 論点の操作のロックは 15 分で期限が切れるので、遅れた処理と次の操作が重なることがある（[PR 648](https://github.com/digitaldemocracy2030/idobata/pull/648)）
 - **順序をテストで決める。** 偽の AI の返事をテストから返すようにすると、割り込む順序を再現できる（`tests/integration/linkingAfterEdit.test.ts`）
 
+## 読んだ値で埋めて、全体を書き戻さない
+
+AI を待たない普通の API でも、同時に届いた 2 つの要求は、読みと書きの間で入れ違う（[[races-quint-lean-2026-12-29]]、[Issue 663](https://github.com/digitaldemocracy2030/idobata/issues/663)）。どちらも成功を返すので、画面からは気づけない。
+
+- **送られなかった項目を、読んだときの値で埋めて書かない。** 題名だけを直す要求が、同時に届いたアーカイブを取り消した。送られた項目だけを書く
+- **状態を変える書き込みは、読んだときの状態のままのときだけ行う。** 条件に合わなければ 409 を返す。上の「送られた項目だけ」と、両方が要る（片方だけでは、モデルの上で反例が残った）
+- **条件を確かめる更新を済ませた後に、読んだときの文書を `save()` で書き戻さない。** 降格して admin を数えた後の `save()` が、役割をもう一度書いていて、admin が 0 人になる順序があった（[PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666)）
+
 ## UMAP は同時に動かさない
 
 python-service はリクエストごとに別のスレッドで動く。UMAP を複数のスレッドで同時に動かすと、例外になるか、**エラーなしで違う結果を返す**。[PR 627](https://github.com/digitaldemocracy2030/idobata/pull/627) で `app/question_clustering.py` に鍵（`_umap_lock`）を付けた。UMAP を呼ぶ処理を足すときは、同じ鍵を通す。
@@ -414,3 +424,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: 回数制限の `skipFailedRequests` が、接続の切れた送信も数えないことを足した（PR 662）
 - 2026-12-29: 独立した PR を何本も続けて出すときの手順を足した（PR 654〜661）
 - 2026-12-29: 寝かせた直しが、衝突しないまま `main` と食い違うことを足した（PR 667・671）
+- 2026-12-30: 本文の配列でも「どれかに合う」になることと、読んだ値で埋めて書き戻さないことを足した（PR 674、Issue 663、PR 666）

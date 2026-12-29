@@ -84,7 +84,7 @@ sources:
 
 モデル・証明・再現テストは、この wiki の repo の [scripts/verify/races-2026-12-29](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/races-2026-12-29)（管理者の操作の競合）と [scripts/verify/quint-lean-2026-12-29](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/quint-lean-2026-12-29)（生成の重なり、ロックの期限切れ、Lean）にある。
 
-同じ時間に、認証・入力・取り込み・画面・AI まわりの脆弱性の監査も行った。その結果は、扱いが決まるまで、ここには書かない。
+同じ時間に、認証・入力・取り込み・画面・AI まわりの監査も行った。公開したものは [[security-audit-2026-12-29]] に書いた。
 
 ## Open Questions
 
@@ -97,3 +97,4 @@ sources:
 
 - 2026-12-29: 初回作成
 - 2026-12-29: 降格と削除の重なりを直す [PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666) を出した。役割を `save()` で書き戻さず、降格以外の変更と削除は、読んだときの役割のままのときだけ行う（違えば 409）。直しを外すと、足した結合テストの 3 件が落ちる
+- 2026-12-30: 同じ時間に行った監査のうち、公開したものを [[security-audit-2026-12-29]] に書いた

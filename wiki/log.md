@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 00:01] upstream | 監査で見つけたもののうち、公開したものを記録した
+
+- nishio「go」「file back」。ログインのメールアドレスに配列を送れた件を [PR 674](https://github.com/digitaldemocracy2030/idobata/pull/674) で、エクスポートしたファイルに参加者の ID が入る件を [Issue 675](https://github.com/digitaldemocracy2030/idobata/issues/675) と [PR 676](https://github.com/digitaldemocracy2030/idobata/pull/676) で出した（merge はまだ）。読みだけの指摘が、動かすと外れた例も書いた。公表の前のものは書いていない
+- 更新: [[security-audit-2026-12-29]]（新規）、[[races-quint-lean-2026-12-29]]、[[gotchas]]
+
 ## [2026-12-30 00:00] file-back | 既存のコードの監査で見つけた直しを PR 667〜673 で出し、寝かせた直しの落とし穴を書いた
 
 - 直したもの: 抽出の途中失敗で同じ意見が 2 つできる（[PR 667](https://github.com/digitaldemocracy2030/idobata/pull/667)）、緊急修正の履歴が残らない（[PR 668](https://github.com/digitaldemocracy2030/idobata/pull/668)）、ソースガイドが「生成中」のまま止まる（[PR 669](https://github.com/digitaldemocracy2030/idobata/pull/669)。15 分は仮の値）、取り込みの種類 `chat`（[PR 670](https://github.com/digitaldemocracy2030/idobata/pull/670)）、ページを離れた後の購読（[PR 671](https://github.com/digitaldemocracy2030/idobata/pull/671)）、「気になる」の自動の送り直し（[PR 672](https://github.com/digitaldemocracy2030/idobata/pull/672)）、取り下げた論点への紐付け（[PR 673](https://github.com/digitaldemocracy2030/idobata/pull/673)）。どれも、直しだけを外すとテストが落ちることを確かめた。merge はまだ

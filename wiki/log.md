@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:16] file-back | 賛否が論点になりにくいことと、本人が確かめる案を、関係するページに書いた
+
+- [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651) の作業で分かったことを反映した。プロンプトを試したスクリプトは `scripts/verify/persona-simulation-2026-12-29/try-other-opinions-prompt.sh`
+- 更新: [[important-points]]、[[deepening-dialogue]]、[[gotchas]]、[[issue-triage-2026-12-28]]、[[persona-sessions-2026-12-29]]
+
 ## [2026-12-29 18:10] upstream | fork から取り入れるとよいことの「先に進めるとよいもの」10 件を、PR 654〜661 の 8 本で出した
 
 - nishio「pushして、先に進めるとよいものから直して」。意見の数、既定の文、送信の失敗、公開の範囲の案内、LLM の本文のログ、イラストまとめ、開発用の MongoDB、復元の手順（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)〜[PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661)）。merge はまだ

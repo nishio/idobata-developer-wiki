@@ -116,6 +116,7 @@ LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動�
 - **ID や件数からも分かる。** `QuestionLink` のように意見の状態を持たないデータを数えるときも除く。参加者への応答に、材料にした意見の ID を入れない
 - **AI の順番を待つ間に、非公開になることがある。** まとめて読んで順に AI に渡す処理では、渡す直前に確かめ直す（`workers/linkingWorker.ts` の `isItemCurrent`。[PR 645](https://github.com/digitaldemocracy2030/idobata/pull/645) までは `isItemStillShown`）
 - **意見から何かを作って保存するなら、材料の意見の ID をすべて記録する。** 参加者に返すときは `services/opinionOutputs.ts` の `withholdOutput` に通す。記録が漏れると、意見を非公開にしても、言い換えた文が残る
+- **材料にする意見の種類を増やしたら、ID を読む箇所を全部直す。** 「その他の意見」に解決策を足したとき（[PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651)）は、要約を止める判定のほかに、作り直しの案内、要約への反応の追跡、書き出し、取り込みと、その前の検証も直した。材料の ID は `services/otherOpinionSources.ts` の `findGroupSourceIds` で読む
 
 足した API は `tests/integration/opinionHiding.test.ts` にも加える。意見から派生したものの追い方は [[post-merge-audit-2026-12-28]]、テストで気づける範囲は [[opinion-hiding-mutation-pbt-2026-12-28]] にある。
 
@@ -380,3 +381,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: 文書の誤りは `main` と `v2.0` の両方を直すことと、トップに出るものの説明を本家の文書でも直したことを足した（PR 649・650）
 - 2026-12-29: CLA のチェックが、前の PR の本文を写すと一緒に付くことを足した（PR 644・646 で、AI のエージェントが代わりに付けていた。本人が後から同意を確かめた）
 - 2026-12-29: mongoose が条件の配列を「どれかに合う」で探すことと、fork の取り込みで入力の確認も抜けることを足した（PR 652）
+- 2026-12-29: 「非公開の意見を除く」に、材料にする意見の種類を増やすときの注意を足した（PR 651）

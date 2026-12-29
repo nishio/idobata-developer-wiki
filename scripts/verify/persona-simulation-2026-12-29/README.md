@@ -11,6 +11,7 @@
 | `up.sh`・`setup-llm.mjs`・`llm-bridge.cjs` | 本番用の compose で起動し、LLM の接続先を登録する。中継は `claude -p` に答えさせる |
 | `session.py` | 会を 1 つ、準備 → 参加 → 論点づくり → 結果を見る、の順に通す |
 | `count-dropped.sh` | どの論点にも結び付かず、まとめに出ない意見を数える |
+| `try-other-opinions-prompt.sh` | 本家の PR 651 で変えたプロンプトで、賛成と反対が別の要約になるかを見る |
 | `quickstart.sh` | 開発者向けクイックスタートを、まっさらな Docker の中で書いてあるとおりに実行する |
 
 ```sh

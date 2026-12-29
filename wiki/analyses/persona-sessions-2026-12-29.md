@@ -122,9 +122,11 @@ sources:
 - 本人が確かめてから載せると、書く人の手間がどれだけ増え、途中でやめる人が増えるか
 - 既定のモデルでも、誰に見えるかを「分からない」と答えるか。分かったふりをして間違えるほうが悪い
 - 賛否を問うテーマを、論点の作り方で支えるか、手引きで勧めないことにするか
+- 「その他の意見」のプロンプトは「職場で集めた意見」と言い切っている（`otherOpinionsGenerator.ts` の `SYSTEM_PROMPT`）。町内会や授業の要約に影響するか
 - つらい体験や危険の訴えが書かれたとき、主催者にすぐ知らせるか
 
 ## Updates
 
 - 2026-12-29: 初回作成。スクリプトは `scripts/verify/persona-simulation-2026-12-29/`
 - 2026-12-29: 「2. 賛成・反対が、まとめから消える」の直しを [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651) で出した。「その他の意見」の材料に解決策も入れ、賛成と反対を同じグループにしない規則をプロンプトに足す。「1. 確認なしに公開される」は、[Issue 512 のコメント](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8176388193)で、書いた本人が載せる前に確かめる案として出した
+- 2026-12-29: [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651) は、CodeRabbit の指摘 1 件（壊れた取り込みファイルを検証で断る）を直し、CI が通った。変えたプロンプトは Claude Sonnet 5.6 で試し、賛成と反対が別の要約になった。既定のモデル（Gemini）では試していない

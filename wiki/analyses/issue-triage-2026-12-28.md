@@ -37,7 +37,7 @@ sources:
 
 | Issue | 決めること |
 |---|---|
-| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 第 1 段階（1 件ずつ非公開にする）は決まり、[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) が入った（v2.0.0 には無い）。残りは、確認してから公開する設定と、疑わしい意見を AI が知らせること。本物の LLM が、非公開にした意見を重ねて抽出しないかも確かめていない |
+| [512](https://github.com/digitaldemocracy2030/idobata/issues/512)（優先度 高） | 第 1 段階（1 件ずつ非公開にする）は決まり、[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) が入った（v2.0.0 には無い）。残りは、確認してから公開する設定と、疑わしい意見を AI が知らせること。本物の LLM が、非公開にした意見を重ねて抽出しないかも確かめていない。確認する人を管理者ではなく書いた本人にする案も、[Issue 512 のコメント](https://github.com/digitaldemocracy2030/idobata/issues/512#issuecomment-8176388193)に書いた |
 | [20](https://github.com/digitaldemocracy2030/idobata/issues/20)（優先度 高） | 署名付きの匿名トークンと組織の SSO のどちらから作るか（[[participant-identification]]） |
 | [516](https://github.com/digitaldemocracy2030/idobata/issues/516) | アバターを他の利用者にも見せるか。今の画面では、プロフィール画像は本人のマイページにしか出ない |
 | [263](https://github.com/digitaldemocracy2030/idobata/issues/263) | 表示名を外部の LLM に送ってよいか |
@@ -68,3 +68,4 @@ sources:
 - 2026-12-28: 512 の第 1 段階に、同じ内容が別の形で残る場合が 3 つあり、[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) で直した（[[post-merge-audit-2026-12-28]]）
 - 2026-12-29: [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[632](https://github.com/digitaldemocracy2030/idobata/pull/632) が `main` に入った。512 の第 1 段階には、その後 [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)・[642](https://github.com/digitaldemocracy2030/idobata/pull/642) の直しも入った。終わりの条件を募集した 7 件には、まだ返事が無い
 - 2026-12-29: 参加者 1 人が使う AI の量の上限を提案する [Issue 653](https://github.com/digitaldemocracy2030/idobata/issues/653) を立てた。1 日の発言の回数（既定は上限なし）と、1 回の文字数の 2 つ。金額ではなく回数で数えるのは、OpenRouter 以外の接続先では単価が分からないことがあり、参加者にも説明しやすいため。userId はブラウザが作るので、作り直せば数え直しになる。総額は、今までどおり接続先の側の上限で抑える。1 発言あたりの費用は [[v2-release-2026-12-25]]
+- 2026-12-29: 512 に、書いた本人が載せる前に確かめる案と、先にできる小さな直し 2 つを書いた。きっかけは [[persona-sessions-2026-12-29]]

@@ -12,6 +12,7 @@ FAKE=1 scripts/verify/v2-llm-walkthrough/run.sh     # LLM を呼ばずに、台�
 - 費用: 約 0.18 ドル（2026-12-25 の実測）。段階の区切りごとに使った額を見て、3 ドル（`MAX_COST_USD` で変えられる）を超えていたら止める。額は OpenRouter のキー全体の利用額の差なので、同じキーをほかで使っていると混ざる
 - 終わると（失敗しても）、コンテナとデータベースを消す。キーは結果にもログにも残さない
 - 結果: `work/verify-v2-llm/data/` の `result.md`（読む用）・`result.json`・画面の画像・`visual-*.html`・`backend.log`。もう一度走らせるときは、先に `work/verify-v2-llm` を退避するか消す
+- 処理ごとの費用: `python3 scripts/verify/v2-llm-walkthrough/usage_cost.py work/verify-v2-llm/data/backend.log`（単価は、動かしたときの OpenRouter のもの）
 
 ## 流れ
 

@@ -44,6 +44,7 @@ sources:
 | [268](https://github.com/digitaldemocracy2030/idobata/issues/268) | 重要論点のタグを、押せない見た目にするか、絞り込みに使うか、出さないか |
 | [206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210) | 会話の AI から、食い違う意見を紹介するか、解決策の具体化を求めるか。誘導や負担にならないかを比べてから |
 | [397](https://github.com/digitaldemocracy2030/idobata/issues/397) | 1 人の長文や多数の投稿が件数で有利になる点を、どう抑えるか。論点の作り方の既定をどちらにするか（[[mock-sessions-2026-12-27]]） |
+| [653](https://github.com/digitaldemocracy2030/idobata/issues/653)（2026-12-29 に追加） | 1 回の発言の文字数の上限をいくつにするか（案は 2,000 字）と、環境変数で変えられるようにするか |
 
 ## 終わりの条件を募集している Issue
 
@@ -66,3 +67,4 @@ sources:
 - 2026-12-28: PR 635 を merge した。衝突した PR 630・631・633 は、main に合わせ直した
 - 2026-12-28: 512 の第 1 段階に、同じ内容が別の形で残る場合が 3 つあり、[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) で直した（[[post-merge-audit-2026-12-28]]）
 - 2026-12-29: [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630)・[631](https://github.com/digitaldemocracy2030/idobata/pull/631)・[632](https://github.com/digitaldemocracy2030/idobata/pull/632) が `main` に入った。512 の第 1 段階には、その後 [PR 641](https://github.com/digitaldemocracy2030/idobata/pull/641)・[642](https://github.com/digitaldemocracy2030/idobata/pull/642) の直しも入った。終わりの条件を募集した 7 件には、まだ返事が無い
+- 2026-12-29: 参加者 1 人が使う AI の量の上限を提案する [Issue 653](https://github.com/digitaldemocracy2030/idobata/issues/653) を立てた。1 日の発言の回数（既定は上限なし）と、1 回の文字数の 2 つ。金額ではなく回数で数えるのは、OpenRouter 以外の接続先では単価が分からないことがあり、参加者にも説明しやすいため。userId はブラウザが作るので、作り直せば数え直しになる。総額は、今までどおり接続先の側の上限で抑える。1 発言あたりの費用は [[v2-release-2026-12-25]]

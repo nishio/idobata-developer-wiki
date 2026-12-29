@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:49] upstream | 参加者 1 人が使う AI の量に上限を付ける Issue 653 を立て、1 発言あたりの費用を集計した
+
+- [Issue 653](https://github.com/digitaldemocracy2030/idobata/issues/653)。1 日の発言の回数と、1 回の文字数。まだ実装していない。本物の LLM のログから見積もると、1 発言は約 0.002 ドルで、6 割ほどが意見と論点の結び付け
+- 更新: [[issue-triage-2026-12-28]]、[[v2-release-2026-12-25]]
+
 ## [2026-12-29 17:42] analysis | 全 fork を読み直し、取り入れるとよいことを選んだ
 
 - 直接の fork 52 件と孫 1 件の全ブランチを、本家 `20b7e155` と比べた。丸ごと取り込むべき fork はもう無く、実際の会で踏んだ失敗から学ぶ小さな直しに価値がある、という見立て。コードは読んだだけで、動かしていない

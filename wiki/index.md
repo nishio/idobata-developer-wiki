@@ -102,6 +102,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [policy-editor-issues-lessons](analyses/policy-editor-issues-lessons.md) — いどばた政策の Issue 57 件（policy-editor ラベル）から分かったこと。後継を作る人向けの一覧つき
 - [idobata-dependabot-fix-2026-12-20](analyses/idobata-dependabot-fix-2026-12-20.md) — Dependabot の alert 246 件をまとめて解消した記録
 - [test-ci-plan-2026-12-22](analyses/test-ci-plan-2026-12-22.md) — 大きな変更の前にテストと CI を固める計画
+- [fork-ideas-2026-12-29](analyses/fork-ideas-2026-12-29.md) — v2.0.0 の後の本家を基準に、全 fork から取り入れるとよいことを選んだ考察。先に進める小さな直し 10 件
 - [fork-backport-options-2026-12-21](analyses/fork-backport-options-2026-12-21.md) — fork（kasseika）の改良を本家に戻す方法の比較と見立て
 - [docs-entry-and-reader-guide-2026-12-24](analyses/docs-entry-and-reader-guide-2026-12-24.md) — 文書の入口と読者別の案内。足りない文書、全体の案内の置き場所、改名の注意、更新計画の Issue
 - [vision-behavior-for-organizers-2026-12-24](analyses/vision-behavior-for-organizers-2026-12-24.md) — 会を開く人に効く、いどばたビジョンの挙動。参加者に見える範囲、v1.0 と main の違い

@@ -35,7 +35,7 @@ sources:
 | MORI-cloud-ux / shinya-chigita / 101ta28 / ota-dd2030 / yukihoz | 2〜28 | 2025-09〜2026-09 | 主に Railway / Vercel / Cloud Run へのデプロイ調整と小さな UI 変更 |
 | blu3mo/idobata | 1 | 2025-08 | LLM の接続先を Azure OpenAI にする 1 コミット |
 
-どの fork も、本家への PR・Issue はほぼ出していない（kasseika・samboofficeota-hue は 0 件）。
+どの fork も、本家への PR・Issue はほぼ出していない（kasseika・samboofficeota-hue は 0 件）。→ 2026-12-29 の訂正: yama36 は [Issue 484〜492](https://github.com/digitaldemocracy2030/idobata/issues/484) を、101ta28 は [PR 497](https://github.com/digitaldemocracy2030/idobata/pull/497) を出していた。
 
 ### 2. kasseika/idobata — 組織内研修向けにビジョンを深掘り
 
@@ -113,3 +113,4 @@ sources:
 - 2026-12-21: 「PR 500」を PR 504 に直した（500 は Issue。PR 504 がそれに対応した）
 - 2026-12-24: 比較に使ったスクリプトと fork の一覧を [scripts/verify/forks-2026-12-20](https://github.com/nishio/idobata-developer-wiki/tree/main/scripts/verify/forks-2026-12-20) に置いた
 - 2026-12-29: kasseika 版が本家に取り込まれたことを Open Questions に書いた
+- 2026-12-29: 本家への PR・Issue の記述を訂正した。v2.0.0 の後の見直しは [[fork-ideas-2026-12-29]]

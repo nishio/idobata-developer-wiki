@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 17:42] analysis | 全 fork を読み直し、取り入れるとよいことを選んだ
+
+- 直接の fork 52 件と孫 1 件の全ブランチを、本家 `20b7e155` と比べた。丸ごと取り込むべき fork はもう無く、実際の会で踏んだ失敗から学ぶ小さな直しに価値がある、という見立て。コードは読んだだけで、動かしていない
+- 「fork は本家への PR・Issue をほぼ出していない」という 12-20 の記述を訂正した
+- 更新: [[fork-ideas-2026-12-29]]（新規）、[[idobata-forks-observation-2026-12-20]]、[[fork-backport-options-2026-12-21]]
+
 ## [2026-12-29 15:12] upstream | 「その他の意見」に解決策も入れる PR を出し、Issue 512 に本人確認の案を書いた
 
 - [PR 651](https://github.com/digitaldemocracy2030/idobata/pull/651)。Issue 512 には、管理者ではなく書いた本人が載せる前に確かめる案と、先にできる小さな直し 2 つを書いた

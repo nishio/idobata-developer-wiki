@@ -18,7 +18,7 @@ sources:
 
 ## 要点
 
-- 実コードで再現できた順序の不具合は 4 件。どれも管理者の操作が重なったときに起き、参加者には起こせない。[Issue 663](https://github.com/digitaldemocracy2030/idobata/issues/663)（3 件）と [Issue 665](https://github.com/digitaldemocracy2030/idobata/issues/665)（1 件）にした
+- 実コードで再現できた順序の不具合は 4 件。どれも管理者の操作が重なったときに起き、参加者には起こせない。[Issue 663](https://github.com/digitaldemocracy2030/idobata/issues/663)（3 件）と [Issue 665](https://github.com/digitaldemocracy2030/idobata/issues/665)（1 件）にした。このうち、降格が重なると admin が 0 人になる件は、[PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666) で直しを出した（merge はまだ）
 - テーマの更新の競合は、直し方を 2 つモデルで比べると、**片方だけでは反例が残り、両方を入れると消えた**
 - Lean で、「同じ会話の抽出は重ならない」を、発言や抽出の数によらず証明できた。証明の途中で止まった 3 か所は、どれもコードの不具合ではなく、証明の手がかりの不足だった
 - ロックの期限切れは、モデルでは反例が 3 本出たが、実コードでは再現していない
@@ -96,3 +96,4 @@ sources:
 ## Updates
 
 - 2026-12-29: 初回作成
+- 2026-12-29: 降格と削除の重なりを直す [PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666) を出した。役割を `save()` で書き戻さず、降格以外の変更と削除は、読んだときの役割のままのときだけ行う（違えば 409）。直しを外すと、足した結合テストの 3 件が落ちる

@@ -10,7 +10,7 @@
 
 ## [2026-12-29 22:50] experiment | 操作の重なりを Quint で調べて 4 件を再現し、抽出の直列化を Lean で証明した
 
-- nishio「脆弱性検査、LeanやQuintでの定式化の試み、発見された問題の修正Issue/PR作成」。管理者の操作どうしの競合 3 件（[Issue 663](https://github.com/digitaldemocracy2030/idobata/issues/663)）、論点まとめの生成の重なり（[Issue 665](https://github.com/digitaldemocracy2030/idobata/issues/665)）、1 回の発言から作られる意見の数に上限が無いこと（[Issue 664](https://github.com/digitaldemocracy2030/idobata/issues/664)）。時間を区切った試みで、途中で終えたものが多い。脆弱性の監査の結果は、扱いが決まるまで書かない
+- nishio「脆弱性検査、LeanやQuintでの定式化の試み、発見された問題の修正Issue/PR作成」。管理者の操作どうしの競合 3 件（[Issue 663](https://github.com/digitaldemocracy2030/idobata/issues/663)）、論点まとめの生成の重なり（[Issue 665](https://github.com/digitaldemocracy2030/idobata/issues/665)）、1 回の発言から作られる意見の数に上限が無いこと（[Issue 664](https://github.com/digitaldemocracy2030/idobata/issues/664)）。降格の重なりは [PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666) で直しを出した（merge はまだ）。時間を区切った試みで、途中で終えたものが多い。脆弱性の監査の結果は、扱いが決まるまで書かない
 - 更新: [[races-quint-lean-2026-12-29]]（新規）、[[opinion-order-quint-2026-12-28]]
 
 ## [2026-12-29 22:47] upstream | 参加者 1 人の 1 日の発言の回数と、1 回の文字数に上限を付ける PR 662 を出した

@@ -1,0 +1,6 @@
+name = "IdobataOrder"
+version = "0.1.0"
+defaultTargets = ["IdobataOrder"]
+
+[[lean_lib]]
+name = "IdobataOrder"

@@ -1,0 +1,202 @@
+[TLC] Compiling to TLA+ (via Apalache)...
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle
+# Usage statistics is OFF. We care about your privacy.
+# If you want to help our project, consider enabling statistics with config --enable-stats=true.
+
+Output directory: /home/ubuntu/idobata-developer-wiki/work/formal-2026-12-30/f2a-question-lifecycle/_apalache-out/server/2026-12-29T22-35-59_15607246302238831517
+# APALACHE version: 0.62.4 | build: 7954daf                       I@22:36:01.129
+Starting checker server on port 18921...                          I@22:36:01.462
+The Apalache server is running on port 18921. Press Ctrl-C to stop.
+Dec 29, 2026 10:36:27 PM com.google.protobuf.GeneratedMessage warnPre22Gencode
+WARNING: Vulnerable protobuf generated type in use: io.grpc.reflection.v1alpha.ServerReflectionRequest
+As of 2022/09/29 (release 21.7) makeExtensionsImmutable should not be called from protobuf gencode. If you are seeing this message, your gencode is vulnerable to a denial of service attack. You should regenerate your code using protobuf 25.6 or later. Use the latest version that meets your needs. However, if you understand the risks and wish to continue with vulnerable gencode, you can set the system property `-Dcom.google.protobuf.use_unsafe_pre22_gencode` on the command line to silence this warning. You also can set `-Dcom.google.protobuf.error_on_unsafe_pre22_gencode` to throw an error instead. See security vulnerability: https://github.com/protocolbuffers/protobuf/security/advisories/GHSA-h4h5-3hr4-j3g2
+PASS #0: SanyParser                                               I@22:36:34.294
+[TLC] Running TLC model checker...
+
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle
+TLC2 Version 2026.12.29.133651
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 84 and seed 578826799472840856 with 8 workers on 8 cores with 8192MB heap and 64MB offheap memory [pid: 3916364] (Linux 7.0.0-1021-aws aarch64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/outputs_now_debate.tla
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/Integers.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/Sequences.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/FiniteSets.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/TLC.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/Apalache.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/Variants.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/_TLCTrace.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/Naturals.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/tlc-2563451245999177176/TLCExt.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module outputs_now_debate
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module outputs_now_debate
+Starting... (2026-12-29 22:36:55)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-29 22:37:00.
+Progress(12) at 2026-12-29 22:37:03: 22,673 states generated (22,673 s/min), 5,807 distinct states found (5,807 ds/min), 2,801 states left on queue.
+Error: Invariant q_inv is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 0
+/\ outputs_now_debate_outputs_succeeded = {}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 2: <outputs_now_debate_outputs_trigger(1) line 240, col 3 to line 259, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 0
+/\ outputs_now_debate_outputs_succeeded = {}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "queued", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 3: <outputs_now_debate_outputs_hide line 121, col 3 to line 132, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 1
+/\ outputs_now_debate_outputs_succeeded = {}
+/\ outputs_now_debate_outputs_hiddenX = TRUE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "queued", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 4: <outputs_now_debate_outputs_read(1) line 265, col 3 to line 288, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 1
+/\ outputs_now_debate_outputs_succeeded = {}
+/\ outputs_now_debate_outputs_hiddenX = TRUE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "llm", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 5: <outputs_now_debate_outputs_restore line 138, col 3 to line 149, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "llm", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 6: <outputs_now_debate_outputs_trigger(2) line 240, col 3 to line 259, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "llm", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "queued", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 7: <outputs_now_debate_outputs_llmOk(1) line 294, col 3 to line 323, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {1}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "latest", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "queued", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 8: <outputs_now_debate_outputs_read(2) line 265, col 3 to line 288, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {1}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "latest", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "llm", mat |-> [hasX |-> TRUE, epoch |-> 2], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 9: <outputs_now_debate_outputs_llmOk(2) line 294, col 3 to line 323, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {1, 2}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "latest", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "latest", mat |-> [hasX |-> TRUE, epoch |-> 2], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 10: <outputs_now_debate_outputs_latest(2) line 368, col 3 to line 392, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {1, 2}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "latest", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "save", mat |-> [hasX |-> TRUE, epoch |-> 2], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 11: <outputs_now_debate_outputs_save(2) line 398, col 3 to line 415, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {1, 2}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {[mat |-> [hasX |-> TRUE, epoch |-> 2], version |-> 1, by |-> 2]}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "latest", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 0],
+   [pc |-> "done", mat |-> [hasX |-> TRUE, epoch |-> 2], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 12: <outputs_now_debate_outputs_latest(1) line 368, col 3 to line 392, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {1, 2}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = {[mat |-> [hasX |-> TRUE, epoch |-> 2], version |-> 1, by |-> 2]}
+/\ outputs_now_debate_outputs_gens = << [pc |-> "save", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 1],
+   [pc |-> "done", mat |-> [hasX |-> TRUE, epoch |-> 2], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+State 13: <outputs_now_debate_outputs_save(1) line 398, col 3 to line 415, col 50 of module outputs_now_debate>
+/\ outputs_now_debate_outputs_outsAtWithdraw = -1
+/\ outputs_now_debate_outputs_epoch = 2
+/\ outputs_now_debate_outputs_succeeded = {1, 2}
+/\ outputs_now_debate_outputs_hiddenX = FALSE
+/\ outputs_now_debate_outputs_withdrawn = FALSE
+/\ outputs_now_debate_outputs_outs = { [mat |-> [hasX |-> FALSE, epoch |-> 1], version |-> 2, by |-> 1],
+  [mat |-> [hasX |-> TRUE, epoch |-> 2], version |-> 1, by |-> 2] }
+/\ outputs_now_debate_outputs_gens = << [pc |-> "done", mat |-> [hasX |-> FALSE, epoch |-> 1], latest |-> 1],
+   [pc |-> "done", mat |-> [hasX |-> TRUE, epoch |-> 2], latest |-> 0],
+   [pc |-> "idle", mat |-> [hasX |-> FALSE, epoch |-> 0], latest |-> 0] >>
+
+45187 states generated, 11145 distinct states found, 4755 states left on queue.
+The depth of the complete state graph search is 13.
+Finished in 15s at (2026-12-29 22:37:06)
+Trace exploration spec path: /home/ubuntu/.cache/idobata-audit-1230/f2a-question-lifecycle/quint-tlc-LmsOTv/outputs_now_debate_TTrace_1798551410.tla
+
+[violation] Found an issue (19083ms).
+error: found a counterexample

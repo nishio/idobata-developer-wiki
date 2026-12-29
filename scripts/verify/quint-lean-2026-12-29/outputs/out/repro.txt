@@ -1,0 +1,180 @@
+
+ RUN  v5.1.0 /home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/vision/idea-discussion/backend
+
+(node:3957491) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[API Trigger] Debate analysis generation triggered for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[Worker] Starting debate analysis generation for questionId: 6b33b968d3cf2e80bcb3a9f8
+[DebateAnalysisGenerator] Starting debate analysis generation for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Found 2 related problems and 0 related solutions, sorted by relevance.
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Calling LLM to generate debate analysis...
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[API Trigger] Debate analysis generation triggered for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[Worker] Starting debate analysis generation for questionId: 6b33b968d3cf2e80bcb3a9f8
+[DebateAnalysisGenerator] Starting debate analysis generation for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Found 1 related problems and 0 related solutions, sorted by relevance.
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Calling LLM to generate debate analysis...
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Kept 0/0 axes, 0/0 agreements, 0/0 disagreements with valid sources
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Successfully saved new debate analysis (version 1) for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[Worker] Successfully completed debate analysis generation for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Kept 0/0 axes, 0/0 agreements, 0/0 disagreements with valid sources
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[DebateAnalysisGenerator] Successfully saved new debate analysis (version 2) for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと
+[Worker] Successfully completed debate analysis generation for questionId: 6b33b968d3cf2e80bcb3a9f8
+
+ ✓ tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】先に始めた生成の返事が後から届くと、非公開にする前の材料の版が最新になり、作り直した要約が参加者に出ないこと 1426ms
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[API Trigger] Debate analysis generation triggered for questionId: 6b33b969d3cf2e80bcb3aa02
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[Worker] Starting debate analysis generation for questionId: 6b33b969d3cf2e80bcb3aa02
+[DebateAnalysisGenerator] Starting debate analysis generation for questionId: 6b33b969d3cf2e80bcb3aa02
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[DebateAnalysisGenerator] Found 2 related problems and 0 related solutions, sorted by relevance.
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[DebateAnalysisGenerator] Calling LLM to generate debate analysis...
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[API Trigger] Debate analysis generation triggered for questionId: 6b33b969d3cf2e80bcb3aa02
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[Worker] Starting debate analysis generation for questionId: 6b33b969d3cf2e80bcb3aa02
+[DebateAnalysisGenerator] Starting debate analysis generation for questionId: 6b33b969d3cf2e80bcb3aa02
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[DebateAnalysisGenerator] Found 1 related problems and 0 related solutions, sorted by relevance.
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[DebateAnalysisGenerator] Calling LLM to generate debate analysis...
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[DebateAnalysisGenerator] Kept 0/0 axes, 0/0 agreements, 0/0 disagreements with valid sources
+[DebateAnalysisGenerator] Kept 0/0 axes, 0/0 agreements, 0/0 disagreements with valid sources
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[DebateAnalysisGenerator] Successfully saved new debate analysis (version 1) for questionId: 6b33b969d3cf2e80bcb3aa02
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[Worker] Successfully completed debate analysis generation for questionId: 6b33b969d3cf2e80bcb3aa02
+
+stderr | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[DebateAnalysisGenerator] Error generating debate analysis for questionId 6b33b969d3cf2e80bcb3aa02: MongoServerError: E11000 duplicate key error collection: test-ab57e210-4eb4-4c2d-a40e-71962d3e770f.debateanalyses index: questionId_1_version_1 dup key: { questionId: ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }
+    at InsertOneOperation.handleOk (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/insert.js:55:19)
+    at executeOperationWithRetries (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/execute_operation.js:218:34)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at executeOperation (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/execute_operation.js:85:16)
+    at Collection.insertOne (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/collection.js:155:16)
+    at model.$__save (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongoose/lib/model.js:444:16)
+    at maybeTracedSave (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongoose/lib/model.js:685:7)
+    at generateDebateAnalysis (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/vision/idea-discussion/backend/services/debateAnalysisGenerator.ts:311:5)
+    at generateDebateAnalysisTask (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/vision/idea-discussion/backend/workers/debateAnalysisGenerator.ts:17:20) {
+  errorLabelSet: Set(0) {},
+  errorResponse: {
+    index: 0,
+    code: 11000,
+    errmsg: "E11000 duplicate key error collection: test-ab57e210-4eb4-4c2d-a40e-71962d3e770f.debateanalyses index: questionId_1_version_1 dup key: { questionId: ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }",
+    keyPattern: { questionId: 1, version: 1 },
+    keyValue: {
+      questionId: new ObjectId('6b33b969d3cf2e80bcb3aa02'),
+      version: 1
+    }
+  },
+  index: 0,
+  code: 11000,
+  keyPattern: { questionId: 1, version: 1 },
+  keyValue: { questionId: new ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }
+}
+
+stderr | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[Worker] Error during debate analysis generation for questionId 6b33b969d3cf2e80bcb3aa02: MongoServerError: E11000 duplicate key error collection: test-ab57e210-4eb4-4c2d-a40e-71962d3e770f.debateanalyses index: questionId_1_version_1 dup key: { questionId: ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }
+    at InsertOneOperation.handleOk (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/insert.js:55:19)
+    at executeOperationWithRetries (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/execute_operation.js:218:34)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at executeOperation (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/execute_operation.js:85:16)
+    at Collection.insertOne (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/collection.js:155:16)
+    at model.$__save (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongoose/lib/model.js:444:16)
+    at maybeTracedSave (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongoose/lib/model.js:685:7)
+    at generateDebateAnalysis (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/vision/idea-discussion/backend/services/debateAnalysisGenerator.ts:311:5)
+    at generateDebateAnalysisTask (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/vision/idea-discussion/backend/workers/debateAnalysisGenerator.ts:17:20) {
+  errorLabelSet: Set(0) {},
+  errorResponse: {
+    index: 0,
+    code: 11000,
+    errmsg: "E11000 duplicate key error collection: test-ab57e210-4eb4-4c2d-a40e-71962d3e770f.debateanalyses index: questionId_1_version_1 dup key: { questionId: ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }",
+    keyPattern: { questionId: 1, version: 1 },
+    keyValue: {
+      questionId: new ObjectId('6b33b969d3cf2e80bcb3aa02'),
+      version: 1
+    }
+  },
+  index: 0,
+  code: 11000,
+  keyPattern: { questionId: 1, version: 1 },
+  keyValue: { questionId: new ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }
+}
+
+stderr | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+[API Trigger] Error during background debate analysis generation for 6b33b969d3cf2e80bcb3aa02: MongoServerError: E11000 duplicate key error collection: test-ab57e210-4eb4-4c2d-a40e-71962d3e770f.debateanalyses index: questionId_1_version_1 dup key: { questionId: ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }
+    at InsertOneOperation.handleOk (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/insert.js:55:19)
+    at executeOperationWithRetries (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/execute_operation.js:218:34)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at executeOperation (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/operations/execute_operation.js:85:16)
+    at Collection.insertOne (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongodb/lib/collection.js:155:16)
+    at model.$__save (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongoose/lib/model.js:444:16)
+    at maybeTracedSave (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/node_modules/mongoose/lib/model.js:685:7)
+    at generateDebateAnalysis (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/vision/idea-discussion/backend/services/debateAnalysisGenerator.ts:311:5)
+    at generateDebateAnalysisTask (/home/ubuntu/idobata-developer-wiki/work/audit-2026-12-30/vision/idea-discussion/backend/workers/debateAnalysisGenerator.ts:17:20) {
+  errorLabelSet: Set(0) {},
+  errorResponse: {
+    index: 0,
+    code: 11000,
+    errmsg: "E11000 duplicate key error collection: test-ab57e210-4eb4-4c2d-a40e-71962d3e770f.debateanalyses index: questionId_1_version_1 dup key: { questionId: ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }",
+    keyPattern: { questionId: 1, version: 1 },
+    keyValue: {
+      questionId: new ObjectId('6b33b969d3cf2e80bcb3aa02'),
+      version: 1
+    }
+  },
+  index: 0,
+  code: 11000,
+  keyPattern: { questionId: 1, version: 1 },
+  keyValue: { questionId: new ObjectId('6b33b969d3cf2e80bcb3aa02'), version: 1 }
+}
+
+stdout | tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる）
+audit-f2a: 同時に届いたとき残った版の材料は 非公開にする前（古い）
+
+ ✓ tests/integration/audit-f2a-overlapping-generation.test.ts > 【再現】2 本の返事が同時に届くと、片方の生成が一意の索引で失敗し、1 版しか残らないこと（どちらが残るかは保存の届く順で決まる） 1206ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:45:04
+   Duration  10.23s (tests 52%, import 36%, transform 12%)
+

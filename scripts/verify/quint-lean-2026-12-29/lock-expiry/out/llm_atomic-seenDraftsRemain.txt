@@ -1,0 +1,937 @@
+[TLC] Compiling to TLA+ (via Apalache)...
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry
+# Usage statistics is OFF. We care about your privacy.
+# If you want to help our project, consider enabling statistics with config --enable-stats=true.
+
+Output directory: /home/ubuntu/idobata-developer-wiki/work/formal-2026-12-30/f1-lock-expiry/_apalache-out/server/2026-12-29T22-40-58_47222909777890715
+# APALACHE version: 0.62.4 | build: 7954daf                       I@22:40:58.635
+Starting checker server on port 18901...                          I@22:40:58.694
+The Apalache server is running on port 18901. Press Ctrl-C to stop.
+Dec 29, 2026 10:41:10 PM com.google.protobuf.GeneratedMessage warnPre22Gencode
+WARNING: Vulnerable protobuf generated type in use: io.grpc.reflection.v1alpha.ServerReflectionRequest
+As of 2022/09/29 (release 21.7) makeExtensionsImmutable should not be called from protobuf gencode. If you are seeing this message, your gencode is vulnerable to a denial of service attack. You should regenerate your code using protobuf 25.6 or later. Use the latest version that meets your needs. However, if you understand the risks and wish to continue with vulnerable gencode, you can set the system property `-Dcom.google.protobuf.use_unsafe_pre22_gencode` on the command line to silence this warning. You also can set `-Dcom.google.protobuf.error_on_unsafe_pre22_gencode` to throw an error instead. See security vulnerability: https://github.com/protocolbuffers/protobuf/security/advisories/GHSA-h4h5-3hr4-j3g2
+PASS #0: SanyParser                                               I@22:41:18.602
+[TLC] Running TLC model checker...
+
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry
+TLC2 Version 2026.12.29.134140
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 96 and seed -2903276856604595121 with 8 workers on 8 cores with 8192MB heap and 64MB offheap memory [pid: 3939334] (Linux 7.0.0-1021-aws aarch64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/llm_atomic.tla
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/Integers.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/Sequences.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/FiniteSets.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/TLC.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/Apalache.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Apalache.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/Variants.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Variants.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/_TLCTrace.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/Naturals.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/tlc-10875802287694110521/TLCExt.tla (jar:file:/home/ubuntu/.quint/apalache-dist-0.62.4/apalache/lib/apalache.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Apalache
+Semantic processing of module Variants
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module llm_atomic
+Linting of module Apalache
+Linting of module Variants
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module llm_atomic
+Starting... (2026-12-29 22:41:47)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-29 22:41:52.
+Progress(13) at 2026-12-29 22:41:55: 2,815 states generated (2,815 s/min), 2,436 distinct states found (2,436 ds/min), 1,021 states left on queue.
+Error: Invariant q_inv is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ llm_atomic_qlock_lock = 0
+/\ llm_atomic_qlock_time = 0
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> TRUE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 0
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 2: <llm_atomic_qlock_start(1) line 424, col 3 to line 468, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 1
+/\ llm_atomic_qlock_time = 1
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> FALSE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 1,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 0
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 3: <llm_atomic_qlock_timePasses(1) line 474, col 3 to line 505, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 1
+/\ llm_atomic_qlock_time = 1
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> FALSE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 0
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 4: <llm_atomic_qlock_start(2) line 424, col 3 to line 468, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 2
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> FALSE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 0
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 5: <llm_atomic_qlock_llmReturn(2) line 230, col 3 to line 264, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 2
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> FALSE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "save",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 2
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 6: <llm_atomic_qlock_saveLookup(2) line 1122, col 3 to line 1189, col 48 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 2
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> FALSE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "save",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {"A"},
+        saved |-> {1},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 2
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 7: <llm_atomic_qlock_findStale(2) line 606, col 3 to line 636, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 2
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> FALSE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "del",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {"A"},
+        saved |-> {1},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 2
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 8: <llm_atomic_qlock_finish(2) line 832, col 3 to line 851, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 0
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> TRUE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "llm",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "done",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {"A"},
+        saved |-> {1},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 0
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 9: <llm_atomic_qlock_llmReturn(1) line 230, col 3 to line 264, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 0
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> TRUE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "save",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"B"},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "done",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {"A"},
+        saved |-> {1},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 1
+/\ llm_atomic_qlock_nextId = 2
+/\ llm_atomic_qlock_qs = <<[text |-> "A", status |-> "draft", mark |-> 0, created |-> 0]>>
+
+State 10: <llm_atomic_qlock_saveLookup(1) line 1122, col 3 to line 1189, col 48 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 0
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> TRUE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "save",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"B"},
+        savedT |-> {"B"},
+        saved |-> {2},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "done",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {"A"},
+        saved |-> {1},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 1
+/\ llm_atomic_qlock_nextId = 3
+/\ llm_atomic_qlock_qs = << [text |-> "A", status |-> "draft", mark |-> 0, created |-> 0],
+   [text |-> "B", status |-> "draft", mark |-> 0, created |-> 2] >>
+
+State 11: <llm_atomic_qlock_findStale(1) line 606, col 3 to line 636, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 0
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> TRUE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "del",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"B"},
+        savedT |-> {"B"},
+        saved |-> {2},
+        ins |-> "",
+        todo |-> {1},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "done",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {"A"},
+        saved |-> {1},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 1
+/\ llm_atomic_qlock_nextId = 3
+/\ llm_atomic_qlock_qs = << [text |-> "A", status |-> "draft", mark |-> 0, created |-> 0],
+   [text |-> "B", status |-> "draft", mark |-> 0, created |-> 2] >>
+
+State 12: <llm_atomic_qlock_mark(1) line 680, col 3 to line 736, col 50 of module llm_atomic>
+/\ llm_atomic_qlock_lock = 0
+/\ llm_atomic_qlock_time = 2
+/\ llm_atomic_qlock_lk = [links |-> {}, rd |-> {}, up |-> {}, ck |-> {}, done |-> {}]
+/\ llm_atomic_qlock_g = [view |-> {1}, viewValid |-> TRUE, published |-> {}, bad |-> {}]
+/\ llm_atomic_qlock_ops = ( 0 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  1 :>
+      [ kind |-> "regen",
+        pc |-> "del",
+        lockedAt |-> 1,
+        expired |-> TRUE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"B"},
+        savedT |-> {"B"},
+        saved |-> {2},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 1,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  2 :>
+      [ kind |-> "regen",
+        pc |-> "done",
+        lockedAt |-> 2,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {"A"},
+        savedT |-> {"A"},
+        saved |-> {1},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] @@
+  3 :>
+      [ kind |-> "",
+        pc |-> "idle",
+        lockedAt |-> 0,
+        expired |-> FALSE,
+        orphan |-> FALSE,
+        mode |-> "",
+        want |-> {},
+        savedT |-> {},
+        saved |-> {},
+        ins |-> "",
+        todo |-> {},
+        cur |-> 0,
+        rel |-> FALSE,
+        active |-> {},
+        withdrew |-> FALSE ] )
+/\ llm_atomic_qlock_busy = 1
+/\ llm_atomic_qlock_nextId = 3
+/\ llm_atomic_qlock_qs = << [text |-> "A", status |-> "draft", mark |-> 1, created |-> 0],
+   [text |-> "B", status |-> "draft", mark |-> 0, created |-> 2] >>
+
+3640 states generated, 3186 distinct states found, 1266 states left on queue.
+The depth of the complete state graph search is 13.
+Finished in 17s at (2026-12-29 22:41:56)
+Trace exploration spec path: /home/ubuntu/.cache/idobata-audit-1230/f1-lock-expiry/quint-tlc-7cEOqy/llm_atomic_TTrace_1798551699.tla
+
+[violation] Found an issue (21791ms).
+error: found a counterexample

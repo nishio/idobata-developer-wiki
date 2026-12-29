@@ -44,7 +44,6 @@ sources:
 | [268](https://github.com/digitaldemocracy2030/idobata/issues/268) | 重要論点のタグを、押せない見た目にするか、絞り込みに使うか、出さないか |
 | [206](https://github.com/digitaldemocracy2030/idobata/issues/206)・[210](https://github.com/digitaldemocracy2030/idobata/issues/210) | 会話の AI から、食い違う意見を紹介するか、解決策の具体化を求めるか。誘導や負担にならないかを比べてから |
 | [397](https://github.com/digitaldemocracy2030/idobata/issues/397) | 1 人の長文や多数の投稿が件数で有利になる点を、どう抑えるか。論点の作り方の既定をどちらにするか（[[mock-sessions-2026-12-27]]） |
-| [653](https://github.com/digitaldemocracy2030/idobata/issues/653)（2026-12-29 に追加） | 1 回の発言の文字数の上限をいくつにするか（案は 2,000 字）と、環境変数で変えられるようにするか |
 
 ## 終わりの条件を募集している Issue
 
@@ -70,3 +69,4 @@ sources:
 - 2026-12-29: 参加者 1 人が使う AI の量の上限を提案する [Issue 653](https://github.com/digitaldemocracy2030/idobata/issues/653) を立てた。1 日の発言の回数（既定は上限なし）と、1 回の文字数の 2 つ。金額ではなく回数で数えるのは、OpenRouter 以外の接続先では単価が分からないことがあり、参加者にも説明しやすいため。userId はブラウザが作るので、作り直せば数え直しになる。総額は、今までどおり接続先の側の上限で抑える。1 発言あたりの費用は [[v2-release-2026-12-25]]
 - 2026-12-29: 512 に、書いた本人が載せる前に確かめる案と、先にできる小さな直し 2 つを書いた。きっかけは [[persona-sessions-2026-12-29]]
 - 2026-12-29: 653 を実装し、[PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) を出した。文字数の上限は案の 2,000 字のままで、環境変数では変えられない。1 日の回数は、AI の返事が返らなかった送信を数えない。返事の前に接続が切れた送信も数えないが、この場合は AI が使われる（[[gotchas]]）。画面を確かめた台本は `scripts/verify/issue-653/`
+- 2026-12-29: [PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) が `main` に入り、653 は close した。1 回 2,000 字の上限は nishio が了解したので、「決めること」の表から外した。安定版の `v2.0` ブランチには入れていない

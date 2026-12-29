@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 23:02] upstream | 参加者 1 人が使う AI の量の上限（PR 662）を main に入れた
+
+- nishio「2,000字でOK、662もCLAにチェックつけてマージして」。CLA のチェックは、nishio の指示で AI のエージェントが付けた。[PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) の merge で Issue 653 も close した
+- 更新: [[issue-triage-2026-12-28]]
+
 ## [2026-12-29 22:57] update | 回数制限が、接続の切れた送信を数えないことを落とし穴に足した
 
 - [PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) の下読みで見つかった。AI は使われるのに回数は増えない。本家の手引きにも書いた

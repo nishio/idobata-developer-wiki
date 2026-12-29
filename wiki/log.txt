@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 23:02	upstream	参加者 1 人が使う AI の量の上限（PR 662）を main に入れた
 2026-12-29 22:57	update	回数制限が、接続の切れた送信を数えないことを落とし穴に足した
 2026-12-29 22:50	experiment	操作の重なりを Quint で調べて 4 件を再現し、抽出の直列化を Lean で証明した
 2026-12-29 22:47	upstream	参加者 1 人の 1 日の発言の回数と、1 回の文字数に上限を付ける PR 662 を出した

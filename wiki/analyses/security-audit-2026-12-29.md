@@ -1,7 +1,7 @@
 ---
 title: "認証・入力・取り込み・画面・AI まわりを監査した記録 2026-12-29"
 type: analysis
-summary: "いどばたビジョンの main を 6 つの見方で監査した記録。公開したのは、ログインのメールアドレスに配列を送れた件（PR 674）、エクスポートしたファイルに参加者の ID が入る件（Issue 675・PR 676）、1 回の発言から作られる意見の数に上限が無い件（Issue 664）。読みだけの指摘が、動かすと外れた例も記録した"
+summary: "いどばたビジョンの main を 6 つの見方で監査した記録。公開したのは 8 件（PR 674・676〜680、Issue 664・675）。非公開にした意見の中身が派生物に残る場合が 2 つあった。読みだけの指摘が、動かすと外れた例も記録した"
 sources:
   - exposure-audit-2026-12-28.md
   - post-merge-audit-2026-12-28.md
@@ -10,6 +10,10 @@ sources:
   - https://github.com/digitaldemocracy2030/idobata/pull/676
   - https://github.com/digitaldemocracy2030/idobata/issues/675
   - https://github.com/digitaldemocracy2030/idobata/issues/664
+  - https://github.com/digitaldemocracy2030/idobata/pull/677
+  - https://github.com/digitaldemocracy2030/idobata/pull/678
+  - https://github.com/digitaldemocracy2030/idobata/pull/679
+  - https://github.com/digitaldemocracy2030/idobata/pull/680
 ---
 
 # 認証・入力・取り込み・画面・AI まわりを監査した記録 2026-12-29
@@ -32,9 +36,16 @@ sources:
 |---|---|---|
 | **ログインのメールアドレスに配列を送ると、候補のどれかで照合する。** 1 回の要求で何千件ものアドレスを試せるので、ログインの失敗の回数制限（15 分に 10 回）が、登録済みのアドレス探しに効かない。パスワードが合わなければログインはできない | 誰でも | [PR 674](https://github.com/digitaldemocracy2030/idobata/pull/674)（merge はまだ） |
 | **エクスポートしたファイルに、参加者の ID が入る。** この ID は、参加者のブラウザが本人であることを示すために使っている値で、知っている人は、書き出し元のサイトでその参加者の会話をログインなしで読める | ファイルを受け取った人 | 手引きに注意を足す [PR 676](https://github.com/digitaldemocracy2030/idobata/pull/676)（merge はまだ）。ファイルから ID を外す案は [Issue 675](https://github.com/digitaldemocracy2030/idobata/issues/675) |
+| **非公開にした意見の中身が、「その他の意見」の要約に残る。** 要約の材料の記録を、AI が返した ID に任せていた。AI が ID を書き落とすと、その意見を非公開にしても要約が残り、管理者への案内も出ない | 参加者（意見に AI への指示を仕込む）。AI の間違いでも起きる。本物の AI では確かめていない | [PR 680](https://github.com/digitaldemocracy2030/idobata/pull/680)（merge はまだ）。`main` だけにある機能 |
+| **非公開の間に文が直った意見を元に戻すと、直す前の文から作ったまとめがまた見える** | 管理者のふつうの操作（非公開・元に戻す）と、その間の本人の発言 | 同じ PR 680 |
+| **取り込むファイルの値が、サイト設定の「透明性」を上書きする。** OFF にしていても、取り込んだテーマではプロンプトとモデル名が参加者に返る。管理画面に欄が無く、戻せない | 管理者に取り込ませるファイルを書ける人。ほかの環境のファイルでも起きる | [PR 678](https://github.com/digitaldemocracy2030/idobata/pull/678)（merge はまだ） |
+| **参加者に見せないもの（準備中のテーマ、非公開の意見、下書きの論点、他人の会話）の「ある・ない」が、応答の違いで分かる。** ID は作った順に並ぶので、公開の ID 1 つから近い ID を試せる。中身は読めない | 誰でも | [PR 679](https://github.com/digitaldemocracy2030/idobata/pull/679)（merge はまだ） |
+| **イラストまとめの HTML が、開いた人のブラウザから外部へ要求を出せる。** 開いた人の IP アドレスとページの URL が外に出る。スクリプトは動かない | AI の返事か、取り込むファイルに入れられる人 | [PR 677](https://github.com/digitaldemocracy2030/idobata/pull/677)（merge はまだ） |
 | **1 回の発言から作られる意見の数に上限が無い。** 偽の AI が 200 件返すと、公開の課題が 200 件でき、結び付けの AI が 1,000 回呼ばれた | 参加者（抽出の AI が、発言の中の指示に従えば。本物の AI では確かめていない） | [Issue 664](https://github.com/digitaldemocracy2030/idobata/issues/664) |
 
 1 つ目は、`$` で始まるキーを断る仕組み（[PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529)）では止まらない。配列にはキーが無く、`$in` と書かずに「どれかに合う」の条件を作れるため（[[gotchas]]）。担当の報告には「候補に登録済みのアドレスがあると、応答が約 10 倍遅くなる」ともあったが、こちらで 2 回走らせ直して、どちらも確かめられなかった。PR には書いていない。
+
+非公開の 2 件は、[[post-merge-audit-2026-12-28]]の「意見そのものは隠せていたが、派生したものを追い切れていなかった」の続きにあたる。1 件目は、Lean で「参加者に見えるもの」の規則を書こうとして、意見を読む箇所と材料の記録を 1 つずつ表にした分担も、読みだけで同じ箇所を指摘した。記録を AI の返事に任せていたのは、4 つある生成物のうち「その他の意見」だけだった。
 
 2 つ目は、作りの前提から来る。参加者はログインせず、ブラウザが作る ID を知っていることが本人の証明になっている（[[participant-identification]]）。だから、ID が載るものは、どれも渡す相手を選ぶ。
 
@@ -69,3 +80,4 @@ sources:
 ## Updates
 
 - 2026-12-30: 初回作成
+- 2026-12-30: PR 677〜680 を出したので、その 5 件を足した

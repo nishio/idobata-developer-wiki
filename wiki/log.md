@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 00:28] upstream | 監査で見つけた残りの 5 件を、PR 677〜680 で出した
+
+- 非公開にした意見の中身が派生物に残る 2 件（[PR 680](https://github.com/digitaldemocracy2030/idobata/pull/680)）、取り込みの「透明性」（[PR 678](https://github.com/digitaldemocracy2030/idobata/pull/678)）、見せないものの有無が分かる件（[PR 679](https://github.com/digitaldemocracy2030/idobata/pull/679)）、イラストまとめの外部への要求（[PR 677](https://github.com/digitaldemocracy2030/idobata/pull/677)）。どれも merge はまだ
+- 更新: [[security-audit-2026-12-29]]
+
 ## [2026-12-30 00:01] upstream | 監査で見つけたもののうち、公開したものを記録した
 
 - nishio「go」「file back」。ログインのメールアドレスに配列を送れた件を [PR 674](https://github.com/digitaldemocracy2030/idobata/pull/674) で、エクスポートしたファイルに参加者の ID が入る件を [Issue 675](https://github.com/digitaldemocracy2030/idobata/issues/675) と [PR 676](https://github.com/digitaldemocracy2030/idobata/pull/676) で出した（merge はまだ）。読みだけの指摘が、動かすと外れた例も書いた。公表の前のものは書いていない

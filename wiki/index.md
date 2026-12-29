@@ -93,7 +93,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [opinion-order-quint-2026-12-28](analyses/opinion-order-quint-2026-12-28.md) — 裏で走る抽出・結び付け・論点の作り直しの順序を Quint で全探索し、順序しだいで起きる不具合を 3 件見つけた記録
 - [voice-input-chibi-asr-2026-12-29](analyses/voice-input-chibi-asr-2026-12-29.md) — チャットに声で入力する案と、ブラウザの中だけで動く音声認識 chibi-asr の精度を測った記録
 - [races-quint-lean-2026-12-29](analyses/races-quint-lean-2026-12-29.md) — 管理者の操作の競合と生成の重なりを Quint で調べて 4 件を再現し、同じ会話の抽出が重ならないことを Lean で証明した記録
-- [security-audit-2026-12-29](analyses/security-audit-2026-12-29.md) — main を 6 つの見方で監査した記録。公開したのは、ログインの配列（PR 674）、エクスポートのファイルの ID（Issue 675）、抽出の件数（Issue 664）
+- [security-audit-2026-12-29](analyses/security-audit-2026-12-29.md) — main を 6 つの見方で監査した記録。公開したのは 8 件（PR 674・676〜680、Issue 664・675）。読みだけの指摘が動かすと外れた例も
 - [opinion-hiding-mutation-pbt-2026-12-28](analyses/opinion-hiding-mutation-pbt-2026-12-28.md) — 意見の非公開（PR 635）に mutation test と、操作の順番をランダムに変えるテストを当てた記録。見つかったテストの穴と、この方法で見つからないもの
 - [idobata-in-civic-ai-2026-12-28](analyses/idobata-in-civic-ai-2026-12-28.md) — civic.ai の 6 つの原則にいどばたを当てはめた考察。聴く量を増やすより、主催者の返事と、自分の声の使われ方を確かめる道筋を先に作る案
 - [mirai-gikai-interview-and-idobata-2026-12-29](analyses/mirai-gikai-interview-and-idobata-2026-12-29.md) — みらい議会の AI インタビューといどばたビジョンの比べ。2025-07 にぶるーもが書いた「ヒアリングボットとしての価値に全振り？」から、誰が問いを決め、誰が使うかの違いを読む

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-30 00:28	upstream	監査で見つけた残りの 5 件を、PR 677〜680 で出した
 2026-12-30 00:01	upstream	監査で見つけたもののうち、公開したものを記録した
 2026-12-30 00:00	file-back	既存のコードの監査で見つけた直しを PR 667〜673 で出し、寝かせた直しの落とし穴を書いた
 2026-12-29 23:54	experiment	声で入力する案のために、chibi-asr を測った

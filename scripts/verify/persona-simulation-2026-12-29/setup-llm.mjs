@@ -1,0 +1,4 @@
+// 中継（llm-bridge.cjs）を、管理画面の API からシステム設定に登録する
+import fs from 'node:fs'; const W = process.env.WORK, A = `http://localhost:186${process.env.N || 1}1/api`, rd = (f) => fs.readFileSync(`${W}/data/${f}`, 'utf8').trim(), H = { 'content-type': 'application/json' };
+H.authorization = 'Bearer ' + (await (await fetch(A + '/auth/login', { method: 'POST', headers: H, body: JSON.stringify({ email: 'admin@example.org', password: rd('admin-password' + (process.env.N || 1)) }) })).json()).token;
+const m = 'claude-sonnet-5-6'; const r = await fetch(A + '/system-config', { method: 'PUT', headers: H, body: JSON.stringify({ llm: { kind: 'openai-compatible', baseUrl: `http://${process.argv[2]}:${process.env.BRIDGE_PORT || 18622}/v1`, apiKey: rd('bridge-key') }, models: { standard: m, pro: m, visual: m } }) }); console.log('登録', r.status, r.status === 200 ? '' : await r.text());

@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 14:56] experiment | 架空の人に、いどばたを知るところから会で使うところまでをやってもらった
+
+- nishio「潜在ユーザのシミュレーションを、色々なペルソナで」。知る〜試すを 12 人、本物の画面での会を 4 つ（主催者 4 人・参加者 28 人）。分かったことは、検索で公式の案内に着かないこと、送った言葉が本人の確認なしに公開されること、賛成・反対などの解決策がどのまとめにも出ずに消えること（45 件中 14 件）
+- 更新: [[persona-discovery-2026-12-29]]（新規）、[[persona-sessions-2026-12-29]]（新規）
+
 ## [2026-12-29 05:40] update | AI に PR を作らせるとき、CLA のチェックが写らないようにすることを書いた
 
 - 前の PR の本文を写すと、付いたチェックも一緒に写る。[PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644)・[PR 646](https://github.com/digitaldemocracy2030/idobata/pull/646) で起き、本人が後から同意を確かめた
@@ -649,89 +654,3 @@
 - nishio「Slackを読んで」。公開ログの 12-22 の夜までを読み、kasseika の作者の反応が前向きなことと、v1.0 → TypeScript 版の取り込み → v2.0 の予定を [[slack-idobata-2026-10-to-12]] と [[maintenance-status-2026-12-21]] に書いた
 - nishio「直して」。PR 522・525・534・540・541 と Issue 517 の状態、いどばた政策の扱い（未定に統一）、起動の手順の `ADMIN_BOOTSTRAP_TOKEN` を直し、答えの出ていた Open Questions を閉じた。[[local-trial-2026-12-21]]・[[idobata-vision-code-2026-12-21]]・[[idobata-repo-docs-2026-12-21]] に、その後に変わったことを足した
 - nishio「Issueにして」。会を開いた人に、集めた意見を何に使ったかを聞く [Issue 545](https://github.com/digitaldemocracy2030/idobata/issues/545) を本家に立てた
-
-## [2026-12-22 14:21] work | まだ叩いていなかった API の認可のテストと、PBT を手元で書いた
-
-- nishio「mutation testはしたね」「go」。etude-verification の「自分のプロジェクトで何から始めるか」と今の状態を照らし、残っていた所を進めた。重要論点ごとのチャットと管理者のアカウントに結合テストを 10 件書き、認可の穴は見つからなかった。PR は数日おいてから出す
-- 更新: [[test-ci-plan-2026-12-22]]
-
-## [2026-12-22 14:06] update | 本家の PR に CodeRabbit の自動レビューが付くようになったことを書いた
-
-- nishio「CodeRabbitはONになってない？」「file back」。対象の repo に入っていなかったので nishio が加え、[PR 539](https://github.com/digitaldemocracy2030/idobata/pull/539) で日本語の設定を置いた。[PR 540](https://github.com/digitaldemocracy2030/idobata/pull/540) でレビューが付くことと、無料枠の上限で [PR 538](https://github.com/digitaldemocracy2030/idobata/pull/538) のレビューが止まったことを確かめた
-- 更新: [[idobata-repo-docs-2026-12-21]]
-
-## [2026-12-22 13:40] update | 「いどばた2027」の作り方と、登録して分かったことを書いた
-
-- nishio「file back. いどばた2027を作って意見募集した話は書いた？」。募集したことは書いてあったが、作り方の経緯と登録の仕様が抜けていた
-- 更新: [[idobata-bot]]
-
-## [2026-12-22 13:39] analysis | 入口・概要・次にやることに、Issue の棚卸しと優先度のラベルを反映した
-
-- nishio「file back」
-- index.md の「開発に参加する」に、プロダクトと優先度のラベルで Issue を絞れることと、ビジョンの優先度の高い Issue へのリンクを足した。[[idobata]] の「本家の状態」に棚卸し（vision 69 → 39 件）を足した。[[maintenance-status-2026-12-21]] の「次にやること」に `priority: high` の案内を足した
-
-## [2026-12-22 13:24] analysis | kasseika の TypeScript 実装を本家の vision に入れられるか試した
-
-- nishio「kasseikaのTypeScript実装を現状のvisionにマージすることの実現可能性と困難について技術的に検討して」。合成ツリーでテストと、本家で作った DB からの更新を試した。実現できるが、`vision/` を置き換えて本家だけの変更を入れ直す形になる
-- 更新: [[fork-backport-options-2026-12-21]]
-
-## [2026-12-22 13:05] update | 「いどばた2027」を Slack で告知した
-
-- nishio「告知した。file back」。意見の募集は 2026-12-31 の終わりまで
-- 更新: [[maintenance-status-2026-12-21]]、[[slack-idobata-2026-10-to-12]]
-
-## [2026-12-22 13:00] update | 「いどばた2027」を idobata-bot に載せて意見の募集を始めた
-
-- nishio が 2027 年の進め方の案（policy の archive、vision の TypeScript への移行、idobata-bot の提供のしかた）を [いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26) として登録した。決定ではなく、2026-12-31 の終わりまで反論を募る
-- 更新: [[maintenance-status-2026-12-21]]、[[idobata-bot]]、index
-
-## [2026-12-22 12:29] update | idobata-bot のいまの段階を kuboon の答えで確かめて書いた
-
-- nishio が Slack のやりとり（12-21〜22、#2_開発_いどばた）を共有した。idobata-bot はデプロイ済みで使った意見が欲しい段階であり、各自が手元で動かすことは前提にしていない。このまま dd2030 のドメインでホストして提供できる仕組みになっている
-- 更新: [[idobata-bot]]、[[slack-idobata-2026-10-to-12]]、[[local-trial-2026-12-21]]、index
-
-## [2026-12-22 12:26] update | kuboon の引き継ぎの経緯の説明を足した
-
-- nishio が Slack の kuboon の説明（12-22）を共有した。公開ログの過去の発言と突き合わせ、「引き継ぎの会議」は 2026-10-28 の戦略会議ではなく 2025 年の会とみられること、公開のログが無い理由、idobata-bot が文書を DB に持つ理由を書いた
-- 更新: [[kuboon]]、[[idobata-bot]]、[[slack-idobata-2026-10-to-12]]、[[slack-idobata-2025-03-to-2026-10]]、[[idobata-strategy-meeting-2026-10-28]]
-
-## [2026-12-22 12:08] analysis | 政策の Issue にも優先度のラベルを付けた
-
-- nishio「file back」。ビジョンの側で「優先度判断したものはラベルを反映しておいてね」と頼まれていたのに合わせ、開いている policy-editor の 51 件すべてに付いている状態にした（高 2・中 4・低 45）。431 は棚卸しで中としたが、先に付いていた高（524 と一緒に直す）に揃えた
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 12:01] analysis | 政策の Issue 58 件を棚卸しし、7 件を close した
-
-- nishio「政策の側のIssueを読んで閉じるか閉じないか、優先度をどうするかを考えて」。最初は「メンテしない」を前提に 56 件を閉じる案を出したが、nishio「『メンテしない可能性が高い』ぐらいに前提を緩めて。そうすると閉じるのは適切ではないね」で、解決済みの 4 件（3・306・348・375）と重複の 3 件（17・347・398）だけを閉じる案に改めた。「go」で根拠をコメントして close した。開いている policy-editor は 51 件
-- 優先度は、高 517、中 431・309・374・301・283、ほかの 45 件は低
-- 更新: [[maintenance-status-2026-12-21]]、[[policy-editor-issues-lessons]]
-
-## [2026-12-22 11:57] analysis | vision の Issue に優先度のラベルを付けた
-
-- nishio「優先度判断したものはラベルを反映しておいてね」
-- ラベル `priority: high`・`priority: medium`・`priority: low` を作り、棚卸しの優先度を付けた（高 7 件、中 11 件、低 22 件）。判断から漏れていた 218 は低にした。政策側の 431 は 524 と一緒に直すので高。開いている vision の 39 件すべてに付いていることを確かめた
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 11:55] analysis | Issue 441（意見を X に自動で投稿する）を close した
-
-- nishio「閉じる」。参加者の同意、個人情報や誹謗中傷の確認（Issue 512）、運営者の負担を先に決める必要があり、今の優先度より後、とコメントして not planned で close した。開いている vision は 39 件
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 11:50] analysis | vision の Issue の判断待ちのうち 9 件を close した
-
-- nishio「go」。228・271（タブが無い）、126（339 に寄せる）、264（PR 531・516）、21（20 の重複）、207・261（プロンプトで対応済み）、269・274（not planned）に根拠をコメントして close した。339 に、寄せた 2 件のことをコメントした
-- 441（X への自動投稿）は、案が条件付きで決まっていなかったので残した。判断待ちを「11 件」と数え違えていたのを「10 件」と直して伝えた。開いている vision は 40 件
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-22 11:40] analysis | vision の Issue 69 件を棚卸しし、20 件を close した
-
-- nishio「Issueのビジョンに対するものを見て、優先順位や、closeすべきものの棚卸しをして」「OK」
-- 本文・コメントと今の main（0b662ee）のコードで確かめた。解決済み 13 件と前提が無くなった 7 件に、根拠をコメントしてから close した（開いている vision は 49 件に）。最初に「22 件」と数え違えていたのを、閉じる前に 20 件と直して伝えた
-- 判断待ち 11 件と、残すものの優先度を [[maintenance-status-2026-12-21]] に書いた
-
-## [2026-12-22 11:38] update | 参加者の識別のページに、管理者・主催者と認可の比べを足した
-
-- nishio「改めて、他の fork での認可認証の仕組みの選択を見比べてみて」→「file back」
-- [[participant-identification]] に「管理者・主催者と認可」の節: 入口・人・役割の 3 つの層、本家・kasseika・KKA-KBS・Cartographer・倍速会議 OSS・idobata-bot の管理者の入り方と役割の決め方（全体の役割・作った人だけ・秘密の URL、テナント）、組織の中で使う観点の比べ、id.kbn.one が持つもの（パスキーと Google の `sub` の対応だけ）。Open Questions の仮名の切り離しに、鍵付き HMAC と、idobata-bot の API が `author.id`・`owner.id` を誰にでも返すことを追記
-- [[organization-internal-use-design]] の設計の案 5 に、仮名の ID を鍵付き HMAC にする手を追記
-- [[local-trial-2026-12-21]] の Open Questions に、OpenAI 互換の API（Ollama の qwen3:4b-instruct）でツールの呼び出しが回るかを試した結果を足した（`get_selection`・`select_segments`・`search_opinions` は回った、`draft_opinion` は呼ばなかった、`reasoning_effort` は受け付けた）

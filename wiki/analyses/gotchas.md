@@ -159,6 +159,12 @@ LLM のプロンプトを前後で比べた台本で、前の側が 1 回も動�
 
 チャットの処理（`chatController.ts`、v1.0 では `.js` の `handleNewMessageByTheme`）は、スレッドを探して文脈を組み立て、LLM を呼び、返事を足してから初めて保存する。500 になるのはほぼ LLM の呼び出しの失敗（提供終了のモデル、キーの誤り、OpenRouter の障害）で、返事が生成されていないのでトークンは使われず、データベースにも残らない。500 のやり直しで費用が膨らむことはほぼ無い。例外は、LLM が成功した後の保存で失敗したとき（まれ）と、回線が途中で切れたとき（サーバーは最初のリクエストを最後まで処理しうるので、やり直しで LLM が二重に呼ばれ、履歴に同じ発言が残る）。回数制限（[PR 534](https://github.com/digitaldemocracy2030/idobata/pull/534)）では、LLM の障害の間は 1 回の送信が最大 4 回と数えられる（2026-12-22 にコードを読んで確かめた）
 
+## 回数制限の `skipFailedRequests` は、返事の前に接続が切れた送信も数えない
+
+`express-rate-limit` の `skipFailedRequests: true` は、400 以上の応答だけでなく、応答を返し終える前に接続が閉じた送信の回数も戻す（8.7.3 のコードで確かめた）。チャットでは、接続が切れても backend は AI を呼び終え、発言も保存する。利用者画面は 30 秒で待つのをやめて接続を切るので、わざとでなくても、AI を使ったのに数えない送信ができる。
+
+[PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) の 1 人 1 日の上限（`RATE_LIMIT_CHAT_PER_USER_PER_DAY`）は、これを承知で使い、手引きに書いた。userId を作り直せば数え直しになる制限なので、コードを複雑にして防ぐほどではないと判断した。費用を厳密に数えたいときは、この設定を使わず、400 以上の応答を返し終えたときだけ自分で戻す。費用の総額は、接続先のキーの上限で抑える。
+
 ## 2026-06-30 より前の PR は、パスが今の main と違う
 
 [PR 501](https://github.com/digitaldemocracy2030/idobata/pull/501)（2026-06-30）で、`frontend/`・`idea-discussion/`・`policy-edit/` などをトップレベルの `vision/` と `policy/` の下に移した。続く [PR 502](https://github.com/digitaldemocracy2030/idobata/pull/502) で `policy-edit/mcp/` は無くなった。これより前に出た PR や fork の差分は、古いパスのまま書かれている。
@@ -385,3 +391,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: mongoose が条件の配列を「どれかに合う」で探すことと、fork の取り込みで入力の確認も抜けることを足した（PR 652）
 - 2026-12-29: 「非公開の意見を除く」に、材料にする意見の種類を増やすときの注意を足した（PR 651）
 - 2026-12-29: チャットの送信のやり直しが `main` で直ったことを足した（PR 656）
+- 2026-12-29: 回数制限の `skipFailedRequests` が、接続の切れた送信も数えないことを足した（PR 662）

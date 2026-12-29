@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:57] update | 回数制限が、接続の切れた送信を数えないことを落とし穴に足した
+
+- [PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662) の下読みで見つかった。AI は使われるのに回数は増えない。本家の手引きにも書いた
+- 更新: [[gotchas]]、[[issue-triage-2026-12-28]]
+
 ## [2026-12-29 22:50] experiment | 操作の重なりを Quint で調べて 4 件を再現し、抽出の直列化を Lean で証明した
 
 - nishio「脆弱性検査、LeanやQuintでの定式化の試み、発見された問題の修正Issue/PR作成」。管理者の操作どうしの競合 3 件（[Issue 663](https://github.com/digitaldemocracy2030/idobata/issues/663)）、論点まとめの生成の重なり（[Issue 665](https://github.com/digitaldemocracy2030/idobata/issues/665)）、1 回の発言から作られる意見の数に上限が無いこと（[Issue 664](https://github.com/digitaldemocracy2030/idobata/issues/664)）。時間を区切った試みで、途中で終えたものが多い。脆弱性の監査の結果は、扱いが決まるまで書かない

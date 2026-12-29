@@ -25,11 +25,11 @@ for (const [name, viewport] of [["pc", { width: 1280, height: 720 }], ["mobile",
   await page.goto(`${base}/themes/${theme._id}`);
   const box = page.getByLabel("AIへのメッセージ");
   if (!(await box.isVisible().catch(() => false))) {
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(6000);
     if (!(await box.isVisible())) await page.locator("button.fixed, .fixed button").last().click({ timeout: 5000 }).catch(async (e) => { await page.screenshot({ path: `${out}/debug.png` }); console.log(await page.locator("body").innerText()); throw e; });
   }
   await box.fill("公園のベンチを増やしてほしいです。".repeat(130));
-  await page.getByRole("alert").waitFor();
+  await page.getByText("1回に送れるのは").waitFor();
   console.log(name, "送信ボタンが押せない:", await page.getByRole("button", { name: "送信" }).isDisabled());
   await page.waitForTimeout(1500); // 開くときの動きが終わるのを待つ
   await page.screenshot({ path: `${out}/${name}-too-long.png` });

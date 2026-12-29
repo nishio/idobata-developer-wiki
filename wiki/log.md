@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-29 22:47] upstream | 参加者 1 人の 1 日の発言の回数と、1 回の文字数に上限を付ける PR 662 を出した
+
+- [PR 662](https://github.com/digitaldemocracy2030/idobata/pull/662)。Issue 653 の実装。回数は既定で上限なし、文字数は 2,000 字で既定から効く
+- 更新: [[issue-triage-2026-12-28]]
+
 ## [2026-12-29 22:30] upstream | fork から取り入れる直しの PR 654〜661 を main に入れた
 
 - nishio「CLAにチェックをつけてマージして。それからWikiにまとめといてね」。CLA のチェックは、nishio の指示で AI のエージェントが付けた。merge queue の検査を通って 8 本とも `main` に入った

@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-29 22:47	upstream	参加者 1 人の 1 日の発言の回数と、1 回の文字数に上限を付ける PR 662 を出した
 2026-12-29 22:30	upstream	fork から取り入れる直しの PR 654〜661 を main に入れた
 2026-12-29 22:16	file-back	賛否が論点になりにくいことと、本人が確かめる案を、関係するページに書いた
 2026-12-29 18:10	upstream	fork から取り入れるとよいことの「先に進めるとよいもの」10 件を、PR 654〜661 の 8 本で出した

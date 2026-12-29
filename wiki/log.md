@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 02:17] upstream | idobata-bot の不具合 2 件を Issue 40・41 で報告した
+
+- nishio「Issueとして出して」「リンクを足してpushして」。意見がたまると会話が続けられなくなる件（[Issue 40](https://github.com/kuboon/idobata-bot/issues/40)）と、下書きの立場を 1 つ外すと違う立場で投稿される件（[Issue 41](https://github.com/kuboon/idobata-bot/issues/41)）。直しの PR は出していない
+- 更新: [[idobata-bot-persona-test-2026-12-29]]
+
 ## [2026-12-30 02:07] experiment | 会を開いた想定で 12 の会を架空の人に使わせ、よくない振る舞いの原因を調べた
 
 - nishio「実際に何かのイベントを開催する想定でいろんなペルソナの人がこれで使えるのかどうかをシミュレーションして」「file back」。いどばたビジョン 8 つ（212 人）と idobata-bot 4 つ（96 人）で、同じ人が書いた自由記述フォームと比べた。結果を受け取る役は、48 回のうち 47 回でフォームを選んだ。いどばたビジョンは意見の意味が変わり、idobata-bot は載らない人が多い。参加者も LLM も採点も grok で、人では確かめていない
@@ -705,18 +710,3 @@
 
 - nishio「idobata repoの現状を観察しといて」「12/23の更新に関してまとめといて」。`main` の `cde3eef` までの PR・Issue の本文とコードを読んだ。手元では動かしていない
 - 新規: [[idobata-main-changes-2026-12-23]]。更新: [[maintenance-status-2026-12-21]]、[[idobata]]、[[kasseika-idobata]]、[[fork-backport-options-2026-12-21]]、[[idobata-architecture]]、[[idobata-vision-code-2026-12-21]]、[[participant-identification]]、[[organization-internal-use-design]]、[[gotchas]]、index
-
-## [2026-12-23 02:12] update | 「いどばた2027」の結果を関連ページに反映し、付いた意見の読み方を書いた
-
-- nishio「file back」。[[idobata-bot]] に結果と、AI のエージェントが意見を読む方法（ヘッドレスブラウザで開く）を足した。「非同期では集まらない」「試行の結果が無い」と書いていた [[maintenance-status-2026-12-21]]・[[prevent-duplicates-before-posting]] に、12 件付いたことを足した
-
-## [2026-12-23 02:11] analysis | ユースケースのページを作り、社内ワークショップを 1 つ目として詳しく書いた
-
-- nishio「具体的なユースケースをもっと詳細化することに有益さを感じる、サイボウズの事例はワークショップでの使い方の紹介として一つのユースケースである」。公開の記事から当日の流れを起こし、研修・選挙・住民・授業は、分かっていることと空いているところを表にした
-- 新規: [[use-cases]]。更新: [[idobata-public-practices-2026-06-30]]、index
-
-## [2026-12-23 02:11] update | 使われていない GitHub Project への自動追加をやめ、Dependabot の PR の見方を書いた
-
-- nishio「どうみても今使われてるようには見えないので連携のactionは止めていいよ」。失敗し続けていた workflow を無効にし、[PR 548](https://github.com/digitaldemocracy2030/idobata/pull/548) で消した
-- nishio「dependabotのPRはmergeしたが、これでいい？」。[PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` の lockfile だけを直していた。本番のビルドが使う root の lockfile を確かめ、追加の作業は要らないと分かった
-- 更新: [[idobata-repo-docs-2026-12-21]]、[[gotchas]]

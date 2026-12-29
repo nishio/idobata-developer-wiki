@@ -1,0 +1,22 @@
+PASS theme_now              statusOnlyWhenAsked    ng (12272 distinct states found)
+PASS theme_now              transitionsAllowed     ng (12052 distinct states found)
+PASS theme_now              lockHolds              ng (12194 distinct states found)
+PASS theme_now              titleOnlyWhenAsked     ng (12042 distinct states found)
+PASS theme_only_sent        titleOnlyWhenAsked     ok (13997 distinct states found)
+PASS theme_only_sent        lockHolds              ng (12179 distinct states found)
+PASS theme_only_sent        statusOnlyWhenAsked    ok (13997 distinct states found)
+PASS theme_only_sent        transitionsAllowed     ng (12044 distinct states found)
+PASS theme_cond             statusOnlyWhenAsked    ok (14276 distinct states found)
+PASS theme_cond             titleOnlyWhenAsked     ng (12010 distinct states found)
+PASS theme_cond             transitionsAllowed     ok (14276 distinct states found)
+PASS theme_cond             lockHolds              ok (14276 distinct states found)
+PASS theme_fixed            statusOnlyWhenAsked    ok (14156 distinct states found)
+PASS theme_fixed            titleOnlyWhenAsked     ok (14156 distinct states found)
+PASS theme_fixed            transitionsAllowed     ok (14156 distinct states found)
+PASS theme_fixed            lockHolds              ok (14156 distinct states found)
+
+real	5m35.384s
+user	2m31.522s
+sys	0m12.595s
+
+[exited with code 0]

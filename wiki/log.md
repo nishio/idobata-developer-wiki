@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-30 02:07] experiment | 会を開いた想定で 12 の会を架空の人に使わせ、よくない振る舞いの原因を調べた
+
+- nishio「実際に何かのイベントを開催する想定でいろんなペルソナの人がこれで使えるのかどうかをシミュレーションして」「file back」。いどばたビジョン 8 つ（212 人）と idobata-bot 4 つ（96 人）で、同じ人が書いた自由記述フォームと比べた。結果を受け取る役は、48 回のうち 47 回でフォームを選んだ。いどばたビジョンは意見の意味が変わり、idobata-bot は載らない人が多い。参加者も LLM も採点も grok で、人では確かめていない
+- 試したのは `main` の `20b7e15`。その後の `e98cc8c` のコードを読み、直ったこと（送信の失敗、公開の範囲の案内など）と残っていることを書き分けた。直った後の版では試していない
+- 更新: [[event-simulation-2026-12-29]]（新規）、[[vision-misbehavior-causes-2026-12-29]]（新規）、[[idobata-bot-persona-test-2026-12-29]]（新規）、[[persona-sessions-2026-12-29]]、[[idobata-bot]]
+
 ## [2026-12-30 01:39] upstream | 監査と順序の調査で出した PR 7 本が `main` に入った
 
 - nishio「CLAチェックしてmergeして」。[PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666)・[674](https://github.com/digitaldemocracy2030/idobata/pull/674)・[676](https://github.com/digitaldemocracy2030/idobata/pull/676)〜[680](https://github.com/digitaldemocracy2030/idobata/pull/680)。7 本を手元で 1 つに合わせて全テストを通してから、merge queue に入れた。`gh pr merge` は今回も断られ、`enqueuePullRequest` で直接入れた
@@ -714,9 +720,3 @@
 - nishio「どうみても今使われてるようには見えないので連携のactionは止めていいよ」。失敗し続けていた workflow を無効にし、[PR 548](https://github.com/digitaldemocracy2030/idobata/pull/548) で消した
 - nishio「dependabotのPRはmergeしたが、これでいい？」。[PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` の lockfile だけを直していた。本番のビルドが使う root の lockfile を確かめ、追加の作業は要らないと分かった
 - 更新: [[idobata-repo-docs-2026-12-21]]、[[gotchas]]
-
-## [2026-12-23 02:02] source | オードリー・タンの書面インタビューから、いどばたに関わる部分を要約した
-
-- nishio が公開の記録（[archive.tw](https://archive.tw/2026-11-21-cybozu-shiki-civic-ai-in-the-workplace)）を共有した。「go」。指摘された「フィードバックループを閉じる」「まとめを一緒に直す」を、今のいどばたビジョンのコードと比べた
-- サイボウズ式の公開記事（2025-12-04）を利用例に足し、企業での利用に公開ページは無いとしていた記述を直した
-- 新規: [[audrey-tang-interview-2026-11-21]]。更新: [[idobata]]、[[idobata-public-practices-2026-06-30]]、index

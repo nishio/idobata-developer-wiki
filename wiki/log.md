@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 03:30] file-back | `v2.0` に残る意見の数の誤りと、Stryker を動かすときの注意を足した
+
+- `v2.0` ブランチ（`9c19e86`）には、意見の数の計算（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)）と復元の手順（[PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661)）が入っていないことを確かめた
+- 論点まとめの生成の失敗が管理画面に出ないことを、未解決の問いに足した。[PR 652](https://github.com/digitaldemocracy2030/idobata/pull/652) を「merge はまだ」としていた記述を直した
+- 更新: [[fork-ideas-2026-12-29]]、[[test-ci-plan-2026-12-22]]、[[mock-sessions-2026-12-27]]
+
 ## [2026-12-31 03:26] upstream | 本家の文書の食い違い 3 つを直す PR 686 を出した
 
 - [PR 686](https://github.com/digitaldemocracy2030/idobata/pull/686)。`setup.sh`、`.env.template` のモデルの差し替え、手引きの版の書き方。文書とコメントだけ

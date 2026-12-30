@@ -357,6 +357,18 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 
 指摘を受けて直した後の版も、もう一度見てもらう。この回は、前の確認の後に手を入れた版から、直しそのものが生む問題が見つかった。
 
+## `JWT_SECRET` が空や見本の値のままだと、backend は起動しない
+
+2026-12-31 に [PR 683](https://github.com/digitaldemocracy2030/idobata/pull/683) が `main` に入ってから、backend は `JWT_SECRET` が次のどれかだと、理由を出して起動時に止まる。それまでは何も言わずに動いていたので、更新して初めて書き換え忘れに気づくことがある。
+
+- 空
+- `.env.template` に書かれていた見本の値（今の `.env.template` では空になっている）
+- 1Password の参照（`op://…`）がそのまま入った値。`op run` の付け忘れで起きる
+
+`openssl rand -hex 32` などで作った値に変えると起動する。値を変えると、全員がログインし直しになる。短い鍵では止まらないので、長く推測されにくい値を入れるのは、設定する人の側で気をつける。
+
+同じ PR で、トークンの検証は署名の方式を HS256 だけにし、`id` が ObjectId の文字列でないものを無効にした。テストで自分でトークンを作るときは、この形に合わせる。
+
 ## `v2.0` ブランチと、リリースのタグには決まりがある
 
 2026-12-28 に、本家のルール（ruleset）を足した。例外の権限を持つ人はいない。[ルールの一覧](https://github.com/digitaldemocracy2030/idobata/rules)で見られる。
@@ -434,3 +446,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: 寝かせた直しが、衝突しないまま `main` と食い違うことを足した（PR 667・671）
 - 2026-12-30: 本文の配列でも「どれかに合う」になることと、読んだ値で埋めて書き戻さないことを足した（PR 674、Issue 663、PR 666）
 - 2026-12-31: CodeQL の指摘を誤検知で閉じる前に見ることと、版の指定が無い Python の依存の調べ方を足した
+- 2026-12-31: `JWT_SECRET` が空や見本の値のままだと backend が起動しなくなったことを足した（PR 683）

@@ -8,6 +8,17 @@
 - CodeQL の `js/sql-injection` を誤検知で閉じる前に見ること、版の指定が無い Python の依存の調べ方、公開中のプロンプト変更について案を改めた理由（判断は保留のまま）
 - 更新: [[gotchas]]、[[idobata-review-candidates-2026-12-24]]
 
+## [2026-12-30 02:17] upstream | idobata-bot の不具合 2 件を Issue 40・41 で報告した
+
+- nishio「Issueとして出して」「リンクを足してpushして」。意見がたまると会話が続けられなくなる件（[Issue 40](https://github.com/kuboon/idobata-bot/issues/40)）と、下書きの立場を 1 つ外すと違う立場で投稿される件（[Issue 41](https://github.com/kuboon/idobata-bot/issues/41)）。直しの PR は出していない
+- 更新: [[idobata-bot-persona-test-2026-12-29]]
+
+## [2026-12-30 02:07] experiment | 会を開いた想定で 12 の会を架空の人に使わせ、よくない振る舞いの原因を調べた
+
+- nishio「実際に何かのイベントを開催する想定でいろんなペルソナの人がこれで使えるのかどうかをシミュレーションして」「file back」。いどばたビジョン 8 つ（212 人）と idobata-bot 4 つ（96 人）で、同じ人が書いた自由記述フォームと比べた。結果を受け取る役は、48 回のうち 47 回でフォームを選んだ。いどばたビジョンは意見の意味が変わり、idobata-bot は載らない人が多い。参加者も LLM も採点も grok で、人では確かめていない
+- 試したのは `main` の `20b7e15`。その後の `e98cc8c` のコードを読み、直ったこと（送信の失敗、公開の範囲の案内など）と残っていることを書き分けた。直った後の版では試していない
+- 更新: [[event-simulation-2026-12-29]]（新規）、[[vision-misbehavior-causes-2026-12-29]]（新規）、[[idobata-bot-persona-test-2026-12-29]]（新規）、[[persona-sessions-2026-12-29]]、[[idobata-bot]]
+
 ## [2026-12-30 01:39] upstream | 監査と順序の調査で出した PR 7 本が `main` に入った
 
 - nishio「CLAチェックしてmergeして」。[PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666)・[674](https://github.com/digitaldemocracy2030/idobata/pull/674)・[676](https://github.com/digitaldemocracy2030/idobata/pull/676)〜[680](https://github.com/digitaldemocracy2030/idobata/pull/680)。7 本を手元で 1 つに合わせて全テストを通してから、merge queue に入れた。`gh pr merge` は今回も断られ、`enqueuePullRequest` で直接入れた

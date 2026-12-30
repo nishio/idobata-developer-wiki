@@ -72,6 +72,8 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 
 使われる場面が違う。本番のビルド（`deploy/vision/web.Dockerfile`）と CI は root の lockfile を、開発の compose は `vision/frontend` の lockfile を使う。Dependabot の PR は片方だけを直すことがあり、CI が通っても `vision/frontend` の lockfile を確かめたことにはならない。merge する前に、もう片方に入っている版を見る。例: [PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` だけを直したが、本番で使う root の側はもともと新しい版だったので、追加の作業は要らなかった。v1.0 の開発の compose には古い版が残るが、v1.0 への修正は終わった。v2.0.0 では上がっている。
 
+2 つの lockfile は、中身もずれている。2026-12-31 の `main`（`f7fed3a`）で比べると、`vision/frontend` の lockfile の 346 個のうち 83 個で、root と版が違う。直接の依存では `react`・`react-dom` が開発の compose で 19.2.4、本番のビルドと CI で 19.1.0。`socket.io-client`・`tailwindcss`・`tailwind-merge` なども違う。開発の compose で見えた動きは、本番と同じ版で見たものではない。片方でだけ起きる不具合を調べるときは、先に 2 つの版を比べる。
+
 ## Dependabot の PR の lockfile の衝突は、main の版から作り直す
 
 衝突した `package-lock.json` を手で直さず、`main` の版に戻してから、node 24 のコンテナで `npm install --package-lock-only` を流し、もう一度流して差分が出ないことを見る（2026-12-24、[PR 551](https://github.com/digitaldemocracy2030/idobata/pull/551) など）。気をつけること:
@@ -301,6 +303,10 @@ python-service はリクエストごとに別のスレッドで動く。UMAP を
 
 `Projects (classic) is being deprecated` と出て、本文は変わらない。REST なら通る: `gh api -X PATCH repos/<owner>/<repo>/pulls/<番号> -F body=@<ファイル>`。変わったかは、読み直して確かめる。
 
+## 利用者画面の `?mock=true` は、チャットだけ本物につながる
+
+URL に `?mock=true` を付けると、利用者画面は見本のテーマ・論点・意見を出す。ところがテーマのページのチャットは、見本のときも URL のテーマ ID で作られるので、発言は実在のテーマ宛てに送られる（`pages/ThemeDetail.tsx`。2026-12-31 に `main` の `f7fed3a` のコードを読んで確かめた。動かしてはいない）。見た目を試すつもりで、動いている会の URL に付けて発言しない。
+
 ## 全テストを並べて走らせると、負荷で時間切れになることがある
 
 backend・frontend・admin の全テストと lint・型検査を同時に走らせたら、backend の 9 件と admin の 6 件が落ちた（[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636)、2026-12-28）。15 件のうち 12 件は 5 秒の時間切れだった。落ちた 6 ファイルだけで走らせ直すと、すべて通った。
@@ -322,7 +328,7 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
   -f id="$(gh pr view <番号> --json id --jq .id)" -f h=<確かめた commit>
 ```
 
-- **CLA の同意は、PR の本文のチェックを見て確かめる。** AI のエージェントは代わりに付けない（本家の `AGENTS.md`）。前の PR の本文を写すと、付いたチェックも一緒に写る。AI に PR を作らせるときは、欄が空いていることを出す前に確かめ、本人が読んで付ける。本家の `AGENTS.md` は、別のフォルダで動かしているエージェントには自動では読み込まれないので、先に読ませる
+- **CLA の同意は、PR の本文のチェックを見て確かめる。** テンプレートの説明文にも `[x]` という文字があるので、`[x]` を探すだけでは、空のままの PR も「済み」と読み違える。行の頭が `- [x] CLA` かを見る（`grep '^- \[x\] CLA'`）。 AI のエージェントは代わりに付けない（本家の `AGENTS.md`）。前の PR の本文を写すと、付いたチェックも一緒に写る。AI に PR を作らせるときは、欄が空いていることを出す前に確かめ、本人が読んで付ける。本家の `AGENTS.md` は、別のフォルダで動かしているエージェントには自動では読み込まれないので、先に読ませる
 
 ## workflow の Action は、タグではなく SHA で書く
 

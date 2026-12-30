@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 04:36] file-back | 2 つの lockfile の版のずれと、`?mock=true`、文書の食い違い 1 つを足した
+
+- `vision/frontend` と root の lockfile の版の違い、CLA のチェックの読み違え、見本の画面のチャットが本物につながることを足した。版の違いと画面は、`main` の `f7fed3a` の lockfile とコードを読んで確かめ直した
+- 本番の手順の「2 人目の管理者を追加する画面は無い」が、今の管理画面と合わないことを足した
+- 更新: [[gotchas]]、[[persona-discovery-2026-12-29]]
+
 ## [2026-12-31 03:30] file-back | `v2.0` に残る意見の数の誤りと、Stryker を動かすときの注意を足した
 
 - `v2.0` ブランチ（`9c19e86`）には、意見の数の計算（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)）と復元の手順（[PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661)）が入っていないことを確かめた
@@ -731,9 +737,3 @@
 
 - nishio「Issue 511と275の動きを確かめて」「操作するのは修正が落ち着いてからでいいんじゃない？」「wikiにだけ残しておいて」。511 は要望どおり動き、275 は一部だけだった。Issue への書き込みは、`main` の修正が落ち着いてから
 - 更新: [[idobata-main-changes-2026-12-23]]
-
-## [2026-12-24 03:58] analysis | 文書の入口と読者別の案内を考察し、更新計画を Issue 3 件にした
-
-- nishio「色々なニーズの人がドキュメントを見て、自分の興味関心に従ってどこを見ればいいかわかる仕組みが必要」「そもそもdocsがないのか？」「ドキュメント更新計画をIssuesにして」。本家の文書は開発者とサーバーを動かす人向けだけだった
-- 立てた Issue: [idobata 566](https://github.com/digitaldemocracy2030/idobata/issues/566)、[idobata 567](https://github.com/digitaldemocracy2030/idobata/issues/567)、[website 236](https://github.com/digitaldemocracy2030/website/issues/236)
-- 新規: [[docs-entry-and-reader-guide-2026-12-24]]。更新: [[use-cases]]、[[idobata-repo-docs-2026-12-21]]、index

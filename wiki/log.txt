@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 04:36	file-back	2 つの lockfile の版のずれと、`?mock=true`、文書の食い違い 1 つを足した
 2026-12-31 03:30	file-back	`v2.0` に残る意見の数の誤りと、Stryker を動かすときの注意を足した
 2026-12-31 03:26	upstream	本家の文書の食い違い 3 つを直す PR 686 を出した
 2026-12-31 03:11	file-back	本家の文書の食い違い 3 つを足した

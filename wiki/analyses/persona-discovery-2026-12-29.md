@@ -70,6 +70,7 @@ sources:
 | [管理画面の README](https://github.com/digitaldemocracy2030/idobata/blob/main/vision/admin/README.md) | `setup.sh` で構築した環境では、`setup.sh` が `ADMIN_BOOTSTRAP_TOKEN` を作る | `setup.sh` は repo に無い |
 | [`.env.template`](https://github.com/digitaldemocracy2030/idobata/blob/main/.env.template) | モデルの提供が終わって 404 になったら、`LLM_MODEL` などを差し替える | `.env` の値は、DB に LLM の設定が無いときに 1 回だけ取り込まれる（`services/llmEnvImport.ts`）。その後は `.env` を直しても変わらず、管理画面の「システム設定」で直す |
 | [手引き](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/hosting-a-session.md)の冒頭 | 「安定版の v2.0 の画面に合わせています」 | 「意見を非公開にする」の節の機能は v2.0.0 に無い。[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) で、v2.0.0 の後に `main` に入った |
+| [本番の手順](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/production-setup.md)の、最初の管理者を作る節 | 「2 人目からの管理者を追加する画面は、今はありません」。API を `curl` で呼ぶ | 管理画面の「ユーザーを追加」（`/users/new`）で作れる。v2.0.0 にもある。追加の画面の役割の初期値は「編集者（editor）」なので、管理者にするなら選び直す。[PR 686](https://github.com/digitaldemocracy2030/idobata/pull/686) には入っていない |
 
 ## クイックスタートは動くか
 
@@ -95,3 +96,4 @@ sources:
 
 - 2026-12-29: 初回作成。スクリプトは `scripts/verify/persona-simulation-2026-12-29/`
 - 2026-12-31: 文書を読んで見つけた食い違い 3 つを、「混乱した所」に足した。直す [PR 686](https://github.com/digitaldemocracy2030/idobata/pull/686) を出した
+- 2026-12-31: 食い違いの 4 つ目（2 人目の管理者を追加する画面）を足した。本家の文書はまだ直していない

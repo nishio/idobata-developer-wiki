@@ -59,6 +59,7 @@ idobata-developer-wiki/
 ## 操作
 
 - **File back**: ページを更新 → `wiki/index.md` に必要なら 1 行 → `wiki/log.md` の先頭に `## [YYYY-MM-DD HH:MM] <type> | <概要>` → `python3 scripts/build_index_txt.py` と `python3 scripts/refresh_logs.py` → 触ったファイルだけ commit → push
+  - `git status` に自分のものでない変更があるときは、別の作業ツリーで書く（手順は [[gotchas]] の、wiki を複数のセッションで編集するときの節）
 - **Lint**: `python3 scripts/lint_wiki.py`
 - **公開サイトの確認**: push すると `.github/workflows/deploy-pages.yml` が Quartz で build し、内部リンクを検査してから Pages に出す。手元では `pnpm install && pnpm build && pnpm check:pages-links`
 

@@ -94,4 +94,4 @@ sources:
 ## Updates
 
 - 2026-12-29: 初回作成。スクリプトは `scripts/verify/persona-simulation-2026-12-29/`
-- 2026-12-31: 文書を読んで見つけた食い違い 3 つを、「混乱した所」に足した。本家の文書はまだ直していない
+- 2026-12-31: 文書を読んで見つけた食い違い 3 つを、「混乱した所」に足した。直す [PR 686](https://github.com/digitaldemocracy2030/idobata/pull/686) を出した

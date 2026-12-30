@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 04:39] file-back | Issue 638 が `main` に入っていたことと、fork の調査でまとめに入れていなかった残りを書いた
+
+- 638（結果の使い道と、主催者からの返事）は [PR 681](https://github.com/digitaldemocracy2030/idobata/pull/681) で入り、512 の第 2 段階は [PR 682](https://github.com/digitaldemocracy2030/idobata/pull/682) が出ている。「実装中」「手で試してから決める」のままだった記述を直した
+- fork の調査で残っていると確かめた小さなもの 7 つと、手引きに無かったことを足した。`main` の `f7fed3a` のコードで確かめ直し、動かしてはいない
+- 更新: [[issue-triage-2026-12-28]]、[[idobata-in-civic-ai-2026-12-28]]、[[fork-ideas-2026-12-29]]、[[repair-after-merge-for-idobata-2026-12-28]]
+
 ## [2026-12-31 04:36] file-back | 2 つの lockfile の版のずれと、`?mock=true`、文書の食い違い 1 つを足した
 
 - `vision/frontend` と root の lockfile の版の違い、CLA のチェックの読み違え、見本の画面のチャットが本物につながることを足した。版の違いと画面は、`main` の `f7fed3a` の lockfile とコードを読んで確かめ直した

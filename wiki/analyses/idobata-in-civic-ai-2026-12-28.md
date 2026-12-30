@@ -67,7 +67,7 @@ Kami との違いははっきりしている。Kami は 1 つの場所に居続�
 
 ### 1. 主催者の約束と返事を、テーマに載せる
 
-[Issue 638](https://github.com/digitaldemocracy2030/idobata/issues/638) にした。作るかどうかは、会を開いた人に聞き、手で試してから決める。
+[Issue 638](https://github.com/digitaldemocracy2030/idobata/issues/638) にした。作るかどうかは、会を開いた人に聞き、手で試してから決めるつもりだったが、待たずに作り、[PR 681](https://github.com/digitaldemocracy2030/idobata/pull/681) で `main` に入った（2026-12-30。v2.0.0 には無い）。主催者が実際に書くかは、まだ確かめていない。下は作る前の考え。
 
 - 始めるとき: 誰が受け止めるか、何に使うか、いつ返すか。「違いを知るだけで、何も決めない」も選べる
 - 終わったとき: 決めたこと、見送ったことと理由、まだ決めていないこと
@@ -127,3 +127,4 @@ Kami との違いははっきりしている。Kami は 1 つの場所に居続�
 - 2026-12-28: 初回作成
 - 2026-12-28: 提案 1 を [Issue 638](https://github.com/digitaldemocracy2030/idobata/issues/638) にした
 - 2026-12-28: 提案 1 の手での試し方を、Issue 638 に合わせた（返事も「説明」に、「終了」にしてから書く）
+- 2026-12-31: 提案 1 が [PR 681](https://github.com/digitaldemocracy2030/idobata/pull/681) で `main` に入ったことを書いた。「6 共に生きる」の行の、意見を 1 件ずつ扱う操作は、削除は今も無いが、参加者に見えなくすることは [PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) からできる

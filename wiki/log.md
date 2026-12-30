@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 02:54] upstream | noritaka1166 の PR 684・685 が `main` に入った
+
+- nishio「684と685をapproveしてmergeして」。VS Code の Biome 拡張の設定名を今のものに変える [PR 684](https://github.com/digitaldemocracy2030/idobata/pull/684) と、CI の checkout の後に認証情報を残さない [PR 685](https://github.com/digitaldemocracy2030/idobata/pull/685)。どちらも、拡張のコードと CI の台本を読んで確かめてから入れた
+- 更新: [[idobata-repo-docs-2026-12-21]]
+
 ## [2026-12-31 02:31] file-back | 過去の会話から、書き残していなかった知見 3 つを足した
 
 - CodeQL の `js/sql-injection` を誤検知で閉じる前に見ること、版の指定が無い Python の依存の調べ方、公開中のプロンプト変更について案を改めた理由（判断は保留のまま）

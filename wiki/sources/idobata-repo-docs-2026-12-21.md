@@ -240,3 +240,4 @@ CLA は GPL-3.0 とは別に、プロジェクトに許諾を与える。CLA は
 - 2026-12-23: Project への自動追加をやめたことを書いた（PR 548）
 - 2026-12-24: `project_status.md` の廃止とメンテナーの一覧の更新を Issue 567 にしたことを書いた。文書全体の計画は [[docs-entry-and-reader-guide-2026-12-24]]
 - 2026-12-29: `main`（`20b7e155`）で `npm run knip` を走らせると、使われていないファイル 15 件などを挙げて終了コード 1 で終わる。`e2e/fake-llm.mjs` のように、compose から使われているのに挙がるものもある。変更の前後で比べるなら、終了コードではなく、挙がったものの差を見る
+- 2026-12-31: CI（`check.yml`）の 3 つのジョブの checkout に `persist-credentials: false` が付いた（[PR 685](https://github.com/digitaldemocracy2030/idobata/pull/685)）。今のジョブは checkout の後に認証付きの Git 操作をしないので影響は無いが、`git push` や非公開の repo の取得をするステップを足すときは、認証を別に渡す必要がある。`.vscode/settings.json` の Biome の設定名は、非推奨の `biome.lspBin` から `biome.lsp.bin` に変わった（[PR 684](https://github.com/digitaldemocracy2030/idobata/pull/684)）

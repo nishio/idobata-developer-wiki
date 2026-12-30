@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 03:11] file-back | 本家の文書の食い違い 3 つを足した
+
+- 管理画面の README の `setup.sh`、`.env.template` のモデルの差し替え、主催者向けの手引きの版。`main` の `f7fed3a` と v2.0.0 のタグで確かめた。本家の文書はまだ直していない
+- 更新: [[persona-discovery-2026-12-29]]
+
 ## [2026-12-31 03:04] upstream | `JWT_SECRET` を起動時に確かめる PR 683 が `main` に入ったことを書いた
 
 - [PR 683](https://github.com/digitaldemocracy2030/idobata/pull/683)。空・見本の値・`op://…` のままなら、backend が理由を出して止まる。更新で起動しなくなったときの直し方を書いた

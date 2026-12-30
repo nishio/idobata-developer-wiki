@@ -63,6 +63,14 @@ sources:
 
 人数は、報告に書いた人を数えたもの。
 
+人物の報告とは別に、文書を読んで見つけた食い違い（2026-12-31 に `main` の `f7fed3a` で確かめた）:
+
+| 場所 | 書いてあること | 確かめたこと |
+|---|---|---|
+| [管理画面の README](https://github.com/digitaldemocracy2030/idobata/blob/main/vision/admin/README.md) | `setup.sh` で構築した環境では、`setup.sh` が `ADMIN_BOOTSTRAP_TOKEN` を作る | `setup.sh` は repo に無い |
+| [`.env.template`](https://github.com/digitaldemocracy2030/idobata/blob/main/.env.template) | モデルの提供が終わって 404 になったら、`LLM_MODEL` などを差し替える | `.env` の値は、DB に LLM の設定が無いときに 1 回だけ取り込まれる（`services/llmEnvImport.ts`）。その後は `.env` を直しても変わらず、管理画面の「システム設定」で直す |
+| [手引き](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/hosting-a-session.md)の冒頭 | 「安定版の v2.0 の画面に合わせています」 | 「意見を非公開にする」の節の機能は v2.0.0 に無い。[PR 635](https://github.com/digitaldemocracy2030/idobata/pull/635) で、v2.0.0 の後に `main` に入った |
+
 ## クイックスタートは動くか
 
 開発者向けのクイックスタートを、まっさらな Docker の中で書いてあるとおりに実行した（`20b7e155`）。**clone から管理者を作るまで 117 秒、ディスクは約 6.3GB** だった（この機械と回線での値）。LLM のキーの登録から先は、この中では試していない。コマンドを使える人にとって、手順は壁ではない。
@@ -86,3 +94,4 @@ sources:
 ## Updates
 
 - 2026-12-29: 初回作成。スクリプトは `scripts/verify/persona-simulation-2026-12-29/`
+- 2026-12-31: 文書を読んで見つけた食い違い 3 つを、「混乱した所」に足した。本家の文書はまだ直していない

@@ -35,6 +35,8 @@ sources:
 
 本文の値でも同じことが起きる。ログインの `email` に配列を送ると、候補のどれかで照合し、1 回の要求で何千件ものアドレスを試せた（[PR 674](https://github.com/digitaldemocracy2030/idobata/pull/674)）。`$` で始まるキーを断る仕組みは、配列を止めない。配列にはキーが無いため。
 
+CodeQL の `js/sql-injection` の指摘を誤検知として閉じる前にも、同じことを見る。「`$` で始まるキーは `createJsonParser` が断る」「クエリは入れ子にならない」だけでは、閉じる理由に足りない。検索に渡す値が文字列だと、その処理の中で確かめているかまで読む。
+
 ## 画面が 200 を返しても、表示されているとは限らない
 
 `deploy/vision` の nginx は、無いパスにも `index.html` を 200 で返す。vite の `base` と配信するパスが食い違うと、JavaScript の代わりに `index.html` が返り、画面は真っ白なのに、どのリクエストも 200 になる。ビルドや配信の設定を変えたら、ブラウザで開いて確かめる（[Issue 557](https://github.com/digitaldemocracy2030/idobata/issues/557)、[PR 562](https://github.com/digitaldemocracy2030/idobata/pull/562)）。
@@ -77,6 +79,12 @@ docker compose がこのディレクトリだけをマウントして `npm insta
 - `^` の範囲だと、PR が上げようとした版より新しい版が入ることがある（[PR 580](https://github.com/digitaldemocracy2030/idobata/pull/580) は axios 1.22.0 の PR なのに 1.23.0 が入った）。PR の版に合わせるなら、版を指定して入れ直す
 - `package.json` の版も変わる PR では、`vision/frontend` の lockfile も作り直す。Dependabot は root の側しか直していなかった
 - 1 本 merge すると残りの PR がまた衝突するので、1 本ずつ順に進める
+
+## 版の指定が無い Python の依存は、検査の「0 件」を安全の根拠にしない
+
+`vision/python-service/requirements.txt` には、版を書いていない依存があり、lockfile も無い（2026-12-31 の時点）。OSV-Scanner や Dependabot のようにファイルに書かれた版を見る検査は、版が分からない依存を照らし合わせられない。0 件と出ても「問題が無い」ではなく「調べられていない」かもしれない。
+
+実際に入る版を決めてから調べる。`pip-audit -r requirements.txt` は、依存の依存まで版を解決して照らし合わせる。入る版は Python の版でも変わるので、`vision/python-service/Dockerfile` と同じ Python のイメージの中で走らせる。版を固定していない間は、イメージを作り直すたびに入る版が変わりうるので、前の結果も使い回さない。
 
 ## 確かめ方: main とブランチで同じことを流して比べる
 
@@ -425,3 +433,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-29: 独立した PR を何本も続けて出すときの手順を足した（PR 654〜661）
 - 2026-12-29: 寝かせた直しが、衝突しないまま `main` と食い違うことを足した（PR 667・671）
 - 2026-12-30: 本文の配列でも「どれかに合う」になることと、読んだ値で埋めて書き戻さないことを足した（PR 674、Issue 663、PR 666）
+- 2026-12-31: CodeQL の指摘を誤検知で閉じる前に見ることと、版の指定が無い Python の依存の調べ方を足した

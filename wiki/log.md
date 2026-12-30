@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 02:31] file-back | 過去の会話から、書き残していなかった知見 3 つを足した
+
+- CodeQL の `js/sql-injection` を誤検知で閉じる前に見ること、版の指定が無い Python の依存の調べ方、公開中のプロンプト変更について案を改めた理由（判断は保留のまま）
+- 更新: [[gotchas]]、[[idobata-review-candidates-2026-12-24]]
+
 ## [2026-12-30 01:39] upstream | 監査と順序の調査で出した PR 7 本が `main` に入った
 
 - nishio「CLAチェックしてmergeして」。[PR 666](https://github.com/digitaldemocracy2030/idobata/pull/666)・[674](https://github.com/digitaldemocracy2030/idobata/pull/674)・[676](https://github.com/digitaldemocracy2030/idobata/pull/676)〜[680](https://github.com/digitaldemocracy2030/idobata/pull/680)。7 本を手元で 1 つに合わせて全テストを通してから、merge queue に入れた。`gh pr merge` は今回も断られ、`enqueuePullRequest` で直接入れた
@@ -694,29 +699,3 @@
 - nishio「色々なニーズの人がドキュメントを見て、自分の興味関心に従ってどこを見ればいいかわかる仕組みが必要」「そもそもdocsがないのか？」「ドキュメント更新計画をIssuesにして」。本家の文書は開発者とサーバーを動かす人向けだけだった
 - 立てた Issue: [idobata 566](https://github.com/digitaldemocracy2030/idobata/issues/566)、[idobata 567](https://github.com/digitaldemocracy2030/idobata/issues/567)、[website 236](https://github.com/digitaldemocracy2030/website/issues/236)
 - 新規: [[docs-entry-and-reader-guide-2026-12-24]]。更新: [[use-cases]]、[[idobata-repo-docs-2026-12-21]]、index
-
-## [2026-12-24 01:49] analysis | 本家の 2026-12-23 の更新をまとめ、TypeScript 版への置き換えを関連ページに反映した
-
-- nishio「idobata repoの現状を観察しといて」「12/23の更新に関してまとめといて」。`main` の `cde3eef` までの PR・Issue の本文とコードを読んだ。手元では動かしていない
-- 新規: [[idobata-main-changes-2026-12-23]]。更新: [[maintenance-status-2026-12-21]]、[[idobata]]、[[kasseika-idobata]]、[[fork-backport-options-2026-12-21]]、[[idobata-architecture]]、[[idobata-vision-code-2026-12-21]]、[[participant-identification]]、[[organization-internal-use-design]]、[[gotchas]]、index
-
-## [2026-12-23 02:12] update | 「いどばた2027」の結果を関連ページに反映し、付いた意見の読み方を書いた
-
-- nishio「file back」。[[idobata-bot]] に結果と、AI のエージェントが意見を読む方法（ヘッドレスブラウザで開く）を足した。「非同期では集まらない」「試行の結果が無い」と書いていた [[maintenance-status-2026-12-21]]・[[prevent-duplicates-before-posting]] に、12 件付いたことを足した
-
-## [2026-12-23 02:11] analysis | ユースケースのページを作り、社内ワークショップを 1 つ目として詳しく書いた
-
-- nishio「具体的なユースケースをもっと詳細化することに有益さを感じる、サイボウズの事例はワークショップでの使い方の紹介として一つのユースケースである」。公開の記事から当日の流れを起こし、研修・選挙・住民・授業は、分かっていることと空いているところを表にした
-- 新規: [[use-cases]]。更新: [[idobata-public-practices-2026-06-30]]、index
-
-## [2026-12-23 02:11] update | 使われていない GitHub Project への自動追加をやめ、Dependabot の PR の見方を書いた
-
-- nishio「どうみても今使われてるようには見えないので連携のactionは止めていいよ」。失敗し続けていた workflow を無効にし、[PR 548](https://github.com/digitaldemocracy2030/idobata/pull/548) で消した
-- nishio「dependabotのPRはmergeしたが、これでいい？」。[PR 547](https://github.com/digitaldemocracy2030/idobata/pull/547) は `vision/frontend` の lockfile だけを直していた。本番のビルドが使う root の lockfile を確かめ、追加の作業は要らないと分かった
-- 更新: [[idobata-repo-docs-2026-12-21]]、[[gotchas]]
-
-## [2026-12-23 02:02] source | オードリー・タンの書面インタビューから、いどばたに関わる部分を要約した
-
-- nishio が公開の記録（[archive.tw](https://archive.tw/2026-11-21-cybozu-shiki-civic-ai-in-the-workplace)）を共有した。「go」。指摘された「フィードバックループを閉じる」「まとめを一緒に直す」を、今のいどばたビジョンのコードと比べた
-- サイボウズ式の公開記事（2025-12-04）を利用例に足し、企業での利用に公開ページは無いとしていた記述を直した
-- 新規: [[audrey-tang-interview-2026-11-21]]。更新: [[idobata]]、[[idobata-public-practices-2026-06-30]]、index

@@ -88,7 +88,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - [event-simulation-2026-12-29](analyses/event-simulation-2026-12-29.md) — 会を開いた想定で、いどばたビジョン（8 つの会）と idobata-bot（4 つの会）を架空の人に使わせ、自由記述フォームと比べた結果。向く会、向かない会、直すと効く所
 - [vision-misbehavior-causes-2026-12-29](analyses/vision-misbehavior-causes-2026-12-29.md) — いどばたビジョンで、取り消した意見が残る・1 人の話が合意になる・意味が変わる・発言が保存されない原因を再現して確かめ、直しの案の効き目と副作用を測った記録
 - [idobata-bot-persona-test-2026-12-29](analyses/idobata-bot-persona-test-2026-12-29.md) — idobata-bot で、意見がたまると会話が続けられなくなる不具合など、架空の読者で見つけたものと原因
-- [question-methods-at-scale-plan-2026-12-28](analyses/question-methods-at-scale-plan-2026-12-28.md) — 論点の作り方の 2 方式を、数百件の意見で比べる測定の案（まだ測っていない）
+- [question-methods-at-scale-plan-2026-12-28](analyses/question-methods-at-scale-plan-2026-12-28.md) — 論点の作り方の 2 方式を、数百件の意見で比べる測定の案と結果（既定は変えない）
 - [issue-triage-2026-12-28](analyses/issue-triage-2026-12-28.md) — 開いている Issue 77 件を v2.0 の後の `main` と照らした結果と、先に決めることがある Issue の一覧
 - [repair-after-merge-for-idobata-2026-12-28](analyses/repair-after-merge-for-idobata-2026-12-28.md) — 「merge の後に修復する」という記事の考え方をいどばたに当てはめた考察。merge の後の監査と、欠陥の種類ごと塞ぐ直し方
 - [post-merge-audit-2026-12-28](analyses/post-merge-audit-2026-12-28.md) — v2.0.0 から `main` までの差分をまとめて監査した記録。意見を非公開にしても同じ内容が残る場合を 3 つ見つけた（PR 636）

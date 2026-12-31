@@ -366,3 +366,4 @@ kasseika 版には政策が無く、試しの合成では政策の衝突と vite
 - 2026-12-29: 「次にやること」に、Dependabot の定期の更新、Issue 511・512 のその後を書いた
 - 2026-12-29: Dependabot の定期の更新の最初の PR（PR 647）が入ったことを足した
 - 2026-12-29: 「次にやること」の、チャットの送信に失敗したときの振る舞いが一部入ったことを書いた（PR 656）
+- 2027-01-01: root の `nginx.conf` は、開発用の compose の nginx と一緒に `main` から消した（[PR 693](https://github.com/digitaldemocracy2030/idobata/pull/693)）

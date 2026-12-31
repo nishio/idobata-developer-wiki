@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-01 02:17] upstream | 片付け 4 本（PR 691〜694）が `main` に入った
+
+- nishio「片付け4本も検査し直してPRにして」「その進め方でmergeして」「694もmergeして」。使われていないファイル 11 本（[PR 691](https://github.com/digitaldemocracy2030/idobata/pull/691)）、`?mock=true` の見本表示（[PR 692](https://github.com/digitaldemocracy2030/idobata/pull/692)）、開発用の compose の nginx（[PR 693](https://github.com/digitaldemocracy2030/idobata/pull/693)）を消し、チャットの同じ処理 2 本を `BaseChatManager` にまとめた（[PR 694](https://github.com/digitaldemocracy2030/idobata/pull/694)。動きは同じ）
+- 更新: [[gotchas]]、[[maintenance-status-2026-12-21]]
+
 ## [2026-12-31 23:03] upstream | 直し 4 本（PR 687〜690）が `main` に入った
 
 - nishio「直し4本を引き継いで検査し直してPRにして」「4本ともmergeして」。表示名を保存できなかったときに失敗と伝える（[PR 687](https://github.com/digitaldemocracy2030/idobata/pull/687)）、AI の返事を待つ間に削除したテーマの会話と意見を残さない（[PR 688](https://github.com/digitaldemocracy2030/idobata/pull/688)）、通知の購読を参加者に見せているテーマだけにする（[PR 689](https://github.com/digitaldemocracy2030/idobata/pull/689)）、壊れた要求に 400 を返す（[PR 690](https://github.com/digitaldemocracy2030/idobata/pull/690)）。本物の AI では試していない
@@ -562,74 +567,3 @@
 - [PR 598](https://github.com/digitaldemocracy2030/idobata/pull/598)（チャットの Markdown）、[PR 599](https://github.com/digitaldemocracy2030/idobata/pull/599)（アクセシビリティ）、[PR 600](https://github.com/digitaldemocracy2030/idobata/pull/600)（古い計画の文書の廃止）
 - [Issue 336](https://github.com/digitaldemocracy2030/idobata/issues/336)・[Issue 477](https://github.com/digitaldemocracy2030/idobata/issues/477) は `main` で直っていることを確かめた。引用のラベルがボタンにならない不具合を見つけた
 - 新規: `scripts/verify/issue-203-339/`。更新: [[kasseika-merge-followup-2026-12-25]]
-
-## [2026-12-25 00:58] analysis | kasseika 版の取り込みから今までの作業をまとめた
-
-- nishio の依頼。[PR 549](https://github.com/digitaldemocracy2030/idobata/pull/549) から [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597) までの 36 本を、直したこと・決めたこと・残っていることに分けて 1 ページにした
-- 公開中のプロンプトの変更に理由の入力と公開を求め続けるかは、保留（nishio）
-- 新規: [[kasseika-merge-followup-2026-12-25]]。更新: [[v1-main-screen-parity-2026-12-24]]、[[idobata-review-candidates-2026-12-24]]、[[idobata-main-changes-2026-12-23]]、[[maintenance-status-2026-12-21]]、index
-
-## [2026-12-25 00:53] update | 本物の LLM での確認の進め方と、費用の内訳を書いた
-
-- 次に再開するときの手順。更新: [[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-25 00:53] update | 運営が重要論点を選ぶことの考え方と、残った課題を書いた
-
-- 恣意的に選ばれる心配に、禁止ではなく見えるようにすることで応える、という変更（[Issue 593](https://github.com/digitaldemocracy2030/idobata/issues/593)、[PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595)）の経緯を足した。取り下げた論点の文だけを伏せる操作は [Issue 596](https://github.com/digitaldemocracy2030/idobata/issues/596) に分けた
-- 更新: [[important-points]]、[[vision-behavior-for-organizers-2026-12-24]]、[[v1-main-screen-parity-2026-12-24]]
-
-## [2026-12-25 00:51] update | TRUST_PROXY=true の直し方が、v1.0 からの移行の手順に入った
-
-- [PR 594](https://github.com/digitaldemocracy2030/idobata/pull/594)。`v1.0.0` と `main` の、値を読む関数に同じ 5 つの値を渡して比べ、違うのは `true` だけだった
-- [PR 595](https://github.com/digitaldemocracy2030/idobata/pull/595)（論点を 1 件ずつ選ぶ）も merge 済み。v2.0 の前に決めることの残りは、公開中のプロンプト変更の扱いだけ
-- 更新: [[v1-main-screen-parity-2026-12-24]]
-
-## [2026-12-25 00:51] update | 変更履歴の表示を直す PR が main に入った
-
-- [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597)。更新: [[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-25 00:36] update | 自動テストだけで merge した PR の画面をブラウザで確かめた
-
-- [PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589)・[PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591)・[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) の 21 項目が OK。見つかった表示の問題 2 つは [PR 597](https://github.com/digitaldemocracy2030/idobata/pull/597) で直す
-- 新規: `scripts/verify/pr-582-591-screens/`
-- 更新: [[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-25 00:20] update | Issue 431 が直ったことを、政策の Issue のページに反映した
-
-- [[policy-editor-issues-lessons]] が、[PR 544](https://github.com/digitaldemocracy2030/idobata/pull/544) で直った後も 431 を「今の main でも直っていない」と書いたままだった。Mac の Safari の実機で確かめた結果（直す前は送信、直した後は送信されず次の Enter で送信）と一緒に、7 節・「後継を作る人へ」・一覧・Open Questions を直した
-
-## [2026-12-25 00:10] decision | 重要論点を 1 件ずつ選べるようにする（Issue 593）
-
-- nishio: 「都合よく選べない」ことはマイナスの価値。恣意的に選ばれる心配には、禁止ではなく、取り下げた論点を理由とともに見せることで応える。[Issue 593](https://github.com/digitaldemocracy2030/idobata/issues/593)
-- 実装の PR を用意し、本番の構成と偽の LLM で、ブラウザから 12 項目を確かめた。スクリプトは `scripts/verify/issue-593/`
-- 更新: [[v1-main-screen-parity-2026-12-24]]
-
-## [2026-12-24 23:45] update | モデルの変更履歴と、トークン数のログが main に入った
-
-- [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591)・[PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592) が merge 済み
-- 更新: [[idobata-review-candidates-2026-12-24]]、[[organization-internal-use-design]]
-
-## [2026-12-24 23:44] decision | 論点に結び付ける意見の基準は、関連度 0.8 のままにする
-
-- nishio の決定。いったん受け入れるが、LLM が適切に採点できるかには疑いがある。リリースノートに書く
-- `.env` の回数制限が空だと起動しない点は、[PR 590](https://github.com/digitaldemocracy2030/idobata/pull/590) で直って merge 済み
-- 更新: [[v1-main-screen-parity-2026-12-24]]、index
-
-## [2026-12-24 23:41] update | 見直しの残りの作業と、先に決めることをまとめた
-
-- 小さな修正はほぼ終わり、残りは本物の LLM での確認と、パイプラインの編集の範囲の判断が先に要る。まだブラウザで見ていない PR も並べた
-- 更新: [[idobata-review-candidates-2026-12-24]]、[[organization-internal-use-design]]
-
-## [2026-12-24 23:34] update | モデルの変更履歴と、トークン数のログの PR を出した
-
-- [PR 591](https://github.com/digitaldemocracy2030/idobata/pull/591): システム設定からのモデルの変更を、テーマの変更履歴に残す
-- [PR 592](https://github.com/digitaldemocracy2030/idobata/pull/592): LLM の呼び出しごとに、処理名とトークン数をログに出す
-- 画面はブラウザでは見ておらず、本物の LLM でも動かしていない
-- 更新: [[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-24 23:25] update | v2.0 の前に直すもの 3 つと、「いいね」の脆弱性の修正が main に入った
-
-- [PR 586](https://github.com/digitaldemocracy2030/idobata/pull/586): 本文に MongoDB の演算子を含むリクエストを断る。TypeScript 版への置き換えで落ちていた [PR 529](https://github.com/digitaldemocracy2030/idobata/pull/529) の対策を積み直した
-- [PR 587](https://github.com/digitaldemocracy2030/idobata/pull/587): 終了したテーマを公開中に戻せる。[PR 588](https://github.com/digitaldemocracy2030/idobata/pull/588): v1.0 の AI プロンプトを管理画面に出し、既定に戻せる
-- [PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589) も merge 済み
-- 更新: [[v1-main-screen-parity-2026-12-24]]、[[vision-behavior-for-organizers-2026-12-24]]、index

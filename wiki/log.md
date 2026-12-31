@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 14:19] file-back | 論点の作り方 2 方式を数百件の意見で比べた結果を足した
+
+- 課題 100 件と 300 件で 40 回作った（2026-12-29、本家の `20b7e15`）。先に書いた決め方に当てはめ、既定は `llm` のまま変えない
+- 更新: [[question-methods-at-scale-plan-2026-12-28]]、[[mock-sessions-2026-12-27]]、index
+
 ## [2026-12-31 03:30] file-back | `v2.0` に残る意見の数の誤りと、Stryker を動かすときの注意を足した
 
 - `v2.0` ブランチ（`9c19e86`）には、意見の数の計算（[PR 654](https://github.com/digitaldemocracy2030/idobata/pull/654)）と復元の手順（[PR 661](https://github.com/digitaldemocracy2030/idobata/pull/661)）が入っていないことを確かめた
@@ -702,38 +707,3 @@
 
 - 種延の 2026-12-24 13:56 の Slack の投稿を公開ログで確かめ、挙がった 5 点を `main` の `dac8160` のコードと照らした。動かしてはいない。公開中のテーマのモデルがシステム設定から変わっても履歴に残らないことを見つけた。投稿に付いた報告書はまだ取り込んでいない
 - 新規: [[idobata-review-candidates-2026-12-24]]。更新: [[slack-idobata-2026-10-to-12]]、[[idobata-main-changes-2026-12-23]]、[[maintenance-status-2026-12-21]]、index
-
-## [2026-12-24 12:54] update | 過去の動作確認と fork 調査のスクリプトを repo に置いた
-
-- 一時フォルダだけにあったものを `scripts/verify/` に移した（手元での試用、PR 525、PR 541、fork の調査）。当時の記録で、動かし直してはいない
-- 更新: [[local-trial-2026-12-21]]、[[idobata-forks-observation-2026-12-20]]
-
-## [2026-12-24 12:19] update | Issue 511 と 275 の確認に使ったスクリプトを repo に置いた
-
-- nishio「再起動で消えるようなところに実験スクリプトを置くのはどうなの。再現できないじゃん？」。一時フォルダにあったものを `scripts/verify/issue-511-275/` に移し、どこでも動くように直した。`cde3eef` で動かし直し、前と同じ結果になった
-- 更新: [[idobata-main-changes-2026-12-23]]、AGENTS.md
-
-## [2026-12-24 06:04] update | 事例の書き方の決まりと、会の後に残すものを足した
-
-- nishio「file back」。名前の出る事例には確かめられたことだけを書く、という決まりを AGENTS.md に足した。ワークショップを開く人への助言に、終わった後に短く残すものを足した
-- 更新: [[use-cases]]、AGENTS.md
-
-## [2026-12-24 05:58] update | ユースケースのページを、確かめられた項目だけを書く形に直した
-
-- 更新: [[use-cases]]、[[audrey-tang-interview-2026-11-21]]
-
-## [2026-12-24 05:35] analysis | 主催者向けの手引きの下書きを書き、会を開く人に効く挙動をまとめた
-
-- nishio「566の主催者向け手引きの下書きを作って」「いまはしない mtaneの作業が終わってから」。`v1.0` と `main` のコードを読んだ。手元では動かしていない。手引きの PR は `main` の作業が落ち着いてから
-- 新規: [[vision-behavior-for-organizers-2026-12-24]]。更新: [[use-cases]]、[[docs-entry-and-reader-guide-2026-12-24]]、index
-
-## [2026-12-24 05:02] update | Issue 511 と 275 が `main` で解決しているかを動かして確かめた
-
-- nishio「Issue 511と275の動きを確かめて」「操作するのは修正が落ち着いてからでいいんじゃない？」「wikiにだけ残しておいて」。511 は要望どおり動き、275 は一部だけだった。Issue への書き込みは、`main` の修正が落ち着いてから
-- 更新: [[idobata-main-changes-2026-12-23]]
-
-## [2026-12-24 03:58] analysis | 文書の入口と読者別の案内を考察し、更新計画を Issue 3 件にした
-
-- nishio「色々なニーズの人がドキュメントを見て、自分の興味関心に従ってどこを見ればいいかわかる仕組みが必要」「そもそもdocsがないのか？」「ドキュメント更新計画をIssuesにして」。本家の文書は開発者とサーバーを動かす人向けだけだった
-- 立てた Issue: [idobata 566](https://github.com/digitaldemocracy2030/idobata/issues/566)、[idobata 567](https://github.com/digitaldemocracy2030/idobata/issues/567)、[website 236](https://github.com/digitaldemocracy2030/website/issues/236)
-- 新規: [[docs-entry-and-reader-guide-2026-12-24]]。更新: [[use-cases]]、[[idobata-repo-docs-2026-12-21]]、index

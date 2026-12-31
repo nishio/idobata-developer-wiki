@@ -3,6 +3,13 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2026-12-31 23:03] upstream | 直し 4 本（PR 687〜690）が `main` に入った
+
+- nishio「直し4本を引き継いで検査し直してPRにして」「4本ともmergeして」。表示名を保存できなかったときに失敗と伝える（[PR 687](https://github.com/digitaldemocracy2030/idobata/pull/687)）、AI の返事を待つ間に削除したテーマの会話と意見を残さない（[PR 688](https://github.com/digitaldemocracy2030/idobata/pull/688)）、通知の購読を参加者に見せているテーマだけにする（[PR 689](https://github.com/digitaldemocracy2030/idobata/pull/689)）、壊れた要求に 400 を返す（[PR 690](https://github.com/digitaldemocracy2030/idobata/pull/690)）。本物の AI では試していない
+- 4 本ともレビューで正しい指摘が付いた。後から足した「確かめ」が失敗したときの壊れ方として、まとめた
+- 文書の食い違いを直す [PR 686](https://github.com/digitaldemocracy2030/idobata/pull/686) も入った
+- 更新: [[gotchas]]、[[persona-discovery-2026-12-29]]
+
 ## [2026-12-31 14:19] file-back | 論点の作り方 2 方式を数百件の意見で比べた結果を足した
 
 - 課題 100 件と 300 件で 40 回作った（2026-12-29、本家の `20b7e15`）。先に書いた決め方に当てはめ、既定は `llm` のまま変えない
@@ -626,96 +633,3 @@
 - [PR 587](https://github.com/digitaldemocracy2030/idobata/pull/587): 終了したテーマを公開中に戻せる。[PR 588](https://github.com/digitaldemocracy2030/idobata/pull/588): v1.0 の AI プロンプトを管理画面に出し、既定に戻せる
 - [PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589) も merge 済み
 - 更新: [[v1-main-screen-parity-2026-12-24]]、[[vision-behavior-for-organizers-2026-12-24]]、index
-
-## [2026-12-24 21:20] update | main の新しい機能の不具合 3 つを直す PR を出した
-
-- [PR 589](https://github.com/digitaldemocracy2030/idobata/pull/589): 管理画面で会話を読めない、取り込みデータのあるテーマを書き出せない、「気になる」が断られたことが分からない。画面はブラウザでは見ていない
-- [PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581)・[PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)・[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)・[PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584) は merge 済み
-- 更新: [[v1-main-screen-parity-2026-12-24]]、[[idobata-merge-report-2026-12-24]]、[[gotchas]]
-
-## [2026-12-24 21:09] analysis | PR 585 を merge し、開いている Dependabot alert が 0 件になった
-
-[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585)。[[gotchas]] の記述も merge 後の形に直した。
-
-## [2026-12-24 20:00] analysis | 残りの Dependabot alert を直す PR 585 を出した
-
-[PR 585](https://github.com/digitaldemocracy2030/idobata/pull/585)。取り込みで戻った `overrides` と依存の版を入れ直した。fork の取り込みで戻ることがある点を [[gotchas]] に足した。
-
-## [2026-12-24 19:56] update | 政策ドラフトとダイジェストの API を外す PR を出した
-
-- [Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577) は「外す」に決まった（nishio）。[PR 584](https://github.com/digitaldemocracy2030/idobata/pull/584) で、生成・取得の API と worker を外す。保存済みのドラフトと、テーマのエクスポート・インポート・削除での扱いは残す
-- 更新: [[idobata-merge-report-2026-12-24]]、[[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-24 18:56] analysis | v1.0.0 と main の画面の機能を突き合わせた
-
-- 2 つの版を同じデータと偽の LLM で並べて起動し、148 項目を比べた。v2.0 の前に直すもの 3 つ、残すか落とすかを決めるもの 4 つを分けた
-- 新規: [[v1-main-screen-parity-2026-12-24]]、`scripts/verify/v1-main-screen-parity/`。更新: index
-
-## [2026-12-24 18:48] work | Dependabot の PR 3 件の衝突を解いて merge した
-
-- nishio「dependabotもresolve conflictしてmergeする方針で」。[550](https://github.com/digitaldemocracy2030/idobata/pull/550)・[551](https://github.com/digitaldemocracy2030/idobata/pull/551)・[580](https://github.com/digitaldemocracy2030/idobata/pull/580)。551 は vite 7 への更新なので、本番の構成で起動して画面を確かめた
-- 更新: [[gotchas]]、[[idobata-main-changes-2026-12-23]]
-
-## [2026-12-24 18:46] update | Issue 576・578・579 を直す PR を出した
-
-- nishio「未完了のTODOはこっちで進める方針で」。[PR 581](https://github.com/digitaldemocracy2030/idobata/pull/581)（移行で古いテーマが下書きになる）、[PR 582](https://github.com/digitaldemocracy2030/idobata/pull/582)（LLM の設定が足りないことの案内）、[PR 583](https://github.com/digitaldemocracy2030/idobata/pull/583)（表示の誤り 3 点）。581 は再現スクリプトで直ったことを確かめた。582・583 の画面はブラウザでは見ていない
-- 更新: [[gotchas]]、[[idobata-merge-report-2026-12-24]]
-
-## [2026-12-24 18:31] update | 報告書に残った不具合を Issue 3 件にし、残りの作業をこちらで進めることを書いた
-
-- nishio「はい、3件に分けてIssueを立てて」「未完了のTODOはこっちで進める方針で」。[Issue 577](https://github.com/digitaldemocracy2030/idobata/issues/577)・[Issue 578](https://github.com/digitaldemocracy2030/idobata/issues/578)・[Issue 579](https://github.com/digitaldemocracy2030/idobata/issues/579)
-- 更新: [[idobata-merge-report-2026-12-24]]、[[idobata-review-candidates-2026-12-24]]、[[maintenance-status-2026-12-21]]
-
-## [2026-12-24 18:29] work | 会を開く人向けの手引きが本家に入った
-
-- nishio「CIが通ったらPR 575をmergeして」。[PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) を merge し、Issue 566 が閉じた。入口から手引きへ案内した
-- 更新: [[vision-behavior-for-organizers-2026-12-24]]、index
-
-## [2026-12-24 18:28] work | Issue 511 を close し、275 に残りを書いた
-
-- nishio「Issue 511と275への書き込みもやって」「511は確認できたらcloseして」。`dac8160` で確かめ直し、`cde3eef` と同じ結果だった。[511](https://github.com/digitaldemocracy2030/idobata/issues/511) は close、[275](https://github.com/digitaldemocracy2030/idobata/issues/275) は並べ替えと「私もそう思う」の件数が残っている
-- 更新: [[idobata-main-changes-2026-12-23]]
-
-## [2026-12-24 18:26] update | v1.0 の前の画面の確認で分かったことを、コードの記録とテストの計画に戻した
-
-- nishio「file back」。古い画面 `/legacy` は開いた時点でエラーになり、v1.0 では政策ドラフトとダイジェストを画面から作れないことを、コードで原因を確かめて書いた。画面のテストを自動化するときに効くことを 4 つ足した
-- 更新: [[idobata-vision-code-2026-12-21]]、[[test-ci-plan-2026-12-22]]、[[important-points]]、[[maintenance-status-2026-12-21]]
-
-## [2026-12-24 18:24] work | 会を開く人向けの手引きを本家に PR で出した
-
-- nishio「mtaneの作業はひと段落したっぽいよ」。`main`（`dac8160`）のコードで挙動を確かめ直し、[PR 575](https://github.com/digitaldemocracy2030/idobata/pull/575) を出した
-- 更新: [[vision-behavior-for-organizers-2026-12-24]]
-
-## [2026-12-24 18:24] update | 移行で古いテーマが「下書き」になる不具合を本家の Issue にした
-
-- nishio「はい、Issueを立てて」。[Issue 576](https://github.com/digitaldemocracy2030/idobata/issues/576)
-- 更新: [[gotchas]]、[[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-24 18:22] update | v1.0 から移すと古いテーマが「下書き」になることを再現した
-
-- nishio「はい、再現確認を始めて」。2025-05 の版、v1.0.0、`main` の `dac8160` を同じ DB で順に起動した。古い版で作って保存し直していないテーマだけが、公開中から下書きに変わり、参加者には 404 になった。管理者が公開中に戻せば見える。スクリプトは `scripts/verify/theme-status-migration/`
-- 更新: [[gotchas]]、[[idobata-merge-report-2026-12-24]]、[[idobata-main-changes-2026-12-23]]、[[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-24 18:18] update | v1.0 の前の確認に使ったブラウザ操作のスクリプト 14 個を repo に置いた
-
-- `scripts/verify/` に、画面を通した確認・PR 542・PR 544 の 3 つに分けて置いた。当時の結果と、失敗した 2 個の理由を README に書いた。動かし直してはいない
-- 更新: [[maintenance-status-2026-12-21]]
-
-## [2026-12-24 18:17] update | v1.0 からの移行でテーマが「下書き」になる場合を、移行する人が見るページに足した
-
-- nishio「まず、wikiにfile back」。報告書の要約にだけ書いていた落とし穴を、つまずきやすい点の一覧と、使っている人への影響の節に足した。再現の確認はまだしていない
-- 更新: [[gotchas]]、[[idobata-main-changes-2026-12-23]]、[[idobata-review-candidates-2026-12-24]]
-
-## [2026-12-24 18:16] analysis | 広聴AI の「広聴AI2027」を idobata-bot に載せた
-
-- 広聴AI の 2027 年の進め方の意見と、Kami の憲章の全文を 1 つの文書にして登録した。箇条書きと表は丸ごと 1 単位になるので、長い箇条書きは段落に分けた。[[idobata-bot]] に記録
-
-## [2026-12-24 18:13] ingest | 本家への取り込みの報告書を取り込んだ
-
-- nishio が貼った報告書の本文を要約し、残った不具合 5 件を `main` の `dac8160` のコードで確かめた。見直す候補のページの、モデルの選択と重要論点の案を直した
-- 新規: [[idobata-merge-report-2026-12-24]]。更新: [[idobata-review-candidates-2026-12-24]]、[[idobata-main-changes-2026-12-23]]、[[slack-idobata-2026-10-to-12]]、[[kasseika-idobata]]、index
-
-## [2026-12-24 18:00] analysis | 移行の区切りの知らせを取り込み、見直す候補 5 つをコードと照らした
-
-- 種延の 2026-12-24 13:56 の Slack の投稿を公開ログで確かめ、挙がった 5 点を `main` の `dac8160` のコードと照らした。動かしてはいない。公開中のテーマのモデルがシステム設定から変わっても履歴に残らないことを見つけた。投稿に付いた報告書はまだ取り込んでいない
-- 新規: [[idobata-review-candidates-2026-12-24]]。更新: [[slack-idobata-2026-10-to-12]]、[[idobata-main-changes-2026-12-23]]、[[maintenance-status-2026-12-21]]、index

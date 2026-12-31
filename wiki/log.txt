@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2026-12-31 23:03	upstream	直し 4 本（PR 687〜690）が `main` に入った
 2026-12-31 14:19	file-back	論点の作り方 2 方式を数百件の意見で比べた結果を足した
 2026-12-31 04:39	file-back	Issue 638 が `main` に入っていたことと、fork の調査でまとめに入れていなかった残りを書いた
 2026-12-31 04:36	file-back	2 つの lockfile の版のずれと、`?mock=true`、文書の食い違い 1 つを足した

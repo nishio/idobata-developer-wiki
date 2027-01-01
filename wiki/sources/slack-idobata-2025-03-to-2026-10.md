@@ -49,7 +49,7 @@ sources:
 - **認証は SaaS に頼らない**（4-19、安野が決定）。外部の SaaS に頼ると OSS として使うハードルが上がるので、OSS のライブラリで自前に実装し、メールと Google を優先する。当面は cookie での疑似ログインにする
 - 4-26 に GPL-3.0 の LICENSE と、広聴AI と同じ CLA のチェックボックス付きの PR テンプレートを入れた。jujunjun110 がトップレベルに共通の `frontend/` を作り始めた（idea-discussion のフロントを TypeScript にして移し、後から policy-edit のフロントも入れる予定だった）
 - **データをテーマ単位にした**（ぶるーもの PR 49、4-27〜）。API は `/api/themes/:themeId/...` に変わり、移行のスクリプト `migrate-themes` を流さないと動かなくなった
-- 4-29 に管理画面 `admin/` を新設（テーマの作成・編集、JWT を HttpOnly Cookie に入れたログイン、CSRF 対策）。lint と format は Biome に統一
+- 4-29 に管理画面 `admin/` を新設（テーマの作成・編集、JWT を HttpOnly Cookie に入れたログイン、CSRF 対策。この Cookie と CSRF 対策は [PR 81](https://github.com/digitaldemocracy2030/idobata/pull/81) で作られたが、`main` には入っていない）。lint と format は Biome に統一
 - マイルストーンは 5-10 ビジョン単体、5-15 政策単体、6-01 統合の 3 段階
 - 決着しなかった論点: AI の反論の強さを運営が調整する「確信度レバー」（Issue 57）。恣意性や「反論」という言葉の危うさが指摘され、先にファクトチェックや前提の可視化をやるべきという意見も出た
 

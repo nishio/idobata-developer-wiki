@@ -3,6 +3,7 @@ title: "いどばたの初期の設計判断（2025-03〜05）と、今のコー
 type: concept
 summary: "立ち上げの 2025-03〜05 に決めた 4 つの判断（SaaS にせず OSS として配り使う側がホストする、2 つの試作を 1 つの repo にまとめるがバックエンドは統合しない、認証を外部の SaaS に頼らない、Devin を中心にセルフマージを認めて速さを優先する）を、理由と出典とともに並べ、それぞれが 2026-12-21 の main（b53e05b。TypeScript 版に置き換わる前）のどこに表れているかを示す。CONTRIBUTING.md のマージの決まりは、Slack で告知した原則と主従が逆になっている"
 sources:
+  - https://github.com/digitaldemocracy2030/idobata/pull/81
   - slack-idobata-2025-03-to-2026-10.md
   - slack-idobata-2026-10-to-12.md
   - idobata-dev-meeting-minutes.md
@@ -97,10 +98,25 @@ sources:
 
 **その後**: 2025-06 以降は月に数 commit に減り、2026-07 で機能の変更が止まった（[[idobata-lineage-2026-12-20]]）。テストの無さは、依存を上げたときに `npm run check` が通っても壊れる、という形で表れている（[[gotchas]] の mongoose 9 の項、[[idobata-dependabot-fix-2026-12-20]]）。
 
+## 5. 指示書に残っていた、小さな設計の理由
+
+2025-04〜05 に AI のエージェントへ渡した実装の指示書が、本家の `project/` などに残っている（リンクは 2026-12-31 の版 [`f7fed3a`](https://github.com/digitaldemocracy2030/idobata/tree/f7fed3a/vision)）。多くは済んだ作業の手順で、今のコードの説明には使えない。その中から、今のコードを見て「なぜ」と思う所の答えになるものを抜き出した。
+
+| 今のコード | 当時の理由 | 出典（`vision/` から） |
+|---|---|---|
+| 抽出や結び付けを `setTimeout` で走らせ、ジョブキューが無い | 最初から仮の作りだった。手順書は `setTimeout` を「簡易」「本番向けではない」とし、本番では BullMQ などのキューか、MongoDB の Change Streams に移すよう書いていた。移行はされていない | `idea-discussion/project/todo.md` の Step 9・13、`system.md` の 3.4 |
+| スレッド ID で抽出を読む API（`GET .../chat/threads/:threadId/extractions`）を、画面が使っていない | 初めの画面は、この API を 5 秒ごとに呼んでいた。WebSocket の通知に替えるとき（2025-05）、画面の移行が終わるまで両方を残すと決め、そのまま残った | `idea-discussion/docs/socket-extraction-implementation-plan.md` |
+| WebSocket の通知が、backend を 1 つだけ動かす前提になっている | 複数に増やすときは Redis でつなぐことを「将来的に検討」としていた。今も入っていない | 同上 |
+| テーマのページが、`GET /api/themes/:themeId/detail` の 1 回で全部を受け取る | 画面ごとに要る形を backend で組み立て、通信の回数と、画面の側のエラー処理を減らすため（BFF と呼んでいた） | `frontend/project/fetch-theme-detail.md` |
+| `?mock=true` で見本のデータが出た（2027-01-01 に [PR 692](https://github.com/digitaldemocracy2030/idobata/pull/692) で消した） | デザインの作業用。API につないだ後も、見本の画面を残すために付けた | 同上 |
+| 利用者画面だけ、型の検査が緩い（`strict: false`） | 2025-04-27 に JavaScript から移すとき、まず移し終えることを優先して緩めた。後で厳しくする予定だった | `frontend/project/typescript-toplevel-frontend.md` |
+| 初期の画面にテストがほとんど無かった | 「仕様が変わりやすいプロトタイピングなので、unittest は最小限にしたいです。指示されるまでテストは記載しないでください」と、エージェントに指示していた | 同上 |
+| 管理画面はパソコン向け、利用者画面はスマホ優先 | 管理画面は最初の要件が「PC 向けのみで OK」、利用者画面は「モバイルファースト」だった | `admin/project/admin-task.md`、2 つの `design-guidelines.md` |
+
 ## Open Questions
 
 - 2025-05-03 の Slack の告知と CONTRIBUTING.md の文面の主従が逆なのは、Devin が書き換えたときの取り違えか、議論の場（告知が指すスレッドは別のチャンネル）で変わったのか。そのスレッドは読んでいない
-- 判断 3 の「当面は cookie での疑似ログイン」は、利用者画面では `localStorage` の UUID になった。管理画面の JWT を HttpOnly Cookie に入れ CSRF 対策をする話（[[slack-idobata-2025-03-to-2026-10]] の 2 節）は、Devin の最初の実装（`0e0b35c`、2025-04-29 の昼）の数時間後に jujunjun110 が書いた計画書（`75d5f8d`、`vision/admin/project/security-enhancement-task.md` として今も残る）で、`vision/` のコードに `httpOnly` も CSRF の処理も無い（grep で確かめた）。今の管理画面は token を `localStorage` に置き Bearer で送る（[[idobata-vision-code-2026-12-21]] の 4 節）。計画が実装されなかった理由は分からない
+- 判断 3 の「当面は cookie での疑似ログイン」は、利用者画面では `localStorage` の UUID になった。管理画面の JWT を HttpOnly Cookie に入れ CSRF 対策をする話（[[slack-idobata-2025-03-to-2026-10]] の 2 節）は、Devin の最初の実装（`0e0b35c`、2025-04-29 の昼）の数時間後に jujunjun110 が書いた計画書（`75d5f8d`、`vision/admin/project/security-enhancement-task.md` として今も残る）で、`vision/` のコードに `httpOnly` も CSRF の処理も無い（grep で確かめた）。今の管理画面は token を `localStorage` に置き Bearer で送る（[[idobata-vision-code-2026-12-21]] の 4 節）。計画は [PR 81](https://github.com/digitaldemocracy2030/idobata/pull/81) で実装されたが、入らなかった。2025-04-30 に jujunjun110 が「実装はうまくいっていそうだが、この状態だと初期Adminユーザーを作るコマンドが通らなくなってしまう」と書き、その後動きが無く、2025-05-09 に Devin が「7 日以上動きが無い」として閉じた。今は最初の管理者を `ADMIN_BOOTSTRAP_TOKEN` で作るので、止まった理由は当てはまらない。移すかどうかは決まっていない
 - 判断 1 の「認証の費用」が何を指していたか（外部の IdP の利用料か、本人確認の費用か）
 
 ## Updates
@@ -109,3 +125,4 @@ sources:
 - 2026-12-21: PR 522 は 2026-12-21 の時点で open なので、「消した」を「消す PR を出した」に直した（検証）
 - 2026-12-23: PR 522 が merge 済みであることを反映した
 - 2026-12-29: コードの記述が、TypeScript 版に置き換わる前のものであることを書いた
+- 2027-01-01: 指示書に残っていた小さな設計の理由（5 節）と、管理画面のトークンを Cookie に移す計画が止まった経緯（PR 81）を足した

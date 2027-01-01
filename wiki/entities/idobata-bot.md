@@ -61,6 +61,14 @@ kuboon の説明では「任意の文書をアップロードしていどばた�
 - **段落の分かれ方は登録の前に確かめられる**: `web/server/lib/segments.ts` の `parseSegments` に本文を通すと、意見を付ける単位が分かる。この文書は見出しを含めて 22 に分かれた
 - **付いた意見の読み方**: ログインしなくても、文書のページの下に全部の意見が、書いた人・時刻・対象の段落・立場・賛同の数と一緒に出る。中身はブラウザの JavaScript が読み込むので、`curl` では「読み込んでいます…」しか取れない。API（`/api/docs/<id>`・`/api/docs/<id>/opinions`）を直接呼ぶと 401（`missing-dpop-header`）になる。AI のエージェントに読ませるときは、Playwright などのヘッドレスブラウザでページを開き、表示された文か、ページが受け取った API の応答を読む
 
+### Claude Code から MCP で登録する（2027-01-02）
+
+nishio の [いどばた2027 その2](https://idobata-bot.kuboon.workers.dev/d/f839bfee-e480-4cc7-b06c-9bf6e16cedfd) は、Claude Code から MCP の `create_document` で登録した。公開ページの本文は、手元の下書きと一致した。
+
+- **そのままではログインできなかった**（Claude Code 2.1.358）。認可の画面が `redirect_uri is not registered for this client` で止まる。Claude Code は `localhost` の戻り先のポート番号を毎回変えるが、id.kbn.one は登録した番号と違うと受け付けない
+- **避け方**: id.kbn.one の登録の入口（`/oauth/register`）で、戻り先を `http://localhost:3118/callback` に固定したクライアントを作り、`claude mcp add --transport http --client-id <作った ID> --callback-port 3118 idobata-bot https://idobata-bot.kuboon.workers.dev/mcp` で足す。その後に `claude mcp login idobata-bot`
+- 登録すると、すぐに第 1 版として公開される。MCP にも文書を消すツールは無い
+
 2026-12-21 に手元（`deno task dev`）で起動すると、文書の表示と段落の選択までは動いた。AI との対話は Cloudflare Workers AI の binding が要るので 503 になり、文書の登録と意見の投稿は id.kbn.one でのログインが要る。手元では通しては試せない（[[local-trial-2026-12-21]]）。デプロイ済みのものを使ってもらう段階なので、使い心地を試すだけなら手元での起動は要らない。
 
 ### 広聴AI の「広聴AI2027」（2026-12-23）
@@ -100,3 +108,4 @@ kuboon の説明では「任意の文書をアップロードしていどばた�
 - 2026-12-29: 架空の読者に使わせて見つけた不具合（[[idobata-bot-persona-test-2026-12-29]]）と、会を開いた想定の結果（[[event-simulation-2026-12-29]]）へのリンクを足した
 - 2027-01-02: 2 つの募集の締め切り後の件数と、集まった意見を反映してみて分かったことを足した
 - 2027-01-02: 「いどばた2027」のきっかけと書き方を [[idobata2027-opinion-call]] に移した
+- 2027-01-02: Claude Code から MCP で文書を登録する手順と、ログインで止まる点の避け方を足した

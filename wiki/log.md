@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 04:16] update | 「いどばた2027 その2」を MCP で idobata-bot に登録した
+
+- 決まっていない 4 つについての nishio の案。2027-01-16 の終わりまで募集。Claude Code からの MCP のログインが戻り先のポート番号で止まったので、避け方も書いた
+- 更新: [[idobata2027-opinion-call]]、[[idobata-bot]]、index
+
 ## [2027-01-02 03:00] file-back | 意見募集「いどばた2027」の顛末と結果を 1 ページにまとめた
 
 - nishio「この意見募集をやったこと、顛末、結果のまとめ、という形でLLM Wikiのページがあるべきじゃない？」。2 ページに分かれていた記録を移し、18 件の意見を全部載せた。元の場所は要約とリンクにした

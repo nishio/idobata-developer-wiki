@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2027-01-02 04:16	update	「いどばた2027 その2」を MCP で idobata-bot に登録した
 2027-01-02 03:00	file-back	意見募集「いどばた2027」の顛末と結果を 1 ページにまとめた
 2027-01-02 02:55	file-back	初代から v2.0.0 までを 1 枚で読む「いどばたの歴史」のページを作った
 2027-01-02 02:06	file-back	「いどばた2027」の締め切り後のまとめと、集まった意見を使ってみて分かったことを書いた

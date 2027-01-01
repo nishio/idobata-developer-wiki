@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 02:06] file-back | 「いどばた2027」の締め切り後のまとめと、集まった意見を使ってみて分かったことを書いた
+
+- 18 件を、実施済み・未決・未着手に分けた。policy を凍結する理由が、途中で「GitHub」から「マージ」に動いていることも書いた
+- 「広聴AI2027」の意見で憲章を直した経験から、集めた後に足りない道具を整理した
+- 更新: [[maintenance-status-2026-12-21]]、[[idobata-bot]]、index
+
 ## [2027-01-01 20:57] file-back | 本家に残る古い指示書から、今のコードの理由になる 8 つを書き残した
 
 - 本家の `project/` などの指示書（2025-04〜05）を消す前に全部読み、wiki にまだ無く、今のコードの「なぜ」に答えるものだけを選んだ。管理画面のトークンを Cookie に移す計画が止まった経緯も分かった（[PR 81](https://github.com/digitaldemocracy2030/idobata/pull/81)）
@@ -449,19 +455,3 @@
 
 - [PR 623](https://github.com/digitaldemocracy2030/idobata/pull/623) が `main` に入った（v2.0.0 には入っていない）。意見に無い項目や文は大きく減り、論点まとめは空になることが増える
 - 新規: [[grounded-summaries-2026-12-26]]、`scripts/verify/grounded-summaries/`。更新: [[v2-release-2026-12-25]]、index
-
-## [2026-12-25 23:54] update | v1.0 の文書に、修正の終了と v2.0 への案内が入った
-
-- [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622) が `v1.0` ブランチに入った。v2.0 のリリースの作業はこれで終わり
-- 更新: [[v2-release-2026-12-25]]、[[kasseika-merge-followup-2026-12-25]]
-
-## [2026-12-25 23:37] analysis | 本家に残っている古いブランチ 9 本の中身を調べた
-
-- 今の `main` に取り込むものは無い。nishio と Dependabot の merge 済みのブランチ 54 本は消した
-- 新規: [[old-branches-2026-12-25]]。訂正: [[policy-editor-issues-lessons]]（Issue 341 のラベル付けは本家に入っていない）
-
-## [2026-12-25 22:03] update | v2.0.0 を出した
-
-- 新規: [[v2-release-2026-12-25]]（本物の LLM での通しの結果と、リリースの前の確認）、`scripts/verify/docs-clone/`、`scripts/verify/footer-illustration/`
-- `v1.0` ブランチに案内を書く [PR 622](https://github.com/digitaldemocracy2030/idobata/pull/622) を出した（レビュー待ち）
-- 更新: [[kasseika-merge-followup-2026-12-25]]、[[idobata]]、[[maintenance-status-2026-12-21]]、[[idobata-review-candidates-2026-12-24]]、index

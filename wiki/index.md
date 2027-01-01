@@ -15,7 +15,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（頭の「今の状態」と「v1.0 から v2.0 までの予定」）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
 - **2026-12-23 に `main` で何が変わったかを知る**　[v1.0.0 の公開と TypeScript 版への置き換え](analyses/idobata-main-changes-2026-12-23.md)（使っている人への影響と、v2.0 の前に残っていること）
 - **v2.0.0 について知る**　[リリースまでに確かめたことと、AI のまとめで見つかった弱点](analyses/v2-release-2026-12-25.md)。そこまでの経緯は[取り込みから 2026-12-25 までの作業のまとめ](analyses/kasseika-merge-followup-2026-12-25.md)
-- **2027 年の進め方に意見を言う**　[いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26)（nishio の案。2026-12-31 の終わりまで反論を募集中。[要約と、付いた意見](analyses/maintenance-status-2026-12-21.md)）
+- **2027 年の進め方に意見を言う**　[いどばた2027](https://idobata-bot.kuboon.workers.dev/d/2efb78d7-3115-41b2-a418-98b89b97cc26)（nishio の案。募集は 2026-12-31 に終了。[要約と、付いた意見](analyses/maintenance-status-2026-12-21.md)）
 - **コードの全体像をつかむ**　[全体構成](concepts/idobata-architecture.md)（ビジョンと政策はコードもデータも共有しない 2 つのアプリ。今は別の repo）から、[ビジョンのコード](sources/idobata-vision-code-2026-12-21.md)（v1.0 まで。`main` は TypeScript 版に変わった）・[政策のコード](sources/idobata-policy-code-2026-12-21.md)へ
 - **手元で動かす**　[いどばたビジョンと idobata-bot を起動して試した記録](analyses/local-trial-2026-12-21.md)（2026-12-21。その後に変わった手順も書いてある）
 - **自分の組織でホスティングする**　本家の [`docs/production-setup.md`](https://github.com/digitaldemocracy2030/idobata/blob/v2.0/docs/production-setup.md)（いどばたビジョンを docker compose と nginx で本番の形で動かす手順）。安定した版の [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を使う。確かめた経緯は[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)

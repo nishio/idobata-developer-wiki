@@ -11,7 +11,8 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 - **いどばたが何かを知る**　[いどばた](entities/idobata.md)の 2 つのモジュール（ビジョンと政策。政策は 2026-12-23 に [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) へ分かれた）と、[公開されている利用例](sources/idobata-public-practices-2026-06-30.md)
 - **どんな場で使えるかを知る**　[ユースケース](analyses/use-cases.md)（社内ワークショップの当日の流れと、研修・選挙・住民・授業の使い方の違い）
 - **会を開く**　本家の[手引き](https://github.com/digitaldemocracy2030/idobata/blob/main/docs/hosting-a-session.md)（準備、当日の流れ、参加者に伝えることのひな形）
-- **なぜ今の形になったかを知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
+- **歴史を知る**　[いどばたの歴史](analyses/idobata-history.md)（2025-01 の初代から 2026-12 の v2.0.0 までを、年表と短い説明で）
+- **なぜ今の形になったかを詳しく知る**　[Slack で追う 2025-03〜2026-10 の経緯](sources/slack-idobata-2025-03-to-2026-10.md)（初代、作り直し、チームみらいでの運用、定例の廃止、保守が浮くまで）。決定の細部は[開発会議の議事録](sources/idobata-dev-meeting-minutes.md)
 - **いま誰が何をしているかを知る**　[本家の保守の現状](analyses/maintenance-status-2026-12-21.md)（頭の「今の状態」と「v1.0 から v2.0 までの予定」）と、[Slack での議論](sources/slack-idobata-2026-10-to-12.md)
 - **2026-12-23 に `main` で何が変わったかを知る**　[v1.0.0 の公開と TypeScript 版への置き換え](analyses/idobata-main-changes-2026-12-23.md)（使っている人への影響と、v2.0 の前に残っていること）
 - **v2.0.0 について知る**　[リリースまでに確かめたことと、AI のまとめで見つかった弱点](analyses/v2-release-2026-12-25.md)。そこまでの経緯は[取り込みから 2026-12-25 までの作業のまとめ](analyses/kasseika-merge-followup-2026-12-25.md)
@@ -77,6 +78,7 @@ summary: いどばた（digitaldemocracy2030/idobata）と、その周りの for
 
 ## 作業の記録と考察
 
+- [idobata-history](analyses/idobata-history.md) — いどばたの歴史。初代から v2.0.0 までの年表と、時期ごとの短い説明
 - [maintenance-status-2026-12-21](analyses/maintenance-status-2026-12-21.md) — 本家の保守の現状、PR の棚卸し、次にやること
 - [idobata-main-changes-2026-12-23](analyses/idobata-main-changes-2026-12-23.md) — 2026-12-23 の本家の更新のまとめ
 - [kasseika-merge-followup-2026-12-25](analyses/kasseika-merge-followup-2026-12-25.md) — kasseika 版の取り込みから 2026-12-25 までの作業のまとめ。入った PR、決めたこと

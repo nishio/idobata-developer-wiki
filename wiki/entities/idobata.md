@@ -33,7 +33,7 @@ sources:
 
 ## 経緯
 
-詳しくは [[slack-idobata-2025-03-to-2026-10]]（2025-03〜2026-10）と [[slack-idobata-2026-10-to-12]]（それ以降）。決定の細部は定例の議事録 [[idobata-dev-meeting-minutes]] と、その他の Docs [[idobata-related-gdocs-2025-2026]] にある。
+年表と通しの説明は [[idobata-history]]。詳しくは [[slack-idobata-2025-03-to-2026-10]]（2025-03〜2026-10）と [[slack-idobata-2026-10-to-12]]（それ以降）。決定の細部は定例の議事録 [[idobata-dev-meeting-minutes]] と、その他の Docs [[idobata-related-gdocs-2025-2026]] にある。
 
 - **2025-03** 初代。Discourse の熟議を AI エージェントで支える 4 repo（idobata-analyst など）
 - **2025-04** 作り直し。意見を「課題」と「解決策」に分けて重要論点で束ねる試作（ぶるーも）と、AI と話して文書に PR を作る試作を、1 つの repo にまとめた。バックエンドは統合しない、認証を外部の SaaS に頼らない、と決めた
@@ -91,3 +91,4 @@ sources:
 - 2026-12-24: `main` のビジョンが TypeScript 版に置き換わったことを書いた（[[idobata-main-changes-2026-12-23]]）
 - 2026-12-25: v2.0.0 の公開を書いた（[[v2-release-2026-12-25]]）
 - 2026-12-29: summary に政策の分割・v2.0.0・今の保守の担当を入れ、fork からの PR の記述を直した
+- 2027-01-02: 「経緯」に、通しで読めるページ [[idobata-history]] へのリンクを足した

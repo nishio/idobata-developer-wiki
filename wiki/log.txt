@@ -3,6 +3,7 @@
 # Format: <YYYY-MM-DD HH:MM>\t<type>\t<title>
 # Regenerate: python3 scripts/refresh_logs.py
 
+2027-01-02 02:55	file-back	初代から v2.0.0 までを 1 枚で読む「いどばたの歴史」のページを作った
 2027-01-02 02:06	file-back	「いどばた2027」の締め切り後のまとめと、集まった意見を使ってみて分かったことを書いた
 2027-01-01 20:57	file-back	本家に残る古い指示書から、今のコードの理由になる 8 つを書き残した
 2027-01-01 02:17	upstream	片付け 4 本（PR 691〜694）が `main` に入った

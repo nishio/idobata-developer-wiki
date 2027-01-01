@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 03:00] file-back | 意見募集「いどばた2027」の顛末と結果を 1 ページにまとめた
+
+- nishio「この意見募集をやったこと、顛末、結果のまとめ、という形でLLM Wikiのページがあるべきじゃない？」。2 ページに分かれていた記録を移し、18 件の意見を全部載せた。元の場所は要約とリンクにした
+- 新規: [[idobata2027-opinion-call]]。更新: [[maintenance-status-2026-12-21]]、[[idobata-bot]]、[[idobata-history]]、リンク元の 4 ページ、index
+
 ## [2027-01-02 02:55] file-back | 初代から v2.0.0 までを 1 枚で読む「いどばたの歴史」のページを作った
 
 - 経緯が Slack の記録・系譜・保守の現状などに分かれていて、通して読めるページが無かった。年表と時期ごとの短い説明にまとめ、細部は元のページへリンクした

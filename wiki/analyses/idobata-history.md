@@ -90,7 +90,7 @@ SaaS として提供せず、OSS として配る方針もこの時期に決ま�
 - **12-23**: 最初のリリース [v1.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v1.0.0) を出した。いどばた政策を [idobata-policy](https://github.com/digitaldemocracy2030/idobata-policy) に分けた。本家のメンテナに加わった種延が、ビジョンを kasseika の TypeScript 版に置き換えた（[[idobata-main-changes-2026-12-23]]）。fork で育った改良が、まとまって本家に戻った
 - **12-25**: [v2.0.0](https://github.com/digitaldemocracy2030/idobata/releases/tag/v2.0.0) を公開した。v1.0 への修正は終わった（[[v2-release-2026-12-25]]）
 
-12-22〜31 には、nishio が 2027 年の進め方の案「いどばた2027」を idobata-bot に載せ、意見を募った。idobata-bot を dd2030 で提供するか、いどばた政策を archive するか、ビジョンと idobata-bot をつなぐかは、2027-01-02 の時点で決まっていない。
+12-22〜31 には、nishio が 2027 年の進め方の案「いどばた2027」を idobata-bot に載せ、意見を募った（[[idobata2027-opinion-call]]）。idobata-bot を dd2030 で提供するか、いどばた政策を archive するか、ビジョンと idobata-bot をつなぐかは、2027-01-02 の時点で決まっていない。
 
 ## 通して見えること
 

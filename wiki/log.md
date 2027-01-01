@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 04:30] file-back | 集めた意見が AI の行動の方針に入った例を、idobata-bot の使いみちとして書いた
+
+- 広聴AI の Kami の憲章の例。叩き台をみんなで更新する使いみちの、小さな実例として
+- 更新: [[idobata-bot]]
+
 ## [2027-01-02 04:16] update | 「いどばた2027 その2」を MCP で idobata-bot に登録した
 
 - 決まっていない 4 つについての nishio の案。2027-01-16 の終わりまで募集。Claude Code からの MCP のログインが戻り先のポート番号で止まったので、避け方も書いた

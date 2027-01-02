@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 14:13] file-back | 「いどばた2027」のまとめを知らせたことと、idobata-bot の利用料の見積もりを書いた
+
+- 利用料は公開の単価と仮定からの計算で、実測ではない。AI に文書を登録させるときに、送る前に下書きと照合したやり方も書いた
+- 更新: [[idobata2027-opinion-call]]、[[idobata-bot]]
+
 ## [2027-01-02 04:30] file-back | 集めた意見が AI の行動の方針に入った例を、idobata-bot の使いみちとして書いた
 
 - 広聴AI の Kami の憲章の例。叩き台をみんなで更新する使いみちの、小さな実例として
@@ -470,8 +475,3 @@
 
 - [PR 628](https://github.com/digitaldemocracy2030/idobata/pull/628) が `main` に入った。dd2030.org の古い記述を直す [website PR 252](https://github.com/digitaldemocracy2030/website/pull/252) はレビュー待ち
 - 更新: [[docs-entry-and-reader-guide-2026-12-24]]
-
-## [2026-12-26 13:54] analysis | AI のまとめに、意見に無いことを書かせないようにして、前後を比べた
-
-- [PR 623](https://github.com/digitaldemocracy2030/idobata/pull/623) が `main` に入った（v2.0.0 には入っていない）。意見に無い項目や文は大きく減り、論点まとめは空になることが増える
-- 新規: [[grounded-summaries-2026-12-26]]、`scripts/verify/grounded-summaries/`。更新: [[v2-release-2026-12-25]]、index

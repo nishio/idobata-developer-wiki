@@ -68,6 +68,16 @@ nishio の [いどばた2027 その2](https://idobata-bot.kuboon.workers.dev/d/f
 - **そのままではログインできなかった**（Claude Code 2.1.358）。認可の画面が `redirect_uri is not registered for this client` で止まる。Claude Code は `localhost` の戻り先のポート番号を毎回変えるが、id.kbn.one は登録した番号と違うと受け付けない
 - **避け方**: id.kbn.one の登録の入口（`/oauth/register`）で、戻り先を `http://localhost:3118/callback` に固定したクライアントを作り、`claude mcp add --transport http --client-id <作った ID> --callback-port 3118 idobata-bot https://idobata-bot.kuboon.workers.dev/mcp` で足す。その後に `claude mcp login idobata-bot`
 - 登録すると、すぐに第 1 版として公開される。MCP にも文書を消すツールは無い
+- **AI に登録させるときは、送る前に機械で照合する**: 本文は AI が書き写して渡すので、途中で変わりうる。今回は Claude Code の PreToolUse hook で、題・本文・締め切りが下書きと違えば止め、2 回目の登録も止めた
+- ポート番号の件は、2027-01-02 に nishio が kuboon に知らせた
+
+### AI の利用料の見積もり（2027-01-02）
+
+**1 人が 8 往復ほど話して約 0.1 ドル、100 人で約 10 ドル。** 仮定を置いた計算で、実測ではない。桁の目安として読む。
+
+- 単価は [Workers AI の料金表](https://developers.cloudflare.com/workers-ai/platform/pricing/)の `@cf/qwen/qwen3.8-27b`（2027-01-02）。入力 100 万トークンで 0.45 ドル、出力 100 万トークンで 3.2 ドル。どのプランにも 1 日 1 万 Neurons の無料枠がある
+- 仮定: 1 往復で AI を 2〜3 回呼ぶ（段落の選択や意見の検索を挟むため）。1 回の入力は 8 千トークン、出力は 500 トークン
+- 前段フィルタ（Clef）の分と、キャッシュが効いたときの値引きは入れていない。文書の全文を毎回渡すので、長い文書では増える
 
 2026-12-21 に手元（`deno task dev`）で起動すると、文書の表示と段落の選択までは動いた。AI との対話は Cloudflare Workers AI の binding が要るので 503 になり、文書の登録と意見の投稿は id.kbn.one でのログインが要る。手元では通しては試せない（[[local-trial-2026-12-21]]）。デプロイ済みのものを使ってもらう段階なので、使い心地を試すだけなら手元での起動は要らない。
 
@@ -112,3 +122,4 @@ nishio の [いどばた2027 その2](https://idobata-bot.kuboon.workers.dev/d/f
 - 2027-01-02: 「いどばた2027」のきっかけと書き方を [[idobata2027-opinion-call]] に移した
 - 2027-01-02: Claude Code から MCP で文書を登録する手順と、ログインで止まる点の避け方を足した
 - 2027-01-02: 「方針の共同編集という使いみち」を足した
+- 2027-01-02: AI の利用料の見積もりと、AI に登録させるときの照合を足した

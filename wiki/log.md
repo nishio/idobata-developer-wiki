@@ -3,6 +3,11 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 15:22] file-back | チームみらいのマニフェストで、提案を採用した方針が公開されていることを書いた
+
+- merge の 194 件は採用の数ではないことと、元の提案へのたどり方
+- 更新: [[team-mirai]]
+
 ## [2027-01-02 14:14] file-back | PR 687〜695 の作業で分かった、検査の並べ方とレビューの受け方を足した
 
 - nishio「file back」。全テストを重ねすぎると落ちること、`e2e` と更新テストを並べたときの落ち方、CodeRabbit を 1 時間に 1 本ずつ頼むこと、積んだ PR の向き先の変え方、CodeQL の指摘が出直すこと

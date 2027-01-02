@@ -3,6 +3,12 @@
 > 直近 7 日分のみ。全件 compact 履歴は [log.txt](log.txt)、それより古い entry の詳細は `git log -- wiki/log.md` で参照。
 > 更新は `python3 scripts/refresh_logs.py` で log.txt と log.md を再生成する。
 
+## [2027-01-02 14:14] file-back | PR 687〜695 の作業で分かった、検査の並べ方とレビューの受け方を足した
+
+- nishio「file back」。全テストを重ねすぎると落ちること、`e2e` と更新テストを並べたときの落ち方、CodeRabbit を 1 時間に 1 本ずつ頼むこと、積んだ PR の向き先の変え方、CodeQL の指摘が出直すこと
+- 古い指示書など 43 ファイルを消す [PR 695](https://github.com/digitaldemocracy2030/idobata/pull/695) を出した（CI は通り、まだ `main` には入っていない）
+- 更新: [[gotchas]]
+
 ## [2027-01-02 14:13] file-back | 「いどばた2027」のまとめを知らせたことと、idobata-bot の利用料の見積もりを書いた
 
 - 利用料は公開の単価と仮定からの計算で、実測ではない。AI に文書を登録させるときに、送る前に下書きと照合したやり方も書いた

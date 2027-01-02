@@ -37,6 +37,8 @@ sources:
 
 CodeQL の `js/sql-injection` の指摘を誤検知として閉じる前にも、同じことを見る。「`$` で始まるキーは `createJsonParser` が断る」「クエリは入れ子にならない」だけでは、閉じる理由に足りない。検索に渡す値が文字列だと、その処理の中で確かめているかまで読む。
 
+閉じた指摘と同じ処理でも、場所を移すと、新しい指摘としてもう一度出る。[PR 687](https://github.com/digitaldemocracy2030/idobata/pull/687) では、画像の一時ファイルを消す行を `finally` に移したら、`js/path-injection` が出直して CodeQL のチェックが落ちた。前に閉じた理由が今も当てはまるかをコードで確かめてから閉じる。
+
 ## 画面が 200 を返しても、表示されているとは限らない
 
 `deploy/vision` の nginx は、無いパスにも `index.html` を 200 で返す。vite の `base` と配信するパスが食い違うと、JavaScript の代わりに `index.html` が返り、画面は真っ白なのに、どのリクエストも 200 になる。ビルドや配信の設定を変えたら、ブラウザで開いて確かめる（[Issue 557](https://github.com/digitaldemocracy2030/idobata/issues/557)、[PR 562](https://github.com/digitaldemocracy2030/idobata/pull/562)）。
@@ -332,6 +334,10 @@ backend・frontend・admin の全テストと lint・型検査を同時に走ら
 
 - 落ちたら、まず `Test timed out in 5000ms` かを見て、**落ちたファイルだけを走らせ直す**。それでも落ちるなら、本物の失敗として調べる
 - 時間切れのほかに、入力した文字が混ざる、要素が見つからない、という落ち方も一緒に出た。見た目だけでは負荷のせいと決められない
+- **並べるなら、backend の全テストを、ほかの重いものと重ねない。** 8 コアの機械で、lint・型検査・3 つの全テスト・`e2e`・`e2e:upgrade` の 7 つを同時に走らせたら、2 回のうち 1 回は backend の 1 件が 5 秒の時間切れで落ちた（2026-12-31）。backend だけにすると約 73 秒で全部通った。「lint と型検査 → backend → 2 つの画面 → `e2e` と更新テスト」の順に、組の中だけを並べると、落ちずに 5 分弱で終わった
+- **`e2e` を更新テストと並べると、まれに `net::ERR_NETWORK_CHANGED` で落ちる。** 更新テストの片付けが Docker のネットワークを消すのと重なったためと見ている（2026-12-31 に 1 回。単独では 14 件とも通った）。`e2e` は `COMPOSE_PROJECT_NAME`・`E2E_FRONTEND_PORT`・`E2E_ADMIN_PORT` を変えれば、別の作業ツリーの分も同時に動かせる。更新テストは環境の名前が版ごとに固定なので、1 本ずつ走らせる
+
+手元の lint だけが落ちるときは、ビルドの出力が残っていないかも見る。`vision/frontend/vite.config.js` は、`vite.config.ts` から作られて git の対象外だが、biome は検査する（2027-01-01 に 1 回。CI では起きない）。
 
 ## ドラフトの PR を merge するとき
 
@@ -340,6 +346,7 @@ backend・frontend・admin の全テストと lint・型検査を同時に走ら
 - **ドラフトを解除した後に、レビューが付く。** 必須のチェックはすでに通っているので、レビューを待たずに merge できてしまう。[PR 636](https://github.com/digitaldemocracy2030/idobata/pull/636) では、解除の約 5 分後に指摘が 2 件付き、軽微だったので merge の後に [PR 642](https://github.com/digitaldemocracy2030/idobata/pull/642) で直した。急がないなら、merge を頼む前にドラフトを解除し、レビューを読む
 - **中身が固まっている PR は、最初から通常の PR で出す。** nishio の PR では、2026-12-29 からこうする。CLA のチェックを待つ間にレビューが付き、指摘も同じ PR で直せる。ドラフトにするのは、方針を相談したいものと、作りかけのもの。レビューの回数には上限があるので、続けて何本も出すと付かないことがある
 - **CodeRabbit のチェックが終わっていても、レビューされたとは限らない。** 上限に当たると、チェックは失敗ではなく `neutral`（`Review rate limited`）で終わり、PR には `Review limit reached` というコメントが付く。2026-12-29 に 4 本のドラフトを続けて解除したら、レビューが付いたのは [PR 630](https://github.com/digitaldemocracy2030/idobata/pull/630) だけだった。指摘が無いことを確かめるときは、このコメントが無いかも見る。付かなかった PR は、差分を自分で読む
+- **レビューを受けたいときは、1 本ずつ、1 時間ほど空けて頼む。** 2026-12-31 は、1 本がレビューされると、次の枠まで約 1 時間と出た。枠が戻ってから 4 本に続けて `@coderabbitai review` と書いても、付いたのは 1 本だけだった。時間を空けて頼むと、毎回 3〜8 分で付いた。`main` 以外に向けた PR は、自動ではレビューされない（頼めば付くと案内が出る）
 - **`gh pr merge` が `Auto merge is not allowed for this repository` で断られることがある。** 解除の直後だけでなく、約 8 分待って、必須のチェックがすべて通った状態で実行し直しても出た（gh 2.46.0、[PR 640](https://github.com/digitaldemocracy2030/idobata/pull/640)）。ドラフトにせずに出した [PR 644](https://github.com/digitaldemocracy2030/idobata/pull/644) でも同じだった。gh が、本家の設定で許していない自動 merge の API を呼ぶため。PR はキューに入らず、開いたまま残る。しばらく待っても merge されないときは、キューに入っているかを見る。次のコマンドで直接キューに入れられた
 
 ```sh
@@ -414,6 +421,7 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 ## PR を積むとき
 
 - **土台の PR がもう merge されていないかを、積む前に確かめる**。PR 533 が main に merge された後に、PR 536 の base を PR 533 のブランチにして出したので、PR 536 の merge は main ではなく PR 533 のブランチに入った。土台が merge 済みなら base は main にする。merge 済みのブランチに向けた PR は、GitHub が自動で main に向け直さない
+- **土台が入ったら、向き先を手で `main` に変えてから、列に並べる。** [PR 692](https://github.com/digitaldemocracy2030/idobata/pull/692) は [PR 691](https://github.com/digitaldemocracy2030/idobata/pull/691) のブランチに向けて出し、691 が入った後に `gh api -X PATCH repos/<owner>/<repo>/pulls/<番号> -f base=main` で変えた。載せ直しは要らず、差分は自分の分だけになった（merge commit で入れているため）
 
 ## 結合テスト（tests/integration/）を書くとき
 
@@ -474,3 +482,4 @@ gh api graphql -f query='mutation($id:ID!,$h:GitObjectID!){enqueuePullRequest(in
 - 2026-12-31: `JWT_SECRET` が空や見本の値のままだと backend が起動しなくなったことを足した（PR 683）
 - 2026-12-31: 後から足した「確かめ」が失敗したときの壊れ方を足した（PR 687〜690）
 - 2027-01-01: `?mock=true` が `main` から消えたことを足した（PR 692）
+- 2027-01-02: 検査の並べ方、CodeRabbit の頼み方、積んだ PR の向き先の変え方、CodeQL の指摘の出直しを足した（PR 687〜695 の作業から）
